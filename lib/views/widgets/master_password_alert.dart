@@ -1,0 +1,89 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:nextcloud_password_client/controller/textfield_controller.dart';
+import 'package:nextcloud_password_client/enums/ok_code.dart';
+import 'package:nextcloud_password_client/utils/view_state.dart';
+import 'package:nextcloud_password_client/view_models/config_view_model.dart';
+import 'package:nextcloud_password_client/view_models/credentials_view_model.dart';
+import 'package:nextcloud_password_client/views/widgets/single_elements/label.dart';
+import 'package:nextcloud_password_client/views/widgets/single_elements/password_input.dart';
+import 'package:provider/provider.dart';
+
+class MasterPasswordAlert {
+  static Future<void> showMyDialog(BuildContext context) async {
+    return showDialog<void>(
+      context: context,
+      barrierDismissible: false, // user must tap button!
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(AppLocalizations.of(context)!.enterMasterPassword),
+          content: SingleChildScrollView(
+            child: ListBody(
+              children: <Widget>[
+                Column(children: <Widget>[
+                  PasswordText(
+                      TextFieldController.masterPasswordFieldController,
+                      AppLocalizations.of(context)!.enterMasterPassword,
+                      context.read<ViewState>().masterPasswordInputError
+                          ? AppLocalizations.of(context)!
+                              .masterPasswordException
+                          : null),
+                  Row(
+                    children: <Widget>[
+                      Label(AppLocalizations.of(context)!.saveMasterPassword),
+                      _SaveCredentialCheckBox(),
+                    ],
+                  )
+                ]),
+              ],
+            ),
+          ),
+          actions: <Widget>[
+            TextButton(
+              child: const Text('Approve'),
+              onPressed: () {
+                _handleDialogButtonPress(context, OKCode.accept);
+              },
+            ),
+            TextButton(
+              child: const Text('Decline'),
+              onPressed: () {
+                context.read<ViewState>().masterPasswordInputError = true;
+                _handleDialogButtonPress(context, OKCode.cancel);
+              },
+            )
+          ],
+        );
+      },
+    );
+  }
+}
+
+void _handleDialogButtonPress(BuildContext context, okCode) {
+  context.read<CredentialsViewModel>().masterPassword =
+      TextFieldController.masterPasswordFieldController.text;
+  context.read<ViewState>().masterPasswordInputAnswer = okCode;
+  Navigator.of(context).pop();
+}
+
+class _SaveCredentialCheckBox extends StatefulWidget {
+  @override
+  _SaveCredentialCheckBoxState createState() => _SaveCredentialCheckBoxState();
+}
+
+class _SaveCredentialCheckBoxState extends State<_SaveCredentialCheckBox> {
+  @override
+  Widget build(BuildContext context) {
+    bool _saveMasterPassword =
+        context.watch<ConfigViewModel>().saveMasterPassword;
+    return Checkbox(
+      checkColor: Colors.white,
+      value: _saveMasterPassword,
+      onChanged: (value) {
+        context.read<ConfigViewModel>().saveMasterPassword =
+            !_saveMasterPassword;
+      },
+    );
+  }
+}

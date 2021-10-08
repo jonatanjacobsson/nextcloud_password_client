@@ -1,0 +1,14 @@
+const apiProtocol = 'https://';
+const apiSessionRequest = '/index.php/apps/passwords/api/1.0/session/request';
+const apiSessionOpen = '/index.php/apps/passwords/api/1.0/session/open';
+const apiSessionKeepAlive =
+    '/index.php/apps/passwords/api/1.0/session/keepalive';
+const apiGetFolderList = '/index.php/apps/passwords/api/1.0/folder/list';
+const apiGetPasswordList = '/index.php/apps/passwords/api/1.0/password/list';
+const apiChallenge = 'challenge';
+const apiType = 'type';
+const apiPWDv1r1 = 'PWDv1r1';
+const apiSalts = 'salts';
+const apiToken = 'token';
+const apiSuccess = 'success';
+const apiRootFolder = '00000000-0000-0000-0000-000000000000';

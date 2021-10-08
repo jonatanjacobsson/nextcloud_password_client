@@ -1,0 +1,43 @@
+import 'package:flutter/material.dart';
+import 'package:nextcloud_password_client/controller/textfield_controller.dart';
+import 'package:nextcloud_password_client/utils/view_state.dart';
+import 'package:nextcloud_password_client/view_models/config_view_model.dart';
+import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
+import 'package:nextcloud_password_client/view_models/password_view_model.dart';
+import 'package:nextcloud_password_client/views/widgets/single_elements/label.dart';
+import 'package:nextcloud_password_client/views/widgets/single_elements/password_input.dart';
+import 'package:provider/provider.dart';
+
+Widget passwordDetailScreen(BuildContext context) {
+  PasswordViewModel password = context
+      .read<PasswordListViewModel>()
+      .getPasswordById(context.watch<ViewState>().selectedPassword);
+  TextEditingController passwordController =
+      TextFieldController.passwordController;
+  passwordController.text = context
+      .read<ConfigViewModel>()
+      .keyChain
+      .decrypt(password.cseKey, password.password);
+  return Row(
+    children: [
+      Column(
+        children: const [
+          Label('User'),
+          SizedBox(width: 10, height: 30),
+          Label('Passwords'),
+        ],
+      ),
+      const SizedBox(width: 10, height: 30),
+      Column(
+        children: [
+          Label(context
+              .read<ConfigViewModel>()
+              .keyChain
+              .decrypt(password.cseKey, password.username)),
+          const SizedBox(width: 10, height: 30),
+          PasswordText(passwordController, '', null),
+        ],
+      ),
+    ],
+  );
+}

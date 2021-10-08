@@ -1,0 +1,1 @@
+enum OKCode { cancel, accept }

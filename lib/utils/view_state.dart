@@ -1,0 +1,104 @@
+import 'package:flutter/cupertino.dart';
+import 'package:nextcloud_password_client/constants/page_config_constants.dart';
+import 'package:nextcloud_password_client/enums/ok_code.dart';
+import 'package:nextcloud_password_client/enums/page_state.dart';
+import 'package:nextcloud_password_client/router/page_action.dart';
+
+import 'http_utils.dart';
+
+class ViewState extends ChangeNotifier {
+  bool _isURLReachable = false;
+  OKCode _masterPasswordInputAnswer = OKCode.cancel;
+  bool _isLoading = false;
+  bool _isLoggedIn = false;
+  PageAction _currentAction = PageAction(widget: null);
+  bool _masterPasswordInputError = false;
+  bool _credentialInputError = false;
+  String _selectedFolder = '';
+  String _selectedPassword = '';
+
+  ViewState();
+
+  PageAction get currentAction => _currentAction;
+
+  bool get masterPasswordInputError => _masterPasswordInputError;
+
+  bool get credentialInputError => _credentialInputError;
+
+  bool get isLoading => _isLoading;
+
+  bool get isLoggedIn => _isLoggedIn;
+
+  bool get isURLReachable => _isURLReachable;
+
+  OKCode get masterPasswordInputAnswer => _masterPasswordInputAnswer;
+
+  String get selectedFolder => _selectedFolder;
+
+  String get selectedPassword => _selectedPassword;
+
+  set selectedPassword(String passwordID) {
+    _selectedPassword = passwordID;
+    notifyListeners();
+  }
+
+  set selectedFolder(String folderID) {
+    _selectedFolder = folderID;
+    notifyListeners();
+  }
+
+  set masterPasswordInputError(bool inputError) {
+    _masterPasswordInputError = inputError;
+    notifyListeners();
+  }
+
+  set credentialInputError(bool inputError) {
+    _credentialInputError = inputError;
+    notifyListeners();
+  }
+
+  set currentAction(PageAction action) {
+    _currentAction = action;
+    notifyListeners();
+  }
+
+  void resetCurrentAction() {
+    _currentAction = PageAction(widget: const SizedBox());
+  }
+
+  Future<bool> checkURLreachability(String host) async {
+    _isURLReachable = (await HttpUtils.checkConn(host))!;
+    notifyListeners();
+    return _isURLReachable;
+  }
+
+  set isLoading(bool isLoading) {
+    _isLoading = isLoading;
+    notifyListeners();
+  }
+
+  set masterPasswordInputAnswer(okCode) {
+    _masterPasswordInputAnswer = okCode;
+    notifyListeners();
+  }
+
+  set isLoggedIn(bool loggedIn) {
+    _isLoggedIn = loggedIn;
+    if (loggedIn) {
+      _currentAction = PageAction(
+        state: PageState.replaceAll,
+        page: passwordScreenPageConfig,
+        widget: const SizedBox(),
+      );
+    } else {
+      _currentAction = PageAction(
+        state: PageState.replaceAll,
+        page: loginPageConfig,
+        widget: const SizedBox(),
+      );
+    }
+    notifyListeners();
+  }
+
+  login() {}
+}

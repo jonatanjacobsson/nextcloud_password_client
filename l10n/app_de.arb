@@ -1,0 +1,21 @@
+{
+"createLocalCopy": "lokale Kopie erstellen?",
+"serverReached" : "Server konnte erreicht werden.",
+"serverNotReached" : "Server konnte nicht erreicht werden.",
+"checkURLReachability" : "Prüfe, ob der Server erreichbar ist.",
+"enterURL": "Serveradresse eingeben.",
+"filepath": "Datepfad",
+"filePickerTitle" : "Daite(pfad) auswählen",
+"continueText" : "weiter",
+"userName" : "Benutzername",
+"enterUserName" : "Benutzernamen eingeben",
+"password" : "Passwort",
+"enterPassword" : "Passwort eingeben",
+"checkLogin" : "Prüfe, ob die Anmeldedaten korrekt sind",
+"saveCredentials" : "Anmeldedaten lokal abspeichern?",
+"enterMasterPassword" : "Bitte das Masterpasswort eingeben",
+"saveMasterPassword" : "Masterpassword lokal speichern?",
+"masterPasswordException" : "Das Masterpasswort ist ungültig",
+"credentialInputException" : "Die Anmeldedaten sind ungültig",
+"clientPassword" : "Clientpasswort"
+}

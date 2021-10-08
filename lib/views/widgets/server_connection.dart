@@ -1,0 +1,65 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:nextcloud_password_client/constants/api_constants.dart';
+import 'package:nextcloud_password_client/controller/textfield_controller.dart';
+import 'package:nextcloud_password_client/utils/view_state.dart';
+import 'package:nextcloud_password_client/view_models/config_view_model.dart';
+import 'package:nextcloud_password_client/views/widgets/single_elements/general_text_input.dart';
+import 'package:provider/provider.dart';
+
+Widget serverConnection(BuildContext context) {
+  return Row(
+    children: <Widget>[
+      GeneralTextInput(TextFieldController.urlTextFieldController,
+          AppLocalizations.of(context)!.enterURL, apiProtocol, null),
+      const ConnectionCheckButton()
+    ],
+  );
+}
+
+class ConnectionCheckButton extends StatefulWidget {
+  static bool _loading = false;
+
+  const ConnectionCheckButton({Key? key}) : super(key: key);
+
+  @override
+  _ConnectionCheckButtonState createState() => _ConnectionCheckButtonState();
+}
+
+class _ConnectionCheckButtonState extends State<ConnectionCheckButton> {
+  String _toolTip = '';
+  Icon _icon = const Icon(Icons.offline_bolt);
+
+  @override
+  Widget build(BuildContext context) {
+    _toolTip = AppLocalizations.of(context)!.checkURLReachability;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: ConnectionCheckButton._loading
+          ? const CircularProgressIndicator()
+          : FloatingActionButton(
+              heroTag: 'serverConnectionButton',
+              onPressed: () async => _checkConnection(),
+              tooltip: _toolTip,
+              child: _icon),
+    );
+  }
+
+  _checkConnection() async {
+    ConnectionCheckButton._loading = true;
+    setState(() {});
+    context.read<ConfigViewModel>().serverURL =
+        TextFieldController.urlTextFieldController.text;
+    bool result = await context.read<ViewState>().checkURLreachability(
+        apiProtocol + context.read<ConfigViewModel>().serverURL);
+    ConnectionCheckButton._loading = false;
+    if (result) {
+      _toolTip = AppLocalizations.of(context)!.serverReached;
+      _icon = const Icon(Icons.bolt, color: Colors.green);
+    } else {
+      _toolTip = AppLocalizations.of(context)!.serverNotReached;
+      _icon = const Icon(Icons.bolt, color: Colors.red);
+    }
+    setState(() {});
+  }
+}
