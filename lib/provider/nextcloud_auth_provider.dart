@@ -21,10 +21,9 @@ class NextcloudAuthProvider {
   NextcloudAuthProvider._internal();
 
   factory NextcloudAuthProvider() {
-    if (_instance != null) {
+    if (_instance == null) {
       _instance = NextcloudAuthProvider._internal();
     }
-
     return _instance!;
   }
 

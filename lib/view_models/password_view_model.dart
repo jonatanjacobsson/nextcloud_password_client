@@ -14,7 +14,7 @@ class PasswordViewModel extends PasswordModel {
     passwordModel.id = id = password['id'];
     passwordModel.label = label = password['label'];
     passwordModel.username = username = password['username'];
-    passwordModel.password = password = password['password'];
+    passwordModel.password = this.password = password['password'];
     passwordModel.url = url = password['url'];
     passwordModel.notes = notes = password['notes'];
     passwordModel.customFields = customFields = password['customFields'];

@@ -1,94 +1,83 @@
 {
-    "createLocalCopy": "create local copy?",
-    "@createLocalCopy": {
-      "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
-    },
-
-    "serverReached": "the server could be reached.",
-    "@serverReached": {
-      "description": "status message when the given URL could be reached."
-    },
-
-    "serverNotReached": "the server could not be reached.",
-    "@serverNotReached": {
-      "description": "status message when the given URL could not be reached."
-    },
-        
-    "checkURLReachability": "check if the server is reachable",
-    "@checkURLReachability": {
-      "description": "check wether the server can be reached or not."
-    },
-
-    "enterURL": "enter server address!",
-    "@enterURL": {
-      "description": "prompt that the user hast to enter the server URL."
-    },
-
-    "filepath": "fielpah",
-    "@filepath": {
-      "description": "filepath of local copy"
+  "createLocalCopy": "create local copy?",
+  "@createLocalCopy": {
+    "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
   },
-
-  "filePickerTitle" : "choose file(path)",
-   "@filePickerTitle": {
-      "description": "title for the file picker dialog"
-   },
-
-  "userName" : "username",
-   "@userName": {
-      "description": "name of the login user"
-   },
-   
-   "enterUserName" : "enter your username",
-   "@enterUserName": {
-      "description": "prompt to enter the username"
-   },
-
-   "password" : "password",
-   "@password": {
-      "description": "password"
-   },
-
-   "enterPassword" : "enter your password",
-   "@enterPassword": {
-      "description": "prompt to enter the password"
-   },
-
-  "checkLogin" : "check if the credentials are valid",
-   "@checkLogin": {
-      "description": "check wether the given credentials are valid or not"
-   },
-
-   "saveCredentials" : "save credentails locally?",
-   "@saveCredentials": {
-      "description": "checkbox if the user wants to save the credentials on local hard drive"
-   },
-
-     "continueText" : "continue",
-
-     "enterMasterPassword" : "Please enter your masterpassword",
-     "@enterMasterPassword" : {
-       "description": "title for popup to enter the masterpassword"
-     },
-
-     "saveMasterPassword" : "save master password ?",
-      "@enterMasterPassword" : {
-        "description": "label for the checkbox if the master password shall be safed"
-      },
-
-    "masterPasswordException" : "The masterpassword is wrong",
-     "@masterPasswordException" : {
-       "description": "the entered masterpassword is not valid"
-         },
-
-     "credentialInputException" : "The masterpassword is wrong",
-      "@credentialInputException" : {
-        "description": "the entered masterpassword is not valid"
-      },
-
-     "clientPassword" : "client password",
-     "@clientPassword" : {
-        "description": "password to secure the client itseld"
-        }
-
+  "serverReached": "the server could be reached.",
+  "@serverReached": {
+    "description": "status message when the given URL could be reached."
+  },
+  "serverNotReached": "the server could not be reached.",
+  "@serverNotReached": {
+    "description": "status message when the given URL could not be reached."
+  },
+  "checkURLReachability": "check if the server is reachable",
+  "@checkURLReachability": {
+    "description": "check wether the server can be reached or not."
+  },
+  "enterURL": "enter server address!",
+  "@enterURL": {
+    "description": "prompt that the user hast to enter the server URL."
+  },
+  "filepath": "fielpah",
+  "@filepath": {
+    "description": "filepath of local copy"
+  },
+  "filePickerTitle": "choose file(path)",
+  "@filePickerTitle": {
+    "description": "title for the file picker dialog"
+  },
+  "userName": "username",
+  "@userName": {
+    "description": "name of the login user"
+  },
+  "enterUserName": "enter your username",
+  "@enterUserName": {
+    "description": "prompt to enter the username"
+  },
+  "password": "password",
+  "@password": {
+    "description": "password"
+  },
+  "enterPassword": "enter your password",
+  "@enterPassword": {
+    "description": "prompt to enter the password"
+  },
+  "checkLogin": "check if the credentials are valid",
+  "@checkLogin": {
+    "description": "check wether the given credentials are valid or not"
+  },
+  "saveCredentials": "save credentails locally?",
+  "@saveCredentials": {
+    "description": "checkbox if the user wants to save the credentials on local hard drive"
+  },
+  "continueText": "continue",
+  "enterMasterPassword": "Please enter your masterpassword",
+  "@enterMasterPassword": {
+    "description": "title for popup to enter the masterpassword"
+  },
+  "saveMasterPassword": "save master password ?",
+  "@saveMasterPassword": {
+    "description": "label for the checkbox if the master password shall be saved"
+  },
+  "masterPasswordException": "The masterpassword is wrong",
+  "@masterPasswordException": {
+    "description": "the entered masterpassword is not valid"
+  },
+  "credentialInputException": "The masterpassword is wrong",
+  "@credentialInputException": {
+    "description": "the entered masterpassword is not valid"
+  },
+  "clientPassword": "client password",
+  "@clientPassword": {
+    "description": "password to secure the client itseld"
+  },
+  "enterClientPassword": "Please enter your client password",
+  "@enterClientPassword": {
+    "description": "title for popup to enter the client password"
+  },
+  "clientPasswordException": "The client password is wrong",
+  "@clientPasswordException": {
+    "description": "the entered client password is not valid"
+  }
 }

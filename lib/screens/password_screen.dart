@@ -3,6 +3,10 @@ import 'package:multi_split_view/multi_split_view.dart';
 import 'package:nextcloud_password_client/screens/password_detail_screen.dart';
 import 'package:nextcloud_password_client/screens/password_folder_screen.dart';
 import 'package:nextcloud_password_client/screens/password_list_screen.dart';
+import 'package:nextcloud_password_client/utils/view_state.dart';
+import 'package:nextcloud_password_client/view_models/credentials_view_model.dart';
+import 'package:nextcloud_password_client/views/widgets/client_password_alert.dart';
+import 'package:provider/src/provider.dart';
 
 class PasswordScreen extends StatefulWidget {
   const PasswordScreen({Key? key}) : super(key: key);
@@ -20,6 +24,8 @@ class _PasswordScreenState extends State<PasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
+    bool authenticatedClient = context.read<ViewState>().clientAuthenticated;
+
     MultiSplitView passwordSplit = MultiSplitView(
       minimalWeight: 0.5,
       minimalSize: 150,
@@ -51,6 +57,19 @@ class _PasswordScreenState extends State<PasswordScreen> {
         data: MultiSplitViewThemeData(
             dividerThickness: 1, dividerColor: Colors.white));
 
-    return Scaffold(body: theme);
+    if (context.read<CredentialsViewModel>().clientPassword.isNotEmpty) {
+      if (!authenticatedClient) {
+        _showClientPasswordDialog(context);
+        return const SizedBox.shrink();
+      } else {
+        return Scaffold(body: theme);
+      }
+    } else {
+      return Scaffold(body: theme);
+    }
   }
+}
+
+Future<void> _showClientPasswordDialog(BuildContext context) async {
+  await ClientPasswordAlert.showClientPasswordDialog(context);
 }

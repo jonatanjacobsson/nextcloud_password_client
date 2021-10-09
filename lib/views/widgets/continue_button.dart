@@ -36,6 +36,8 @@ void _continue(BuildContext context) async {
       TextFieldController.userNameFieldController.text;
   context.read<CredentialsViewModel>().password =
       TextFieldController.passwordFieldController.text;
+  context.read<CredentialsViewModel>().clientPassword =
+      TextFieldController.clientPasswordFieldController.text;
 
   await _logIntoNextcloud(context);
 
@@ -47,11 +49,13 @@ void _continue(BuildContext context) async {
 void _handleSuccessfulLogin(BuildContext context) {
   context.read<ViewState>().credentialInputError = false;
   context.read<ViewState>().masterPasswordInputError = false;
+  context.read<ViewState>().clientPasswordInputError = false;
   context.read<ConfigViewModel>().persistConfig();
   context.read<CredentialsViewModel>().persistCredentials(
       context.read<ConfigViewModel>().saveCredentials,
       context.read<ConfigViewModel>().saveMasterPassword);
   context.read<ViewState>().isLoggedIn = true;
+  context.read<ViewState>().clientAuthenticated = true;
 }
 
 Future<void> _logIntoNextcloud(BuildContext context) async {

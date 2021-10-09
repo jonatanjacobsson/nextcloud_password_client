@@ -11,8 +11,10 @@ class ViewState extends ChangeNotifier {
   OKCode _masterPasswordInputAnswer = OKCode.cancel;
   bool _isLoading = false;
   bool _isLoggedIn = false;
+  bool _clientAuthenticated = false;
   PageAction _currentAction = PageAction(widget: null);
   bool _masterPasswordInputError = false;
+  bool _clientPasswordInputError = false;
   bool _credentialInputError = false;
   String _selectedFolder = '';
   String _selectedPassword = '';
@@ -22,6 +24,8 @@ class ViewState extends ChangeNotifier {
   PageAction get currentAction => _currentAction;
 
   bool get masterPasswordInputError => _masterPasswordInputError;
+  bool get clientAuthenticated => _clientAuthenticated;
+  bool get clientPasswordInputError => _clientPasswordInputError;
 
   bool get credentialInputError => _credentialInputError;
 
@@ -42,12 +46,22 @@ class ViewState extends ChangeNotifier {
     notifyListeners();
   }
 
+  set clientAuthenticated(bool authenticated) {
+    _clientAuthenticated = authenticated;
+    notifyListeners();
+  }
+
   set selectedFolder(String folderID) {
     _selectedFolder = folderID;
     notifyListeners();
   }
 
   set masterPasswordInputError(bool inputError) {
+    _masterPasswordInputError = inputError;
+    notifyListeners();
+  }
+
+  set clientPasswordInputError(bool inputError) {
     _masterPasswordInputError = inputError;
     notifyListeners();
   }
