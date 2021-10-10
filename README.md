@@ -42,7 +42,6 @@ Everything else will be implemented little by little.
 ### known bugs
 <ul>
 <li>if a masterpassword is used exceptions can be thrown because of an invalid session</li>
-<li>after restarting the app passwords may be displayed twice</li>
 </ul>
 
 ## Support

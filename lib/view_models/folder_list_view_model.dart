@@ -31,11 +31,9 @@ class FolderListViewModel extends ChangeNotifier {
 
   Future<void> persistFolder() async {
     List<FolderModel> models = [];
-    _folderViewModels.forEach((folderId, folderList) {
-      for (FolderViewModel folder in folderList) {
-        models.add(folder.folderModel);
-      }
-    });
+    for (var folder in _folderViewModels.values) {
+      models.addAll(folder.toList());
+    }
     DataAccessLayer.persistFolder(models);
   }
 
