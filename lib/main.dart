@@ -11,6 +11,7 @@ import 'package:nextcloud_password_client/models/folder_model.dart';
 import 'package:nextcloud_password_client/models/password_model.dart';
 import 'package:nextcloud_password_client/router/password_router_parser.dart';
 import 'package:nextcloud_password_client/router/router_delegate.dart';
+import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/utils/theme_utils.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
@@ -44,7 +45,7 @@ Future<StatelessWidget> myApp() async {
   FolderListViewModel folderListViewModel = FolderListViewModel();
   PasswordListViewModel passwordListViewModel = PasswordListViewModel();
   CredentialsViewModel credentialsViewModel = CredentialsViewModel();
-
+  await DataAccessLayer.openBoxes();
   await Future.wait([
     configViewModel.initialize(),
     folderListViewModel.initialize(),

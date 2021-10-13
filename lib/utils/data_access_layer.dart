@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:nextcloud_password_client/constants/persistence_constants.dart';
 import 'package:nextcloud_password_client/models/config_model.dart';
@@ -6,63 +9,66 @@ import 'package:nextcloud_password_client/models/folder_model.dart';
 import 'package:nextcloud_password_client/models/password_model.dart';
 
 class DataAccessLayer {
-  static Future<ConfigModel> loadConfig() async {
-    Box configBox = await Hive.openBox(persistenceConfigBox);
-    return configBox.containsKey(persistenceConfigKey)
-        ? configBox.get(persistenceConfigKey)
+  static late Box<ConfigModel> _configBox;
+  static late Box<FolderModel> _folderBox;
+  static late Box<PasswordModel> _passwordBox;
+  static late Box<CredentialsModel> _credentialBox;
+
+  static Future<void> openBoxes() async {
+    final FlutterSecureStorage secureStorage = const FlutterSecureStorage();
+    if (!await secureStorage.containsKey(key: 'key')) {
+      await secureStorage.write(
+          key: 'key', value: base64UrlEncode(Hive.generateSecureKey()));
+    }
+    var encryptionKey =
+        base64Url.decode(await secureStorage.read(key: 'key') as String);
+
+    _configBox = await Hive.openBox<ConfigModel>(persistenceConfigBox);
+    _folderBox = await Hive.openBox<FolderModel>(persistenceFolderBox,
+        encryptionCipher: HiveAesCipher(encryptionKey));
+    _passwordBox = await Hive.openBox<PasswordModel>(persistencePasswordsBox,
+        encryptionCipher: HiveAesCipher(encryptionKey));
+    _credentialBox =
+        await Hive.openBox<CredentialsModel>(persistenceCredentialBox);
+  }
+
+  static ConfigModel? loadConfig() {
+    return _configBox.containsKey(persistenceConfigKey)
+        ? _configBox.get(persistenceConfigKey)
         : ConfigModel();
   }
 
-  static Future<void> persistConfig(ConfigModel configModel) async {
-    Box configBox = await Hive.openBox(persistenceConfigBox);
-    configBox.put(persistenceConfigKey, configModel);
+  static void persistConfig(ConfigModel configModel) {
+    _configBox.put(persistenceConfigKey, configModel);
   }
 
-  static Future<void> persistFolder(List<FolderModel> folderModels) async {
-    Box configBox = await Hive.openBox(persistenceFolderBox);
-    configBox.put(persistenceFolderKey, folderModels);
-  }
-
-  static Future<List<FolderModel>> loadFolder() async {
-    Box configBox = await Hive.openBox(persistenceFolderBox);
-    List<FolderModel> models = [];
-    if (configBox.containsKey(persistenceFolderKey)) {
-      List<dynamic> boxModels = configBox.get(persistenceFolderKey);
-      for (var folder in boxModels) {
-        models.add(folder as FolderModel);
-      }
+  static void persistFolder(List<FolderModel> folderModels) {
+    for (var folder in folderModels) {
+      _folderBox.put(folder.id, folder);
     }
-    return models;
   }
 
-  static Future<void> persistPasswords(
-      List<PasswordModel> passwordModels) async {
-    Box configBox = await Hive.openBox(persistencePasswordsBox);
-    configBox.put(persistencePasswordsKey, passwordModels);
+  static List<FolderModel> loadFolder() {
+    return _folderBox.isEmpty ? [] : _folderBox.values.toList();
   }
 
-  static Future<List<PasswordModel>> loadPasswords() async {
-    Box configBox = await Hive.openBox(persistencePasswordsBox);
-    List<PasswordModel> models = [];
-    if (configBox.containsKey(persistencePasswordsKey)) {
-      List<dynamic> boxModels = configBox.get(persistencePasswordsKey);
-      for (var password in boxModels) {
-        models.add(password as PasswordModel);
-      }
+  static void persistPasswords(List<PasswordModel> passwordModels) {
+    for (var password in passwordModels) {
+      _passwordBox.put(password.id, password);
     }
-    return models;
   }
 
-  static Future<void> persistCredentials(
-      CredentialsModel credentialsModel) async {
-    Box configBox = await Hive.openBox(persistenceCredentialBox);
-    configBox.put(persistenceCredentialKey, credentialsModel);
+  static List<PasswordModel> loadPasswords() {
+    return _passwordBox.isEmpty ? [] : _passwordBox.values.toList();
   }
 
-  static Future<CredentialsModel> loadCredentials() async {
-    Box configBox = await Hive.openBox(persistenceCredentialBox);
-    return configBox.containsKey(persistenceCredentialKey)
-        ? configBox.get(persistenceCredentialKey)
+  static void persistCredentials(CredentialsModel credentialsModel) {
+    _credentialBox.put(persistenceCredentialKey, credentialsModel);
+  }
+
+  static CredentialsModel? loadCredentials() {
+    return _credentialBox.containsKey(persistenceCredentialKey)
+        ? _credentialBox.get(persistenceCredentialKey)
         : CredentialsModel();
   }
 }

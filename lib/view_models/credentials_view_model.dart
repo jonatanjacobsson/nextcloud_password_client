@@ -7,7 +7,7 @@ class CredentialsViewModel extends CredentialsModel {
   CredentialsViewModel();
 
   Future<void> initialize() async {
-    await loadCredentials();
+    loadCredentials();
     refreshViewModel();
   }
 
@@ -39,7 +39,7 @@ class CredentialsViewModel extends CredentialsModel {
     DataAccessLayer.persistCredentials(credentialsModel);
   }
 
-  Future<void> loadCredentials() async {
-    credentialsModel = await DataAccessLayer.loadCredentials();
+  void loadCredentials() {
+    credentialsModel = DataAccessLayer.loadCredentials()!;
   }
 }

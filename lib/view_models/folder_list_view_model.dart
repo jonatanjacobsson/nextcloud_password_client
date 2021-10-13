@@ -16,11 +16,11 @@ class FolderListViewModel extends ChangeNotifier {
   }
 
   Future<void> initialize() async {
-    await loadFolder();
+    loadFolder();
   }
 
-  Future<void> loadFolder() async {
-    List<FolderModel> models = await DataAccessLayer.loadFolder();
+  void loadFolder() {
+    List<FolderModel> models = DataAccessLayer.loadFolder();
     for (FolderModel folder in models) {
       if (!_folderViewModels.containsKey(folder.parent)) {
         _folderViewModels[folder.parent] = [];
@@ -31,11 +31,9 @@ class FolderListViewModel extends ChangeNotifier {
 
   Future<void> persistFolder() async {
     List<FolderModel> models = [];
-    _folderViewModels.forEach((folderId, folderList) {
-      for (FolderViewModel folder in folderList) {
-        models.add(folder.folderModel);
-      }
-    });
+    for (List<FolderModel> folder in _folderViewModels.values) {
+      models.addAll(folder);
+    }
     DataAccessLayer.persistFolder(models);
   }
 

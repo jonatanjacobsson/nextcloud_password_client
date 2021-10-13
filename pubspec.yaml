@@ -36,9 +36,8 @@ dependencies:
   provider: ^6.0.0
   libsodium: ^0.2.0
   flutter_sodium: ^0.2.0
-  encrypted_shared_preferences: ^2.0.0
-  shared_preferences: ^2.0.5
   multi_split_view: ^1.7.1
+  flutter_secure_storage: ^5.0.0-beta.5
   lints: ^1.0.1
   hive: ^2.0.4
   hive_flutter: ^1.1.0
