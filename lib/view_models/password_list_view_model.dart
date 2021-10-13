@@ -34,11 +34,11 @@ class PasswordListViewModel extends ChangeNotifier {
   }
 
   Future<void> initialize() async {
-    await loadPasswords();
+    loadPasswords();
   }
 
-  Future<void> loadPasswords() async {
-    List<PasswordModel> models = await DataAccessLayer.loadPasswords();
+  void loadPasswords() {
+    List<PasswordModel> models = DataAccessLayer.loadPasswords();
     for (PasswordModel password in models) {
       if (!_passwordViewModels.containsKey(password.folder)) {
         _passwordViewModels[password.folder] = [];

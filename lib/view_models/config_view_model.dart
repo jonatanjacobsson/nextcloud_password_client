@@ -6,13 +6,11 @@ class ConfigViewModel extends ConfigModel {
   ConfigModel _configModel = ConfigModel();
 
   Future<void> initialize() async {
-    await loadConfig();
+    loadConfig();
     refreshViewModel();
   }
 
-  ConfigViewModel() {
-    initialize();
-  }
+  ConfigViewModel();
 
   @override
   Themes get selectedTheme => $selectedTheme;
@@ -77,7 +75,7 @@ class ConfigViewModel extends ConfigModel {
     DataAccessLayer.persistConfig(_configModel);
   }
 
-  Future<void> loadConfig() async {
-    _configModel = await DataAccessLayer.loadConfig();
+  void loadConfig() {
+    _configModel = DataAccessLayer.loadConfig()!;
   }
 }
