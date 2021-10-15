@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:nextcloud_password_client/views/widgets/single_elements/general_text_input.dart';
+import 'package:nextcloud_password_client/widgets/single_elements/general_text_input.dart';
 
 class PasswordText extends GeneralTextInput {
   const PasswordText(textEditingController, labelText, errorText)

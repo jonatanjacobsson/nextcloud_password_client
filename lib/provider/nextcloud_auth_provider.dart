@@ -82,7 +82,6 @@ class NextcloudAuthProvider {
       throw MasterPasswordException(
           masterPassworMissingdError, masterpasswordMissingErrorCode);
     } else {
-      Sodium.init();
       final _p = utf8.encode(_masterPassword);
       final _salt0 = Sodium.hex2bin(_salts[0]);
       final _salt1 = Sodium.hex2bin(_salts[1]);
@@ -137,7 +136,8 @@ class NextcloudAuthProvider {
     final _keychainObject =
         Sodium.cryptoSecretboxOpenEasy(_cipher, _nonce, _decryptionKey);
     final _keyChainJsonString = utf8.decode(_keychainObject);
-    _keyChain = KeyChain.fromMap(json.decode(_keyChainJsonString));
+    _keyChain = _context.read<ConfigViewModel>().keyChain =
+        KeyChain.fromMap(json.decode(_keyChainJsonString));
   }
 
   void _keepSessionAlive() {

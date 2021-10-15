@@ -19,5 +19,7 @@
   "credentialInputException": "Die Anmeldedaten sind ungültig",
   "clientPassword": "Clientpasswort",
   "enterClientPassword": "Bitte das Client-Passwort eingeben",
-  "clientPasswordException": "Das Client-Passwort ist ungültig"
+  "clientPasswordException": "Das Client-Passwort ist ungültig",
+  "ignoreMissingCredentials": "Diese Meldung nicht mehr anzeigen?",
+  "enterCredentials": "Bitte Anmeldedaten eingeben"
 }

@@ -79,5 +79,13 @@
   "clientPasswordException": "The client password is wrong",
   "@clientPasswordException": {
     "description": "the entered client password is not valid"
+  },
+  "ignoreMissingCredentials": "Do not show this message again?",
+  "@ignoreMissingCredentials": {
+    "description": "ignore missing credentials and work with local data if available"
+  },
+  "enterCredentials": "Please enter your credentials",
+  "@enterCredentials": {
+    "description": "title for popup to enter the credentials"
   }
 }
