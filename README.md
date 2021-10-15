@@ -16,10 +16,11 @@ Everything else will be implemented little by little.
 - check if the entered server can be reached
 - login with your user to that server
 - login to unsecured and master password secured instance
-- save your credentials locally(unsecured)
+- save your credentials locally
 - auto login if credentials are saved
+- relogin if credentials are not saved
 - save folders and passwords locally (unsecured)
-- when starting folders and passwords are loaded from storage
+- when starting the app, folders and passwords are loaded from storage
 - folders and passwords are retrieved in background every 10 seconds
 - folders are displayed as tree
 - passwords are filtered to selected folder
@@ -43,9 +44,10 @@ Feel free to </br>
 
 ## Thanks to
 [Jonas Blatt](https://gitlab.com/joleaf/nc-passwords-app/) who provided some templates when I did not progress.  
-Flutter Community supporting me when I stuck  
-Marius David Wieschollek helping my with API problems  
-My colleague providing the logo
+- Flutter Community supporting me when I stuck 
+  - especially Ismail with his helpful attitude and endless patience ;-)
+- Marius David Wieschollek helping my with API problems  
+- My colleague providing the logo
 
 ## Installation
 ### Linux
@@ -59,8 +61,11 @@ If you want to build the app on your own you have to install flutter on your mac
 To do so you can follow [official documentation](https://flutter.dev/docs/get-started/install).  
 
 On Linux you will have to install libsecret and a secret-service.
-I got it running with [gnome-keyring](https://wiki.gnome.org/Projects/GnomeKeyring) 
-and [QtKeycahin-qt6](https://github.com/frankosterfeld/qtkeychain) with [Kwallte](https://community.kde.org/Frameworks). 
+I got it running with [gnome-keyring](https://wiki.gnome.org/Projects/GnomeKeyring),
+but here you have to reenter the password after booting the os once, 
+so maybe that popup appears when starting the app. Or you use [QtKeycahin-qt6](https://github.com/frankosterfeld/qtkeychain) 
+with [Kwallet](https://community.kde.org/Frameworks).  
+But here I got the problem that it did not work after rebooting linux anymore.  
 You can check it [here](https://wiki.gnome.org/Projects/Libsecret). You need it to get the package 
 [flutter_secure_storage](https://pub.dev/packages/flutter_secure_storage) running 
 which is used to store your credentials and passwords / folders securely.  

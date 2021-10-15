@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:nextcloud_password_client/constants/widget_constants.dart';
-import 'package:nextcloud_password_client/views/widgets/client_password.dart';
-import 'package:nextcloud_password_client/views/widgets/continue_button.dart';
-import 'package:nextcloud_password_client/views/widgets/credential_input.dart';
-import 'package:nextcloud_password_client/views/widgets/local_copy_widget.dart';
-import 'package:nextcloud_password_client/views/widgets/server_connection.dart';
+import 'package:nextcloud_password_client/utils/view_state.dart';
+import 'package:nextcloud_password_client/widgets/client_password.dart';
+import 'package:nextcloud_password_client/widgets/continue_button.dart';
+import 'package:nextcloud_password_client/widgets/credential_input.dart';
+import 'package:nextcloud_password_client/widgets/local_copy_widget.dart';
+import 'package:nextcloud_password_client/widgets/server_connection.dart';
+import 'package:provider/src/provider.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({Key? key}) : super(key: key);
@@ -38,7 +40,9 @@ class LoginScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                credentialInput(context),
+                context.watch<ViewState>().isURLReachable
+                    ? credentialInput(context)
+                    : const SizedBox.shrink(),
               ],
             ),
             Row(

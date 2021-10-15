@@ -4,10 +4,12 @@ import 'package:nextcloud_password_client/constants/api_constants.dart';
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
-import 'package:nextcloud_password_client/views/widgets/single_elements/general_text_input.dart';
+import 'package:nextcloud_password_client/widgets/single_elements/general_text_input.dart';
 import 'package:provider/provider.dart';
 
 Widget serverConnection(BuildContext context) {
+  TextFieldController.urlTextFieldController.text =
+      context.read<ConfigViewModel>().serverURL;
   return Row(
     children: <Widget>[
       GeneralTextInput(TextFieldController.urlTextFieldController,

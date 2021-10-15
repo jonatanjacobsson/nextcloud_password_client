@@ -6,12 +6,12 @@ import 'package:nextcloud_password_client/enums/ok_code.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/credentials_view_model.dart';
-import 'package:nextcloud_password_client/views/widgets/single_elements/label.dart';
-import 'package:nextcloud_password_client/views/widgets/single_elements/password_input.dart';
+import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
+import 'package:nextcloud_password_client/widgets/single_elements/password_input.dart';
 import 'package:provider/provider.dart';
 
-class MasterPasswordAlert {
-  static Future<void> showMyDialog(BuildContext context) async {
+class MasterPasswordDialogue {
+  static Future<void> showMasterPasswordDialogue(BuildContext context) async {
     return showDialog<void>(
       context: context,
       barrierDismissible: false, // user must tap button!
@@ -61,8 +61,10 @@ class MasterPasswordAlert {
 }
 
 void _handleDialogButtonPress(BuildContext context, okCode) {
-  context.read<CredentialsViewModel>().masterPassword =
-      TextFieldController.masterPasswordFieldController.text;
+  if (okCode == OKCode.accept) {
+    context.read<CredentialsViewModel>().masterPassword =
+        TextFieldController.masterPasswordFieldController.text;
+  }
   context.read<ViewState>().masterPasswordInputAnswer = okCode;
   Navigator.of(context).pop();
 }
