@@ -76,7 +76,7 @@ Feel free to </br>
 Snap release is coming when I found the problem when crafting the snap
 
 ### Windows
-Build is coming when I have a successfully built snap
+You can find the windows installer in the [repository](https://gitlab.com/j0chn/nextcloud-password-client/-/blob/main/nextcloud-password-client-setup.exe)
 
 ## Build your own / contribute
 If you want to build the app on your own you have to install flutter on your machine.
