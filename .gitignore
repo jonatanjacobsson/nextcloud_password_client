@@ -15,9 +15,6 @@
 *.iws
 .idea/
 
-#release related
-snap/
-
 #os related
 linux/
 windows/
@@ -27,6 +24,7 @@ macos/
 .vscode/
 
 # Flutter/Dart/Pub related
+analysis_options.yaml
 **/doc/api/
 **/ios/Flutter/.last_build_id
 .dart_tool/
@@ -38,11 +36,6 @@ macos/
 /build/
 *.jks
 *.lock
-
-#os related
-linux/
-windows/
-macos/
 
 # Web related
 lib/generated_plugin_registrant.dart

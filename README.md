@@ -5,6 +5,28 @@ Nextcloud Passwords Client is a Flutter based application to manage passwords fr
 [Nextcloud Passwords](https://apps.nextcloud.com/apps/passwords) app.
 The focus  is set to desktop clients, especially linux.<p/>
 <img src= "assets/npc_logo.png" height="200" width="200"/>
+## Worth mentioning
+### repo
+the add folder "snap" is not necessary to build your own app. It is just to let you know which dependencies 
+are needed for linux and to make the building/publishing more open
+### app handling
+#### general
+If you check whether the given server URL is valid you are able to enter your credentials and do some first settings.
+If you change that URL then, it is not checked again or handled in any way. If you can't login,
+because the URL is not reachable you will still get a "credential error".
+
+If you do not save your credentials but your passwords (using "use local copy"), on the next start a popup will
+appear asking for your credentials. Here you are able to change the account but in the first moment you will 
+still see the old accounts' passwords / folder.  
+Additionally, all your changes to the password are done locally. If you login at a later point, 
+your local changes will be overwritten and lost.  
+
+#### progress related
+As there is no way to logout yet, you have to delete the hive files from your documents' folder 
+(the application specific subfolder is "nextcloud-password-client").  
+Here you can delete credentials to "relogin", delete passwords / folder to "reretrieve" or delete the config,
+which lets you reenter the login screen at startup.  
+
 ## Attention
 This app is under development and in an early state. A lot of functionality is missing and the UI is not yet optimized.</br>
 When using this app you are  just able to retrieve your folders and passwords and navigate between them.
