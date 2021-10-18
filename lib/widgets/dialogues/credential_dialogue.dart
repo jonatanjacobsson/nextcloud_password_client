@@ -50,22 +50,25 @@ class CredentialDialogue {
 }
 
 void _handleDialogButtonPress(BuildContext context) async {
+  CredentialsViewModel credentialsViewModel =
+      context.read<CredentialsViewModel>();
+  ConfigViewModel configViewModel = context.read<ConfigViewModel>();
+  ViewState viewState = context.read<ViewState>();
   String userName = TextFieldController.userNameFieldController.text;
   String password = TextFieldController.passwordFieldController.text;
-  context.read<CredentialsViewModel>().userName = userName;
-  context.read<CredentialsViewModel>().password = password;
-  context.read<ViewState>().ignoreMissingCredentials ||
+  credentialsViewModel.userName = userName;
+  credentialsViewModel.password = password;
+  viewState.ignoreMissingCredentials ||
           (userName.isNotEmpty && password.isNotEmpty)
-      ? context.read<ViewState>().relogin = false
-      : context.read<ViewState>().relogin = true;
-  context.read<CredentialsViewModel>().persistCredentials(
-      context.read<ConfigViewModel>().saveCredentials,
-      context.read<ConfigViewModel>().saveMasterPassword);
+      ? viewState.relogin = false
+      : viewState.relogin = true;
+  credentialsViewModel.persistCredentials(
+      configViewModel.saveCredentials, configViewModel.saveMasterPassword);
   if (userName.isNotEmpty && password.isNotEmpty) {
     await NextcloudProvider.logIntoNextcloud(context);
 
-    if (!context.read<ViewState>().credentialInputError &&
-        context.read<ViewState>().masterPasswordInputAnswer == OKCode.accept) {
+    if (!viewState.credentialInputError &&
+        viewState.masterPasswordInputAnswer == OKCode.accept) {
       NextcloudProvider.handleSuccessfulLogin(context);
       Navigator.of(context).pop();
     }
@@ -82,18 +85,19 @@ class _IgnoreMissingCredentialsCheckBoxState
     extends State<_IgnoreMissingCredentialsCheckBox> {
   @override
   Widget build(BuildContext context) {
-    bool _ignoreMissingCredentials =
-        context.watch<ViewState>().ignoreMissingCredentials;
+    CredentialsViewModel credentialsViewModel =
+        context.read<CredentialsViewModel>();
+    ViewState viewState = context.watch<ViewState>();
+    bool _ignoreMissingCredentials = viewState.ignoreMissingCredentials;
     return Checkbox(
       checkColor: Colors.white,
       value: _ignoreMissingCredentials,
       onChanged: (value) {
-        context.read<CredentialsViewModel>().userName =
+        credentialsViewModel.userName =
             TextFieldController.userNameFieldController.text;
-        context.read<CredentialsViewModel>().password =
+        credentialsViewModel.password =
             TextFieldController.passwordFieldController.text;
-        context.read<ViewState>().ignoreMissingCredentials =
-            !_ignoreMissingCredentials;
+        viewState.ignoreMissingCredentials = !_ignoreMissingCredentials;
       },
     );
   }

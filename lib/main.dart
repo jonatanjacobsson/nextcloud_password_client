@@ -52,7 +52,6 @@ Future<StatelessWidget> myApp() async {
     passwordListViewModel.initialize(),
     credentialsViewModel.initialize()
   ]);
-
   viewState.isLoggedIn =
       viewState.isURLReachable = configViewModel.loginSucceeded;
   final parser = PasswordRouteParser();

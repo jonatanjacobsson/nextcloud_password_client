@@ -46,13 +46,14 @@ class ClientPasswordDialogue {
 }
 
 void _handleDialogButtonPress(BuildContext context, okCode) {
+  ViewState viewState = context.read<ViewState>();
   if (context.read<CredentialsViewModel>().clientPassword ==
       TextFieldController.clientPasswordFieldController.text) {
-    context.read<ViewState>().clientPasswordInputError = false;
-    context.read<ViewState>().clientAuthenticated = true;
+    viewState.clientPasswordInputError = false;
+    viewState.clientAuthenticated = true;
     Navigator.of(context).pop();
   } else {
-    context.read<ViewState>().clientPasswordInputError = true;
-    context.read<ViewState>().clientAuthenticated = false;
+    viewState.clientPasswordInputError = true;
+    viewState.clientAuthenticated = false;
   }
 }

@@ -87,5 +87,32 @@
   "enterCredentials": "Please enter your credentials",
   "@enterCredentials": {
     "description": "title for popup to enter the credentials"
-  }
+  },
+  "labelColumn": "Name",
+  "@labelColumn": {
+    "description":  "Name for the password"},
+
+  "usernameColumn": "User",
+  "@usernameColumn": {
+    "description":  "User for the password"},
+
+  "passwordColumn": "Password",
+  "@passwordColumn": {
+    "description":  "the password itself"},
+
+  "urlColumn": "URL",
+  "@urlColumn": {
+    "description":  "Url to the website of the password"},
+
+  "notesColumn": "Notes",
+  "@notesColumn": {
+    "description":  "Notes to the password"},
+
+  "sharedColumn": "Shared",
+  "@sharedColumn": {
+    "description":  "Is the password shared with other users"},
+
+  "statusColumn": "Status",
+  "@statusColumn": {
+    "description":  "The passwords security status (secure, unsecure...)"}
 }

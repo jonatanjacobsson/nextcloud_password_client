@@ -4,7 +4,7 @@ import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/widgets/client_password.dart';
 import 'package:nextcloud_password_client/widgets/continue_button.dart';
 import 'package:nextcloud_password_client/widgets/credential_input.dart';
-import 'package:nextcloud_password_client/widgets/local_copy_widget.dart';
+import 'package:nextcloud_password_client/widgets/local_copy.dart';
 import 'package:nextcloud_password_client/widgets/server_connection.dart';
 import 'package:provider/src/provider.dart';
 

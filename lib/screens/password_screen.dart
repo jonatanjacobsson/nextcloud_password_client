@@ -3,7 +3,7 @@ import 'package:multi_split_view/multi_split_view.dart';
 import 'package:nextcloud_password_client/provider/nextcloud_provider.dart';
 import 'package:nextcloud_password_client/screens/password_detail_screen.dart';
 import 'package:nextcloud_password_client/screens/password_folder_screen.dart';
-import 'package:nextcloud_password_client/screens/password_list_screen.dart';
+import 'package:nextcloud_password_client/screens/password_grid_screen.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/credentials_view_model.dart';
 import 'package:nextcloud_password_client/widgets/dialogues/client_password_dialogue.dart';
@@ -25,13 +25,14 @@ class _PasswordScreenState extends State<PasswordScreen> {
 
   @override
   void initState() {
+    ViewState viewState = context.read<ViewState>();
     super.initState();
     WidgetsBinding.instance!.addPostFrameCallback((_) {
-      if (context.read<ViewState>().relogin) {
+      if (viewState.relogin) {
         Future.wait([relogin(context)]);
       }
       if (context.read<CredentialsViewModel>().clientPassword.isNotEmpty) {
-        if (!context.read<ViewState>().clientAuthenticated) {
+        if (!viewState.clientAuthenticated) {
           Future.wait([showClientPasswordDialog(context)]);
         }
       }

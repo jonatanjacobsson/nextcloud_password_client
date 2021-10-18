@@ -49,11 +49,12 @@ class _ConnectionCheckButtonState extends State<ConnectionCheckButton> {
 
   _checkConnection() async {
     ConnectionCheckButton._loading = true;
+    ConfigViewModel configViewModel = context.read<ConfigViewModel>();
     setState(() {});
-    context.read<ConfigViewModel>().serverURL =
-        TextFieldController.urlTextFieldController.text;
-    bool result = await context.read<ViewState>().checkURLreachability(
-        apiProtocol + context.read<ConfigViewModel>().serverURL);
+    configViewModel.serverURL = TextFieldController.urlTextFieldController.text;
+    bool result = await context
+        .read<ViewState>()
+        .checkURLreachability(apiProtocol + configViewModel.serverURL);
     ConnectionCheckButton._loading = false;
     if (result) {
       _toolTip = AppLocalizations.of(context)!.serverReached;
