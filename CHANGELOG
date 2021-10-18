@@ -1,3 +1,5 @@
+2021-10-18
+Changed password list to grid and minor code improvements
 2021-10-15
 some refactorings and improved popup handling
 if credentials are not saved, an alert pops up to receive them
