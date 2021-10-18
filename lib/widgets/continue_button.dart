@@ -8,11 +8,12 @@ import 'package:nextcloud_password_client/view_models/credentials_view_model.dar
 import 'package:provider/provider.dart';
 
 Widget continueButton(BuildContext context) {
-  bool _isURLReachable = context.watch<ViewState>().isURLReachable;
+  ViewState viewState = context.watch<ViewState>();
+  bool _isURLReachable = viewState.isURLReachable;
   return SizedBox(
     width: 50,
     height: 50,
-    child: context.watch<ViewState>().isLoading
+    child: viewState.isLoading
         ? const CircularProgressIndicator()
         : FloatingActionButton(
             heroTag: 'continueButton',
@@ -24,11 +25,13 @@ Widget continueButton(BuildContext context) {
 }
 
 void _continue(BuildContext context) async {
-  context.read<CredentialsViewModel>().userName =
+  CredentialsViewModel credentialsViewModel =
+      context.read<CredentialsViewModel>();
+  credentialsViewModel.userName =
       TextFieldController.userNameFieldController.text;
-  context.read<CredentialsViewModel>().password =
+  credentialsViewModel.password =
       TextFieldController.passwordFieldController.text;
-  context.read<CredentialsViewModel>().clientPassword =
+  credentialsViewModel.clientPassword =
       TextFieldController.clientPasswordFieldController.text;
 
   await NextcloudProvider.logIntoNextcloud(context);

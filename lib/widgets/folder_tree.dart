@@ -5,6 +5,7 @@ import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/folder_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/folder_view_model.dart';
+import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:provider/provider.dart';
 
 Widget createFolderTree(BuildContext context) {
@@ -36,8 +37,12 @@ List<TreeNode> _createNodes(Map<String, List<FolderViewModel>> folderMap,
     TreeNode(
       children: currentLevelNodes,
       content: OutlinedButton(
-          onPressed: () =>
-              context.read<ViewState>().selectedFolder = currentFolder,
+          onPressed: () {
+            context.read<ViewState>().selectedFolder = currentFolder;
+            context
+                .read<PasswordListViewModel>()
+                .setPasswordsByFolder(context, currentFolder);
+          },
           child: Text(context
               .read<ConfigViewModel>()
               .keyChain

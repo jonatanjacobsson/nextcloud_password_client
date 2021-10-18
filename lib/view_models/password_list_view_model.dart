@@ -3,11 +3,20 @@ import 'package:nextcloud_password_client/constants/api_constants.dart';
 import 'package:nextcloud_password_client/models/password_model.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
+import 'package:nextcloud_password_client/widgets/password_grid/password_row.dart';
+import 'package:pluto_grid/pluto_grid.dart';
 
 class PasswordListViewModel extends ChangeNotifier {
+  late PlutoGridStateManager plutoStateManager;
+
   Map<String, List<PasswordViewModel>> _passwordViewModels = {};
+  List<PasswordViewModel> _filteredPasswordViewModels = [];
+  List<PlutoRow> _passwordRows = [];
 
   PasswordListViewModel();
+
+  List<PasswordViewModel> get filteredPasswordViewModels =>
+      _filteredPasswordViewModels;
 
   Map<String, List<PasswordViewModel>> get passwordViewModels =>
       _passwordViewModels;
@@ -18,19 +27,23 @@ class PasswordListViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  List<PasswordViewModel> getPasswordByFolder(String folderID) {
-    List<PasswordViewModel> models = [];
+  void setPasswordsByFolder(BuildContext context, String folderID) {
+    plutoStateManager.removeRows(_passwordRows);
+    _passwordRows = [];
+    _filteredPasswordViewModels = [];
     if (folderID.isEmpty || folderID == apiRootFolder) {
-      for (var element in passwordViewModels.values) {
-        models.addAll(element);
+      for (var passwordViewModels in passwordViewModels.values) {
+        _filteredPasswordViewModels.addAll(passwordViewModels);
+        _passwordRows.addAll(getPasswordRows(context, passwordViewModels));
       }
     } else {
       if (_passwordViewModels.containsKey(folderID)) {
-        models.addAll(_passwordViewModels[folderID]!);
+        _filteredPasswordViewModels.addAll(_passwordViewModels[folderID]!);
+        _passwordRows
+            .addAll(getPasswordRows(context, _passwordViewModels[folderID]!));
       }
     }
-
-    return models;
+    plutoStateManager.appendRows(_passwordRows);
   }
 
   Future<void> initialize() async {

@@ -21,5 +21,12 @@
   "enterClientPassword": "Bitte das Client-Passwort eingeben",
   "clientPasswordException": "Das Client-Passwort ist ungültig",
   "ignoreMissingCredentials": "Diese Meldung nicht mehr anzeigen?",
-  "enterCredentials": "Bitte Anmeldedaten eingeben"
+  "enterCredentials": "Bitte Anmeldedaten eingeben",
+  "labelColumn": "Name",
+  "usernameColumn": "Benutzer",
+  "passwordColumn": "Passwort",
+  "urlColumn": "URL",
+  "notesColumn": "Notizen",
+  "sharedColumn": "Geteilt",
+  "statusColumn": "Status"
 }

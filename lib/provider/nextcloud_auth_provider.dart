@@ -39,12 +39,15 @@ class NextcloudAuthProvider {
 
   Future<void> handleLogin(BuildContext context) async {
     _context = context;
+    CredentialsViewModel credentialsViewModel =
+        context.read<CredentialsViewModel>();
+    ConfigViewModel configViewModel = context.read<ConfigViewModel>();
     _serverUrl = context.read<ConfigViewModel>().serverURL;
-    _username = context.read<CredentialsViewModel>().userName;
-    _password = context.read<CredentialsViewModel>().password;
-    _keyChain = context.read<ConfigViewModel>().keyChain;
-    _masterPassword = context.read<CredentialsViewModel>().masterPassword;
-    _session = context.read<ConfigViewModel>().session;
+    _username = credentialsViewModel.userName;
+    _password = credentialsViewModel.password;
+    _keyChain = configViewModel.keyChain;
+    _masterPassword = credentialsViewModel.masterPassword;
+    _session = configViewModel.session;
     await _requestSession(_serverUrl);
   }
 

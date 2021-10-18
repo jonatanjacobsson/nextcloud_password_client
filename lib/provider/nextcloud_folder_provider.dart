@@ -15,7 +15,6 @@ class NextcloudFolderProvider {
         url + apiGetFolderList,
         HttpUtils.getHeaders(username, password, session: session));
     var body = json.decode(_requestSessionResponse.body);
-
     Map<String, List<FolderViewModel>> models = {};
     for (Map<String, dynamic> folder in body) {
       FolderViewModel fvm = FolderViewModel.fromMap(folder);
