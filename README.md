@@ -41,14 +41,14 @@ Everything else will be implemented little by little.
 - save your credentials locally
 - auto login if credentials are saved
 - relogin if credentials are not saved
-- save folders and passwords locally (unsecured)
+- save folders and passwords locally
 - when starting the app, folders and passwords are loaded from storage
 - folders and passwords are retrieved in background every 10 seconds
 - folders are displayed as tree
+- passwords are displayed as table
 - passwords are filtered to selected folder
 
 ### planned
-- display passwords as a table
 - provide a settings screen
 - change/delete/create folders and passwords
 - implement a splashscreen while loading
@@ -58,7 +58,9 @@ Everything else will be implemented little by little.
 - please open an [issue](https://gitlab.com/j0chn/nextcloud-password-client/-/issues)
 
 ### known bugs
-- if a masterpassword is used exceptions can be thrown because of an invalid session
+- if a masterpassword is used exceptions can be thrown because of an invalid session 
+- on windows it may happen that you enter two symbols instead of one (eg. {{ instead of {) (seems to be a problem with desktop support)
+- you have to double tap a rows cell to see password details (this is already [issued](https://github.com/bosskmk/pluto_grid/issues/256))
 
 ## Support
 Feel free to </br>
