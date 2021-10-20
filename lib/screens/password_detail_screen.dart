@@ -7,35 +7,70 @@ import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/password_input.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 Widget passwordDetailScreen(BuildContext context) {
+  ConfigViewModel configViewModel = context.read<ConfigViewModel>();
   PasswordViewModel password = context
       .read<PasswordListViewModel>()
       .getPasswordById(context.watch<ViewState>().selectedPassword);
   TextEditingController passwordController =
       TextFieldController.passwordController;
-  passwordController.text = context
-      .read<ConfigViewModel>()
-      .keyChain
-      .decrypt(password.cseKey, password.password);
+  passwordController.text =
+      configViewModel.keyChain.decrypt(password.cseKey, password.password);
   return Row(
     children: [
-      Column(
-        children: const [
-          Label('User'),
-          SizedBox(width: 10, height: 30),
-          Label('Passwords'),
+      Row(
+        children: [
+          Column(
+            children: const [
+              Label('User'),
+              SizedBox(width: 10, height: 30),
+              Label('Passwords'),
+              SizedBox(width: 10, height: 30),
+              Label('Notizen'),
+            ],
+          ),
+          const SizedBox(width: 30, height: 10),
+          Column(
+            children: [
+              Label(configViewModel.keyChain
+                  .decrypt(password.cseKey, password.username)),
+              const SizedBox(width: 10, height: 30),
+              PasswordText(passwordController, '', null),
+              const SizedBox(width: 10, height: 30),
+              SingleChildScrollView(
+                child: Label(password.notes),
+              ),
+            ],
+          ),
         ],
       ),
-      const SizedBox(width: 10, height: 30),
-      Column(
+      const SizedBox(width: 150),
+      Row(
         children: [
-          Label(context
-              .read<ConfigViewModel>()
-              .keyChain
-              .decrypt(password.cseKey, password.username)),
-          const SizedBox(width: 10, height: 30),
-          PasswordText(passwordController, '', null),
+          Column(
+            children: const [
+              Label('Url'),
+              SizedBox(width: 10, height: 30),
+              Label('Status'),
+            ],
+          ),
+          const SizedBox(width: 30, height: 10),
+          Column(
+            children: [
+              InkWell(
+                  child: Text(
+                    configViewModel.keyChain
+                        .decrypt(password.cseKey, password.url),
+                    style: TextStyle(color: Colors.blueAccent),
+                  ),
+                  onTap: () => launch(configViewModel.keyChain
+                      .decrypt(password.cseKey, password.url))),
+              const SizedBox(width: 10, height: 30),
+              Label(password.status.toString()),
+            ],
+          ),
         ],
       ),
     ],

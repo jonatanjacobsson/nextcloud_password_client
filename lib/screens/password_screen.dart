@@ -28,16 +28,16 @@ class _PasswordScreenState extends State<PasswordScreen> {
     ViewState viewState = context.read<ViewState>();
     super.initState();
     WidgetsBinding.instance!.addPostFrameCallback((_) {
-      if (viewState.relogin) {
-        Future.wait([relogin(context)]);
-      }
       if (context.read<CredentialsViewModel>().clientPassword.isNotEmpty) {
         if (!viewState.clientAuthenticated) {
           Future.wait([showClientPasswordDialog(context)]);
         }
       }
-      NextcloudProvider.retrieveObjects(context);
+      if (viewState.relogin) {
+        Future.wait([relogin(context)]);
+      }
     });
+    NextcloudProvider.retrieveObjects(context);
   }
 
   @override

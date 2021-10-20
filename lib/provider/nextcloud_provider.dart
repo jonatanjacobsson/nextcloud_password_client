@@ -29,22 +29,33 @@ class NextcloudProvider {
   static Future<void> retrieveObjects(BuildContext context) async {
     Map<String, List<PasswordViewModel>> models = {};
     Timer.periodic(const Duration(seconds: 10), (_) async {
-      if (userName.isNotEmpty && password.isNotEmpty) {
+      if ((userName.isNotEmpty && password.isNotEmpty) ||
+          (context.read<FolderListViewModel>() == null &&
+              context.read<PasswordListViewModel>() == null)) {
         FolderListViewModel folderListViewModel =
             context.read<FolderListViewModel>();
         PasswordListViewModel passwordListViewModel =
             context.read<PasswordListViewModel>();
-        folderListViewModel.folderViewModels =
-            await NextcloudFolderProvider.retrieveFolders(
-                url, userName, password, session);
-        models = await NextcloudPasswordProvider.retrievePasswords(
-            url, userName, password, session);
-        passwordListViewModel.passwordViewModels = models;
-        passwordListViewModel.setPasswordsByFolder(
-            context, context.read<ViewState>().selectedFolder);
-        if (context.read<ConfigViewModel>().useLocalCopy) {
-          folderListViewModel.persistFolder();
-          passwordListViewModel.persistPasswords();
+        try {
+          folderListViewModel.folderViewModels =
+              await NextcloudFolderProvider.retrieveFolders(
+                  url, userName, password, session);
+          models = await NextcloudPasswordProvider.retrievePasswords(
+              url, userName, password, session);
+          passwordListViewModel.passwordViewModels = models;
+          passwordListViewModel.setPasswordsByFolder(
+              context, context.read<ViewState>().selectedFolder);
+          if (context.read<ConfigViewModel>().useLocalCopy) {
+            folderListViewModel.persistFolder();
+            passwordListViewModel.persistPasswords();
+          }
+        } catch (e) {
+          ConfigViewModel configViewModel = context.read<ConfigViewModel>();
+          if (configViewModel.loginSucceeded) {
+            configViewModel.loginSucceeded = false;
+            await handleRelogin(context);
+            await logIntoNextcloud(context);
+          }
         }
       }
     });
@@ -74,7 +85,8 @@ class NextcloudProvider {
     while (true) {
       try {
         await NextcloudAuthProvider().handleLogin(context);
-        context.read<ConfigViewModel>().loginSucceeded = true;
+
+        handleSuccessfulLogin(context);
         LoadingOverlay.of(context).hide();
         break;
       } catch (e) {
@@ -104,6 +116,7 @@ class NextcloudProvider {
   static void handleSuccessfulLogin(BuildContext context) {
     ConfigViewModel configViewModel = context.read<ConfigViewModel>();
     ViewState viewState = context.read<ViewState>();
+    configViewModel.loginSucceeded = true;
     viewState.credentialInputError = false;
     viewState.masterPasswordInputError = false;
     viewState.clientPasswordInputError = false;

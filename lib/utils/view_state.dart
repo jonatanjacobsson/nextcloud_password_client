@@ -20,9 +20,10 @@ class ViewState extends ChangeNotifier {
   String _selectedPassword = '';
   bool _ignoreMissingCredentials = false;
   bool _relogin = true;
+  bool _obscurePassword = true;
 
   ViewState();
-
+  bool get obscurePassword => _obscurePassword;
   PageAction get currentAction => _currentAction;
   bool get relogin => _relogin;
   bool get ignoreMissingCredentials => _ignoreMissingCredentials;
@@ -43,6 +44,11 @@ class ViewState extends ChangeNotifier {
 
   set relogin(bool relogin) {
     _relogin = relogin;
+    notifyListeners();
+  }
+
+  set obscurePassword(bool obscure) {
+    _obscurePassword = obscure;
     notifyListeners();
   }
 

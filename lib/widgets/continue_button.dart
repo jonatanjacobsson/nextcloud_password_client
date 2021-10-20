@@ -3,7 +3,6 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
 import 'package:nextcloud_password_client/provider/nextcloud_provider.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
-import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/credentials_view_model.dart';
 import 'package:provider/provider.dart';
 
@@ -35,8 +34,4 @@ void _continue(BuildContext context) async {
       TextFieldController.clientPasswordFieldController.text;
 
   await NextcloudProvider.logIntoNextcloud(context);
-
-  if (context.read<ConfigViewModel>().loginSucceeded) {
-    NextcloudProvider.handleSuccessfulLogin(context);
-  }
 }
