@@ -58,7 +58,8 @@ Everything else will be implemented little by little.
 - please open an [issue](https://gitlab.com/j0chn/nextcloud-password-client/-/issues)
 
 ### known bugs
-- if a masterpassword is used exceptions can be thrown because of an invalid session 
+- using the installer leads to an empty screen when starting the app. Maybe it is because I built it on Win 11 
+and installed it on Win 10 or I made a mistake when creating the installer. Would be nice if a Win 11 uer could test that.
 - on windows it may happen that you enter two symbols instead of one (eg. {{ instead of {) (seems to be a problem with desktop support)
 - you have to double tap a rows cell to see password details (this is already [issued](https://github.com/bosskmk/pluto_grid/issues/256))
 
