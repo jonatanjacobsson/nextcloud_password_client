@@ -1,4 +1,6 @@
-2021-10-18
+2021-10-21
+changed handling on relogin a bit and added logging of uncaught exceptions (in release build)
+2021-10-20
 fixed a relogin issue + additional fields in detail screen
 2021-10-18
 Changed password list to grid and minor code improvements

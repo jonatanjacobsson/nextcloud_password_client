@@ -68,7 +68,7 @@ Feel free to </br>
 <a href="https://www.buymeacoffee.com/j0chn" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/default-blue.png" alt="Buy Me A Pizza" height="41" width="174"></a>
 
 ## Thanks to
-[Jonas Blatt](https://gitlab.com/joleaf/nc-passwords-app/) who provided some templates when I did not progress.  
+- [Jonas Blatt](https://gitlab.com/joleaf/nc-passwords-app/) who provided some templates when I did not progress.  
 - Flutter Community supporting me when I stuck 
   - especially Ismail with his helpful attitude and endless patience ;-)
 - Marius David Wieschollek helping my with API problems  

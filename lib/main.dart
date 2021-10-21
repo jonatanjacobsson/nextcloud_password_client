@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_sodium/flutter_sodium.dart';
@@ -5,6 +8,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:nextcloud_password_client/constants/page_config_constants.dart';
 import 'package:nextcloud_password_client/constants/persistence_constants.dart';
 import 'package:nextcloud_password_client/constants/widget_constants.dart';
+import 'package:nextcloud_password_client/enums/themes.dart';
 import 'package:nextcloud_password_client/models/config_model.dart';
 import 'package:nextcloud_password_client/models/credentials_model.dart';
 import 'package:nextcloud_password_client/models/folder_model.dart';
@@ -19,11 +23,20 @@ import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/credentials_view_model.dart';
 import 'package:nextcloud_password_client/view_models/folder_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 
-import 'enums/themes.dart';
-
 void main() async {
+  FlutterError.onError = (FlutterErrorDetails details) async {
+    FlutterError.presentError(details);
+    if (kReleaseMode) {
+      final directory = await getApplicationDocumentsDirectory();
+
+      final path = directory.path + hiveFolder;
+      final file = File('$path/log.txt');
+      file.writeAsString(details.toString());
+    }
+  };
   await initializeApp();
   runApp(await myApp());
 }

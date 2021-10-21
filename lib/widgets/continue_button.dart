@@ -33,5 +33,5 @@ void _continue(BuildContext context) async {
   credentialsViewModel.clientPassword =
       TextFieldController.clientPasswordFieldController.text;
 
-  await NextcloudProvider.logIntoNextcloud(context);
+  await NextcloudProvider.logIntoNextcloud(context, true);
 }

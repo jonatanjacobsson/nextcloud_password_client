@@ -54,7 +54,7 @@ class NextcloudProvider {
           if (configViewModel.loginSucceeded) {
             configViewModel.loginSucceeded = false;
             await handleRelogin(context);
-            await logIntoNextcloud(context);
+            await logIntoNextcloud(context, false);
           }
         }
       }
@@ -79,15 +79,20 @@ class NextcloudProvider {
     }
   }
 
-  static Future<void> logIntoNextcloud(BuildContext context) async {
+  static Future<void> logIntoNextcloud(
+      BuildContext context, bool displayLoadingOverlay) async {
     ViewState viewState = context.read<ViewState>();
-    LoadingOverlay.of(context).show();
+    if (displayLoadingOverlay) {
+      LoadingOverlay.of(context).show();
+    }
     while (true) {
       try {
         await NextcloudAuthProvider().handleLogin(context);
 
         handleSuccessfulLogin(context);
-        LoadingOverlay.of(context).hide();
+        if (displayLoadingOverlay) {
+          LoadingOverlay.of(context).hide();
+        }
         break;
       } catch (e) {
         if (e is GeneralException) {
@@ -96,16 +101,24 @@ class NextcloudProvider {
             if (exception.errorCode == masterpasswordWrongErrorCode) {
               viewState.masterPasswordInputError = true;
             }
-            LoadingOverlay.of(context).hide();
-            await MasterPasswordDialogue.showMasterPasswordDialogue(context);
-            LoadingOverlay.of(context).show();
-            if (viewState.masterPasswordInputAnswer == OKCode.cancel) {
+            if (displayLoadingOverlay) {
               LoadingOverlay.of(context).hide();
+            }
+            await MasterPasswordDialogue.showMasterPasswordDialogue(context);
+            if (displayLoadingOverlay) {
+              LoadingOverlay.of(context).show();
+            }
+            if (viewState.masterPasswordInputAnswer == OKCode.cancel) {
+              if (displayLoadingOverlay) {
+                LoadingOverlay.of(context).hide();
+              }
               return;
             }
           } else if (e.runtimeType == CredentialsException) {
             viewState.credentialInputError = true;
-            LoadingOverlay.of(context).hide();
+            if (displayLoadingOverlay) {
+              LoadingOverlay.of(context).hide();
+            }
             return;
           }
         }

@@ -2,7 +2,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
-import 'package:nextcloud_password_client/enums/ok_code.dart';
 import 'package:nextcloud_password_client/provider/nextcloud_provider.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
@@ -65,14 +64,9 @@ void _handleDialogButtonPress(BuildContext context) async {
   credentialsViewModel.persistCredentials(
       configViewModel.saveCredentials, configViewModel.saveMasterPassword);
   if (userName.isNotEmpty && password.isNotEmpty) {
-    await NextcloudProvider.logIntoNextcloud(context);
-
-    if (!viewState.credentialInputError &&
-        viewState.masterPasswordInputAnswer == OKCode.accept) {
-      NextcloudProvider.handleSuccessfulLogin(context);
-      Navigator.of(context).pop();
-    }
+    await NextcloudProvider.logIntoNextcloud(context, true);
   }
+  Navigator.of(context).pop();
 }
 
 class _IgnoreMissingCredentialsCheckBox extends StatefulWidget {
