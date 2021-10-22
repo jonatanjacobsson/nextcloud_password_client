@@ -1,6 +1,6 @@
+import 'dart:async';
 import 'dart:io';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_sodium/flutter_sodium.dart';
@@ -27,18 +27,23 @@ import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 
 void main() async {
-  FlutterError.onError = (FlutterErrorDetails details) async {
-    FlutterError.presentError(details);
-    if (kReleaseMode) {
-      final directory = await getApplicationDocumentsDirectory();
+  runZonedGuarded(() async {
+    await initializeApp();
+    runApp(await myApp()); // starting point of app
+  }, (error, stackTrace) async {
+    final directory = await getApplicationDocumentsDirectory();
 
-      final path = directory.path + hiveFolder;
-      final file = File('$path/log.txt');
-      file.writeAsString(details.toString());
-    }
-  };
-  await initializeApp();
-  runApp(await myApp());
+    final path = directory.path + '/' + hiveFolder;
+
+    final file = await File('$path/error.log').create(recursive: true);
+    var sink = file.openWrite(mode: FileMode.append);
+    sink.writeln('Unhandled Exception at ' + DateTime.now().toString());
+    sink.writeln('-----------------------------------------------------');
+    sink.writeln(error.toString());
+    sink.writeln(stackTrace.toString());
+    await sink.flush();
+    await sink.close();
+  });
 }
 
 Future<void> initializeApp() async {

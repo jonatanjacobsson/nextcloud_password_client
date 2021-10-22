@@ -55,6 +55,11 @@ class NextcloudProvider {
             configViewModel.loginSucceeded = false;
             await handleRelogin(context);
             await logIntoNextcloud(context, false);
+            ViewState viewState = context.read<ViewState>();
+            if (viewState.credentialInputError ||
+                viewState.masterPasswordInputError) {
+              return;
+            }
           }
         }
       }

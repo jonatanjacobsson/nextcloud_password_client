@@ -52,6 +52,7 @@ void _handleDialogButtonPress(BuildContext context) async {
   CredentialsViewModel credentialsViewModel =
       context.read<CredentialsViewModel>();
   ConfigViewModel configViewModel = context.read<ConfigViewModel>();
+  configViewModel.persistConfig();
   ViewState viewState = context.read<ViewState>();
   String userName = TextFieldController.userNameFieldController.text;
   String password = TextFieldController.passwordFieldController.text;
@@ -61,11 +62,15 @@ void _handleDialogButtonPress(BuildContext context) async {
           (userName.isNotEmpty && password.isNotEmpty)
       ? viewState.relogin = false
       : viewState.relogin = true;
-  credentialsViewModel.persistCredentials(
-      configViewModel.saveCredentials, configViewModel.saveMasterPassword);
   if (userName.isNotEmpty && password.isNotEmpty) {
     await NextcloudProvider.logIntoNextcloud(context, true);
+    viewState = context.read<ViewState>();
+    if (viewState.credentialInputError || viewState.masterPasswordInputError) {
+      return;
+    }
   }
+  credentialsViewModel.persistCredentials(
+      configViewModel.saveCredentials, configViewModel.saveMasterPassword);
   Navigator.of(context).pop();
 }
 
@@ -81,6 +86,11 @@ class _IgnoreMissingCredentialsCheckBoxState
   Widget build(BuildContext context) {
     CredentialsViewModel credentialsViewModel =
         context.read<CredentialsViewModel>();
+
+    TextFieldController.userNameFieldController.text =
+        credentialsViewModel.userName;
+    TextFieldController.passwordFieldController.text =
+        credentialsViewModel.password;
     ViewState viewState = context.watch<ViewState>();
     bool _ignoreMissingCredentials = viewState.ignoreMissingCredentials;
     return Checkbox(
