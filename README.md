@@ -79,7 +79,7 @@ Feel free to </br>
 Snap release is coming when I found the problem when crafting the snap
 
 ### Windows
-You can find the windows installer in the [repository](https://gitlab.com/j0chn/nextcloud-password-client/-/blob/main/nextcloud-password-client-setup.exe), but I found out that it is not working initially. There need to be some adjustments done.
+You can find the windows msix package in the [repository](https://gitlab.com/j0chn/nextcloud-password-client/-/blob/main/nextcloud_password_client.msix). To install it please use the powershell, navigate to the folder containing the msix and run the command : "add-appxpackage".
 
 ## Build your own / contribute
 If you want to build the app on your own you have to install flutter on your machine.
