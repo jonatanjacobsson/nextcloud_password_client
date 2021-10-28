@@ -80,7 +80,8 @@ Snap release is coming when I found the problem when crafting the snap
 
 ### Windows
 You can find the windows msix package in the [repository](https://gitlab.com/j0chn/nextcloud-password-client/-/blob/main/nextcloud_password_client.msix). To install it please use the powershell, navigate to the folder containing the msix and run the command : "add-appxpackage".  
-Alternativley you can download the [ZIP](https://gitlab.com/j0chn/nextcloud-password-client/-/blob/main/windows_Release.zip) abd extract it to any location and run it from there.
+Alternativley you can download the [ZIP](https://gitlab.com/j0chn/nextcloud-password-client/-/blob/main/windows_Release.zip) and extract it to any location and run it from there. In order to run the app you have to install [libsodium](https://libsodium.gitbook.io/doc/) (if not already done).
+The [Mingw](https://download.libsodium.org/libsodium/releases/) prebuilds alredy contain the dll file.
 
 ## Build your own / contribute
 If you want to build the app on your own you have to install flutter on your machine.
