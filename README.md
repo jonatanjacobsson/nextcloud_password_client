@@ -58,8 +58,7 @@ Everything else will be implemented little by little.
 - please open an [issue](https://gitlab.com/j0chn/nextcloud-password-client/-/issues)
 
 ### known bugs
-- using the installer leads to an empty screen when starting the app. Maybe it is because I built it on Win 11 
-and installed it on Win 10 or I made a mistake when creating the installer. Would be nice if a Win 11 uer could test that.
+- sorting of passwords is lost when they are regathered in background
 - on windows it may happen that you enter two symbols instead of one (eg. {{ instead of {) (seems to be a problem with desktop support)
 - you have to double tap a rows cell to see password details (this is already [issued](https://github.com/bosskmk/pluto_grid/issues/256))
 
@@ -76,12 +75,16 @@ Feel free to </br>
 
 ## Installation
 ### Linux
-Snap release is coming when I found the problem when crafting the snap
+I will check if providing prebuilt packages will work on other linux maschines and addthem if it works.  
+In the meantime you have to build it on your own.  
+When I get an answer from [flutter-nap-plugin](https://github.com/canonical/flutter-snap/issues/55) developers, I will continue publishing on snap.  
+Flatpak publishes are planned but needs a stable release and no developer builds.
 
 ### Windows
-You can find the windows msix package in the [repository](https://gitlab.com/j0chn/nextcloud-password-client/-/blob/main/nextcloud_password_client.msix). To install it please use the powershell, navigate to the folder containing the msix and run the command : "add-appxpackage".  
-Alternativley you can download the [ZIP](https://gitlab.com/j0chn/nextcloud-password-client/-/blob/main/windows_Release.zip) and extract it to any location and run it from there. In order to run the app you have to install [libsodium](https://libsodium.gitbook.io/doc/) (if not already done).
-The [Mingw](https://download.libsodium.org/libsodium/releases/) prebuilds alredy contain the dll file.
+You can find the windows msix package in the [repository](https://gitlab.com/j0chn/nextcloud-password-client/-/blob/main/nextcloud_password_client.msix). If a double click installation won't work because of an unknown app type please use the powershell, navigate to the folder containing the msix and run the command : "add-appxpackage".  If you get the error that the app is not trusted plaese check this [guide](https://www.advancedinstaller.com/install-test-certificate-from-msix.html).
+Alternativley you can download the [ZIP](https://gitlab.com/j0chn/nextcloud-password-client/-/blob/main/windows_Release.zip) and extract it to any location and run it from there.   
+In order to run the app you have to install [libsodium](https://libsodium.gitbook.io/doc/) (if not already done). The [Mingw](https://download.libsodium.org/libsodium/releases/) prebuilds alredy contain the dll file.  
+Microsoft Visual C++ 2015-2022 is an additional prerequisite.  
 
 ## Build your own / contribute
 If you want to build the app on your own you have to install flutter on your machine.
