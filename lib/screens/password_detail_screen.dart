@@ -40,7 +40,8 @@ Widget passwordDetailScreen(BuildContext context) {
               PasswordText(passwordController, '', null),
               const SizedBox(width: 10, height: 30),
               SingleChildScrollView(
-                child: Label(password.notes),
+                child: Label(configViewModel.keyChain
+                    .decrypt(password.cseKey, password.notes)),
               ),
             ],
           ),

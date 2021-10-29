@@ -1,3 +1,5 @@
+2021-10-29
+decrypted password notes
 2021-10-21
 changed handling on relogin a bit and added logging of uncaught exceptions (in release build)
 2021-10-20

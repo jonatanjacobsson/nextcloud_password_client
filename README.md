@@ -58,6 +58,7 @@ Everything else will be implemented little by little.
 - please open an [issue](https://gitlab.com/j0chn/nextcloud-password-client/-/issues)
 
 ### known bugs
+- When text overflows it is cut and a flutter warning is shown
 - sorting of passwords is lost when they are regathered in background
 - on windows it may happen that you enter two symbols instead of one (eg. {{ instead of {) (seems to be a problem with desktop support)
 - you have to double tap a rows cell to see password details (this is already [issued](https://github.com/bosskmk/pluto_grid/issues/256))
