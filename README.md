@@ -70,14 +70,14 @@ Feel free to </br>
 - [Jonas Blatt](https://gitlab.com/joleaf/nc-passwords-app/) who provided some templates when I did not progress.  
 - Flutter Community supporting me when I stuck 
   - especially Ismail with his helpful attitude and endless patience ;-)
-- Marius David Wieschollek helping my with API problems  
+- Marius David Wieschollek helping me with API problems  
 - My colleague providing the logo
 
 ## Installation
 ### Linux
 I will check if providing prebuilt packages will work on other linux maschines and addthem if it works.  
 In the meantime you have to build it on your own.  
-When I get an answer from [flutter-nap-plugin](https://github.com/canonical/flutter-snap/issues/55) developers, I will continue publishing on snap.  
+When I get an answer from [flutter-sap-plugin](https://github.com/canonical/flutter-snap/issues/55) developers, I will continue publishing on snap.  
 Flatpak publishes are planned but needs a stable release and no developer builds.
 
 ### Windows
