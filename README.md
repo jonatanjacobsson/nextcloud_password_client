@@ -19,8 +19,7 @@ If you do not save your credentials but your passwords (using "use local copy"),
 appear asking for your credentials. Here you are able to change the account but in the first moment you will 
 still see the old accounts' passwords / folder.  
 Additionally, all your changes to the password are done locally. If you login at a later point, 
-your local changes will be overwritten and lost.  
-
+your local changes will be overwritten and lost.
 #### progress related
 As there is no way to logout yet, you have to delete the hive files from your documents' folder 
 (the application specific subfolder is "nextcloud-password-client").  
@@ -88,6 +87,11 @@ In order to run the app you have to install [libsodium](https://libsodium.gitboo
 Microsoft Visual C++ 2015-2022 is an additional prerequisite.  
 
 ## Build your own / contribute
+When pulling / checking out the project please do not remove the os related folder. 
+There are changes you need in order to use the bitdojo plugin for the menu bar.   
+If you do not want to use provided os folders please remeber to implement the changes mentioned in
+[bitdojos-windows plugin](https://pub.dev/packages/bitsdojo_window).   
+
 If you want to build the app on your own you have to install flutter on your machine.
 To do so you can follow [official documentation](https://flutter.dev/docs/get-started/install).  
 

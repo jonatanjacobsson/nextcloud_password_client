@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:bitsdojo_window/bitsdojo_window.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_sodium/flutter_sodium.dart';
@@ -30,6 +31,12 @@ void main() async {
   runZonedGuarded(() async {
     await initializeApp();
     runApp(await myApp()); // starting point of app
+    doWhenWindowReady(() {
+      appWindow.minSize = const Size(500, 400);
+      appWindow.size = const Size(1500, 1000);
+      appWindow.alignment = Alignment.center;
+      appWindow.show();
+    });
   }, (error, stackTrace) async {
     final directory = await getApplicationDocumentsDirectory();
 
@@ -99,6 +106,7 @@ Future<StatelessWidget> myApp() async {
       theme:
           ThemeUtils.getTheme(context.watch<ConfigViewModel>().selectedTheme),
       title: appTitle,
+      debugShowCheckedModeBanner: false,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerDelegate: delegate,
