@@ -15,11 +15,6 @@
 *.iws
 .idea/
 
-#os related
-linux/
-windows/
-macos/
-
 #vscode related
 .vscode/
 

@@ -18,10 +18,10 @@ class PasswordScreen extends StatefulWidget {
 
 class _PasswordScreenState extends State<PasswordScreen> {
   MultiSplitViewController folderSplitController =
-      MultiSplitViewController(weights: [0.3]);
+      MultiSplitViewController(initialWeights: [0.3]);
 
   MultiSplitViewController passwordSplitController =
-      MultiSplitViewController(weights: [0.7]);
+      MultiSplitViewController(initialWeights: [0.7]);
 
   @override
   void initState() {
