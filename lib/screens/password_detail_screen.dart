@@ -18,62 +18,72 @@ Widget passwordDetailScreen(BuildContext context) {
       TextFieldController.passwordController;
   passwordController.text =
       configViewModel.keyChain.decrypt(password.cseKey, password.password);
-  return Row(
-    children: [
-      Row(
+  final ScrollController _detailScrollController = ScrollController();
+  final ScrollController _detailScrollController2 = ScrollController();
+  return SingleChildScrollView(
+    controller: _detailScrollController,
+    scrollDirection: Axis.vertical,
+    child: SingleChildScrollView(
+      controller: _detailScrollController2,
+      scrollDirection: Axis.horizontal,
+      child: Row(
         children: [
-          Column(
-            children: const [
-              Label('User'),
-              SizedBox(width: 10, height: 30),
-              Label('Passwords'),
-              SizedBox(width: 10, height: 30),
-              Label('Notizen'),
+          Row(
+            children: [
+              Column(
+                children: const [
+                  Label('User'),
+                  SizedBox(width: 10, height: 30),
+                  Label('Passwords'),
+                  SizedBox(width: 10, height: 30),
+                  Label('Notizen'),
+                ],
+              ),
+              const SizedBox(width: 30, height: 10),
+              Column(
+                children: [
+                  Label(configViewModel.keyChain
+                      .decrypt(password.cseKey, password.username)),
+                  const SizedBox(width: 10, height: 30),
+                  PasswordText(passwordController, '', null),
+                  const SizedBox(width: 10, height: 30),
+                  SingleChildScrollView(
+                    child: Label(configViewModel.keyChain
+                        .decrypt(password.cseKey, password.notes)),
+                  ),
+                ],
+              ),
             ],
           ),
-          const SizedBox(width: 30, height: 10),
-          Column(
+          const SizedBox(width: 150),
+          Row(
             children: [
-              Label(configViewModel.keyChain
-                  .decrypt(password.cseKey, password.username)),
-              const SizedBox(width: 10, height: 30),
-              PasswordText(passwordController, '', null),
-              const SizedBox(width: 10, height: 30),
-              SingleChildScrollView(
-                child: Label(configViewModel.keyChain
-                    .decrypt(password.cseKey, password.notes)),
+              Column(
+                children: const [
+                  Label('Url'),
+                  SizedBox(width: 10, height: 30),
+                  Label('Status'),
+                ],
+              ),
+              const SizedBox(width: 30, height: 10),
+              Column(
+                children: [
+                  InkWell(
+                      child: Text(
+                        configViewModel.keyChain
+                            .decrypt(password.cseKey, password.url),
+                        style: const TextStyle(color: Colors.blueAccent),
+                      ),
+                      onTap: () => launch(configViewModel.keyChain
+                          .decrypt(password.cseKey, password.url))),
+                  const SizedBox(width: 10, height: 30),
+                  Label(password.status.toString()),
+                ],
               ),
             ],
           ),
         ],
       ),
-      const SizedBox(width: 150),
-      Row(
-        children: [
-          Column(
-            children: const [
-              Label('Url'),
-              SizedBox(width: 10, height: 30),
-              Label('Status'),
-            ],
-          ),
-          const SizedBox(width: 30, height: 10),
-          Column(
-            children: [
-              InkWell(
-                  child: Text(
-                    configViewModel.keyChain
-                        .decrypt(password.cseKey, password.url),
-                    style: TextStyle(color: Colors.blueAccent),
-                  ),
-                  onTap: () => launch(configViewModel.keyChain
-                      .decrypt(password.cseKey, password.url))),
-              const SizedBox(width: 10, height: 30),
-              Label(password.status.toString()),
-            ],
-          ),
-        ],
-      ),
-    ],
+    ),
   );
 }

@@ -9,14 +9,25 @@ import 'package:nextcloud_password_client/view_models/password_list_view_model.d
 import 'package:provider/provider.dart';
 
 Widget createFolderTree(BuildContext context) {
-  final TreeController _controller = TreeController(allNodesExpanded: true);
-  return TreeView(
-      treeController: _controller,
-      nodes: _createNodes(
-        context.read<FolderListViewModel>().folderViewModels,
-        apiRootFolder,
-        context,
-      ));
+  final TreeController _treeController = TreeController(allNodesExpanded: true);
+  final ScrollController _detailScrollController = ScrollController();
+  final ScrollController _detailScrollController2 = ScrollController();
+  return SingleChildScrollView(
+    controller: _detailScrollController,
+    scrollDirection: Axis.vertical,
+    child: SingleChildScrollView(
+      controller: _detailScrollController2,
+      scrollDirection: Axis.horizontal,
+      child: TreeView(
+        treeController: _treeController,
+        nodes: _createNodes(
+          context.read<FolderListViewModel>().folderViewModels,
+          apiRootFolder,
+          context,
+        ),
+      ),
+    ),
+  );
 }
 
 List<TreeNode> _createNodes(Map<String, List<FolderViewModel>> folderMap,

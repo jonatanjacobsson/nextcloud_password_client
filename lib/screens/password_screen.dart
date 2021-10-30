@@ -49,24 +49,18 @@ class _PasswordScreenState extends State<PasswordScreen> {
       controller: passwordSplitController,
       children: [
         Center(
-          child: passwordListScreen(context),
+          child: passwordGridScreen(context),
         ),
-        Center(
-          child: passwordDetailScreen(context),
-        ),
+        passwordDetailScreen(context),
       ],
     );
 
     MultiSplitView folderSplit = MultiSplitView(
-        controller: folderSplitController,
-        minimalWeight: 0.2,
-        minimalSize: 80,
-        children: [
-          Center(
-            child: passwordFolderScreen(context),
-          ),
-          passwordSplit
-        ]);
+      controller: folderSplitController,
+      minimalWeight: 0.2,
+      minimalSize: 80,
+      children: [passwordFolderScreen(context), passwordSplit],
+    );
 
     MultiSplitViewTheme theme = MultiSplitViewTheme(
         child: folderSplit,
