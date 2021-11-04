@@ -82,14 +82,18 @@ Flatpak publishes are planned but needs a stable release and no developer builds
 
 ### Windows
 You can find the windows msix package in the [repository](https://gitlab.com/j0chn/nextcloud-password-client/-/blob/main/nextcloud_password_client.msix). If a double click installation won't work because of an unknown app type please use the powershell, navigate to the folder containing the msix and run the command : "add-appxpackage".  If you get the error that the app is not trusted plaese check this [guide](https://www.advancedinstaller.com/install-test-certificate-from-msix.html).
-Alternativley you can download the [ZIP](https://gitlab.com/j0chn/nextcloud-password-client/-/blob/main/windows_Release.zip) and extract it to any location and run it from there.   
+Alternativley you can download the [ZIP](https://gitlab.com/j0chn/nextcloud-password-client/-/blob/main/npc_dev_release_20211028.zip) and extract it to any location and run it from there.   
 In order to run the app you have to install [libsodium](https://libsodium.gitbook.io/doc/) (if not already done). The [Mingw](https://download.libsodium.org/libsodium/releases/) prebuilds alredy contain the dll file.  
 Microsoft Visual C++ 2015-2022 is an additional prerequisite.  
 
 ## Build your own / contribute
-When pulling / checking out the project please do not remove the os related folder. 
+When pulling / checking out the project please remove the os related folder only if you can't build the project.   
+If you have to recreate the OS folder please use  
+``` flutter create --platforms=windows . ```  
+within the project folder.  
+
 There are changes you need in order to use the bitdojo plugin for the menu bar.   
-If you do not want to use provided os folders please remeber to implement the changes mentioned in
+If you do not want to use provided OS folders please remeber to implement the changes mentioned in
 [bitdojos-windows plugin](https://pub.dev/packages/bitsdojo_window).   
 
 If you want to build the app on your own you have to install flutter on your machine.
