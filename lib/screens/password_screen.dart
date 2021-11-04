@@ -71,7 +71,9 @@ class _PasswordScreenState extends State<PasswordScreen> {
 
     return context.watch<ViewState>().clientAuthenticated ||
             context.read<CredentialsViewModel>().clientPassword.isEmpty
-        ? Scaffold(body: getWindowBorder(theme))
+        ? Scaffold(
+            appBar: AppBar(flexibleSpace: getWindowBorder(context, true)),
+            body: theme)
         : const Scaffold(body: SizedBox.shrink());
   }
 

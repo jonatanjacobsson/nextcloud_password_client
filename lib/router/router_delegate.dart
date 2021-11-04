@@ -112,7 +112,7 @@ class PasswordRouterDelegate extends RouterDelegate<PageConfiguration>
           _addPageData(const SettingsScreen(), settingsPageConfig);
           break;
         case RoutingPath.passwordScreen:
-          _addPageData(const PasswordScreen(), settingsPageConfig);
+          _addPageData(const PasswordScreen(), passwordScreenPageConfig);
           break;
         default:
           break;

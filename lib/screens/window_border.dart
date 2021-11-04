@@ -1,35 +1,36 @@
 import 'package:bitsdojo_window/bitsdojo_window.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-
-Widget getWindowBorder(Widget body) {
-  return WindowBorder(
-      color: const Color(0xFF805306),
-      width: 1,
-      child: Row(children: [getRightSide(body)]));
-}
+import 'package:nextcloud_password_client/widgets/menu/menu_row.dart';
 
 const borderColor = Color(0xFF805306);
 
+Widget getWindowBorder(BuildContext context, bool createMenus) {
+  return WindowBorder(
+      color: const Color(0xFF805306),
+      width: 1,
+      child: getWindow(context, createMenus));
+}
+
 const sidebarColor = Color(0xFFF6A00C);
 
-Widget getRightSide(Widget body) {
-  return Expanded(
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        WindowTitleBarBox(
-          child: Row(
-            children: [
-              const TextButton(
-                  onPressed: startSettincsScreen, child: Text("settings")),
-              Expanded(child: MoveWindow()),
-              WindowButtons()
-            ],
-          ),
+Widget getWindow(BuildContext context, bool createMenus) {
+  return //Expanded(
+      // child:
+      Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      WindowTitleBarBox(
+        child: Row(
+          children: [
+            createMenus ? getMenuBar(context) : const SizedBox.shrink(),
+            Expanded(child: MoveWindow()),
+            WindowButtons()
+          ],
         ),
-        Expanded(child: body),
-      ],
-    ),
+      ),
+    ],
+    // ),
   );
 }
 
@@ -51,10 +52,6 @@ class WindowButtons extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        WindowButton(
-          iconBuilder: (buttonContext) =>
-              MaximizeIcon(color: buttonContext.iconColor),
-        ),
         MinimizeWindowButton(colors: buttonColors),
         MaximizeWindowButton(colors: buttonColors),
         CloseWindowButton(colors: closeButtonColors),
@@ -62,5 +59,3 @@ class WindowButtons extends StatelessWidget {
     );
   }
 }
-
-startSettincsScreen() {}

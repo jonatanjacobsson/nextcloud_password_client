@@ -125,5 +125,12 @@ class ViewState extends ChangeNotifier {
     notifyListeners();
   }
 
-  login() {}
+  void showSettings() {
+    _currentAction = PageAction(
+      state: PageState.replaceAll,
+      page: settingsPageConfig,
+      widget: const SizedBox(),
+    );
+    notifyListeners();
+  }
 }
