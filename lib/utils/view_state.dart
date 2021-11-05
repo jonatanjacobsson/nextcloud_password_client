@@ -3,6 +3,7 @@ import 'package:nextcloud_password_client/constants/page_config_constants.dart';
 import 'package:nextcloud_password_client/enums/ok_code.dart';
 import 'package:nextcloud_password_client/enums/page_state.dart';
 import 'package:nextcloud_password_client/router/page_action.dart';
+import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 
 import 'http_utils.dart';
 
@@ -132,5 +133,9 @@ class ViewState extends ChangeNotifier {
       widget: const SizedBox(),
     );
     notifyListeners();
+  }
+
+  void handleAppClosing() {
+    DataAccessLayer.closeBoxes();
   }
 }

@@ -28,5 +28,14 @@
   "urlColumn": "URL",
   "notesColumn": "Notizen",
   "sharedColumn": "Geteilt",
-  "statusColumn": "Status"
+  "statusColumn": "Status",
+  "systemMenu": "System",
+  "systemMenuTooltip": "Menü für Systemrelevante Inhalte",
+  "settingsMenuItem": "Einstellungen",
+  "helpMenu": "Hilfe",
+  "helpMenuTooltip": "Hilfe und weitere Informationen",
+  "onlineHelpMenuItem": "Online-Hilfe",
+  "donationMenuItem": "Spenden",
+  "reportIssueMenuItem": "Einen Fehler melden",
+  "aboutMenuItem": "Über"
 }

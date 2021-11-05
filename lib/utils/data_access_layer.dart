@@ -71,4 +71,15 @@ class DataAccessLayer {
         ? _credentialBox.get(persistenceCredentialKey)
         : CredentialsModel();
   }
+
+  static void closeBoxes() async {
+    await _configBox.compact();
+    await _configBox.close();
+    await _credentialBox.compact();
+    await _credentialBox.close();
+    await _passwordBox.compact();
+    await _passwordBox.close();
+    await _folderBox.compact();
+    await _folderBox.close();
+  }
 }

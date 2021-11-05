@@ -1,4 +1,6 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:nextcloud_password_client/screens/window_border.dart';
+import 'package:nextcloud_password_client/widgets/settings/settings.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({Key? key}) : super(key: key);
@@ -10,6 +12,8 @@ class SettingsScreen extends StatefulWidget {
 class SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
-    return const Text('SettingsScreen');
+    return Scaffold(
+        appBar: AppBar(flexibleSpace: getWindowBorder(context, true)),
+        body: getSettings());
   }
 }

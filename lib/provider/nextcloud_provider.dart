@@ -30,8 +30,11 @@ class NextcloudProvider {
     Map<String, List<PasswordViewModel>> models = {};
     Timer.periodic(const Duration(seconds: 10), (_) async {
       if ((userName.isNotEmpty && password.isNotEmpty) ||
-          (context.read<FolderListViewModel>() == null &&
-              context.read<PasswordListViewModel>() == null)) {
+          (context.read<FolderListViewModel>().folderViewModels.isEmpty &&
+              context
+                  .read<PasswordListViewModel>()
+                  .passwordViewModels
+                  .isEmpty)) {
         FolderListViewModel folderListViewModel =
             context.read<FolderListViewModel>();
         PasswordListViewModel passwordListViewModel =

@@ -114,5 +114,41 @@
 
   "statusColumn": "Status",
   "@statusColumn": {
-    "description":  "The passwords security status (secure, unsecure...)"}
+    "description":  "The passwords security status (secure, unsecure...)"},
+
+  "systemMenu": "System",
+  "@systemMenu": {
+    "description":  "String for the menu bar to display system"},
+
+  "systemMenuTooltip": "Menu for system related topics",
+  "@systemMenuTooltip": {
+    "description":  "Tooltip for menuButton for system related topics"},
+
+  "settingsMenuItem": "Settings",
+  "@settingsMenuItem": {
+    "description":  "String for the menu item to display settings"},
+
+  "helpMenu": "Help",
+  "@HelpMenu": {
+    "description":  "String for the menu bar to display help"},
+
+  "helpMenuTooltip": "Get help and further information",
+  "@helpMenuTooltip": {
+    "description":  "Tooltip for menuButton for help and further information"},
+
+  "onlineHelpMenuItem": "Online-Help",
+  "@onlineHelpMenuItem": {
+    "description":  "String for the menu item to display Online-Help"},
+
+  "donationMenuItem": "Donate",
+  "@donationMenuItem": {
+    "description":  "String for the menu item to display Donate"},
+
+  "reportIssueMenuItem": "Report an issue",
+  "@reportIssueMenuItem": {
+    "description":  "String for the menu item to display Report an issue"},
+
+  "aboutMenuItem": "About",
+  "@aboutMenuItem": {
+    "description":  "String for the menu item to display About"}
 }

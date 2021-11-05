@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
@@ -31,12 +32,12 @@ Widget passwordDetailScreen(BuildContext context) {
           Row(
             children: [
               Column(
-                children: const [
-                  Label('User'),
-                  SizedBox(width: 10, height: 30),
-                  Label('Passwords'),
-                  SizedBox(width: 10, height: 30),
-                  Label('Notizen'),
+                children: [
+                  Label(AppLocalizations.of(context)!.usernameColumn),
+                  const SizedBox(width: 10, height: 30),
+                  Label(AppLocalizations.of(context)!.passwordColumn),
+                  const SizedBox(width: 10, height: 30),
+                  Label(AppLocalizations.of(context)!.notesColumn),
                 ],
               ),
               const SizedBox(width: 30, height: 10),
@@ -59,10 +60,10 @@ Widget passwordDetailScreen(BuildContext context) {
           Row(
             children: [
               Column(
-                children: const [
-                  Label('Url'),
-                  SizedBox(width: 10, height: 30),
-                  Label('Status'),
+                children: [
+                  Label(AppLocalizations.of(context)!.urlColumn),
+                  const SizedBox(width: 10, height: 30),
+                  Label(AppLocalizations.of(context)!.statusColumn),
                 ],
               ),
               const SizedBox(width: 30, height: 10),
