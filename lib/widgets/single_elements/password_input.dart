@@ -15,8 +15,8 @@ class _PasswordTextFieldState extends GeneralTextInputState {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 25,
       width: 300,
+      height: 50,
       child: PasswordTextField(
         widget.textEditingController,
         _obscureText,
@@ -28,11 +28,12 @@ class _PasswordTextFieldState extends GeneralTextInputState {
                   () {},
                 );
               },
-              icon: Icon(
-                  _obscureText ? Icons.visibility_off : Icons.visibility_off),
+              icon:
+                  Icon(_obscureText ? Icons.visibility : Icons.visibility_off),
             ),
             true,
-            widget.errorText),
+            widget.errorText,
+            widget.labelText),
       ),
     );
   }
@@ -42,8 +43,10 @@ class PasswordInputDeco extends GeneralInputDeco {
   final suffixIcon;
   final isDense;
   final errorText;
-  const PasswordInputDeco(this.suffixIcon, this.isDense, this.errorText)
-      : super('', '', errorText);
+  final labelText;
+  const PasswordInputDeco(
+      this.suffixIcon, this.isDense, this.errorText, this.labelText)
+      : super(labelText, '', errorText);
 }
 
 class PasswordTextField extends GeneralTextField {

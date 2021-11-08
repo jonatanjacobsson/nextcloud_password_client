@@ -1,5 +1,6 @@
 import 'package:bitsdojo_window/bitsdojo_window.dart';
 import 'package:flutter/material.dart';
+import 'package:nextcloud_password_client/constants/widget_constants.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/widgets/menu/menu_row.dart';
 import 'package:provider/provider.dart';
@@ -16,22 +17,19 @@ Widget getWindowBorder(BuildContext context, bool createMenus) {
 const sidebarColor = Color(0xFFF6A00C);
 
 Widget getWindow(BuildContext context, bool createMenus) {
-  return //Expanded(
-      // child:
-      Column(
+  return Column(
     mainAxisSize: MainAxisSize.min,
     children: [
       WindowTitleBarBox(
         child: Row(
           children: [
-            createMenus ? getMenuBar(context) : const SizedBox.shrink(),
-            Expanded(child: MoveWindow()),
+            if (createMenus) ...[getMenuBar(context)],
+            Expanded(child: MoveWindow(child: const Text(appTitle))),
             WindowButtons()
           ],
         ),
       ),
     ],
-    // ),
   );
 }
 
@@ -56,13 +54,14 @@ class WindowButtons extends StatelessWidget {
         MinimizeWindowButton(colors: buttonColors),
         MaximizeWindowButton(colors: buttonColors),
         CloseWindowButton(
-            colors: closeButtonColors, onPressed: handleClosing(context)),
+            colors: closeButtonColors,
+            onPressed: () => {
+                  [
+                    context.read<ViewState>().handleAppClosing(),
+                    appWindow.close()
+                  ]
+                }),
       ],
     );
-  }
-
-  handleClosing(BuildContext context) {
-    context.read<ViewState>().handleAppClosing();
-    appWindow.close();
   }
 }

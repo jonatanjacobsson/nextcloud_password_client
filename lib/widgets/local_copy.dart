@@ -1,23 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:nextcloud_password_client/constants/styled_fonts.dart';
-import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:provider/provider.dart';
 
 Widget localCopyWidgets(BuildContext context) {
-  return context.watch<ViewState>().isURLReachable
-      ? Column(
-          children: <Widget>[
-            _localCopyRow(context),
-          ],
-        )
-      : const SizedBox.shrink();
-}
-
-Widget _localCopyRow(BuildContext context) {
-  return Row(
-      children: <Widget>[_localCopyText(context), _localCopyCheckBox(context)]);
+  return Container(
+    margin: const EdgeInsets.symmetric(vertical: 10),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: <Widget>[
+        Expanded(child: _localCopyText(context)),
+        _localCopyCheckBox(context),
+      ],
+    ),
+  );
 }
 
 Widget _localCopyText(BuildContext context) {

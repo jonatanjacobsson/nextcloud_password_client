@@ -1,4 +1,6 @@
 2021-11-05
+Fixed UI exceptions and realigned the login screen additionally I fixed some problems with the the borderframe.
+2021-11-05
 made keys constant, translated fixed texts, added menu items, compress and close hive boxes
 2021-11-04
 Made some changes to the titlebar and settigns screen can be called

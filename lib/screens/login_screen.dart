@@ -14,50 +14,35 @@ class LoginScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(flexibleSpace: getWindowBorder(context, false)
-          //title: const Center(
-          // child: Text(appTitle, textAlign: TextAlign.center),
-          ),
-      //),
+      appBar: AppBar(flexibleSpace: getWindowBorder(context, false)),
       bottomNavigationBar: BottomAppBar(
         color: Colors.transparent,
         child: continueButton(context),
         elevation: 0,
       ),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              serverConnection(context),
+      body: Container(
+        alignment: Alignment.center,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(width: 360, child: serverConnection(context)),
+            if (context.watch<ViewState>().isURLReachable) ...[
+              SizedBox(
+                width: 300,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    credentialInput(context),
+                    localCopyWidgets(context),
+                    clientPassword(context),
+                  ],
+                ),
+              ),
             ],
-          ),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              context.watch<ViewState>().isURLReachable
-                  ? credentialInput(context)
-                  : const SizedBox.shrink(),
-            ],
-          ),
-          Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                localCopyWidgets(context),
-              ]),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              clientPassword(context),
-            ],
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

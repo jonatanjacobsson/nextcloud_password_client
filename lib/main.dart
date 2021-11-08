@@ -32,7 +32,7 @@ void main() async {
     await initializeApp();
     runApp(await myApp()); // starting point of app
     doWhenWindowReady(() {
-      appWindow.minSize = const Size(500, 400);
+      appWindow.minSize = const Size(500, 500);
       appWindow.size = const Size(1500, 1000);
       appWindow.alignment = Alignment.center;
       appWindow.show();

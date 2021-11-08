@@ -1,4 +1,3 @@
-import 'package:bitsdojo_window/bitsdojo_window.dart';
 import 'package:flutter/material.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/widgets/menu/help_menu.dart';
@@ -12,7 +11,6 @@ Widget getMenuBar(BuildContext context) {
       const SizedBox(width: 10),
       getHelpMenu(context),
       const SizedBox(width: 20),
-      MoveWindow(child: const Text('NextcloudPasswordClient')),
     ],
   );
 }

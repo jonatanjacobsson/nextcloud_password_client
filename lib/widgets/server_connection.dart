@@ -1,4 +1,6 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/painting.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:nextcloud_password_client/constants/api_constants.dart';
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
@@ -11,10 +13,23 @@ Widget serverConnection(BuildContext context) {
   TextFieldController.urlTextFieldController.text =
       context.read<ConfigViewModel>().serverURL;
   return Row(
-    children: <Widget>[
-      GeneralTextInput(TextFieldController.urlTextFieldController,
-          AppLocalizations.of(context)!.enterURL, apiProtocol, null),
-      const ConnectionCheckButton()
+    mainAxisAlignment: MainAxisAlignment.start,
+    crossAxisAlignment: CrossAxisAlignment.center,
+    children: [
+      Expanded(
+        child: SizedBox(
+          width: 300,
+          height: 50,
+          child: GeneralTextInput(TextFieldController.urlTextFieldController,
+              AppLocalizations.of(context)!.enterURL, apiProtocol, null),
+        ),
+      ),
+      Container(
+        child: const ConnectionCheckButton(),
+        height: 50,
+        width: 50,
+        margin: const EdgeInsets.only(left: 10),
+      ),
     ],
   );
 }
@@ -35,16 +50,18 @@ class _ConnectionCheckButtonState extends State<ConnectionCheckButton> {
   @override
   Widget build(BuildContext context) {
     _toolTip = AppLocalizations.of(context)!.checkURLReachability;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: ConnectionCheckButton._loading
-          ? const CircularProgressIndicator()
-          : FloatingActionButton(
-              heroTag: 'serverConnectionButton',
-              onPressed: () async => _checkConnection(),
-              tooltip: _toolTip,
-              child: _icon),
-    );
+    return ConnectionCheckButton._loading
+        ? const CircularProgressIndicator()
+        : FloatingActionButton(
+            heroTag: 'serverConnectionButton',
+            onPressed: () async => _checkConnection(),
+            tooltip: _toolTip,
+            child: FractionallySizedBox(
+              child: _icon,
+              alignment: Alignment(0.0, 0.0),
+              heightFactor: 0.1,
+              widthFactor: 0.1,
+            ));
   }
 
   _checkConnection() async {

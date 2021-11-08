@@ -10,19 +10,19 @@ import 'package:nextcloud_password_client/widgets/single_elements/password_input
 import 'package:provider/provider.dart';
 
 Widget credentialInput(BuildContext context) {
-  return Row(
-    children: [
-      _credentialColumn(context),
-    ],
-  );
-}
-
-Widget _credentialColumn(BuildContext context) {
   return Column(
+    mainAxisAlignment: MainAxisAlignment.center,
+    crossAxisAlignment: CrossAxisAlignment.start,
     children: <Widget>[
-      _userNameRow(context),
-      _passwordRow(context),
-      _saveCredentialsRow(context)
+      Container(
+          margin: const EdgeInsets.symmetric(vertical: 10),
+          child: _userNameRow(context)),
+      Container(
+          margin: const EdgeInsets.symmetric(vertical: 10),
+          child: _passwordRow(context)),
+      Container(
+          margin: const EdgeInsets.symmetric(vertical: 10),
+          child: _saveCredentialsRow(context))
     ],
   );
 }
@@ -30,40 +30,30 @@ Widget _credentialColumn(BuildContext context) {
 Widget _userNameRow(BuildContext context) {
   TextFieldController.userNameFieldController.text =
       context.read<CredentialsViewModel>().userName;
-  return Row(
-    children: <Widget>[
-      Label(AppLocalizations.of(context)!.userName),
-      GeneralTextInput(
-          TextFieldController.userNameFieldController,
-          '',
-          '',
-          context.watch<ViewState>().credentialInputError
-              ? AppLocalizations.of(context)!.credentialInputException
-              : null)
-    ],
-  );
+  return GeneralTextInput(
+      TextFieldController.userNameFieldController,
+      AppLocalizations.of(context)!.userName,
+      '',
+      context.watch<ViewState>().credentialInputError
+          ? AppLocalizations.of(context)!.credentialInputException
+          : null);
 }
 
 Widget _passwordRow(BuildContext context) {
   TextFieldController.passwordFieldController.text =
       context.read<CredentialsViewModel>().password;
-  return Row(
-    children: <Widget>[
-      Label(AppLocalizations.of(context)!.password),
-      PasswordText(
-          TextFieldController.passwordFieldController,
-          '',
-          context.read<ViewState>().credentialInputError
-              ? AppLocalizations.of(context)!.credentialInputException
-              : null),
-    ],
-  );
+  return PasswordText(
+      TextFieldController.passwordFieldController,
+      AppLocalizations.of(context)!.password,
+      context.read<ViewState>().credentialInputError
+          ? AppLocalizations.of(context)!.credentialInputException
+          : null);
 }
 
 Widget _saveCredentialsRow(BuildContext context) {
   return Row(
     children: <Widget>[
-      Label(AppLocalizations.of(context)!.saveCredentials),
+        Expanded(child: Label(AppLocalizations.of(context)!.saveCredentials)),
       _saveCredentialCheckBox(context)
     ],
   );
