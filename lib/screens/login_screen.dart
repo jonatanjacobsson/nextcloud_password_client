@@ -14,11 +14,24 @@ class LoginScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(flexibleSpace: getWindowBorder(context, false)),
-      bottomNavigationBar: BottomAppBar(
-        color: Colors.transparent,
-        child: continueButton(context),
-        elevation: 0,
+      appBar: PreferredSize(
+        preferredSize: const Size.fromHeight(35.0),
+        child: AppBar(
+          flexibleSpace: getWindowBorder(context, false),
+        ),
+      ),
+      bottomNavigationBar: SizedBox(
+        height: 50,
+        width: 100,
+        child: Container(
+          margin: const EdgeInsets.symmetric(horizontal: 5, vertical: 5),
+          alignment: Alignment.bottomRight,
+          child: BottomAppBar(
+            color: Colors.transparent,
+            child: continueButton(context),
+            elevation: 0,
+          ),
+        ),
       ),
       body: Container(
         alignment: Alignment.center,

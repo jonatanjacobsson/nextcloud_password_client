@@ -9,18 +9,20 @@ import 'package:provider/provider.dart';
 Widget continueButton(BuildContext context) {
   ViewState viewState = context.watch<ViewState>();
   bool _isURLReachable = viewState.isURLReachable;
-  return SizedBox(
-    width: 50,
-    height: 50,
-    child: viewState.isLoading
-        ? const CircularProgressIndicator()
-        : FloatingActionButton(
-            heroTag: 'continueButton',
-            onPressed: _isURLReachable ? () => _continue(context) : null,
-            backgroundColor: _isURLReachable ? Colors.blue : Colors.grey,
-            child: Text(AppLocalizations.of(context)!.continueText),
+  return viewState.isLoading
+      ? const CircularProgressIndicator()
+      : TextButton(
+          style: ButtonStyle(
+            foregroundColor: _isURLReachable
+                ? MaterialStateProperty.all(Colors.white)
+                : MaterialStateProperty.all(Colors.black),
+            backgroundColor: _isURLReachable
+                ? MaterialStateProperty.all(Colors.blue)
+                : MaterialStateProperty.all(Colors.grey),
           ),
-  );
+          onPressed: _isURLReachable ? () => _continue(context) : null,
+          child: Text(AppLocalizations.of(context)!.continueText),
+        );
 }
 
 void _continue(BuildContext context) async {

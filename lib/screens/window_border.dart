@@ -17,20 +17,22 @@ Widget getWindowBorder(BuildContext context, bool createMenus) {
 const sidebarColor = Color(0xFFF6A00C);
 
 Widget getWindow(BuildContext context, bool createMenus) {
-  return Column(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      WindowTitleBarBox(
-        child: Row(
-          children: [
-            if (createMenus) ...[getMenuBar(context)],
-            Expanded(child: MoveWindow(child: const Text(appTitle))),
-            WindowButtons()
-          ],
-        ),
+  return Column(children: [
+    WindowTitleBarBox(
+      child: Row(
+        children: [
+          if (createMenus) ...[getMenuBar(context)],
+          Expanded(
+            child: MoveWindow(
+              child: Container(
+                  alignment: Alignment.center, child: const Text(appTitle)),
+            ),
+          ),
+          WindowButtons()
+        ],
       ),
-    ],
-  );
+    ),
+  ]);
 }
 
 final buttonColors = WindowButtonColors(

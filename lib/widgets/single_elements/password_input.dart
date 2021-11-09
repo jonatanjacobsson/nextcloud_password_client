@@ -14,27 +14,22 @@ class _PasswordTextFieldState extends GeneralTextInputState {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: 300,
-      height: 50,
-      child: PasswordTextField(
-        widget.textEditingController,
-        _obscureText,
-        PasswordInputDeco(
-            IconButton(
-              onPressed: () {
-                _obscureText = !_obscureText;
-                setState(
-                  () {},
-                );
-              },
-              icon:
-                  Icon(_obscureText ? Icons.visibility : Icons.visibility_off),
-            ),
-            true,
-            widget.errorText,
-            widget.labelText),
-      ),
+    return PasswordTextField(
+      widget.textEditingController,
+      _obscureText,
+      PasswordInputDeco(
+          IconButton(
+            onPressed: () {
+              _obscureText = !_obscureText;
+              setState(
+                () {},
+              );
+            },
+            icon: Icon(_obscureText ? Icons.visibility : Icons.visibility_off),
+          ),
+          true,
+          widget.errorText,
+          widget.labelText),
     );
   }
 }

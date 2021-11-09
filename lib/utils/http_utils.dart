@@ -29,7 +29,6 @@ class HttpUtils {
           return _result;
         }
       }).onError((dynamic error, stackTrace) {
-        _client.close();
         _status = null;
         _result = null;
         return _result;

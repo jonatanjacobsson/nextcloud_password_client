@@ -17,12 +17,8 @@ Widget serverConnection(BuildContext context) {
     crossAxisAlignment: CrossAxisAlignment.center,
     children: [
       Expanded(
-        child: SizedBox(
-          width: 300,
-          height: 50,
-          child: GeneralTextInput(TextFieldController.urlTextFieldController,
-              AppLocalizations.of(context)!.enterURL, apiProtocol, null),
-        ),
+        child: GeneralTextInput(TextFieldController.urlTextFieldController,
+            AppLocalizations.of(context)!.enterURL, apiProtocol, null),
       ),
       Container(
         child: const ConnectionCheckButton(),
@@ -56,12 +52,8 @@ class _ConnectionCheckButtonState extends State<ConnectionCheckButton> {
             heroTag: 'serverConnectionButton',
             onPressed: () async => _checkConnection(),
             tooltip: _toolTip,
-            child: FractionallySizedBox(
-              child: _icon,
-              alignment: Alignment(0.0, 0.0),
-              heightFactor: 0.1,
-              widthFactor: 0.1,
-            ));
+            child: _icon,
+          );
   }
 
   _checkConnection() async {
