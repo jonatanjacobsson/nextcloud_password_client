@@ -46,7 +46,10 @@ Widget passwordDetailScreen(BuildContext context) {
                   Label(configViewModel.keyChain
                       .decrypt(password.cseKey, password.username)),
                   const SizedBox(width: 10, height: 30),
-                  PasswordText(passwordController, '', null),
+                  SizedBox(
+                      width: 400,
+                      height: 70,
+                      child: PasswordText(passwordController, '', null)),
                   const SizedBox(width: 10, height: 30),
                   SingleChildScrollView(
                     child: Label(configViewModel.keyChain

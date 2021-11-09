@@ -7,11 +7,17 @@ import 'package:provider/provider.dart';
 
 const borderColor = Color(0xFF805306);
 
-Widget getWindowBorder(BuildContext context, bool createMenus) {
-  return WindowBorder(
-      color: const Color(0xFF805306),
-      width: 1,
-      child: getWindow(context, createMenus));
+PreferredSize getWindowBorder(BuildContext context, bool createMenus) {
+  return PreferredSize(
+    preferredSize: const Size.fromHeight(35.0),
+    child: AppBar(
+      flexibleSpace: WindowBorder(
+        color: const Color(0xFF805306),
+        width: 1,
+        child: getWindow(context, createMenus),
+      ),
+    ),
+  );
 }
 
 const sidebarColor = Color(0xFFF6A00C);

@@ -14,12 +14,7 @@ class LoginScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(35.0),
-        child: AppBar(
-          flexibleSpace: getWindowBorder(context, false),
-        ),
-      ),
+      appBar: getWindowBorder(context, false),
       bottomNavigationBar: SizedBox(
         height: 50,
         width: 100,
