@@ -15,7 +15,8 @@ The focus  is set to desktop clients, especially linux.<p/>
 <img src= "assets/Screenshot_nextcloud_passwords_client_3.png" height="200" width="200"/> 
 <img src= "assets/Screenshot_nextcloud_passwords_client_4.png" height="200" width="200"/> 
 <img src= "assets/Screenshot_nextcloud_passwords_client_5.png" height="200" width="200"/> 
-<img src= "assets/Screenshot_nextcloud_passwords_client_6.png" height="200" width="200"/>
+<img src= "assets/Screenshot_nextcloud_passwords_client_6.png" height="200" width="200"/>  
+
 ## Worth mentioning
 ### repo
 the add folder "snap" is not necessary to build your own app. It is just to let you know which dependencies 
