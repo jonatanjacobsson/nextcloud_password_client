@@ -62,6 +62,7 @@ Future<void> initializeApp() async {
   Hive.registerAdapter(CredentialsModelAdapter());
   Hive.registerAdapter(KeyChainAdapter());
   Hive.registerAdapter(ThemesAdapter());
+  Hive.registerAdapter(ViewStateAdapter());
 }
 
 Future<StatelessWidget> myApp() async {
@@ -73,6 +74,7 @@ Future<StatelessWidget> myApp() async {
   await DataAccessLayer.openBoxes();
   await Future.wait([
     configViewModel.initialize(),
+    viewState.initialize(),
     folderListViewModel.initialize(),
     passwordListViewModel.initialize(),
     credentialsViewModel.initialize()

@@ -7,12 +7,14 @@ import 'package:nextcloud_password_client/models/config_model.dart';
 import 'package:nextcloud_password_client/models/credentials_model.dart';
 import 'package:nextcloud_password_client/models/folder_model.dart';
 import 'package:nextcloud_password_client/models/password_model.dart';
+import 'package:nextcloud_password_client/utils/view_state.dart';
 
 class DataAccessLayer {
   static late Box<ConfigModel> _configBox;
   static late Box<FolderModel> _folderBox;
   static late Box<PasswordModel> _passwordBox;
   static late Box<CredentialsModel> _credentialBox;
+  static late Box<ViewState> _viewStateBox;
 
   static Future<void> openBoxes() async {
     final FlutterSecureStorage secureStorage = const FlutterSecureStorage();
@@ -24,6 +26,7 @@ class DataAccessLayer {
         base64Url.decode(await secureStorage.read(key: 'key') as String);
 
     _configBox = await Hive.openBox<ConfigModel>(persistenceConfigBox);
+    _viewStateBox = await Hive.openBox<ViewState>(persistenceViewStateBox);
     _folderBox = await Hive.openBox<FolderModel>(persistenceFolderBox,
         encryptionCipher: HiveAesCipher(encryptionKey));
     _passwordBox = await Hive.openBox<PasswordModel>(persistencePasswordsBox,
@@ -40,6 +43,16 @@ class DataAccessLayer {
 
   static void persistConfig(ConfigModel configModel) {
     _configBox.put(persistenceConfigKey, configModel);
+  }
+
+  static ViewState? loadViewState() {
+    return _viewStateBox.containsKey(persistenceViewStateKey)
+        ? _viewStateBox.get(persistenceViewStateKey)
+        : ViewState();
+  }
+
+  static void persistViewState(ViewState viewState) {
+    _viewStateBox.put(persistenceViewStateKey, viewState);
   }
 
   static void persistFolder(List<FolderModel> folderModels) {

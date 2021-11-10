@@ -8,7 +8,7 @@ part of 'view_state.dart';
 
 class ViewStateAdapter extends TypeAdapter<ViewState> {
   @override
-  final int typeId = 5;
+  final int typeId = 6;
 
   @override
   ViewState read(BinaryReader reader) {
@@ -19,8 +19,8 @@ class ViewStateAdapter extends TypeAdapter<ViewState> {
     return ViewState()
       .._selectedFolder = fields[0] as String
       .._selectedPassword = fields[1] as String
-      ..folderSplitPosition = fields[3] as double
-      ..passwordSplitPosition = fields[4] as double;
+      ..folderSplitWeights = (fields[3] as List).cast<double>()
+      ..passwordSplitWeights = (fields[4] as List).cast<double>();
   }
 
   @override
@@ -32,9 +32,9 @@ class ViewStateAdapter extends TypeAdapter<ViewState> {
       ..writeByte(1)
       ..write(obj._selectedPassword)
       ..writeByte(3)
-      ..write(obj.folderSplitPosition)
+      ..write(obj.folderSplitWeights)
       ..writeByte(4)
-      ..write(obj.passwordSplitPosition);
+      ..write(obj.passwordSplitWeights);
   }
 
   @override

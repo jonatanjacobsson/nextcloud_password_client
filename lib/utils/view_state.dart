@@ -10,7 +10,7 @@ import 'http_utils.dart';
 
 part 'view_state.g.dart';
 
-@HiveType(typeId: 5)
+@HiveType(typeId: 6)
 class ViewState extends ChangeNotifier {
   bool isURLReachable = false;
   OKCode _masterPasswordInputAnswer = OKCode.cancel;
@@ -29,9 +29,9 @@ class ViewState extends ChangeNotifier {
   bool _relogin = true;
   bool _obscurePassword = true;
   @HiveField(3)
-  double folderSplitPosition = 10;
+  List<double> folderSplitWeights = [0.3, 0.7];
   @HiveField(4)
-  double passwordSplitPosition = 10;
+  List<double> passwordSplitWeights = [0.7, 0.3];
 
   ViewState();
   bool get obscurePassword => _obscurePassword;
@@ -155,6 +155,13 @@ class ViewState extends ChangeNotifier {
   }
 
   void handleAppClosing() {
+    DataAccessLayer.persistViewState(this);
     DataAccessLayer.closeBoxes();
+  }
+
+  Future<void> initialize() async {
+    ViewState vs = DataAccessLayer.loadViewState()!;
+    folderSplitWeights = vs.folderSplitWeights;
+    passwordSplitWeights = vs.passwordSplitWeights;
   }
 }

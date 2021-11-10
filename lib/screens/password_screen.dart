@@ -18,11 +18,9 @@ class PasswordScreen extends StatefulWidget {
 }
 
 class _PasswordScreenState extends State<PasswordScreen> {
-  MultiSplitViewController folderSplitController =
-      MultiSplitViewController(initialWeights: [0.3]);
+  MultiSplitViewController? folderSplitController;
 
-  MultiSplitViewController passwordSplitController =
-      MultiSplitViewController(initialWeights: [0.7]);
+  MultiSplitViewController? passwordSplitController;
 
   @override
   void initState() {
@@ -43,7 +41,16 @@ class _PasswordScreenState extends State<PasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (folderSplitController == null) {
+      folderSplitController = MultiSplitViewController(
+          initialWeights: context.read<ViewState>().folderSplitWeights);
+      passwordSplitController = MultiSplitViewController(
+          initialWeights: context.read<ViewState>().passwordSplitWeights);
+    }
+
     MultiSplitView passwordSplitView = MultiSplitView(
+      onSizeChange: (int childIndex1, int childIndex2) =>
+          _savePasswordSplitWeights(childIndex1, childIndex2, context),
       minimalWeight: 0.1,
       minimalSize: 10,
       axis: Axis.vertical,
@@ -62,6 +69,8 @@ class _PasswordScreenState extends State<PasswordScreen> {
       controller: folderSplitController,
       minimalWeight: 0.1,
       minimalSize: 10,
+      onSizeChange: (int childIndex1, int childIndex2) =>
+          _saveFolderSplitWeights(childIndex1, childIndex2, context),
       children: [passwordFolderScreen(context), passwordSplitView],
     );
 
@@ -85,5 +94,17 @@ class _PasswordScreenState extends State<PasswordScreen> {
 
   Future<void> showClientPasswordDialog(BuildContext context) async {
     await ClientPasswordDialogue.showClientPasswordDialogue(context);
+  }
+
+  void _savePasswordSplitWeights(
+      int childIndex1, int childIndex2, BuildContext context) {
+    context.read<ViewState>().passwordSplitWeights =
+        passwordSplitController!.weights.toList();
+  }
+
+  void _saveFolderSplitWeights(
+      int childIndex1, int childIndex2, BuildContext context) {
+    context.read<ViewState>().folderSplitWeights =
+        folderSplitController!.weights.toList();
   }
 }

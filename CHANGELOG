@@ -1,6 +1,7 @@
 2021-11-10
 Fixed more UI issues and Exceptions and created tabs for password details
 Added some widgets for initial settings screen
+Split sizes are restored after restart on password screen.
 2021-11-09
 Fixed more UI issues and Exceptions
 2021-11-08
