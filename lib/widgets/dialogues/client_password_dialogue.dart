@@ -33,7 +33,7 @@ class ClientPasswordDialogue {
           ),
           actions: <Widget>[
             TextButton(
-              child: const Text('Approve'),
+              child: Text(AppLocalizations.of(context)!.accept),
               onPressed: () {
                 _handleDialogButtonPress(context, OKCode.accept);
               },

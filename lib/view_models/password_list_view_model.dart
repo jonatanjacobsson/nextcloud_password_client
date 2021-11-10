@@ -44,6 +44,16 @@ class PasswordListViewModel extends ChangeNotifier {
       }
     }
     plutoStateManager.appendRows(_passwordRows);
+    if (plutoStateManager.getSortedColumn != null) {
+      switch (plutoStateManager.getSortedColumn!.sort) {
+        case PlutoColumnSort.ascending:
+          plutoStateManager.sortAscending(plutoStateManager.getSortedColumn!);
+          break;
+        case PlutoColumnSort.descending:
+          plutoStateManager.sortDescending(plutoStateManager.getSortedColumn!);
+          break;
+      }
+    }
   }
 
   Future<void> initialize() async {

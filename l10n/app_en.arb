@@ -104,9 +104,17 @@
   "@urlColumn": {
     "description":  "Url to the website of the password"},
 
+  "detailsColumn": "Details",
+  "@detailsColumn": {
+    "description":  "Details to the password"},
+
   "notesColumn": "Notes",
   "@notesColumn": {
     "description":  "Notes to the password"},
+
+  "revisionColumn": "Revisions",
+  "@revisionColumn": {
+    "description":  "Revisions to the password"},
 
   "sharedColumn": "Shared",
   "@sharedColumn": {
@@ -150,5 +158,13 @@
 
   "aboutMenuItem": "About",
   "@aboutMenuItem": {
-    "description":  "String for the menu item to display About"}
+    "description":  "String for the menu item to display About"},
+
+  "accept": "accept",
+  "@accept": {
+    "description":  "accept"},
+
+  "decline": "decline",
+  "@decline": {
+    "description":  "decline"}
 }

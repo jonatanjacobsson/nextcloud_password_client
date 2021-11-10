@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:nextcloud_password_client/constants/page_config_constants.dart';
 import 'package:nextcloud_password_client/enums/ok_code.dart';
 import 'package:nextcloud_password_client/enums/page_state.dart';
@@ -7,6 +8,9 @@ import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 
 import 'http_utils.dart';
 
+part 'view_state.g.dart';
+
+@HiveType(typeId: 5)
 class ViewState extends ChangeNotifier {
   bool isURLReachable = false;
   OKCode _masterPasswordInputAnswer = OKCode.cancel;
@@ -17,11 +21,17 @@ class ViewState extends ChangeNotifier {
   bool _masterPasswordInputError = false;
   bool _clientPasswordInputError = false;
   bool _credentialInputError = false;
+  @HiveField(0)
   String _selectedFolder = '';
+  @HiveField(1)
   String _selectedPassword = '';
   bool _ignoreMissingCredentials = false;
   bool _relogin = true;
   bool _obscurePassword = true;
+  @HiveField(3)
+  double folderSplitPosition = 10;
+  @HiveField(4)
+  double passwordSplitPosition = 10;
 
   ViewState();
   bool get obscurePassword => _obscurePassword;

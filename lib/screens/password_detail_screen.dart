@@ -1,91 +1,57 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:nextcloud_password_client/controller/textfield_controller.dart';
-import 'package:nextcloud_password_client/utils/view_state.dart';
-import 'package:nextcloud_password_client/view_models/config_view_model.dart';
-import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
-import 'package:nextcloud_password_client/view_models/password_view_model.dart';
-import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
-import 'package:nextcloud_password_client/widgets/single_elements/password_input.dart';
-import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:nextcloud_password_client/screens/password_detail_details_tab.dart';
+import 'package:nextcloud_password_client/screens/password_detail_notes_tab.dart';
+import 'package:nextcloud_password_client/screens/password_detail_revision_tab.dart';
+import 'package:nextcloud_password_client/screens/password_detail_share_tab.dart';
 
 Widget passwordDetailScreen(BuildContext context) {
-  ConfigViewModel configViewModel = context.read<ConfigViewModel>();
-  PasswordViewModel password = context
-      .read<PasswordListViewModel>()
-      .getPasswordById(context.watch<ViewState>().selectedPassword);
-  TextEditingController passwordController =
-      TextFieldController.passwordController;
-  passwordController.text =
-      configViewModel.keyChain.decrypt(password.cseKey, password.password);
-  final ScrollController _detailScrollController = ScrollController();
-  final ScrollController _detailScrollController2 = ScrollController();
-  return SingleChildScrollView(
-    controller: _detailScrollController,
-    scrollDirection: Axis.vertical,
-    child: SingleChildScrollView(
-      controller: _detailScrollController2,
-      scrollDirection: Axis.horizontal,
-      child: Row(
-        children: [
+  return SizedBox(
+    child: DefaultTabController(
+      length: 4, // length of tabs
+      initialIndex: 0,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.max,
+        children: <Widget>[
           Row(
             children: [
-              Column(
-                children: [
-                  Label(AppLocalizations.of(context)!.usernameColumn),
-                  const SizedBox(width: 10, height: 30),
-                  Label(AppLocalizations.of(context)!.passwordColumn),
-                  const SizedBox(width: 10, height: 30),
-                  Label(AppLocalizations.of(context)!.notesColumn),
-                ],
-              ),
-              const SizedBox(width: 30, height: 10),
-              Column(
-                children: [
-                  Label(configViewModel.keyChain
-                      .decrypt(password.cseKey, password.username)),
-                  const SizedBox(width: 10, height: 30),
-                  SizedBox(
-                      width: 400,
-                      height: 70,
-                      child: PasswordText(passwordController, '', null)),
-                  const SizedBox(width: 10, height: 30),
-                  SingleChildScrollView(
-                    child: Label(configViewModel.keyChain
-                        .decrypt(password.cseKey, password.notes)),
-                  ),
-                ],
-              ),
+              Text("general Details"),
             ],
           ),
-          const SizedBox(width: 150),
-          Row(
-            children: [
-              Column(
-                children: [
-                  Label(AppLocalizations.of(context)!.urlColumn),
-                  const SizedBox(width: 10, height: 30),
-                  Label(AppLocalizations.of(context)!.statusColumn),
-                ],
-              ),
-              const SizedBox(width: 30, height: 10),
-              Column(
-                children: [
-                  InkWell(
-                      child: Text(
-                        configViewModel.keyChain
-                            .decrypt(password.cseKey, password.url),
-                        style: const TextStyle(color: Colors.blueAccent),
-                      ),
-                      onTap: () => launch(configViewModel.keyChain
-                          .decrypt(password.cseKey, password.url))),
-                  const SizedBox(width: 10, height: 30),
-                  Label(password.status.toString()),
-                ],
-              ),
-            ],
+          Container(
+            height: 30,
+            child: TabBar(
+              labelColor: Colors.green,
+              unselectedLabelColor: Colors.black,
+              tabs: [
+                Tab(text: AppLocalizations.of(context)!.detailsColumn),
+                Tab(text: AppLocalizations.of(context)!.notesColumn),
+                Tab(text: AppLocalizations.of(context)!.sharedColumn),
+                Tab(text: AppLocalizations.of(context)!.revisionColumn),
+              ],
+            ),
           ),
+          Container(
+            height: 100,
+            decoration: BoxDecoration(
+                border:
+                    Border(top: BorderSide(color: Colors.grey, width: 0.5))),
+            child: TabBarView(
+              children: <Widget>[
+                Container(child: getPasswordDetailTab(context)),
+                Container(
+                  child: getPasswordNotesTab(context),
+                ),
+                Container(
+                  child: getPasswordShareTab(context),
+                ),
+                Container(
+                  child: getPasswordRevisionTab(context),
+                ),
+              ],
+            ),
+          )
         ],
       ),
     ),

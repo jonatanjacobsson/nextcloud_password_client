@@ -7,10 +7,14 @@ import 'package:provider/provider.dart';
 Widget getMenuBar(BuildContext context) {
   return Row(
     children: [
-      getSystemMenu(context),
-      const SizedBox(width: 10),
-      getHelpMenu(context),
-      const SizedBox(width: 20),
+      Container(
+        child: getSystemMenu(context),
+        margin: const EdgeInsets.symmetric(horizontal: 5),
+      ),
+      Container(
+        child: getHelpMenu(context),
+        margin: const EdgeInsets.symmetric(horizontal: 5),
+      ),
     ],
   );
 }

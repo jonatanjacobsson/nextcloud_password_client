@@ -17,7 +17,6 @@ class MasterPasswordDialogue {
       barrierDismissible: false, // user must tap button!
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text(AppLocalizations.of(context)!.enterMasterPassword),
           content: SingleChildScrollView(
             child: ListBody(
               children: <Widget>[
@@ -41,16 +40,16 @@ class MasterPasswordDialogue {
           ),
           actions: <Widget>[
             TextButton(
-              child: const Text('Approve'),
-              onPressed: () {
-                _handleDialogButtonPress(context, OKCode.accept);
-              },
-            ),
-            TextButton(
-              child: const Text('Decline'),
+              child: Text(AppLocalizations.of(context)!.decline),
               onPressed: () {
                 context.read<ViewState>().masterPasswordInputError = true;
                 _handleDialogButtonPress(context, OKCode.cancel);
+              },
+            ),
+            TextButton(
+              child: Text(AppLocalizations.of(context)!.accept),
+              onPressed: () {
+                _handleDialogButtonPress(context, OKCode.accept);
               },
             )
           ],

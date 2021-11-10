@@ -26,7 +26,9 @@
   "usernameColumn": "Benutzer",
   "passwordColumn": "Passwort",
   "urlColumn": "URL",
+  "detailsColumn": "Details",
   "notesColumn": "Notizen",
+  "revisionColumn": "Revisionen",
   "sharedColumn": "Geteilt",
   "statusColumn": "Status",
   "systemMenu": "System",
@@ -37,5 +39,7 @@
   "onlineHelpMenuItem": "Online-Hilfe",
   "donationMenuItem": "Spenden",
   "reportIssueMenuItem": "Einen Fehler melden",
-  "aboutMenuItem": "Über"
+  "aboutMenuItem": "Über",
+  "accept": "bestätigen",
+  "decline": "abbrechen"
 }

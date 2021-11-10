@@ -44,8 +44,8 @@ class _PasswordScreenState extends State<PasswordScreen> {
   @override
   Widget build(BuildContext context) {
     MultiSplitView passwordSplit = MultiSplitView(
-      minimalWeight: 0.5,
-      minimalSize: 150,
+      minimalWeight: 0.1,
+      minimalSize: 10,
       axis: Axis.vertical,
       controller: passwordSplitController,
       children: [
@@ -58,8 +58,8 @@ class _PasswordScreenState extends State<PasswordScreen> {
 
     MultiSplitView folderSplit = MultiSplitView(
       controller: folderSplitController,
-      minimalWeight: 0.2,
-      minimalSize: 80,
+      minimalWeight: 0.1,
+      minimalSize: 10,
       children: [passwordFolderScreen(context), passwordSplit],
     );
 

@@ -26,6 +26,7 @@ Widget getWindow(BuildContext context, bool createMenus) {
   return Column(children: [
     WindowTitleBarBox(
       child: Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
           if (createMenus) ...[getMenuBar(context)],
           Expanded(

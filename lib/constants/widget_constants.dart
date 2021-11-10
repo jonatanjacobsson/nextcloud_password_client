@@ -1,1 +1,1 @@
-const appTitle = 'Nextcloud Passwords Client';
+const appTitle = 'Nextcloud Password Client';

@@ -36,7 +36,7 @@ class CredentialDialogue {
           ),
           actions: <Widget>[
             TextButton(
-              child: const Text('Approve'),
+              child: Text(AppLocalizations.of(context)!.accept),
               onPressed: () {
                 _handleDialogButtonPress(context);
               },
