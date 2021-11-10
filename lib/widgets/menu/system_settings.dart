@@ -24,6 +24,7 @@ class MyPopUpMenu<T> extends PopupMenuButton {
 Widget getSystemMenu(BuildContext context) {
   //PopupMenuButton mpm =
   return PopupMenuButton<String>(
+    onSelected: (value) => handleMenuItemSelection(context, value),
     itemBuilder: (context) => <PopupMenuEntry<String>>[
       PopupMenuItem<String>(
         value: settings,

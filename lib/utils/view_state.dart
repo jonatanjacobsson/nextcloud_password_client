@@ -121,18 +121,27 @@ class ViewState extends ChangeNotifier {
   set isLoggedIn(bool loggedIn) {
     _isLoggedIn = loggedIn;
     if (loggedIn) {
-      _currentAction = PageAction(
-        state: PageState.replaceAll,
-        page: passwordScreenPageConfig,
-        widget: const SizedBox(),
-      );
+      showPasswordScreen();
     } else {
-      _currentAction = PageAction(
-        state: PageState.replaceAll,
-        page: loginPageConfig,
-        widget: const SizedBox(),
-      );
+      showLoginScreen();
     }
+  }
+
+  void showLoginScreen() {
+    _currentAction = PageAction(
+      state: PageState.replaceAll,
+      page: loginPageConfig,
+      widget: const SizedBox(),
+    );
+    notifyListeners();
+  }
+
+  void showPasswordScreen() {
+    _currentAction = PageAction(
+      state: PageState.replaceAll,
+      page: passwordScreenPageConfig,
+      widget: const SizedBox(),
+    );
     notifyListeners();
   }
 

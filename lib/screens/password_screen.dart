@@ -43,7 +43,7 @@ class _PasswordScreenState extends State<PasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
-    MultiSplitView passwordSplit = MultiSplitView(
+    MultiSplitView passwordSplitView = MultiSplitView(
       minimalWeight: 0.1,
       minimalSize: 10,
       axis: Axis.vertical,
@@ -52,7 +52,9 @@ class _PasswordScreenState extends State<PasswordScreen> {
         Center(
           child: passwordGridScreen(context),
         ),
-        passwordDetailScreen(context),
+        Center(
+          child: passwordDetailScreen(context),
+        ),
       ],
     );
 
@@ -60,7 +62,7 @@ class _PasswordScreenState extends State<PasswordScreen> {
       controller: folderSplitController,
       minimalWeight: 0.1,
       minimalSize: 10,
-      children: [passwordFolderScreen(context), passwordSplit],
+      children: [passwordFolderScreen(context), passwordSplitView],
     );
 
     MultiSplitViewTheme theme = MultiSplitViewTheme(
@@ -73,7 +75,8 @@ class _PasswordScreenState extends State<PasswordScreen> {
             context.read<CredentialsViewModel>().clientPassword.isEmpty
         ? Scaffold(appBar: getWindowBorder(context, true), body: theme)
         : Scaffold(
-            appBar: getWindowBorder(context, true), body: SizedBox.shrink());
+            appBar: getWindowBorder(context, true),
+            body: const SizedBox.shrink());
   }
 
   Future<void> relogin(BuildContext context) async {

@@ -5,6 +5,17 @@ Nextcloud Passwords Client is a Flutter based application to manage passwords fr
 [Nextcloud Passwords](https://apps.nextcloud.com/apps/passwords) app.
 The focus  is set to desktop clients, especially linux.<p/>
 <img src= "assets/npc_logo.png" height="200" width="200"/>
+### Screenshots
+
+<img src= "assets/Screenshot_1.png" height="200" width="200"/>
+<img src= "assets/Screenshot_2.png" height="200" width="200"/>
+<img src= "assets/Screenshot_3.png" height="200" width="200"/>
+<img src= "assets/Screenshot_nextcloud_passwords_client_1.png" height="200" width="200"/>
+<img src= "assets/Screenshot_nextcloud_passwords_client_2.png" height="200" width="200"/> 
+<img src= "assets/Screenshot_nextcloud_passwords_client_3.png" height="200" width="200"/> 
+<img src= "assets/Screenshot_nextcloud_passwords_client_4.png" height="200" width="200"/> 
+<img src= "assets/Screenshot_nextcloud_passwords_client_5.png" height="200" width="200"/> 
+<img src= "assets/Screenshot_nextcloud_passwords_client_6.png" height="200" width="200"/>
 ## Worth mentioning
 ### repo
 the add folder "snap" is not necessary to build your own app. It is just to let you know which dependencies 

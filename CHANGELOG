@@ -1,5 +1,6 @@
 2021-11-10
 Fixed more UI issues and Exceptions and created tabs for password details
+Added some widgets for initial settings screen
 2021-11-09
 Fixed more UI issues and Exceptions
 2021-11-08
@@ -7,7 +8,7 @@ Fixed UI exceptions and realigned the login screen additionally I fixed some pro
 2021-11-05
 made keys constant, translated fixed texts, added menu items, compress and close hive boxes
 2021-11-04
-Made some changes to the titlebar and settigns screen can be called
+Made some changes to the titlebar and settings screen can be called
 2021-10-30
 made screens scrollable to avoid exceptions (y axis not working somehow)
 using bitdojo-window plugin instead of os default

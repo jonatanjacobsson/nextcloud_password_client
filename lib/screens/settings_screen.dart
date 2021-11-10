@@ -13,6 +13,6 @@ class SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: getWindowBorder(context, true), body: getSettings());
+        appBar: getWindowBorder(context, true), body: getSettings(context));
   }
 }

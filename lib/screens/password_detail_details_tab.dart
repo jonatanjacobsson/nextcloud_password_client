@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
+import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
@@ -8,7 +9,6 @@ import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/password_input.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 Widget getPasswordDetailTab(BuildContext context) {
   ConfigViewModel configViewModel = context.read<ConfigViewModel>();
@@ -71,8 +71,10 @@ Widget getPasswordDetailTab(BuildContext context) {
                             .decrypt(password.cseKey, password.url),
                         style: const TextStyle(color: Colors.blueAccent),
                       ),
-                      onTap: () => launch(configViewModel.keyChain
-                          .decrypt(password.cseKey, password.url))),
+                      onTap: () => HttpUtils.openUrl(
+                          context,
+                          configViewModel.keyChain
+                              .decrypt(password.cseKey, password.url))),
                   const SizedBox(width: 10, height: 30),
                   Label(password.status.toString()),
                 ],

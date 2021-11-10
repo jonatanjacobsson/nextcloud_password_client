@@ -46,6 +46,8 @@ class PasswordListViewModel extends ChangeNotifier {
     plutoStateManager.appendRows(_passwordRows);
     if (plutoStateManager.getSortedColumn != null) {
       switch (plutoStateManager.getSortedColumn!.sort) {
+        case PlutoColumnSort.none:
+          break;
         case PlutoColumnSort.ascending:
           plutoStateManager.sortAscending(plutoStateManager.getSortedColumn!);
           break;
