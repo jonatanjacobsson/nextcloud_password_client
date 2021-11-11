@@ -42,4 +42,13 @@ class CredentialsViewModel extends CredentialsModel {
   void loadCredentials() {
     credentialsModel = DataAccessLayer.loadCredentials()!;
   }
+
+  void logout() {
+    userName = '';
+    password = '';
+    clientPassword = '';
+    masterPassword = '';
+    refreshDataModel();
+    persistCredentials(true, true);
+  }
 }

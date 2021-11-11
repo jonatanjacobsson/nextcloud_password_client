@@ -95,4 +95,12 @@ class DataAccessLayer {
     await _folderBox.compact();
     await _folderBox.close();
   }
+
+  static void deletePasswords() {
+    _passwordBox.clear();
+  }
+
+  static void deleteFolder() {
+    _folderBox.clear();
+  }
 }

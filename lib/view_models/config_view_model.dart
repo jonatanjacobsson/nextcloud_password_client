@@ -1,6 +1,7 @@
 import 'package:nextcloud_password_client/enums/themes.dart';
 import 'package:nextcloud_password_client/models/config_model.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
+import 'package:nextcloud_password_client/utils/key_chain.dart';
 
 class ConfigViewModel extends ConfigModel {
   ConfigModel _configModel = ConfigModel();
@@ -77,5 +78,16 @@ class ConfigViewModel extends ConfigModel {
 
   void loadConfig() {
     _configModel = DataAccessLayer.loadConfig()!;
+  }
+
+  void logout() {
+    serverURL = '';
+    keyChain = KeyChain.none();
+    loginSucceeded = false;
+    useLocalCopy = false;
+    saveCredentials = false;
+    saveMasterPassword == false;
+    refreshDataModel();
+    persistConfig();
   }
 }

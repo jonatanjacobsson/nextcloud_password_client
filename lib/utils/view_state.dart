@@ -1,6 +1,7 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:nextcloud_password_client/constants/page_config_constants.dart';
+import 'package:nextcloud_password_client/constants/settings_list_items.dart';
 import 'package:nextcloud_password_client/enums/ok_code.dart';
 import 'package:nextcloud_password_client/enums/page_state.dart';
 import 'package:nextcloud_password_client/router/page_action.dart';
@@ -19,6 +20,7 @@ class ViewState extends ChangeNotifier {
   bool _clientAuthenticated = false;
   PageAction _currentAction = PageAction(widget: null);
   bool _masterPasswordInputError = false;
+  settingsItems _selectedSettingsItem = settingsItems.login;
   bool _clientPasswordInputError = false;
   bool _credentialInputError = false;
   @HiveField(0)
@@ -34,6 +36,7 @@ class ViewState extends ChangeNotifier {
   List<double> passwordSplitWeights = [0.7, 0.3];
 
   ViewState();
+  settingsItems get selectedSettingsItem => _selectedSettingsItem;
   bool get obscurePassword => _obscurePassword;
   PageAction get currentAction => _currentAction;
   bool get relogin => _relogin;
@@ -47,6 +50,11 @@ class ViewState extends ChangeNotifier {
   OKCode get masterPasswordInputAnswer => _masterPasswordInputAnswer;
   String get selectedFolder => _selectedFolder;
   String get selectedPassword => _selectedPassword;
+
+  set selectedSettingsItem(settingsItems selectedSettingsItem) {
+    _selectedSettingsItem = selectedSettingsItem;
+    notifyListeners();
+  }
 
   set selectedPassword(String passwordID) {
     _selectedPassword = passwordID;
@@ -163,5 +171,19 @@ class ViewState extends ChangeNotifier {
     ViewState vs = DataAccessLayer.loadViewState()!;
     folderSplitWeights = vs.folderSplitWeights;
     passwordSplitWeights = vs.passwordSplitWeights;
+  }
+
+  void logout() {
+    _clientAuthenticated = false;
+    _clientPasswordInputError = false;
+    _credentialInputError = false;
+    _ignoreMissingCredentials = false;
+    _isLoading = false;
+    _masterPasswordInputError = false;
+    _relogin = false;
+    _selectedFolder = '';
+    _selectedPassword = '';
+    isURLReachable = false;
+    isLoggedIn = false;
   }
 }

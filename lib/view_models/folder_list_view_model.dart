@@ -48,4 +48,9 @@ class FolderListViewModel extends ChangeNotifier {
     });
     return model;
   }
+
+  void logout() {
+    _folderViewModels.clear();
+    DataAccessLayer.deleteFolder();
+  }
 }

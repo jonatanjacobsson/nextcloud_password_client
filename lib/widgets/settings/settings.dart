@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:multi_split_view/multi_split_view.dart';
+import 'package:nextcloud_password_client/constants/settings_list_items.dart';
 import 'package:nextcloud_password_client/screens/settings_detail_screen.dart';
 import 'package:nextcloud_password_client/screens/settings_topic_list.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:provider/src/provider.dart';
 
 Widget getSettings(BuildContext context) {
+  settingsItems selectedSetting =
+      context.watch<ViewState>().selectedSettingsItem;
   MultiSplitViewController settingsSplitController =
       MultiSplitViewController(initialWeights: [0.3]);
   MultiSplitView settingsSplitView = MultiSplitView(
@@ -15,7 +18,7 @@ Widget getSettings(BuildContext context) {
     controller: settingsSplitController,
     children: [
       settingsTopicList(context),
-      settingsDetailScreen(context),
+      settingsDetailScreen(context, selectedSetting),
     ],
   );
 
