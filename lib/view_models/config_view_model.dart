@@ -1,7 +1,6 @@
 import 'package:nextcloud_password_client/enums/themes.dart';
 import 'package:nextcloud_password_client/models/config_model.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
-import 'package:nextcloud_password_client/utils/key_chain.dart';
 
 class ConfigViewModel extends ConfigModel {
   ConfigModel _configModel = ConfigModel();
@@ -27,8 +26,16 @@ class ConfigViewModel extends ConfigModel {
 
   ConfigModel get configModel => _configModel;
 
+  @override
+  int get refreshRateInSeconds => $refreshRateInSeconds;
+
   set selectedTheme(Themes theme) {
     $selectedTheme = theme;
+    notifyListeners();
+  }
+
+  set refreshRateInSeconds(int refreshRate) {
+    $refreshRateInSeconds = refreshRate;
     notifyListeners();
   }
 
@@ -57,6 +64,7 @@ class ConfigViewModel extends ConfigModel {
     _configModel.session = session;
     _configModel.keyChain = keyChain;
     _configModel.$selectedTheme = $selectedTheme;
+    _configModel.$refreshRateInSeconds = $refreshRateInSeconds;
   }
 
   void refreshViewModel() {
@@ -69,6 +77,7 @@ class ConfigViewModel extends ConfigModel {
     session = _configModel.session;
     keyChain = _configModel.keyChain;
     $selectedTheme = _configModel.$selectedTheme;
+    $refreshRateInSeconds = _configModel.$refreshRateInSeconds;
   }
 
   void persistConfig() async {
@@ -80,14 +89,8 @@ class ConfigViewModel extends ConfigModel {
     _configModel = DataAccessLayer.loadConfig()!;
   }
 
-  void logout() {
-    serverURL = '';
-    keyChain = KeyChain.none();
-    loginSucceeded = false;
-    useLocalCopy = false;
-    saveCredentials = false;
-    saveMasterPassword == false;
-    refreshDataModel();
-    persistConfig();
+  void handleLogout() {
+    _configModel = ConfigModel();
+    refreshViewModel();
   }
 }

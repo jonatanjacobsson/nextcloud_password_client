@@ -49,8 +49,7 @@ class FolderListViewModel extends ChangeNotifier {
     return model;
   }
 
-  void logout() {
+  void handleLogout() {
     _folderViewModels.clear();
-    DataAccessLayer.deleteFolder();
   }
 }

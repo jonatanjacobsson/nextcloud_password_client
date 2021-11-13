@@ -6,6 +6,7 @@ import 'package:nextcloud_password_client/screens/password_folder_screen.dart';
 import 'package:nextcloud_password_client/screens/password_grid_screen.dart';
 import 'package:nextcloud_password_client/screens/window_border.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
+import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/credentials_view_model.dart';
 import 'package:nextcloud_password_client/widgets/dialogues/client_password_dialogue.dart';
 import 'package:provider/provider.dart';
@@ -35,7 +36,8 @@ class _PasswordScreenState extends State<PasswordScreen> {
       if (viewState.relogin) {
         await relogin(context);
       }
-      NextcloudProvider.retrieveObjects(context);
+      NextcloudProvider.retrieveObjects(
+          context, context.read<ConfigViewModel>().refreshRateInSeconds);
     });
   }
 

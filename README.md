@@ -44,6 +44,8 @@ When using this app you are  just able to retrieve your folders and passwords an
 Everything else will be implemented little by little.
 ## Features
 ### already implemented
+- logout function
+- set refresh interval (synchronization of passwords and folders)
 - credentials and folders/passwords are encrypted if/when saved locally
 - client can be secured with a password
 - check if the entered server can be reached
@@ -60,7 +62,7 @@ Everything else will be implemented little by little.
 - passwords are filtered to selected folder
 
 ### planned
-- provide a settings screen
+- provide a settings screen (first steps are done)
 - change/delete/create folders and passwords
 - implement a splashscreen while loading
 - general UI / UX improvements

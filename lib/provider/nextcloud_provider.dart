@@ -26,9 +26,14 @@ class NextcloudProvider {
   static late String userName;
   static late String password;
   static late String session;
-  static Future<void> retrieveObjects(BuildContext context) async {
+  static Timer? timer;
+  static Future<void> retrieveObjects(
+      BuildContext context, int waitTime) async {
     Map<String, List<PasswordViewModel>> models = {};
-    Timer.periodic(const Duration(seconds: 10), (_) async {
+    if (timer != null) {
+      timer!.cancel();
+    }
+    timer = Timer.periodic(Duration(seconds: waitTime), (_) async {
       if ((userName.isNotEmpty && password.isNotEmpty) ||
           (context.read<FolderListViewModel>().folderViewModels.isEmpty &&
               context

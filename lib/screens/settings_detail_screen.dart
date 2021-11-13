@@ -1,11 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:nextcloud_password_client/constants/settings_list_items.dart';
+import 'package:nextcloud_password_client/controller/textfield_controller.dart';
+import 'package:nextcloud_password_client/provider/nextcloud_provider.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
-import 'package:nextcloud_password_client/view_models/credentials_view_model.dart';
-import 'package:nextcloud_password_client/view_models/folder_list_view_model.dart';
-import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:provider/provider.dart';
 
 Widget settingsDetailScreen(
@@ -14,16 +14,41 @@ Widget settingsDetailScreen(
     case settingsItems.login:
       return TextButton(
         onPressed: () {
-          context.read<ConfigViewModel>().logout();
-          context.read<CredentialsViewModel>().logout();
-          context.read<FolderListViewModel>().logout();
-          context.read<PasswordListViewModel>().logout();
-          context.read<ViewState>().logout();
+          context.read<ViewState>().handleLogout(context);
         },
         child: Text('logout'),
       );
     case settingsItems.system:
-      return Text('system');
+      return Container(
+        child: Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text("Syncrate"),
+              TextField(
+                controller: TextFieldController.refreshRateController,
+                keyboardType: TextInputType.number,
+                showCursor: true,
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+              ),
+              TextButton(
+                  onPressed: () {
+                    context.read<ConfigViewModel>().refreshRateInSeconds =
+                        int.parse(
+                            TextFieldController.refreshRateController.text);
+                    NextcloudProvider.retrieveObjects(
+                        context,
+                        int.parse(
+                            TextFieldController.refreshRateController.text));
+                  },
+                  child: Text("save"))
+            ],
+          ),
+        ),
+        alignment: Alignment.center,
+      );
     case settingsItems.themes:
       return Text('themes');
     case settingsItems.about:

@@ -6,6 +6,11 @@ import 'package:nextcloud_password_client/enums/ok_code.dart';
 import 'package:nextcloud_password_client/enums/page_state.dart';
 import 'package:nextcloud_password_client/router/page_action.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
+import 'package:nextcloud_password_client/view_models/config_view_model.dart';
+import 'package:nextcloud_password_client/view_models/credentials_view_model.dart';
+import 'package:nextcloud_password_client/view_models/folder_list_view_model.dart';
+import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
+import 'package:provider/provider.dart';
 
 import 'http_utils.dart';
 
@@ -168,22 +173,36 @@ class ViewState extends ChangeNotifier {
   }
 
   Future<void> initialize() async {
-    ViewState vs = DataAccessLayer.loadViewState()!;
-    folderSplitWeights = vs.folderSplitWeights;
-    passwordSplitWeights = vs.passwordSplitWeights;
+    ViewState viewState = DataAccessLayer.loadViewState()!;
+    folderSplitWeights = viewState.folderSplitWeights;
+    passwordSplitWeights = viewState.passwordSplitWeights;
   }
 
-  void logout() {
+  void handleLogout(BuildContext context) {
+    context.read<ConfigViewModel>().handleLogout();
+    context.read<CredentialsViewModel>().handleLogout();
+    context.read<FolderListViewModel>().handleLogout();
+    context.read<PasswordListViewModel>().handleLogout();
+    DataAccessLayer.handleLogout();
+    resetViewState();
+  }
+
+  void resetViewState() {
+    isURLReachable = false;
+    _masterPasswordInputAnswer = OKCode.cancel;
+    _isLoading = false;
     _clientAuthenticated = false;
+    _masterPasswordInputError = false;
+    _selectedSettingsItem = settingsItems.login;
     _clientPasswordInputError = false;
     _credentialInputError = false;
-    _ignoreMissingCredentials = false;
-    _isLoading = false;
-    _masterPasswordInputError = false;
-    _relogin = false;
     _selectedFolder = '';
     _selectedPassword = '';
-    isURLReachable = false;
+    _ignoreMissingCredentials = false;
+    _relogin = true;
+    _obscurePassword = true;
+    folderSplitWeights = [0.3, 0.7];
+    passwordSplitWeights = [0.7, 0.3];
     isLoggedIn = false;
   }
 }

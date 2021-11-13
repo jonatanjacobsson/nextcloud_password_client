@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:nextcloud_password_client/enums/themes.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
-import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 
 part 'config_model.g.dart';
 
@@ -26,6 +25,8 @@ class ConfigModel extends ChangeNotifier {
   KeyChain keyChain = KeyChain.none();
   @HiveField(8)
   Themes $selectedTheme = Themes.dark;
+  @HiveField(8)
+  int $refreshRateInSeconds = 10;
 
   ConfigModel();
 
@@ -37,15 +38,5 @@ class ConfigModel extends ChangeNotifier {
 
   Themes get selectedTheme => $selectedTheme;
 
-  void refreshFromViewModel(ConfigViewModel viewModel) {
-    serverURL = viewModel.serverURL;
-    $useLocalCopy = viewModel.useLocalCopy;
-    masterPasswordRequired = viewModel.masterPasswordRequired;
-    $saveCredentials = viewModel.saveCredentials;
-    $saveMasterPassword = viewModel.$saveMasterPassword;
-    loginSucceeded = viewModel.loginSucceeded;
-    session = viewModel.session;
-    keyChain = viewModel.keyChain;
-    $selectedTheme = viewModel.selectedTheme;
-  }
+  int get refreshRateInSeconds => $refreshRateInSeconds;
 }

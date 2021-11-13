@@ -94,6 +94,20 @@ class DataAccessLayer {
     await _passwordBox.close();
     await _folderBox.compact();
     await _folderBox.close();
+    await _viewStateBox.compact();
+    await _viewStateBox.close();
+  }
+
+  static void deleteConfig() {
+    _configBox.clear();
+  }
+
+  static void deleteCredentials() {
+    _credentialBox.clear();
+  }
+
+  static void deleteViewState() {
+    _viewStateBox.clear();
   }
 
   static void deletePasswords() {
@@ -102,5 +116,17 @@ class DataAccessLayer {
 
   static void deleteFolder() {
     _folderBox.clear();
+  }
+
+  static Future<void> handleLogout() async {
+    deleteBoxes();
+  }
+
+  static void deleteBoxes() {
+    deleteConfig();
+    deleteCredentials();
+    deleteViewState();
+    deletePasswords();
+    deleteFolder();
   }
 }

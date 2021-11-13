@@ -99,8 +99,7 @@ class PasswordListViewModel extends ChangeNotifier {
     return model;
   }
 
-  void logout() {
+  void handleLogout() {
     _passwordViewModels.clear();
-    DataAccessLayer.deletePasswords();
   }
 }
