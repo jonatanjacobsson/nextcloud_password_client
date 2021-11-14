@@ -7,8 +7,6 @@ import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:nextcloud_password_client/view_models/folder_view_model.dart';
 
 class NextcloudFolderProvider {
-  NextcloudFolderProvider();
-
   static Future<Map<String, List<FolderViewModel>>> retrieveFolders(
       String url, String username, String password, String session) async {
     http.Response _requestSessionResponse = await HttpUtils.httpGet(

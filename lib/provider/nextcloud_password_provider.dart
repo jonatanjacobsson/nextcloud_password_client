@@ -7,8 +7,6 @@ import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 
 class NextcloudPasswordProvider {
-  NextcloudPasswordProvider();
-
   static Future<Map<String, List<PasswordViewModel>>> retrievePasswords(
       String url, String username, String password, String session) async {
     http.Response _requestSessionResponse = await HttpUtils.httpGet(

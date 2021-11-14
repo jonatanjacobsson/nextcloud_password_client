@@ -142,10 +142,13 @@ class NextcloudAuthProvider {
   }
 
   void _keepSessionAlive() {
-    Future.delayed(const Duration(seconds: 40), () async {
-      await HttpUtils.httpGet(apiProtocol + _serverUrl + apiSessionKeepAlive,
-          HttpUtils.getHeaders(_username, _password));
-      if (_session != '') _keepSessionAlive();
-    });
+    Future.delayed(
+      const Duration(seconds: 40),
+      () async {
+        await HttpUtils.httpGet(apiProtocol + _serverUrl + apiSessionKeepAlive,
+            HttpUtils.getHeaders(_username, _password));
+        if (_session != '') _keepSessionAlive();
+      },
+    );
   }
 }

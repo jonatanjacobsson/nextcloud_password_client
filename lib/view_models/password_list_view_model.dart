@@ -56,6 +56,7 @@ class PasswordListViewModel extends ChangeNotifier {
           break;
       }
     }
+    plutoStateManager.notifyListeners();
   }
 
   Future<void> initialize() async {

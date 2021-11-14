@@ -44,6 +44,7 @@ When using this app you are  just able to retrieve your folders and passwords an
 Everything else will be implemented little by little.
 ## Features
 ### already implemented
+- switching between light and dark theme
 - logout function
 - set refresh interval (synchronization of passwords and folders)
 - credentials and folders/passwords are encrypted if/when saved locally
@@ -71,8 +72,9 @@ Everything else will be implemented little by little.
 - please open an [issue](https://gitlab.com/j0chn/nextcloud-password-client/-/issues)
 
 ### known bugs
+- In theme settings, when selecting NextCloudTheme nothing happens. When selecting custom or system theme the app crashes.
 - When text overflows it is not possible to scroll vertically
-- sorting of passwords is lost when they are regathered in background
+- sorting of passwords is not persisted and reloaded ond next startup.
 - on windows it may happen that you enter two symbols instead of one (eg. {{ instead of {) (seems to be a problem with desktop support)
 - you have to double tap a rows cell to see password details (this is already [issued](https://github.com/bosskmk/pluto_grid/issues/256))
 

@@ -10,6 +10,7 @@ import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/credentials_view_model.dart';
 import 'package:nextcloud_password_client/view_models/folder_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
+import 'package:pluto_grid/pluto_grid.dart';
 import 'package:provider/provider.dart';
 
 import 'http_utils.dart';
@@ -35,10 +36,14 @@ class ViewState extends ChangeNotifier {
   bool _ignoreMissingCredentials = false;
   bool _relogin = true;
   bool _obscurePassword = true;
-  @HiveField(3)
+  @HiveField(2)
   List<double> folderSplitWeights = [0.3, 0.7];
-  @HiveField(4)
+  @HiveField(3)
   List<double> passwordSplitWeights = [0.7, 0.3];
+  @HiveField(4)
+  PlutoColumn? sortedColumn;
+  @HiveField(5)
+  PlutoColumnSort? columnSort;
 
   ViewState();
   settingsItems get selectedSettingsItem => _selectedSettingsItem;

@@ -11,5 +11,7 @@ enum Themes {
   @HiveField(2)
   light,
   @HiveField(3)
-  nextcloud
+  nextcloud,
+  @HiveField(4)
+  custom
 }

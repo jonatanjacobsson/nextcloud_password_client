@@ -6,6 +6,7 @@ import 'package:nextcloud_password_client/controller/textfield_controller.dart';
 import 'package:nextcloud_password_client/provider/nextcloud_provider.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
+import 'package:nextcloud_password_client/widgets/themes_dropdown.dart';
 import 'package:provider/provider.dart';
 
 Widget settingsDetailScreen(
@@ -50,8 +51,9 @@ Widget settingsDetailScreen(
         alignment: Alignment.center,
       );
     case settingsItems.themes:
-      return Text('themes');
+      return const ThemesDropDown();
+
     case settingsItems.about:
-      return Text('about');
+      return const Text('about');
   }
 }
