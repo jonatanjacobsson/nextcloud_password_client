@@ -25,13 +25,14 @@ class ConfigModelAdapter extends TypeAdapter<ConfigModel> {
       ..loginSucceeded = fields[5] as bool
       ..session = fields[6] as String
       ..keyChain = fields[7] as KeyChain
-      ..$selectedTheme = fields[8] as Themes;
+      ..$selectedTheme = fields[8] as Themes
+      ..$refreshRateInSeconds = fields[9] as int;
   }
 
   @override
   void write(BinaryWriter writer, ConfigModel obj) {
     writer
-      ..writeByte(9)
+      ..writeByte(10)
       ..writeByte(0)
       ..write(obj.serverURL)
       ..writeByte(1)
@@ -49,7 +50,9 @@ class ConfigModelAdapter extends TypeAdapter<ConfigModel> {
       ..writeByte(7)
       ..write(obj.keyChain)
       ..writeByte(8)
-      ..write(obj.$selectedTheme);
+      ..write(obj.$selectedTheme)
+      ..writeByte(9)
+      ..write(obj.$refreshRateInSeconds);
   }
 
   @override

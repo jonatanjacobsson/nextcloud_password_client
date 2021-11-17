@@ -19,22 +19,28 @@ class ViewStateAdapter extends TypeAdapter<ViewState> {
     return ViewState()
       .._selectedFolder = fields[0] as String
       .._selectedPassword = fields[1] as String
-      ..folderSplitWeights = (fields[3] as List).cast<double>()
-      ..passwordSplitWeights = (fields[4] as List).cast<double>();
+      ..folderSplitWeights = (fields[2] as List).cast<double>()
+      ..passwordSplitWeights = (fields[3] as List).cast<double>()
+      ..sortedColumn = fields[4] as PlutoColumn?
+      ..columnSort = fields[5] as PlutoColumnSort?;
   }
 
   @override
   void write(BinaryWriter writer, ViewState obj) {
     writer
-      ..writeByte(4)
+      ..writeByte(6)
       ..writeByte(0)
       ..write(obj._selectedFolder)
       ..writeByte(1)
       ..write(obj._selectedPassword)
-      ..writeByte(3)
+      ..writeByte(2)
       ..write(obj.folderSplitWeights)
+      ..writeByte(3)
+      ..write(obj.passwordSplitWeights)
       ..writeByte(4)
-      ..write(obj.passwordSplitWeights);
+      ..write(obj.sortedColumn)
+      ..writeByte(5)
+      ..write(obj.columnSort);
   }
 
   @override

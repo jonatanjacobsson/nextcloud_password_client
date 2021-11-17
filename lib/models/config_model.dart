@@ -24,8 +24,8 @@ class ConfigModel extends ChangeNotifier {
   @HiveField(7)
   KeyChain keyChain = KeyChain.none();
   @HiveField(8)
-  Themes $selectedTheme = Themes.dark;
-  @HiveField(8)
+  Themes $selectedTheme = Themes.nextcloud;
+  @HiveField(9)
   int $refreshRateInSeconds = 10;
 
   ConfigModel();

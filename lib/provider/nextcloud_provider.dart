@@ -10,12 +10,13 @@ import 'package:nextcloud_password_client/exceptions/master_password_exception.d
 import 'package:nextcloud_password_client/provider/nextcloud_auth_provider.dart';
 import 'package:nextcloud_password_client/provider/nextcloud_folder_provider.dart';
 import 'package:nextcloud_password_client/provider/nextcloud_password_provider.dart';
+import 'package:nextcloud_password_client/provider/nextcloud_server_config_provider.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/credentials_view_model.dart';
 import 'package:nextcloud_password_client/view_models/folder_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
-import 'package:nextcloud_password_client/view_models/password_view_model.dart';
+import 'package:nextcloud_password_client/view_models/server_config_view_model.dart';
 import 'package:nextcloud_password_client/widgets/dialogues/credential_dialogue.dart';
 import 'package:nextcloud_password_client/widgets/dialogues/master_password_dialogue.dart';
 import 'package:nextcloud_password_client/widgets/loading_overlay.dart';
@@ -29,7 +30,6 @@ class NextcloudProvider {
   static Timer? timer;
   static Future<void> retrieveObjects(
       BuildContext context, int waitTime) async {
-    Map<String, List<PasswordViewModel>> models = {};
     if (timer != null) {
       timer!.cancel();
     }
@@ -44,16 +44,18 @@ class NextcloudProvider {
             context.read<FolderListViewModel>();
         PasswordListViewModel passwordListViewModel =
             context.read<PasswordListViewModel>();
+        ServerConfigViewModel serverConfigViewModel =
+            context.read<ServerConfigViewModel>();
         try {
-          folderListViewModel.folderViewModels =
-              await NextcloudFolderProvider.retrieveFolders(
-                  url, userName, password, session);
-          models = await NextcloudPasswordProvider.retrievePasswords(
-              url, userName, password, session);
-          passwordListViewModel.passwordViewModels = models;
+          await Future.wait([
+            receiveServerConfig(serverConfigViewModel),
+            retrieveFolders(folderListViewModel),
+            retrievePasswords(passwordListViewModel)
+          ]);
           passwordListViewModel.setPasswordsByFolder(
               context, context.read<ViewState>().selectedFolder);
           if (context.read<ConfigViewModel>().useLocalCopy) {
+            serverConfigViewModel.persistConfig();
             folderListViewModel.persistFolder();
             passwordListViewModel.persistPasswords();
           }
@@ -72,6 +74,27 @@ class NextcloudProvider {
         }
       }
     });
+  }
+
+  static Future<void> retrievePasswords(
+      PasswordListViewModel passwordListViewModel) async {
+    passwordListViewModel.passwordViewModels =
+        await NextcloudPasswordProvider.retrievePasswords(
+            url, userName, password, session);
+  }
+
+  static Future<void> retrieveFolders(
+      FolderListViewModel folderListViewModel) async {
+    folderListViewModel.folderViewModels =
+        await NextcloudFolderProvider.retrieveFolders(
+            url, userName, password, session);
+  }
+
+  static Future<void> receiveServerConfig(
+      ServerConfigViewModel serverConfigViewModel) async {
+    serverConfigViewModel.serverConfigModel =
+        await NextcloudServerConfigProvider.retrieveServerConfig(
+            url, userName, password, session);
   }
 
   static Future<void> handleRelogin(BuildContext context) async {

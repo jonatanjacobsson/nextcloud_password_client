@@ -14,6 +14,7 @@ import 'package:nextcloud_password_client/models/config_model.dart';
 import 'package:nextcloud_password_client/models/credentials_model.dart';
 import 'package:nextcloud_password_client/models/folder_model.dart';
 import 'package:nextcloud_password_client/models/password_model.dart';
+import 'package:nextcloud_password_client/models/server_config_model.dart';
 import 'package:nextcloud_password_client/router/password_router_parser.dart';
 import 'package:nextcloud_password_client/router/router_delegate.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
@@ -24,6 +25,7 @@ import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/credentials_view_model.dart';
 import 'package:nextcloud_password_client/view_models/folder_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
+import 'package:nextcloud_password_client/view_models/server_config_view_model.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 
@@ -63,17 +65,20 @@ Future<void> initializeApp() async {
   Hive.registerAdapter(KeyChainAdapter());
   Hive.registerAdapter(ThemesAdapter());
   Hive.registerAdapter(ViewStateAdapter());
+  Hive.registerAdapter(ServerConfigModelAdapter());
   await DataAccessLayer.openBoxes();
 }
 
 Future<StatelessWidget> myApp() async {
   ConfigViewModel configViewModel = ConfigViewModel();
+  ServerConfigViewModel serverConfigViewModel = ServerConfigViewModel();
   ViewState viewState = ViewState();
   FolderListViewModel folderListViewModel = FolderListViewModel();
   PasswordListViewModel passwordListViewModel = PasswordListViewModel();
   CredentialsViewModel credentialsViewModel = CredentialsViewModel();
   await Future.wait([
     configViewModel.initialize(),
+    serverConfigViewModel.initialize(),
     viewState.initialize(),
     folderListViewModel.initialize(),
     passwordListViewModel.initialize(),
@@ -92,6 +97,9 @@ Future<StatelessWidget> myApp() async {
         value: configViewModel,
       ),
       ChangeNotifierProvider.value(
+        value: serverConfigViewModel,
+      ),
+      ChangeNotifierProvider.value(
         value: viewState,
       ),
       ChangeNotifierProvider.value(
@@ -105,8 +113,8 @@ Future<StatelessWidget> myApp() async {
       ),
     ],
     builder: (context, _) => MaterialApp.router(
-      theme:
-          ThemeUtils.getTheme(context.watch<ConfigViewModel>().selectedTheme),
+      theme: ThemeUtils.getTheme(context.watch<ConfigViewModel>().selectedTheme,
+          context.watch<ServerConfigViewModel>()),
       title: appTitle,
       debugShowCheckedModeBanner: false,
       localizationsDelegates: AppLocalizations.localizationsDelegates,

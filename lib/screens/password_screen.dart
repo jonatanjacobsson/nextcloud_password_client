@@ -45,9 +45,9 @@ class _PasswordScreenState extends State<PasswordScreen> {
   Widget build(BuildContext context) {
     if (folderSplitController == null) {
       folderSplitController = MultiSplitViewController(
-          initialWeights: context.read<ViewState>().folderSplitWeights);
+          weights: context.read<ViewState>().folderSplitWeights);
       passwordSplitController = MultiSplitViewController(
-          initialWeights: context.read<ViewState>().passwordSplitWeights);
+          weights: context.read<ViewState>().passwordSplitWeights);
     }
 
     MultiSplitView passwordSplitView = MultiSplitView(

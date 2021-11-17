@@ -27,6 +27,7 @@ class FolderListViewModel extends ChangeNotifier {
       }
       _folderViewModels[folder.parent]!.add(FolderViewModel.fromModel(folder));
     }
+    notifyListeners();
   }
 
   Future<void> persistFolder() async {

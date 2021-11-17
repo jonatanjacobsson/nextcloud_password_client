@@ -72,6 +72,7 @@ class PasswordListViewModel extends ChangeNotifier {
       _passwordViewModels[password.folder]!
           .add(PasswordViewModel.fromModel(password));
     }
+    notifyListeners();
   }
 
   Future<void> persistPasswords() async {

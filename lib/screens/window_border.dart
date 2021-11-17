@@ -64,9 +64,9 @@ class WindowButtons extends StatelessWidget {
         MaximizeWindowButton(colors: buttonColors),
         CloseWindowButton(
             colors: closeButtonColors,
-            onPressed: () => {
+            onPressed: () async => {
                   [
-                    context.read<ViewState>().handleAppClosing(),
+                    await context.read<ViewState>().handleAppClosing(),
                     appWindow.close()
                   ]
                 }),

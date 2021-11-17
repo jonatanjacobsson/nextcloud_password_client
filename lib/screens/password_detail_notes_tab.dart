@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
-import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 import 'package:provider/provider.dart';
 
 Widget getPasswordNotesTab(BuildContext context) {
@@ -25,8 +25,9 @@ Widget getPasswordNotesTab(BuildContext context) {
       controller: _detailScrollController2,
       scrollDirection: Axis.horizontal,
       child: SingleChildScrollView(
-        child: Label(
-            configViewModel.keyChain.decrypt(password.cseKey, password.notes)),
+        child: MarkdownBody(
+            data: configViewModel.keyChain
+                .decrypt(password.cseKey, password.notes)),
       ),
     ),
   );

@@ -30,10 +30,10 @@ class _ThemesDropDownState extends State<ThemesDropDown> {
             child: Text("Nextcloud"),
             value: Themes.nextcloud,
           ),
-          DropdownMenuItem(
+          /*DropdownMenuItem(
             child: Text("System"),
             value: Themes.system,
-          ),
+          ),*/
           DropdownMenuItem(
             child: Text("Custom"),
             value: Themes.custom,

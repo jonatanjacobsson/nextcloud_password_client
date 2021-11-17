@@ -7,10 +7,12 @@ import 'package:nextcloud_password_client/models/config_model.dart';
 import 'package:nextcloud_password_client/models/credentials_model.dart';
 import 'package:nextcloud_password_client/models/folder_model.dart';
 import 'package:nextcloud_password_client/models/password_model.dart';
+import 'package:nextcloud_password_client/models/server_config_model.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 
 class DataAccessLayer {
   static late Box<ConfigModel> _configBox;
+  static late Box<ServerConfigModel> _serverConfigBox;
   static late Box<FolderModel> _folderBox;
   static late Box<PasswordModel> _passwordBox;
   static late Box<CredentialsModel> _credentialBox;
@@ -26,6 +28,8 @@ class DataAccessLayer {
         base64Url.decode(await secureStorage.read(key: 'key') as String);
 
     _configBox = await Hive.openBox<ConfigModel>(persistenceConfigBox);
+    _serverConfigBox =
+        await Hive.openBox<ServerConfigModel>(persistenceServerConfigBox);
     _viewStateBox = await Hive.openBox<ViewState>(persistenceViewStateBox);
     _folderBox = await Hive.openBox<FolderModel>(persistenceFolderBox,
         encryptionCipher: HiveAesCipher(encryptionKey));
@@ -43,6 +47,16 @@ class DataAccessLayer {
 
   static void persistConfig(ConfigModel configModel) {
     _configBox.put(persistenceConfigKey, configModel);
+  }
+
+  static void persistServerConfig(ServerConfigModel serverConfigModel) {
+    _serverConfigBox.put(persistenceServerConfigKey, serverConfigModel);
+  }
+
+  static ServerConfigModel? loadServerConfig() {
+    return _serverConfigBox.containsKey(persistenceServerConfigKey)
+        ? _serverConfigBox.get(persistenceServerConfigKey)
+        : ServerConfigModel();
   }
 
   static ViewState? loadViewState() {
@@ -86,16 +100,12 @@ class DataAccessLayer {
   }
 
   static void closeBoxes() async {
-    await _configBox.compact();
-    await _configBox.close();
-    await _credentialBox.compact();
-    await _credentialBox.close();
-    await _passwordBox.compact();
-    await _passwordBox.close();
-    await _folderBox.compact();
-    await _folderBox.close();
-    await _viewStateBox.compact();
-    await _viewStateBox.close();
+    _viewStateBox.compact().then((value) => _viewStateBox.close());
+    _folderBox.compact().then((value) => _folderBox.close());
+    _passwordBox.compact().then((value) => _passwordBox.close());
+    _credentialBox.compact().then((value) => _credentialBox.close());
+    _serverConfigBox.compact().then((value) => _serverConfigBox.close());
+    _configBox.compact().then((value) => _configBox.close());
   }
 
   static void deleteConfig() {

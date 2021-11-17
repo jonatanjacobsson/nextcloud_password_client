@@ -5,6 +5,8 @@ const apiSessionKeepAlive =
     '/index.php/apps/passwords/api/1.0/session/keepalive';
 const apiGetFolderList = '/index.php/apps/passwords/api/1.0/folder/list';
 const apiGetPasswordList = '/index.php/apps/passwords/api/1.0/password/list';
+const apiGetServerSettingsList =
+    '/index.php/apps/passwords/api/1.0/settings/list';
 const apiChallenge = 'challenge';
 const apiType = 'type';
 const apiPWDv1r1 = 'PWDv1r1';

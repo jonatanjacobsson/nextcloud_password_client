@@ -10,7 +10,7 @@ Widget getSettings(BuildContext context) {
   settingsItems selectedSetting =
       context.watch<ViewState>().selectedSettingsItem;
   MultiSplitViewController settingsSplitController =
-      MultiSplitViewController(initialWeights: [0.3]);
+      MultiSplitViewController(weights: [0.3]);
   MultiSplitView settingsSplitView = MultiSplitView(
     minimalWeight: 0.1,
     minimalSize: 10,

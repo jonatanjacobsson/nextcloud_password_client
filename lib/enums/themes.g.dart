@@ -21,6 +21,8 @@ class ThemesAdapter extends TypeAdapter<Themes> {
         return Themes.light;
       case 3:
         return Themes.nextcloud;
+      case 4:
+        return Themes.custom;
       default:
         return Themes.dark;
     }
@@ -40,6 +42,9 @@ class ThemesAdapter extends TypeAdapter<Themes> {
         break;
       case Themes.nextcloud:
         writer.writeByte(3);
+        break;
+      case Themes.custom:
+        writer.writeByte(4);
         break;
     }
   }

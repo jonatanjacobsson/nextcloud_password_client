@@ -172,7 +172,7 @@ class ViewState extends ChangeNotifier {
     notifyListeners();
   }
 
-  void handleAppClosing() {
+  Future<void> handleAppClosing() async {
     DataAccessLayer.persistViewState(this);
     DataAccessLayer.closeBoxes();
   }
