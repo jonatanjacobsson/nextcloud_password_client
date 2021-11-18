@@ -32,24 +32,25 @@ Widget passwordDetailScreen(BuildContext context) {
               ],
             ),
           ),
-          Container(
-            height: 100,
-            decoration: BoxDecoration(
-                border:
-                    Border(top: BorderSide(color: Colors.grey, width: 0.5))),
-            child: TabBarView(
-              children: <Widget>[
-                Container(child: getPasswordDetailTab(context)),
-                Container(
-                  child: getPasswordNotesTab(context),
-                ),
-                Container(
-                  child: getPasswordShareTab(context),
-                ),
-                Container(
-                  child: getPasswordRevisionTab(context),
-                ),
-              ],
+          Expanded(
+            child: Container(
+              decoration: const BoxDecoration(
+                  border:
+                      Border(top: BorderSide(color: Colors.grey, width: 0.5))),
+              child: TabBarView(
+                children: <Widget>[
+                  Container(child: getPasswordDetailTab(context)),
+                  Container(
+                    child: getPasswordNotesTab(context),
+                  ),
+                  Container(
+                    child: getPasswordShareTab(context),
+                  ),
+                  Container(
+                    child: getPasswordRevisionTab(context),
+                  ),
+                ],
+              ),
             ),
           )
         ],
