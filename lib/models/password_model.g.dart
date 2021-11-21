@@ -41,13 +41,16 @@ class PasswordModelAdapter extends TypeAdapter<PasswordModel> {
       ..editable = fields[21] as bool
       ..edited = fields[22] as int
       ..created = fields[23] as int
-      ..updated = fields[24] as int;
+      ..updated = fields[24] as int
+      ..revisions = (fields[25] as List).cast<PasswordRevisionModel>()
+      ..tags = (fields[26] as List).cast<String>()
+      ..shares = (fields[27] as List).cast<PasswordShareModel>();
   }
 
   @override
   void write(BinaryWriter writer, PasswordModel obj) {
     writer
-      ..writeByte(25)
+      ..writeByte(28)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -97,7 +100,13 @@ class PasswordModelAdapter extends TypeAdapter<PasswordModel> {
       ..writeByte(23)
       ..write(obj.created)
       ..writeByte(24)
-      ..write(obj.updated);
+      ..write(obj.updated)
+      ..writeByte(25)
+      ..write(obj.revisions)
+      ..writeByte(26)
+      ..write(obj.tags)
+      ..writeByte(27)
+      ..write(obj.shares);
   }
 
   @override

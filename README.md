@@ -19,7 +19,7 @@ The focus  is set to desktop clients, especially linux.<p/>
 
 ## Worth mentioning
 ### repo
-the add folder "snap" is not necessary to build your own app. It is just to let you know which dependencies 
+the folder "snap" is not necessary to build your own app. It is just to let you know which dependencies 
 are needed for linux and to make the building/publishing more open
 ### app handling
 #### general
@@ -27,24 +27,21 @@ If you check whether the given server URL is valid you are able to enter your cr
 If you change that URL then, it is not checked again or handled in any way. If you can't login,
 because the URL is not reachable you will still get a "credential error".
 
-If you do not save your credentials but your passwords (using "use local copy"), on the next start a popup will
+If you do not save your credentials but your passwords, on the next start a popup will
 appear asking for your credentials. Here you are able to change the account but in the first moment you will 
 still see the old accounts' passwords / folder.  
 Additionally, all your changes to the password are done locally. If you login at a later point, 
 your local changes will be overwritten and lost.
 #### progress related
-As there is no way to logout yet, you have to delete the hive files from your documents' folder 
-(the application specific subfolder is "nextcloud-password-client").  
-Here you can delete credentials to "relogin", delete passwords / folder to "reretrieve" or delete the config,
-which lets you reenter the login screen at startup.  
+... 
 
 ## Attention
 This app is under development and in an early state. A lot of functionality is missing and the UI is not yet optimized.</br>
-When using this app you are  just able to retrieve your folders and passwords and navigate between them.
+When using this app you are just able to retrieve your folders and passwords and navigate between them.
 Everything else will be implemented little by little.
 ## Features
 ### already implemented
-- switching between light and dark theme
+- general theme support
 - logout function
 - set refresh interval (synchronization of passwords and folders)
 - credentials and folders/passwords are encrypted if/when saved locally
@@ -67,12 +64,12 @@ Everything else will be implemented little by little.
 - change/delete/create folders and passwords
 - implement a splashscreen while loading
 - general UI / UX improvements
-- provide/change themes
+- extend / correct themes
 - load and display icons
 - please open an [issue](https://gitlab.com/j0chn/nextcloud-password-client/-/issues)
 
 ### known bugs
-- In theme settings, when selecting NextCloudTheme nothing happens. When selecting custom or system theme the app crashes.
+- revisions and shares from password details are not persisted
 - When text overflows it is not possible to scroll vertically
 - sorting of passwords is not persisted and reloaded ond next startup.
 - on windows it may happen that you enter two symbols instead of one (eg. {{ instead of {) (seems to be a problem with desktop support)
@@ -91,14 +88,13 @@ Feel free to </br>
 
 ## Installation
 ### Linux
-I will check if providing prebuilt packages will work on other linux maschines and addthem if it works.  
+I will check if providing prebuilt packages will work on other linux maschines and add them if it works.  
 In the meantime you have to build it on your own.  
 When I get an answer from [flutter-sap-plugin](https://github.com/canonical/flutter-snap/issues/55) developers, I will continue publishing on snap.  
 Flatpak publishes are planned but needs a stable release and no developer builds.
 
 ### Windows
-You can find the windows msix package in the [repository](https://gitlab.com/j0chn/nextcloud-password-client/-/blob/main/nextcloud_password_client.msix). If a double click installation won't work because of an unknown app type please use the powershell, navigate to the folder containing the msix and run the command : "add-appxpackage".  If you get the error that the app is not trusted plaese check this [guide](https://www.advancedinstaller.com/install-test-certificate-from-msix.html).
-Alternativley you can download the [ZIP](https://gitlab.com/j0chn/nextcloud_password_client/-/blob/main/windows_pbr_20211116.zip) and extract it to any location and run it from there.   
+You can download the [ZIP](https://gitlab.com/j0chn/nextcloud_password_client/-/blob/main/windows_pbr_20211116.zip) and extract it to any location and run it from there.   
 In order to run the app you have to install [libsodium](https://libsodium.gitbook.io/doc/) (if not already done). The [Mingw](https://download.libsodium.org/libsodium/releases/) prebuilds alredy contain the dll file.  
 Microsoft Visual C++ 2015-2022 is an additional prerequisite.  
 
@@ -106,10 +102,10 @@ Microsoft Visual C++ 2015-2022 is an additional prerequisite.
 When pulling / checking out the project please remove the os related folder only if you can't build the project.   
 If you have to recreate the OS folder please use  
 ``` flutter create --platforms=windows . ```  
-within the project folder.  
+within the project folder. Use windows or linux or macos depending on your system. 
 
 There are changes you need in order to use the bitdojo plugin for the menu bar.   
-If you do not want to use provided OS folders please remeber to implement the changes mentioned in
+If you do not want to use provided OS folders please remember to implement the changes mentioned in
 [bitdojos-windows plugin](https://pub.dev/packages/bitsdojo_window).   
 
 If you want to build the app on your own you have to install flutter on your machine.
@@ -117,7 +113,7 @@ To do so you can follow [official documentation](https://flutter.dev/docs/get-st
 
 On Linux you will have to install libsecret and a secret-service.
 I got it running with [gnome-keyring](https://wiki.gnome.org/Projects/GnomeKeyring),
-but here you have to reenter the password after booting the os once, 
+but here you have to reenter the password after booting the OS once, 
 so maybe that popup appears when starting the app. Or you use [QtKeycahin-qt6](https://github.com/frankosterfeld/qtkeychain) 
 with [Kwallet](https://community.kde.org/Frameworks).  
 But here I got the problem that it did not work after rebooting linux anymore.  

@@ -1,22 +1,22 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'share_model.dart';
+part of 'password_share_model.dart';
 
 // **************************************************************************
 // TypeAdapterGenerator
 // **************************************************************************
 
-class ShareModelAdapter extends TypeAdapter<ShareModel> {
+class PasswordShareModelAdapter extends TypeAdapter<PasswordShareModel> {
   @override
   final int typeId = 8;
 
   @override
-  ShareModel read(BinaryReader reader) {
+  PasswordShareModel read(BinaryReader reader) {
     final numOfFields = reader.readByte();
     final fields = <int, dynamic>{
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
-    return ShareModel()
+    return PasswordShareModel()
       ..id = fields[0] as String
       ..created = fields[1] as int
       ..updated = fields[2] as int
@@ -30,7 +30,7 @@ class ShareModelAdapter extends TypeAdapter<ShareModel> {
   }
 
   @override
-  void write(BinaryWriter writer, ShareModel obj) {
+  void write(BinaryWriter writer, PasswordShareModel obj) {
     writer
       ..writeByte(10)
       ..writeByte(0)
@@ -61,7 +61,7 @@ class ShareModelAdapter extends TypeAdapter<ShareModel> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is ShareModelAdapter &&
+      other is PasswordShareModelAdapter &&
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }

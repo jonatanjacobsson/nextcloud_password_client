@@ -2,6 +2,8 @@ import 'dart:core';
 
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:nextcloud_password_client/models/password_revision_model.dart';
+import 'package:nextcloud_password_client/models/password_share_model.dart';
 
 part 'password_model.g.dart';
 
@@ -108,5 +110,16 @@ class PasswordModel extends ChangeNotifier {
   /// Unix timestamp when the password was updated
   int updated = 0;
 
+  ///list of all revisions
+  @HiveField(25)
+  List<PasswordRevisionModel> revisions = [];
+
+  ///list of all tags
+  @HiveField(26)
+  List<String> tags = [];
+
+  ///list of all shares
+  @HiveField(27)
+  List<PasswordShareModel> shares = [];
   PasswordModel();
 }

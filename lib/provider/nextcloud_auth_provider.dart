@@ -103,7 +103,7 @@ class NextcloudAuthProvider {
       http.Response _challengeResponse = await HttpUtils.httpPost(
         apiProtocol + _serverUrl + apiSessionOpen,
         HttpUtils.getHeaders(_username, _password, contentType: false),
-        _body,
+        body: jsonEncode(_body),
       );
       if (_challengeResponse.statusCode == 200 &&
           json.decode(_challengeResponse.body)[apiSuccess]) {

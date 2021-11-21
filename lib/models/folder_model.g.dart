@@ -30,13 +30,14 @@ class FolderModelAdapter extends TypeAdapter<FolderModel> {
       ..favorite = fields[10] as bool
       ..created = fields[11] as int
       ..updated = fields[12] as int
-      ..edited = fields[13] as int;
+      ..edited = fields[13] as int
+      ..revisions = (fields[14] as List).cast<FolderRevisionModel>();
   }
 
   @override
   void write(BinaryWriter writer, FolderModel obj) {
     writer
-      ..writeByte(14)
+      ..writeByte(15)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -64,7 +65,9 @@ class FolderModelAdapter extends TypeAdapter<FolderModel> {
       ..writeByte(12)
       ..write(obj.updated)
       ..writeByte(13)
-      ..write(obj.edited);
+      ..write(obj.edited)
+      ..writeByte(14)
+      ..write(obj.revisions);
   }
 
   @override

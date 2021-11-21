@@ -54,9 +54,10 @@ class HttpUtils {
     return _client.get(Uri.parse(_uri), headers: _headers);
   }
 
-  static Future<http.Response> httpPost(String _uri,
-      Map<String, String> _headers, Map<String, String> _body) async {
-    return _client.post(Uri.parse(_uri), headers: _headers, body: _body);
+  static Future<http.Response> httpPost(
+      String _uri, Map<String, String> _headers,
+      {String? body}) async {
+    return _client.post(Uri.parse(_uri), headers: _headers, body: body);
   }
 
   static Map<String, String> getHeaders(_username, _password,
