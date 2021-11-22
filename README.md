@@ -88,8 +88,11 @@ Feel free to </br>
 
 ## Installation
 ### Linux
-I will check if providing prebuilt packages will work on other linux maschines and add them if it works.  
-In the meantime you have to build it on your own.  
+1. Install libsecret, libjsoncpp and libsodium and a secret-service (e.g. GnomeKeyring).
+2. Maybe you need to symlink the libsodium.so to `/usr/local/lib/libsodium.so`.
+3. Download the [prebuild bundle](https://gitlab.com/j0chn/nextcloud_password_client/-/blob/main/debug.tar.gz)
+4. Just start the nextcloud_password_client file.
+
 When I get an answer from [flutter-snap-plugin](https://github.com/canonical/flutter-snap/issues/55) developers, I will continue publishing on snap.  
 Flatpak publishes are planned but needs a stable release and no developer builds.
 
