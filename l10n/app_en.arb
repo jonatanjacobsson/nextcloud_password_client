@@ -1,5 +1,5 @@
 {
-  "createLocalCopy": "create local copy?",
+  "createLocalCopy": "save passwords locally?",
   "@createLocalCopy": {
     "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
   },
@@ -47,7 +47,7 @@
   "@checkLogin": {
     "description": "check wether the given credentials are valid or not"
   },
-  "saveCredentials": "save credentails locally?",
+  "saveCredentials": "save credentials locally?",
   "@saveCredentials": {
     "description": "checkbox if the user wants to save the credentials on local hard drive"
   },

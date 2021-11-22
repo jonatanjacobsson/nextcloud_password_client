@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:nextcloud_password_client/models/folder_revision_model.dart';
 
 part 'folder_model.g.dart';
 
@@ -61,6 +62,7 @@ class FolderModel extends ChangeNotifier {
 
   /// Unix timestamp when the user last changed the folder name
   int edited = 0;
-
+  @HiveField(14)
+  List<FolderRevisionModel> revisions = [];
   FolderModel();
 }

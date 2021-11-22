@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:nextcloud_password_client/constants/styled_fonts.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:provider/provider.dart';
 
@@ -19,7 +18,7 @@ Widget localCopyWidgets(BuildContext context) {
 }
 
 Widget _localCopyText(BuildContext context) {
-  return Text(AppLocalizations.of(context)!.createLocalCopy, style: whiteFont);
+  return Text(AppLocalizations.of(context)!.createLocalCopy);
 }
 
 Widget _localCopyCheckBox(BuildContext context) {

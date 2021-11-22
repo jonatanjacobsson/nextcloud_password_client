@@ -1,10 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
-part 'share_model.g.dart';
+part 'password_share_model.g.dart';
 
 @HiveType(typeId: 8)
-class ShareModel extends ChangeNotifier {
+class PasswordShareModel extends ChangeNotifier {
   /// The UUID of the share
   @HiveField(0)
   String id = '';
@@ -45,5 +45,5 @@ class ShareModel extends ChangeNotifier {
   @HiveField(9)
   dynamic receiver = '';
 
-  ShareModel();
+  PasswordShareModel();
 }

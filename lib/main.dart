@@ -14,6 +14,8 @@ import 'package:nextcloud_password_client/models/config_model.dart';
 import 'package:nextcloud_password_client/models/credentials_model.dart';
 import 'package:nextcloud_password_client/models/folder_model.dart';
 import 'package:nextcloud_password_client/models/password_model.dart';
+import 'package:nextcloud_password_client/models/password_revision_model.dart';
+import 'package:nextcloud_password_client/models/password_share_model.dart';
 import 'package:nextcloud_password_client/models/server_config_model.dart';
 import 'package:nextcloud_password_client/router/password_router_parser.dart';
 import 'package:nextcloud_password_client/router/router_delegate.dart';
@@ -66,6 +68,8 @@ Future<void> initializeApp() async {
   Hive.registerAdapter(ThemesAdapter());
   Hive.registerAdapter(ViewStateAdapter());
   Hive.registerAdapter(ServerConfigModelAdapter());
+  Hive.registerAdapter(PasswordRevisionModelAdapter());
+  Hive.registerAdapter(PasswordShareModelAdapter());
   await DataAccessLayer.openBoxes();
 }
 

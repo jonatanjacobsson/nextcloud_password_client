@@ -1,5 +1,5 @@
 {
-  "createLocalCopy": "lokale Kopie erstellen?",
+  "createLocalCopy": "Passwörter lokal abspeichern?",
   "serverReached": "Server konnte erreicht werden.",
   "serverNotReached": "Server konnte nicht erreicht werden.",
   "checkURLReachability": "Prüfe, ob der Server erreichbar ist.",

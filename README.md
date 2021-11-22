@@ -19,7 +19,7 @@ The focus  is set to desktop clients, especially linux.<p/>
 
 ## Worth mentioning
 ### repo
-the add folder "snap" is not necessary to build your own app. It is just to let you know which dependencies 
+the folder "snap" is not necessary to build your own app. It is just to let you know which dependencies 
 are needed for linux and to make the building/publishing more open
 ### app handling
 #### general
@@ -27,24 +27,21 @@ If you check whether the given server URL is valid you are able to enter your cr
 If you change that URL then, it is not checked again or handled in any way. If you can't login,
 because the URL is not reachable you will still get a "credential error".
 
-If you do not save your credentials but your passwords (using "use local copy"), on the next start a popup will
+If you do not save your credentials but your passwords, on the next start a popup will
 appear asking for your credentials. Here you are able to change the account but in the first moment you will 
 still see the old accounts' passwords / folder.  
 Additionally, all your changes to the password are done locally. If you login at a later point, 
 your local changes will be overwritten and lost.
 #### progress related
-As there is no way to logout yet, you have to delete the hive files from your documents' folder 
-(the application specific subfolder is "nextcloud-password-client").  
-Here you can delete credentials to "relogin", delete passwords / folder to "reretrieve" or delete the config,
-which lets you reenter the login screen at startup.  
+... 
 
 ## Attention
 This app is under development and in an early state. A lot of functionality is missing and the UI is not yet optimized.</br>
-When using this app you are  just able to retrieve your folders and passwords and navigate between them.
+When using this app you are just able to retrieve your folders and passwords and navigate between them.
 Everything else will be implemented little by little.
 ## Features
 ### already implemented
-- switching between light and dark theme
+- general theme support
 - logout function
 - set refresh interval (synchronization of passwords and folders)
 - credentials and folders/passwords are encrypted if/when saved locally
@@ -67,12 +64,12 @@ Everything else will be implemented little by little.
 - change/delete/create folders and passwords
 - implement a splashscreen while loading
 - general UI / UX improvements
-- provide/change themes
+- extend / correct themes
 - load and display icons
 - please open an [issue](https://gitlab.com/j0chn/nextcloud-password-client/-/issues)
 
 ### known bugs
-- In theme settings, when selecting NextCloudTheme nothing happens. When selecting custom or system theme the app crashes.
+- revisions and shares from password details are not persisted
 - When text overflows it is not possible to scroll vertically
 - sorting of passwords is not persisted and reloaded ond next startup.
 - on windows it may happen that you enter two symbols instead of one (eg. {{ instead of {) (seems to be a problem with desktop support)
@@ -105,10 +102,10 @@ Flatpak publishes are planned but needs a stable release and no developer builds
 When pulling / checking out the project please remove the os related folder only if you can't build the project.   
 If you have to recreate the OS folder please use  
 ``` flutter create --platforms=windows . ```  
-within the project folder.  
+within the project folder. Use windows or linux or macos depending on your system. 
 
 There are changes you need in order to use the bitdojo plugin for the menu bar.   
-If you do not want to use provided OS folders please remeber to implement the changes mentioned in
+If you do not want to use provided OS folders please remember to implement the changes mentioned in
 [bitdojos-windows plugin](https://pub.dev/packages/bitsdojo_window).   
 
 If you want to build the app on your own you have to install flutter on your machine.
@@ -118,7 +115,7 @@ The flutter snap package may cause errors at compile time, in this case use the 
 On Linux you will have to install libsecret, libjsoncpp and libsodium (all including development files) and a secret-service.
 Libsodium needs to be available at `/usr/local/lib/libsodium.so`. (Symlink is sufficient)
 I got it running with [gnome-keyring](https://wiki.gnome.org/Projects/GnomeKeyring),
-but here you have to reenter the password after booting the os once, 
+but here you have to reenter the password after booting the OS once, 
 so maybe that popup appears when starting the app. Or you use [QtKeycahin-qt6](https://github.com/frankosterfeld/qtkeychain) 
 with [Kwallet](https://community.kde.org/Frameworks).  
 But here I got the problem that it did not work after rebooting linux anymore.  

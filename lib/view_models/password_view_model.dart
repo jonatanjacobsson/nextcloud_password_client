@@ -1,7 +1,13 @@
 import 'package:nextcloud_password_client/models/password_model.dart';
+import 'package:nextcloud_password_client/models/password_revision_model.dart';
+import 'package:nextcloud_password_client/models/password_share_model.dart';
+import 'package:nextcloud_password_client/view_models/password_revision_view_model.dart';
+import 'package:nextcloud_password_client/view_models/password_share_view_model.dart';
 
 class PasswordViewModel extends PasswordModel {
-  late PasswordModel passwordModel = PasswordModel();
+  List<PasswordRevisionViewModel> revisionViewModels = [];
+  List<PasswordShareViewModel> shareViewModels = [];
+  PasswordModel passwordModel = PasswordModel();
 
   PasswordViewModel();
 
@@ -38,6 +44,11 @@ class PasswordViewModel extends PasswordModel {
     passwordModel.edited = edited = password['edited'];
     passwordModel.created = created = password['created'];
     passwordModel.updated = updated = password['updated'];
+    revisionViewModels = getRevisionsFromAPI(password['revisions']);
+    passwordModel.revisions = getRevisionModelFromViewModels();
+    passwordModel.tags = tags = getTagIdsFromAPI(password['tag-ids']);
+    shareViewModels = getSharesFromAPI(password['shares']);
+    passwordModel.shares = getShareModelFromViewModels();
   }
 
   void refreshViewModel() {
@@ -66,6 +77,9 @@ class PasswordViewModel extends PasswordModel {
     edited = passwordModel.edited;
     created = passwordModel.created;
     updated = passwordModel.updated;
+    revisionViewModels = getRevisionViewModelFromModel(passwordModel);
+    tags = passwordModel.tags;
+    shareViewModels = getShareViewModelFromModel(passwordModel);
   }
 
   refreshModel() {
@@ -94,5 +108,66 @@ class PasswordViewModel extends PasswordModel {
     passwordModel.edited = edited;
     passwordModel.created = created;
     passwordModel.updated = updated;
+    passwordModel.revisions = getRevisionModelFromViewModels();
+    passwordModel.tags = tags;
+    passwordModel.shares = getShareModelFromViewModels();
+  }
+
+  List<PasswordRevisionViewModel> getRevisionsFromAPI(revisions) {
+    List<PasswordRevisionViewModel> models = [];
+    for (Map<String, dynamic> revision in revisions) {
+      models.add(PasswordRevisionViewModel.fromMap(revision));
+    }
+    return models;
+  }
+
+  List<PasswordRevisionModel> getRevisionModelFromViewModels() {
+    List<PasswordRevisionModel> models = [];
+    for (PasswordRevisionViewModel revision in revisionViewModels) {
+      models.add(revision.passwordRevisionModel);
+    }
+    return models;
+  }
+
+  List<PasswordRevisionViewModel> getRevisionViewModelFromModel(
+      PasswordModel passwordModel) {
+    List<PasswordRevisionViewModel> models = [];
+    for (PasswordRevisionModel revision in passwordModel.revisions) {
+      models.add(PasswordRevisionViewModel.fromModel(revision));
+    }
+    return models;
+  }
+
+  List<String> getTagIdsFromAPI(tags) {
+    List<String> tags = [];
+    for (String tag in tags) {
+      tags.add(tag);
+    }
+    return tags;
+  }
+
+  List<PasswordShareViewModel> getSharesFromAPI(shares) {
+    List<PasswordShareViewModel> models = [];
+    for (Map<String, dynamic> share in shares) {
+      models.add(PasswordShareViewModel.fromMap(share));
+    }
+    return models;
+  }
+
+  List<PasswordShareModel> getShareModelFromViewModels() {
+    List<PasswordShareModel> models = [];
+    for (PasswordShareViewModel share in shareViewModels) {
+      models.add(share.passwordShareModel);
+    }
+    return models;
+  }
+
+  List<PasswordShareViewModel> getShareViewModelFromModel(
+      PasswordModel passwordModel) {
+    List<PasswordShareViewModel> models = [];
+    for (PasswordShareModel share in passwordModel.shares) {
+      models.add(PasswordShareViewModel.fromModel(share));
+    }
+    return models;
   }
 }
