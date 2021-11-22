@@ -90,13 +90,13 @@ Feel free to </br>
 ### Linux
 I will check if providing prebuilt packages will work on other linux maschines and add them if it works.  
 In the meantime you have to build it on your own.  
-When I get an answer from [flutter-sap-plugin](https://github.com/canonical/flutter-snap/issues/55) developers, I will continue publishing on snap.  
+When I get an answer from [flutter-snap-plugin](https://github.com/canonical/flutter-snap/issues/55) developers, I will continue publishing on snap.  
 Flatpak publishes are planned but needs a stable release and no developer builds.
 
 ### Windows
-You can download the [ZIP](https://gitlab.com/j0chn/nextcloud_password_client/-/blob/main/windows_pbr_20211116.zip) and extract it to any location and run it from there.   
-In order to run the app you have to install [libsodium](https://libsodium.gitbook.io/doc/) (if not already done). The [Mingw](https://download.libsodium.org/libsodium/releases/) prebuilds alredy contain the dll file.  
-Microsoft Visual C++ 2015-2022 is an additional prerequisite.  
+1. Download and install [Microsoft Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe).
+2. Download [Libsodium 1.0.18](https://download.libsodium.org/libsodium/releases/libsodium-1.0.18-stable-msvc.zip) and place the `x64/Release/v143/dynamic/libsodium.dll` in your `C:\\Windows\System32` folder.
+3. Download the [ZIP](https://gitlab.com/j0chn/nextcloud_password_client/-/blob/main/windows_pbr_20211116.zip) and run the `nextcloud_password_client.exe`. 
 
 ## Build your own / contribute
 When pulling / checking out the project please remove the os related folder only if you can't build the project.   
@@ -109,9 +109,11 @@ If you do not want to use provided OS folders please remember to implement the c
 [bitdojos-windows plugin](https://pub.dev/packages/bitsdojo_window).   
 
 If you want to build the app on your own you have to install flutter on your machine.
-To do so you can follow [official documentation](https://flutter.dev/docs/get-started/install).  
+To do so you can follow [official documentation](https://flutter.dev/docs/get-started/install).
+The flutter snap package may cause errors at compile time, in this case use the zip version.
 
-On Linux you will have to install libsecret and a secret-service.
+On Linux you will have to install libsecret, libjsoncpp and libsodium (all including development files) and a secret-service.
+Libsodium needs to be available at `/usr/local/lib/libsodium.so`. (Symlink is sufficient)
 I got it running with [gnome-keyring](https://wiki.gnome.org/Projects/GnomeKeyring),
 but here you have to reenter the password after booting the OS once, 
 so maybe that popup appears when starting the app. Or you use [QtKeycahin-qt6](https://github.com/frankosterfeld/qtkeychain) 
