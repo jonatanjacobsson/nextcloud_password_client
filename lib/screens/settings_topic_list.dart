@@ -5,11 +5,12 @@ import 'package:provider/provider.dart';
 
 Widget settingsTopicList(BuildContext context) {
   return ListView.builder(
-      itemCount: settingsItemsList.length,
-      itemBuilder: (BuildContext context, int index) {
-        return ListTile(
-            onTap: () => context.read<ViewState>().selectedSettingsItem = settingsItems.values[index],
-            title: Text(settingsItemsList[index]));
-      });
+    itemCount: settingsItemsList.length,
+    itemBuilder: (BuildContext context, int index) {
+      return ListTile(
+          onTap: () => context.read<ViewState>().selectedSettingsItem =
+              settingsItems.values[index],
+          title: Text(settingsItemsList[index]));
+    },
+  );
 }
-

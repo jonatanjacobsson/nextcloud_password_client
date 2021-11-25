@@ -1,5 +1,6 @@
 2021-11-25
 Shares, tags and revisions are now persisted
+displaying shares and retrieving tags
 2021-11-21
 Added detail level to the passwords, unfortunately they are not persisted yet
 2021-11-18

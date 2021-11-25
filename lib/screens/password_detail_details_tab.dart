@@ -2,19 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
 import 'package:nextcloud_password_client/utils/http_utils.dart';
-import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
-import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/password_input.dart';
 import 'package:provider/provider.dart';
 
-Widget getPasswordDetailTab(BuildContext context) {
+Widget getPasswordDetailTab(BuildContext context, PasswordViewModel password) {
   ConfigViewModel configViewModel = context.read<ConfigViewModel>();
-  PasswordViewModel password = context
-      .read<PasswordListViewModel>()
-      .getPasswordById(context.watch<ViewState>().selectedPassword);
   TextEditingController passwordController =
       TextFieldController.passwordController;
   passwordController.text =

@@ -11,12 +11,14 @@ import 'package:nextcloud_password_client/provider/nextcloud_auth_provider.dart'
 import 'package:nextcloud_password_client/provider/nextcloud_folder_provider.dart';
 import 'package:nextcloud_password_client/provider/nextcloud_password_provider.dart';
 import 'package:nextcloud_password_client/provider/nextcloud_server_config_provider.dart';
+import 'package:nextcloud_password_client/provider/nextcloud_tag_provider.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/credentials_view_model.dart';
 import 'package:nextcloud_password_client/view_models/folder_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/server_config_view_model.dart';
+import 'package:nextcloud_password_client/view_models/tag_list_view_model.dart';
 import 'package:nextcloud_password_client/widgets/dialogues/credential_dialogue.dart';
 import 'package:nextcloud_password_client/widgets/dialogues/master_password_dialogue.dart';
 import 'package:nextcloud_password_client/widgets/loading_overlay.dart';
@@ -46,11 +48,13 @@ class NextcloudProvider {
             context.read<PasswordListViewModel>();
         ServerConfigViewModel serverConfigViewModel =
             context.read<ServerConfigViewModel>();
+        TagListViewModel tagListViewModel = context.read<TagListViewModel>();
         try {
           await Future.wait([
             receiveServerConfig(serverConfigViewModel),
             retrieveFolders(folderListViewModel),
-            retrievePasswords(passwordListViewModel)
+            retrievePasswords(passwordListViewModel),
+            retrieveTags(tagListViewModel)
           ]);
           passwordListViewModel.setPasswordsByFolder(
               context, context.read<ViewState>().selectedFolder);
@@ -58,6 +62,7 @@ class NextcloudProvider {
             serverConfigViewModel.persistConfig();
             folderListViewModel.persistFolder();
             passwordListViewModel.persistPasswords();
+            tagListViewModel.persistTags();
           }
         } catch (e) {
           ConfigViewModel configViewModel = context.read<ConfigViewModel>();
@@ -95,6 +100,11 @@ class NextcloudProvider {
     serverConfigViewModel.serverConfigModel =
         await NextcloudServerConfigProvider.retrieveServerConfig(
             url, userName, password, session);
+  }
+
+  static Future<void> retrieveTags(TagListViewModel tagListViewModel) async {
+    tagListViewModel.tagViewModels = await NextcloudTagProvider.retrieveTags(
+        url, userName, password, session);
   }
 
   static Future<void> handleRelogin(BuildContext context) async {

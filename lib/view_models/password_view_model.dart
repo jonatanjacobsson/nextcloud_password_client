@@ -15,7 +15,6 @@ class PasswordViewModel extends PasswordModel {
     passwordModel = model;
     refreshViewModel();
   }
-
   PasswordViewModel.fromMap(Map<String, dynamic> password) {
     passwordModel.id = id = password['id'];
     passwordModel.label = label = password['label'];

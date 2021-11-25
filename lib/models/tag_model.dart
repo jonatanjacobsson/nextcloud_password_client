@@ -15,7 +15,7 @@ class TagModel extends ChangeNotifier {
 
   /// The color of the tag. Any valid CSSv3 color is accepted.
   @HiveField(2)
-  String color = '';
+  String color = '#ffffff';
 
   /// UUID of the current revision
   @HiveField(3)

@@ -8,6 +8,7 @@ import 'package:nextcloud_password_client/models/credentials_model.dart';
 import 'package:nextcloud_password_client/models/folder_model.dart';
 import 'package:nextcloud_password_client/models/password_model.dart';
 import 'package:nextcloud_password_client/models/server_config_model.dart';
+import 'package:nextcloud_password_client/models/tag_model.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 
 class DataAccessLayer {
@@ -17,6 +18,7 @@ class DataAccessLayer {
   static late Box<PasswordModel> _passwordBox;
   static late Box<CredentialsModel> _credentialBox;
   static late Box<ViewState> _viewStateBox;
+  static late Box<TagModel> _tagBox;
 
   static Future<void> openBoxes() async {
     final FlutterSecureStorage secureStorage = const FlutterSecureStorage();
@@ -34,6 +36,8 @@ class DataAccessLayer {
     _folderBox = await Hive.openBox<FolderModel>(persistenceFolderBox,
         encryptionCipher: HiveAesCipher(encryptionKey));
     _passwordBox = await Hive.openBox<PasswordModel>(persistencePasswordsBox,
+        encryptionCipher: HiveAesCipher(encryptionKey));
+    _tagBox = await Hive.openBox<TagModel>(persistenceTagsBox,
         encryptionCipher: HiveAesCipher(encryptionKey));
     _credentialBox =
         await Hive.openBox<CredentialsModel>(persistenceCredentialBox);
@@ -97,6 +101,16 @@ class DataAccessLayer {
     return _credentialBox.containsKey(persistenceCredentialKey)
         ? _credentialBox.get(persistenceCredentialKey)
         : CredentialsModel();
+  }
+
+  static void persistTags(List<TagModel> tagModels) {
+    for (var tag in tagModels) {
+      _tagBox.put(tag.id, tag);
+    }
+  }
+
+  static List<TagModel> loadTags() {
+    return _tagBox.isEmpty ? [] : _tagBox.values.toList();
   }
 
   static void closeBoxes() async {

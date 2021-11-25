@@ -28,6 +28,7 @@ import 'package:nextcloud_password_client/view_models/credentials_view_model.dar
 import 'package:nextcloud_password_client/view_models/folder_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/server_config_view_model.dart';
+import 'package:nextcloud_password_client/view_models/tag_list_view_model.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 
@@ -78,6 +79,7 @@ Future<StatelessWidget> myApp() async {
   ServerConfigViewModel serverConfigViewModel = ServerConfigViewModel();
   ViewState viewState = ViewState();
   FolderListViewModel folderListViewModel = FolderListViewModel();
+  TagListViewModel tagListViewModel = TagListViewModel();
   PasswordListViewModel passwordListViewModel = PasswordListViewModel();
   CredentialsViewModel credentialsViewModel = CredentialsViewModel();
   await Future.wait([
@@ -86,7 +88,8 @@ Future<StatelessWidget> myApp() async {
     viewState.initialize(),
     folderListViewModel.initialize(),
     passwordListViewModel.initialize(),
-    credentialsViewModel.initialize()
+    credentialsViewModel.initialize(),
+    tagListViewModel.initialize()
   ]);
   viewState.isLoggedIn =
       viewState.isURLReachable = configViewModel.loginSucceeded;
@@ -114,6 +117,9 @@ Future<StatelessWidget> myApp() async {
       ),
       ChangeNotifierProvider.value(
         value: credentialsViewModel,
+      ),
+      ChangeNotifierProvider.value(
+        value: tagListViewModel,
       ),
     ],
     builder: (context, _) => MaterialApp.router(
