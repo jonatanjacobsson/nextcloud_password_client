@@ -10,18 +10,18 @@ class NextcloudPasswordProvider {
   static Future<Map<String, List<PasswordViewModel>>> retrievePasswords(
       String url, String username, String password, String session) async {
     http.Response _requestSessionResponse = await HttpUtils.httpPost(
-        url + apiGetPasswordList,
+        url + apiGetPasswordShow,
         HttpUtils.getHeaders(username, password, session: session),
         body: jsonEncode({'details': apiPasswordDetail}));
     var body = json.decode(_requestSessionResponse.body);
     Map<String, List<PasswordViewModel>> models = {};
-    for (Map<String, dynamic> password in body) {
-      PasswordViewModel pvm = PasswordViewModel.fromMap(password);
-      if (!models.containsKey(pvm.folder)) {
-        models[pvm.folder] = [];
-      }
-      models[pvm.folder]!.add(pvm);
+    // for (Map<String, dynamic> password in body) {
+    PasswordViewModel pvm = PasswordViewModel.fromMap(body);
+    if (!models.containsKey(pvm.folder)) {
+      models[pvm.folder] = [];
     }
+    models[pvm.folder]!.add(pvm);
+    //}
     return models;
   }
 }

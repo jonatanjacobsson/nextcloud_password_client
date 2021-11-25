@@ -77,8 +77,10 @@ class PasswordListViewModel extends ChangeNotifier {
 
   Future<void> persistPasswords() async {
     List<PasswordModel> models = [];
-    for (var password in _passwordViewModels.values) {
-      models.addAll(password.toList());
+    for (List<PasswordViewModel> viewModels in _passwordViewModels.values) {
+      for (PasswordViewModel password in viewModels) {
+        models.add(password.passwordModel);
+      }
     }
     DataAccessLayer.persistPasswords(models);
   }

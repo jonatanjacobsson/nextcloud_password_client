@@ -1,5 +1,7 @@
+2021-11-25
+Shares, tags and revisions are now persisted
 2021-11-21
-Added detail level to the passwords, unfortunately they are not persisted yet.
+Added detail level to the passwords, unfortunately they are not persisted yet
 2021-11-18
 Markdown Links to internet URL is clickable now
 Fixed size problem of tab container

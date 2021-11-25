@@ -46,7 +46,7 @@ class PasswordViewModel extends PasswordModel {
     passwordModel.updated = updated = password['updated'];
     revisionViewModels = getRevisionsFromAPI(password['revisions']);
     passwordModel.revisions = getRevisionModelFromViewModels();
-    passwordModel.tags = tags = getTagIdsFromAPI(password['tag-ids']);
+    passwordModel.tags = tags = getTagIdsFromAPI(password['tags']);
     shareViewModels = getSharesFromAPI(password['shares']);
     passwordModel.shares = getShareModelFromViewModels();
   }
@@ -139,11 +139,11 @@ class PasswordViewModel extends PasswordModel {
   }
 
   List<String> getTagIdsFromAPI(tags) {
-    List<String> tags = [];
+    List<String> tagLIST = [];
     for (String tag in tags) {
-      tags.add(tag);
+      tagLIST.add(tag);
     }
-    return tags;
+    return tagLIST;
   }
 
   List<PasswordShareViewModel> getSharesFromAPI(shares) {
