@@ -22,8 +22,9 @@ Widget passwordGridScreen(BuildContext context) {
             event.stateManager!.setSelectingMode(PlutoGridSelectingMode.none);
             context.read<PasswordListViewModel>().plutoStateManager =
                 event.stateManager!;
-            context.read<PasswordListViewModel>().setPasswordsByFolder(
-                context, context.read<ViewState>().selectedFolder);
+            context
+                .read<PasswordListViewModel>()
+                .setPasswordsInitially(context);
           },
           columns: getPasswordHeader(context),
           rows: getPasswordRows(context),

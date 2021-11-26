@@ -9,6 +9,8 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:nextcloud_password_client/constants/page_config_constants.dart';
 import 'package:nextcloud_password_client/constants/persistence_constants.dart';
 import 'package:nextcloud_password_client/constants/widget_constants.dart';
+import 'package:nextcloud_password_client/enums/nodes.dart';
+import 'package:nextcloud_password_client/enums/security.dart';
 import 'package:nextcloud_password_client/enums/themes.dart';
 import 'package:nextcloud_password_client/models/config_model.dart';
 import 'package:nextcloud_password_client/models/credentials_model.dart';
@@ -73,6 +75,8 @@ Future<void> initializeApp() async {
   Hive.registerAdapter(PasswordRevisionModelAdapter());
   Hive.registerAdapter(PasswordShareModelAdapter());
   Hive.registerAdapter(TagModelAdapter());
+  Hive.registerAdapter(SecurityAdapter());
+  Hive.registerAdapter(NodesAdapter());
   await DataAccessLayer.openBoxes();
 }
 

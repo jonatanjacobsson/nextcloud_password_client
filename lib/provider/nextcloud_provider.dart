@@ -56,8 +56,7 @@ class NextcloudProvider {
             retrievePasswords(passwordListViewModel),
             retrieveTags(tagListViewModel)
           ]);
-          passwordListViewModel.setPasswordsByFolder(
-              context, context.read<ViewState>().selectedFolder);
+          passwordListViewModel.setPasswordsInitially(context);
           if (context.read<ConfigViewModel>().useLocalCopy) {
             serverConfigViewModel.persistConfig();
             folderListViewModel.persistFolder();

@@ -40,6 +40,7 @@ dependencies:
   url_launcher: ^6.0.12
   bitsdojo_window: ^0.1.1+1
   flutter_markdown: ^0.6.8
+  material_design_icons_flutter: ^5.0.6295
 
 dev_dependencies:
   flutter_test:

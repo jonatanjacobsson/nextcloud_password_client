@@ -4,7 +4,8 @@ import 'package:nextcloud_password_client/models/password_share_model.dart';
 import 'package:nextcloud_password_client/view_models/password_revision_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_share_view_model.dart';
 
-class PasswordViewModel extends PasswordModel {
+class PasswordViewModel extends PasswordModel
+    implements Comparable<PasswordViewModel> {
   List<PasswordRevisionViewModel> revisionViewModels = [];
   List<PasswordShareViewModel> shareViewModels = [];
   PasswordModel passwordModel = PasswordModel();
@@ -168,5 +169,16 @@ class PasswordViewModel extends PasswordModel {
       models.add(PasswordShareViewModel.fromModel(share));
     }
     return models;
+  }
+
+  @override
+  int compareTo(PasswordViewModel other) {
+    if (edited < other.edited) {
+      return 1;
+    } else if (edited > other.edited) {
+      return -1;
+    } else {
+      return 0;
+    }
   }
 }

@@ -17,7 +17,7 @@ Widget settingsDetailScreen(
         onPressed: () {
           context.read<ViewState>().handleLogout(context);
         },
-        child: Text('logout'),
+        child: const Text('logout'),
       );
     case settingsItems.system:
       return Container(

@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:nextcloud_password_client/constants/page_config_constants.dart';
 import 'package:nextcloud_password_client/constants/settings_list_items.dart';
+import 'package:nextcloud_password_client/enums/nodes.dart';
 import 'package:nextcloud_password_client/enums/ok_code.dart';
 import 'package:nextcloud_password_client/enums/page_state.dart';
+import 'package:nextcloud_password_client/enums/security.dart';
 import 'package:nextcloud_password_client/router/page_action.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
@@ -30,19 +32,29 @@ class ViewState extends ChangeNotifier {
   bool _clientPasswordInputError = false;
   bool _credentialInputError = false;
   @HiveField(0)
-  String _selectedFolder = '';
+  Nodes _selectedNode = Nodes.all;
   @HiveField(1)
+  String _selectedFolder = '';
+  @HiveField(2)
+  String _selectedTag = '';
+  @HiveField(3)
+  bool _sharedByYou = true;
+  @HiveField(4)
+  Security _selectedSecurity = Security.secure;
+  @HiveField(5)
+  String _selectedFavorite = '';
+  @HiveField(6)
   String _selectedPassword = '';
   bool _ignoreMissingCredentials = false;
   bool _relogin = true;
   bool _obscurePassword = true;
-  @HiveField(2)
+  @HiveField(7)
   List<double> folderSplitWeights = [0.3, 0.7];
-  @HiveField(3)
+  @HiveField(8)
   List<double> passwordSplitWeights = [0.7, 0.3];
-  @HiveField(4)
+  @HiveField(9)
   PlutoColumn? sortedColumn;
-  @HiveField(5)
+  @HiveField(10)
   PlutoColumnSort? columnSort;
 
   ViewState();
@@ -56,13 +68,43 @@ class ViewState extends ChangeNotifier {
   bool get clientPasswordInputError => _clientPasswordInputError;
   bool get credentialInputError => _credentialInputError;
   bool get isLoading => _isLoading;
+  bool get sharedByYou => _sharedByYou;
   bool get isLoggedIn => _isLoggedIn;
   OKCode get masterPasswordInputAnswer => _masterPasswordInputAnswer;
   String get selectedFolder => _selectedFolder;
   String get selectedPassword => _selectedPassword;
+  Nodes get selectedNode => _selectedNode;
+  String get selectedTag => _selectedTag;
+  Security get selectedSecurity => _selectedSecurity;
+  String get selectedFavorite => _selectedFavorite;
 
   set selectedSettingsItem(settingsItems selectedSettingsItem) {
     _selectedSettingsItem = selectedSettingsItem;
+    notifyListeners();
+  }
+
+  set sharedByYou(bool sharedByYou) {
+    _sharedByYou = sharedByYou;
+    notifyListeners();
+  }
+
+  set selectedNode(Nodes node) {
+    _selectedNode = node;
+    notifyListeners();
+  }
+
+  set selectedTag(String tagId) {
+    _selectedTag = tagId;
+    notifyListeners();
+  }
+
+  set selectedSecurity(Security security) {
+    _selectedSecurity = security;
+    notifyListeners();
+  }
+
+  set selectedFavorite(String passwordID) {
+    _selectedFavorite = passwordID;
     notifyListeners();
   }
 
@@ -163,6 +205,10 @@ class ViewState extends ChangeNotifier {
     notifyListeners();
   }
 
+  void persistViewState() {
+    DataAccessLayer.persistViewState(this);
+  }
+
   void showSettings() {
     _currentAction = PageAction(
       state: PageState.replaceAll,
@@ -173,12 +219,21 @@ class ViewState extends ChangeNotifier {
   }
 
   Future<void> handleAppClosing() async {
-    DataAccessLayer.persistViewState(this);
+    persistViewState();
     DataAccessLayer.closeBoxes();
   }
 
   Future<void> initialize() async {
     ViewState viewState = DataAccessLayer.loadViewState()!;
+    _selectedNode = viewState.selectedNode;
+    _selectedFolder = viewState.selectedFolder;
+    _selectedTag = viewState.selectedTag;
+    _sharedByYou = viewState.sharedByYou;
+    _selectedSecurity = viewState.selectedSecurity;
+    _selectedFavorite = viewState.selectedFavorite;
+    _selectedPassword = viewState.selectedPassword;
+    sortedColumn = viewState.sortedColumn;
+    columnSort = viewState.columnSort;
     folderSplitWeights = viewState.folderSplitWeights;
     passwordSplitWeights = viewState.passwordSplitWeights;
   }
