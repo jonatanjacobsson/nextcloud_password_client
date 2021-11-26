@@ -1,16 +1,26 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:nextcloud_password_client/utils/key_chain.dart';
+import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
-import 'package:nextcloud_password_client/widgets/password_tags.dart';
+import 'package:nextcloud_password_client/widgets/tag_widget.dart';
+import 'package:provider/provider.dart';
 
 import 'favorite_button.dart';
 
-Widget generalPasswordInformationRow(PasswordViewModel password) {
+Widget generalPasswordInformationRow(
+    BuildContext context, PasswordViewModel password) {
+  KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
+  int timestamp =
+      int.parse(keyChain.decrypt(password.cseKey, password.updated.toString()));
+  var date = DateTime.fromMillisecondsSinceEpoch(timestamp * 1000);
+  String formattedDate = DateFormat('yyyy-MM-dd – kk:mm').format(date);
   return Row(
     mainAxisSize: MainAxisSize.min,
-    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
     children: [
-      Column(children: [FavoriteIcon(password)]),
-      passwordTags(password),
+      FavoriteIcon(password),
+      Text(formattedDate),
+      for (String tag in password.tags) tagWidget(context, tag)
     ],
   );
 }

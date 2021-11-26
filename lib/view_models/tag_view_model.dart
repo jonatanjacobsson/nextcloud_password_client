@@ -26,6 +26,7 @@ class TagViewModel extends TagModel {
     tagModel.created = created = tag['created'];
     tagModel.updated = updated = tag['updated'];
     tagModel.edited = edited = tag['edited'];
+    refreshViewModel();
   }
 
   void refreshViewModel() {

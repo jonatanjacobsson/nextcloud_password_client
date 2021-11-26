@@ -49,4 +49,14 @@ class TagListViewModel extends ChangeNotifier {
   void handleLogout() {
     _tagViewModels.clear();
   }
+
+  List<TagViewModel> getFavoriteTags() {
+    List<TagViewModel> tagViewModels = [];
+    for (TagViewModel tagViewModel in _tagViewModels) {
+      if (tagViewModel.favorite) {
+        tagViewModels.add(tagViewModel);
+      }
+    }
+    return tagViewModels;
+  }
 }

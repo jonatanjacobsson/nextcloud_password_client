@@ -21,7 +21,7 @@ Widget passwordDetailScreen(BuildContext context) {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.max,
       children: <Widget>[
-        generalPasswordInformationRow(password),
+        generalPasswordInformationRow(context, password),
         SizedBox(
           height: 30,
           child: TabBar(

@@ -53,4 +53,16 @@ class FolderListViewModel extends ChangeNotifier {
   void handleLogout() {
     _folderViewModels.clear();
   }
+
+  List<FolderViewModel> getFavoriteFolder() {
+    List<FolderViewModel> models = [];
+    for (List<FolderViewModel> folderViewModels in _folderViewModels.values) {
+      for (FolderViewModel folderViewModel in folderViewModels) {
+        if (folderViewModel.favorite) {
+          models.add(folderViewModel);
+        }
+      }
+    }
+    return models;
+  }
 }

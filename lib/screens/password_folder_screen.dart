@@ -6,5 +6,5 @@ import 'package:provider/provider.dart';
 Widget passwordFolderScreen(BuildContext context) {
   return context.watch<FolderListViewModel>().folderViewModels.isEmpty
       ? const CircularProgressIndicator()
-      : createFolderTree(context);
+      : createTree(context);
 }
