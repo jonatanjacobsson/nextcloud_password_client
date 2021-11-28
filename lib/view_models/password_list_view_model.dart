@@ -255,4 +255,14 @@ class PasswordListViewModel extends ChangeNotifier {
         break;
     }
   }
+
+  PlutoRow? getRowByPassword(String selectedPassword) {
+    PlutoRow? plutoRow;
+    for (PlutoRow row in _passwordRows) {
+      if (row.key.toString() == selectedPassword) {
+        plutoRow = row;
+      }
+    }
+    return plutoRow;
+  }
 }

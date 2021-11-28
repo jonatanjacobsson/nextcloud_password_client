@@ -20,11 +20,16 @@ Widget passwordGridScreen(BuildContext context) {
           },
           onLoaded: (PlutoGridOnLoadedEvent event) {
             event.stateManager!.setSelectingMode(PlutoGridSelectingMode.none);
-            context.read<PasswordListViewModel>().plutoStateManager =
-                event.stateManager!;
-            context
-                .read<PasswordListViewModel>()
-                .setPasswordsInitially(context);
+            PasswordListViewModel passwordListViewModel =
+                context.read<PasswordListViewModel>();
+            passwordListViewModel.plutoStateManager = event.stateManager!;
+            passwordListViewModel.setPasswordsInitially(context);
+            PlutoRow? plutoRow = passwordListViewModel
+                .getRowByPassword(context.read<ViewState>().selectedPassword);
+            if (plutoRow != null) {
+              event.stateManager!.setCurrentCell(
+                  plutoRow.cells.values.first, plutoRow.state.index);
+            }
           },
           columns: getPasswordHeader(context),
           rows: getPasswordRows(context),

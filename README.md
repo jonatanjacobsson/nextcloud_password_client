@@ -73,7 +73,7 @@ Everything else will be implemented little by little.
 - When text overflows it is not possible to scroll vertically
 - sorting of passwords is not persisted and reloaded ond next startup.
 - on windows it may happen that you enter two symbols instead of one (eg. {{ instead of {) (seems to be a problem with desktop support)
-- you have to double tap a rows cell to see password details (this is already [issued](https://github.com/bosskmk/pluto_grid/issues/256))
+- you have to double tap a rows' cell to see password details (this is already [issued](https://github.com/bosskmk/pluto_grid/issues/256))
 
 ## Support
 Feel free to </br>

@@ -20,6 +20,7 @@ Widget generalPasswordInformationRow(
     children: [
       FavoriteIcon(password),
       Text(formattedDate),
+      const SizedBox(width: 5),
       for (String tag in password.tags) tagWidget(context, tag)
     ],
   );

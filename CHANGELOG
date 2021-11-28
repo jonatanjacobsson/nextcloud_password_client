@@ -1,3 +1,5 @@
+2021-11-28
+minor code changes tree is expanded to last opened node after restart
 2021-11-26
 added more navigation options on the treeview and added some general password information
 persisted some navigation properties and added icons to the treeview

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_simple_treeview/flutter_simple_treeview.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:nextcloud_password_client/constants/api_constants.dart';
+import 'package:nextcloud_password_client/constants/widget_constants.dart';
 import 'package:nextcloud_password_client/enums/nodes.dart';
 import 'package:nextcloud_password_client/enums/security.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
@@ -38,24 +39,26 @@ Widget createTree(BuildContext context) {
   ViewState viewState = context.read<ViewState>();
   switch (viewState.selectedNode) {
     case Nodes.folder:
-      _treeController.expandNode(Key(viewState.selectedFolder));
+      _treeController.expandNode(ValueKey(viewState.selectedFolder));
       break;
     case Nodes.favorite:
-      _treeController.expandNode(const Key('favorite'));
+      _treeController.expandNode(const ValueKey('favorite'));
       if (viewState.selectedFolder.isNotEmpty) {
-        _treeController.expandNode(Key(viewState.selectedFolder + 'favorite'));
+        _treeController
+            .expandNode(ValueKey(viewState.selectedFolder + 'favorite'));
       } else if (viewState.selectedTag.isNotEmpty) {
-        _treeController.expandNode(Key(viewState.selectedTag + 'favorite'));
+        _treeController
+            .expandNode(ValueKey(viewState.selectedTag + 'favorite'));
       }
       break;
     case Nodes.shared:
-      _treeController.expandNode(const Key("shares"));
+      _treeController.expandNode(const ValueKey("shares"));
       break;
     case Nodes.tag:
-      _treeController.expandNode(const Key('tags'));
+      _treeController.expandNode(const ValueKey('tags'));
       break;
     case Nodes.security:
-      _treeController.expandNode(const Key('security'));
+      _treeController.expandNode(const ValueKey('security'));
       break;
     case Nodes.all:
       break;
@@ -65,152 +68,179 @@ Widget createTree(BuildContext context) {
   return singleChildScrollView;
 }
 
+Widget _nodeRow(Icon icon, String text) {
+  return Row(
+      children: [icon, const SizedBox(width: 5), Text(text)],
+      mainAxisSize: MainAxisSize.min);
+}
+
 List<TreeNode> _createAllNodes(
     Map<String, List<FolderViewModel>> folderViewModels,
     String apiRootFolder,
     BuildContext context) {
   List<TreeNode> allNodes = [];
-  allNodes.add(TreeNode(
+  allNodes.add(
+    TreeNode(
       content: OutlinedButton(
-          onPressed: () {
-            ViewState viewState = context.read<ViewState>();
-            viewState.selectedFolder = apiRootFolder;
-            viewState.selectedPassword = '';
-            viewState.selectedFavorite = '';
-            viewState.sharedByYou = true;
-            viewState.selectedSecurity = Security.secure;
-            viewState.selectedTag = '';
-            viewState.selectedNode = Nodes.all;
-            viewState.persistViewState();
-            context
-                .read<PasswordListViewModel>()
-                .setPasswordsByFolder(context, apiRootFolder);
-          },
-          child: Row(
-              children: const [Icon(MdiIcons.earth), Text("all")],
-              mainAxisSize: MainAxisSize.min),
-          key: const Key("all"))));
+        onPressed: () {
+          ViewState viewState = context.read<ViewState>();
+          viewState.selectedFolder = apiRootFolder;
+          viewState.selectedPassword = '';
+          viewState.selectedFavorite = '';
+          viewState.sharedByYou = true;
+          viewState.selectedSecurity = Security.secure;
+          viewState.selectedTag = '';
+          viewState.selectedNode = Nodes.all;
+          viewState.persistViewState();
+          context
+              .read<PasswordListViewModel>()
+              .setPasswordsByFolder(context, apiRootFolder);
+        },
+        child: _nodeRow(const Icon(MdiIcons.earth), "all"),
+      ),
+      key: const ValueKey("all"),
+    ),
+  );
   allNodes.addAll(_createFolders(folderViewModels, apiRootFolder, context));
-  allNodes.add(TreeNode(
+  allNodes.add(
+    TreeNode(
       content: OutlinedButton(
-          onPressed: () {
-            ViewState viewState = context.read<ViewState>();
-            viewState.selectedFolder = '';
-            viewState.selectedPassword = '';
-            viewState.selectedFavorite = '';
-            viewState.sharedByYou = true;
-            viewState.selectedSecurity = Security.secure;
-            viewState.selectedTag = '';
-            viewState.selectedNode = Nodes.recent;
-            viewState.persistViewState();
-            context.read<PasswordListViewModel>().setRecentPasswords(context);
-          },
-          child: Row(
-              children: const [Icon(Icons.timelapse_rounded), Text("recent")],
-              mainAxisSize: MainAxisSize.min),
-          key: const Key("recent"))));
+        onPressed: () {
+          ViewState viewState = context.read<ViewState>();
+          viewState.selectedFolder = '';
+          viewState.selectedPassword = '';
+          viewState.selectedFavorite = '';
+          viewState.sharedByYou = true;
+          viewState.selectedSecurity = Security.secure;
+          viewState.selectedTag = '';
+          viewState.selectedNode = Nodes.recent;
+          viewState.persistViewState();
+          context.read<PasswordListViewModel>().setRecentPasswords(context);
+        },
+        child: _nodeRow(const Icon(Icons.timelapse_rounded), "recent"),
+      ),
+      key: const ValueKey("recent"),
+    ),
+  );
 
-  allNodes.add(TreeNode(
+  allNodes.add(
+    TreeNode(
       children: _getFavoriteNodes(context),
       content: OutlinedButton(
-          onPressed: () {},
-          child: Row(
-              children: const [Icon(Icons.star), Text("favorite")],
-              mainAxisSize: MainAxisSize.min),
-          key: const Key("favorite"))));
+        onPressed: () {},
+        child: _nodeRow(const Icon(Icons.star), "favorite"),
+      ),
+      key: const ValueKey("favorite"),
+    ),
+  );
 
-  allNodes.add(TreeNode(
+  allNodes.add(
+    TreeNode(
       children: _getShareNodes(context),
       content: OutlinedButton(
-          onPressed: () {},
-          child: Row(
-              children: const [Icon(Icons.share), Text("shares")],
-              mainAxisSize: MainAxisSize.min),
-          key: const Key("shares"))));
+        onPressed: () {},
+        child: _nodeRow(const Icon(Icons.share), "shares"),
+      ),
+      key: const ValueKey("shares"),
+    ),
+  );
 
-  allNodes.add(TreeNode(
+  allNodes.add(
+    TreeNode(
       children: _getTagNodes(context),
       content: OutlinedButton(
-          onPressed: () {},
-          child: Row(
-              children: const [Icon(MdiIcons.tagMultiple), Text("tags")],
-              mainAxisSize: MainAxisSize.min),
-          key: const Key("tags"))));
+        onPressed: () {},
+        child: _nodeRow(const Icon(MdiIcons.tagMultiple), "tags"),
+      ),
+      key: const ValueKey("tags"),
+    ),
+  );
 
-  allNodes.add(TreeNode(
+  allNodes.add(
+    TreeNode(
       children: _getSecurityNodes(context),
       content: OutlinedButton(
-          onPressed: () {},
-          child: Row(
-              children: const [Icon(MdiIcons.shieldHalfFull), Text("security")],
-              mainAxisSize: MainAxisSize.min),
-          key: const Key("security"))));
+        onPressed: () {},
+        child: _nodeRow(const Icon(MdiIcons.shieldHalfFull), "security"),
+      ),
+      key: const ValueKey("security"),
+    ),
+  );
 
   return allNodes;
 }
 
 _getSecurityNodes(BuildContext context) {
   List<TreeNode> treeNodes = [];
-  treeNodes.add(TreeNode(
+  treeNodes.add(
+    TreeNode(
       content: OutlinedButton(
-          onPressed: () {
-            ViewState viewState = context.read<ViewState>();
-            viewState.selectedFolder = '';
-            viewState.selectedPassword = '';
-            viewState.selectedFavorite = '';
-            viewState.sharedByYou = true;
-            viewState.selectedSecurity = Security.secure;
-            viewState.selectedTag = '';
-            viewState.selectedNode = Nodes.security;
-            context
-                .read<PasswordListViewModel>()
-                .setSecurePasswords(context, Security.secure);
-          },
-          child: Row(children: const [
-            Icon(MdiIcons.shieldHalfFull, color: Colors.green),
-            Text("secure")
-          ], mainAxisSize: MainAxisSize.min),
-          key: const Key("secure"))));
-  treeNodes.add(TreeNode(
+        onPressed: () {
+          ViewState viewState = context.read<ViewState>();
+          viewState.selectedFolder = '';
+          viewState.selectedPassword = '';
+          viewState.selectedFavorite = '';
+          viewState.sharedByYou = true;
+          viewState.selectedSecurity = Security.secure;
+          viewState.selectedTag = '';
+          viewState.selectedNode = Nodes.security;
+          viewState.persistViewState();
+          context
+              .read<PasswordListViewModel>()
+              .setSecurePasswords(context, Security.secure);
+        },
+        child: _nodeRow(
+            const Icon(MdiIcons.shieldHalfFull, color: Colors.green), "secure"),
+      ),
+      key: const ValueKey("secure"),
+    ),
+  );
+  treeNodes.add(
+    TreeNode(
       content: OutlinedButton(
-          onPressed: () {
-            ViewState viewState = context.read<ViewState>();
-            viewState.selectedFolder = '';
-            viewState.selectedPassword = '';
-            viewState.selectedFavorite = '';
-            viewState.sharedByYou = true;
-            viewState.selectedSecurity = Security.weak;
-            viewState.selectedTag = '';
-            viewState.selectedNode = Nodes.security;
-            context
-                .read<PasswordListViewModel>()
-                .setSecurePasswords(context, Security.weak);
-          },
-          child: Row(children: const [
-            Icon(MdiIcons.shieldHalfFull, color: Colors.amber),
-            Text("weak")
-          ], mainAxisSize: MainAxisSize.min),
-          key: const Key("weak"))));
-  treeNodes.add(TreeNode(
+        onPressed: () {
+          ViewState viewState = context.read<ViewState>();
+          viewState.selectedFolder = '';
+          viewState.selectedPassword = '';
+          viewState.selectedFavorite = '';
+          viewState.sharedByYou = true;
+          viewState.selectedSecurity = Security.weak;
+          viewState.selectedTag = '';
+          viewState.selectedNode = Nodes.security;
+          viewState.persistViewState();
+          context
+              .read<PasswordListViewModel>()
+              .setSecurePasswords(context, Security.weak);
+        },
+        child: _nodeRow(
+            const Icon(MdiIcons.shieldHalfFull, color: Colors.amber), "weak"),
+      ),
+      key: const ValueKey("weak"),
+    ),
+  );
+  treeNodes.add(
+    TreeNode(
       content: OutlinedButton(
-          onPressed: () {
-            ViewState viewState = context.read<ViewState>();
-            viewState.selectedFolder = '';
-            viewState.selectedPassword = '';
-            viewState.selectedFavorite = '';
-            viewState.sharedByYou = true;
-            viewState.selectedSecurity = Security.breached;
-            viewState.selectedTag = '';
-            viewState.selectedNode = Nodes.security;
-            context
-                .read<PasswordListViewModel>()
-                .setSecurePasswords(context, Security.breached);
-          },
-          child: Row(children: const [
-            Icon(MdiIcons.shieldHalfFull, color: Colors.red),
-            Text("breached")
-          ], mainAxisSize: MainAxisSize.min),
-          key: const Key("breached"))));
+        onPressed: () {
+          ViewState viewState = context.read<ViewState>();
+          viewState.selectedFolder = '';
+          viewState.selectedPassword = '';
+          viewState.selectedFavorite = '';
+          viewState.sharedByYou = true;
+          viewState.selectedSecurity = Security.breached;
+          viewState.selectedTag = '';
+          viewState.selectedNode = Nodes.security;
+          viewState.persistViewState();
+          context
+              .read<PasswordListViewModel>()
+              .setSecurePasswords(context, Security.breached);
+        },
+        child: _nodeRow(
+            const Icon(MdiIcons.shieldHalfFull, color: Colors.red), "breached"),
+      ),
+      key: const ValueKey("breached"),
+    ),
+  );
   return treeNodes;
 }
 
@@ -219,73 +249,89 @@ _getTagNodes(BuildContext context) {
   List<TreeNode> treeNodes = [];
   for (TagViewModel tagViewModel
       in context.read<TagListViewModel>().tagViewModels) {
-    treeNodes.add(TreeNode(
+    treeNodes.add(
+      TreeNode(
         content: OutlinedButton(
-            onPressed: () {
-              ViewState viewState = context.read<ViewState>();
-              viewState.selectedFolder = '';
-              viewState.selectedPassword = '';
-              viewState.selectedFavorite = '';
-              viewState.sharedByYou = true;
-              viewState.selectedSecurity = Security.secure;
-              viewState.selectedTag = tagViewModel.id;
-              viewState.selectedNode = Nodes.tag;
-              context
-                  .read<PasswordListViewModel>()
-                  .setPasswordsByTag(context, tagViewModel.id);
-            },
-            child: Row(children: [
-              Icon(MdiIcons.tag,
-                  color: Color(int.parse(keyChain
-                      .decrypt(tagViewModel.cseKey, tagViewModel.color)
-                      .replaceFirst('#', '0xff')))),
-              Text(keyChain.decrypt(tagViewModel.cseKey, tagViewModel.label))
-            ], mainAxisSize: MainAxisSize.min),
-            key: Key(tagViewModel.id))));
+          onPressed: () {
+            ViewState viewState = context.read<ViewState>();
+            viewState.selectedFolder = '';
+            viewState.selectedPassword = '';
+            viewState.selectedFavorite = '';
+            viewState.sharedByYou = true;
+            viewState.selectedSecurity = Security.secure;
+            viewState.selectedTag = tagViewModel.id;
+            viewState.selectedNode = Nodes.tag;
+            viewState.persistViewState();
+            context
+                .read<PasswordListViewModel>()
+                .setPasswordsByTag(context, tagViewModel.id);
+          },
+          child: _nodeRow(
+              Icon(
+                MdiIcons.tag,
+                color: Color(
+                  int.parse(
+                    keyChain
+                        .decrypt(tagViewModel.cseKey, tagViewModel.color)
+                        .replaceFirst(colorHashTag, colorPrefix),
+                  ),
+                ),
+              ),
+              keyChain.decrypt(tagViewModel.cseKey, tagViewModel.label)),
+        ),
+        key: ValueKey(tagViewModel.id),
+      ),
+    );
   }
   return treeNodes;
 }
 
 List<TreeNode> _getShareNodes(BuildContext context) {
   List<TreeNode> treeNodes = [];
-  treeNodes.add(TreeNode(
+  treeNodes.add(
+    TreeNode(
       content: OutlinedButton(
-          onPressed: () {
-            context
-                .read<PasswordListViewModel>()
-                .setPasswordsByShare(context, false);
-            ViewState viewState = context.read<ViewState>();
-            viewState.selectedFolder = '';
-            viewState.selectedPassword = '';
-            viewState.selectedFavorite = '';
-            viewState.sharedByYou = true;
-            viewState.selectedSecurity = Security.secure;
-            viewState.selectedTag = '';
-            viewState.selectedNode = Nodes.shared;
-          },
-          child: Row(
-              children: const [Icon(Icons.share), Text("shared with you")],
-              mainAxisSize: MainAxisSize.min),
-          key: const Key("shared with you"))));
-  treeNodes.add(TreeNode(
+        onPressed: () {
+          context
+              .read<PasswordListViewModel>()
+              .setPasswordsByShare(context, false);
+          ViewState viewState = context.read<ViewState>();
+          viewState.selectedFolder = '';
+          viewState.selectedPassword = '';
+          viewState.selectedFavorite = '';
+          viewState.sharedByYou = false;
+          viewState.selectedSecurity = Security.secure;
+          viewState.selectedTag = '';
+          viewState.selectedNode = Nodes.shared;
+          viewState.persistViewState();
+        },
+        child: _nodeRow(const Icon(MdiIcons.share), "shared with you"),
+      ),
+      key: const ValueKey("shared with you"),
+    ),
+  );
+  treeNodes.add(
+    TreeNode(
       content: OutlinedButton(
-          onPressed: () {
-            context
-                .read<PasswordListViewModel>()
-                .setPasswordsByShare(context, true);
-            ViewState viewState = context.read<ViewState>();
-            viewState.selectedFolder = '';
-            viewState.selectedPassword = '';
-            viewState.selectedFavorite = '';
-            viewState.sharedByYou = true;
-            viewState.selectedSecurity = Security.secure;
-            viewState.selectedTag = '';
-            viewState.selectedNode = Nodes.shared;
-          },
-          child: Row(
-              children: const [Icon(Icons.share), Text("shared by you")],
-              mainAxisSize: MainAxisSize.min),
-          key: const Key("shared by you"))));
+        onPressed: () {
+          context
+              .read<PasswordListViewModel>()
+              .setPasswordsByShare(context, true);
+          ViewState viewState = context.read<ViewState>();
+          viewState.selectedFolder = '';
+          viewState.selectedPassword = '';
+          viewState.selectedFavorite = '';
+          viewState.sharedByYou = true;
+          viewState.selectedSecurity = Security.secure;
+          viewState.selectedTag = '';
+          viewState.selectedNode = Nodes.shared;
+          viewState.persistViewState();
+        },
+        child: _nodeRow(const Icon(MdiIcons.share), "shared by you"),
+      ),
+      key: const ValueKey("shared by you"),
+    ),
+  );
   return treeNodes;
 }
 
@@ -296,8 +342,57 @@ List<TreeNode> _getFavoriteNodes(BuildContext context) {
   List<TagViewModel> tagViewModels =
       context.read<TagListViewModel>().getFavoriteTags();
   KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
-  treeNodes.add(TreeNode(
+  treeNodes.add(
+    TreeNode(
       content: OutlinedButton(
+        onPressed: () {
+          ViewState viewState = context.read<ViewState>();
+          viewState.selectedFolder = '';
+          viewState.selectedPassword = '';
+          viewState.selectedFavorite = '';
+          viewState.sharedByYou = true;
+          viewState.selectedSecurity = Security.secure;
+          viewState.selectedTag = '';
+          viewState.selectedNode = Nodes.favorite;
+          viewState.persistViewState();
+          context.read<PasswordListViewModel>().setFavoritePasswords(context);
+        },
+        child: _nodeRow(const Icon(Icons.vpn_key), "passwords"),
+      ),
+      key: const ValueKey('favorite_passwords'),
+    ),
+  );
+  for (FolderViewModel folderViewModel in folderViewModels) {
+    treeNodes.add(TreeNode(
+      content: OutlinedButton(
+        onPressed: () {
+          ViewState viewState = context.read<ViewState>();
+          viewState.selectedFolder = folderViewModel.id;
+          viewState.selectedPassword = '';
+          viewState.selectedFavorite = '';
+          viewState.sharedByYou = true;
+          viewState.selectedSecurity = Security.secure;
+          viewState.selectedTag = '';
+          viewState.selectedNode = Nodes.favorite;
+          viewState.persistViewState();
+          context
+              .read<PasswordListViewModel>()
+              .setPasswordsByFolder(context, folderViewModel.id);
+        },
+        child: _nodeRow(
+            const Icon(Icons.folder),
+            context
+                .read<ConfigViewModel>()
+                .keyChain
+                .decrypt(folderViewModel.cseKey, folderViewModel.label)),
+      ),
+      key: ValueKey(folderViewModel.id + "favorite"),
+    ));
+  }
+  for (TagViewModel tagViewModel in tagViewModels) {
+    treeNodes.add(
+      TreeNode(
+        content: OutlinedButton(
           onPressed: () {
             ViewState viewState = context.read<ViewState>();
             viewState.selectedFolder = '';
@@ -305,63 +400,29 @@ List<TreeNode> _getFavoriteNodes(BuildContext context) {
             viewState.selectedFavorite = '';
             viewState.sharedByYou = true;
             viewState.selectedSecurity = Security.secure;
-            viewState.selectedTag = '';
+            viewState.selectedTag = tagViewModel.id;
             viewState.selectedNode = Nodes.favorite;
-            context.read<PasswordListViewModel>().setFavoritePasswords(context);
+            viewState.persistViewState();
+            context
+                .read<PasswordListViewModel>()
+                .setPasswordsByTag(context, tagViewModel.id);
           },
-          child: Row(
-              children: const [Icon(Icons.vpn_key), Text('passwords')],
-              mainAxisSize: MainAxisSize.min)),
-      key: const Key('favorite_passwords')));
-  for (FolderViewModel folderViewModel in folderViewModels) {
-    treeNodes.add(TreeNode(
-        content: OutlinedButton(
-            onPressed: () {
-              ViewState viewState = context.read<ViewState>();
-              viewState.selectedFolder = folderViewModel.id;
-              viewState.selectedPassword = '';
-              viewState.selectedFavorite = '';
-              viewState.sharedByYou = true;
-              viewState.selectedSecurity = Security.secure;
-              viewState.selectedTag = '';
-              viewState.selectedNode = Nodes.favorite;
-              context
-                  .read<PasswordListViewModel>()
-                  .setPasswordsByFolder(context, folderViewModel.id);
-            },
-            child: Row(children: [
-              const Icon(Icons.folder),
-              Text(context
-                  .read<ConfigViewModel>()
-                  .keyChain
-                  .decrypt(folderViewModel.cseKey, folderViewModel.label))
-            ], mainAxisSize: MainAxisSize.min)),
-        key: Key(folderViewModel.id + "favorite")));
-  }
-  for (TagViewModel tagViewModel in tagViewModels) {
-    treeNodes.add(TreeNode(
-        content: OutlinedButton(
-            onPressed: () {
-              ViewState viewState = context.read<ViewState>();
-              viewState.selectedFolder = '';
-              viewState.selectedPassword = '';
-              viewState.selectedFavorite = '';
-              viewState.sharedByYou = true;
-              viewState.selectedSecurity = Security.secure;
-              viewState.selectedTag = tagViewModel.id;
-              viewState.selectedNode = Nodes.favorite;
-              context
-                  .read<PasswordListViewModel>()
-                  .setPasswordsByTag(context, tagViewModel.id);
-            },
-            child: Row(children: [
-              Icon(MdiIcons.tag,
-                  color: Color(int.parse(keyChain
-                      .decrypt(tagViewModel.cseKey, tagViewModel.color)
-                      .replaceFirst('#', '0xff')))),
-              Text(keyChain.decrypt(tagViewModel.cseKey, tagViewModel.label))
-            ], mainAxisSize: MainAxisSize.min),
-            key: Key(tagViewModel.id + "favorite"))));
+          child: _nodeRow(
+              Icon(
+                MdiIcons.tag,
+                color: Color(
+                  int.parse(
+                    keyChain
+                        .decrypt(tagViewModel.cseKey, tagViewModel.color)
+                        .replaceFirst(colorHashTag, colorPrefix),
+                  ),
+                ),
+              ),
+              keyChain.decrypt(tagViewModel.cseKey, tagViewModel.label)),
+        ),
+        key: ValueKey(tagViewModel.id + "favorite"),
+      ),
+    );
   }
   return treeNodes;
 }
@@ -371,7 +432,9 @@ List<TreeNode> _createFolders(Map<String, List<FolderViewModel>> folderMap,
   List<TreeNode> currentLevelNodes = [];
   if (folderMap.containsKey(currentFolder)) {
     for (var folder in folderMap[currentFolder]!) {
-      currentLevelNodes.addAll(_createFolders(folderMap, folder.id, context));
+      currentLevelNodes.addAll(
+        _createFolders(folderMap, folder.id, context),
+      );
     }
   }
   FolderViewModel folder =
@@ -382,29 +445,30 @@ List<TreeNode> _createFolders(Map<String, List<FolderViewModel>> folderMap,
   }
   return [
     TreeNode(
-        children: currentLevelNodes,
-        content: OutlinedButton(
-          onPressed: () {
-            ViewState viewState = context.read<ViewState>();
-            viewState.selectedFolder = currentFolder;
-            viewState.selectedPassword = '';
-            viewState.selectedFavorite = '';
-            viewState.sharedByYou = true;
-            viewState.selectedSecurity = Security.secure;
-            viewState.selectedTag = '';
-            viewState.selectedNode = Nodes.folder;
-            context
-                .read<PasswordListViewModel>()
-                .setPasswordsByFolder(context, currentFolder);
-          },
-          child: Row(children: [
+      children: currentLevelNodes,
+      content: OutlinedButton(
+        onPressed: () {
+          ViewState viewState = context.read<ViewState>();
+          viewState.selectedFolder = currentFolder;
+          viewState.selectedPassword = '';
+          viewState.selectedFavorite = '';
+          viewState.sharedByYou = true;
+          viewState.selectedSecurity = Security.secure;
+          viewState.selectedTag = '';
+          viewState.selectedNode = Nodes.folder;
+          viewState.persistViewState();
+          context
+              .read<PasswordListViewModel>()
+              .setPasswordsByFolder(context, currentFolder);
+        },
+        child: _nodeRow(
             const Icon(Icons.folder),
-            Text(context
+            context
                 .read<ConfigViewModel>()
                 .keyChain
-                .decrypt(folder.cseKey, folder.label))
-          ], mainAxisSize: MainAxisSize.min),
-          key: Key(folder.id),
-        ))
+                .decrypt(folder.cseKey, folder.label)),
+      ),
+      key: ValueKey(folder.id),
+    )
   ];
 }
