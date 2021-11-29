@@ -69,7 +69,7 @@ Everything else will be implemented little by little.
 - please open an [issue](https://gitlab.com/j0chn/nextcloud-password-client/-/issues)
 
 ### known bugs
-- when navigating in the treeview passwords are reset after they are gathered from the server
+- passwords can be marked as favorite within the GUI.Yet it is only a visual effect.
 - When text overflows it is not possible to scroll vertically
 - sorting of passwords is not persisted and reloaded ond next startup.
 - on windows it may happen that you enter two symbols instead of one (eg. {{ instead of {) (seems to be a problem with desktop support)

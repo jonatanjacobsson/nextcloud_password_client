@@ -65,4 +65,17 @@ class FolderListViewModel extends ChangeNotifier {
     }
     return models;
   }
+
+  List<String> getParentFolder(String selectedFolder) {
+    List<String> parents = [];
+    for (List<FolderViewModel> folders in _folderViewModels.values) {
+      for (FolderViewModel folder in folders) {
+        if (folder.id == selectedFolder) {
+          parents.addAll(getParentFolder(folder.parent));
+          parents.add(selectedFolder);
+        }
+      }
+    }
+    return parents;
+  }
 }
