@@ -77,7 +77,7 @@ Everything else will be implemented little by little.
 
 ## Support
 Feel free to </br>
-<a href="https://www.buymeacoffee.com/j0chn" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/default-blue.png" alt="Buy Me A Pizza" height="41" width="174"></a>
+<a href="https://www.ko-fi.com/j0chn" target="_blank"><img src="https://cdn.ko-fi.com/cdn/kofi2.png?v=3" alt="Buy Me A Ko-Fi" height="41" width="174"></a>
 
 ## Thanks to
 - [Jonas Blatt](https://gitlab.com/joleaf/nc-passwords-app/) who provided some templates when I did not progress.  
