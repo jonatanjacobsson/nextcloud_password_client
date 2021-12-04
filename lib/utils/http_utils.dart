@@ -16,7 +16,7 @@ class HttpUtils {
       true;
   static final IOClient _client = IOClient(HttpClient()
     ..badCertificateCallback = _certificateCheck
-    ..maxConnectionsPerHost = 5);
+    ..maxConnectionsPerHost = 1);
 
   static Future<bool?> checkConn(String url) async {
     if (url.isNotEmpty) {

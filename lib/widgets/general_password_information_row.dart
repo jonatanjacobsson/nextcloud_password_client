@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'package:flutter_styled_toast/flutter_styled_toast.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
+import 'package:nextcloud_password_client/widgets/formatted_date.dart';
 import 'package:nextcloud_password_client/widgets/tag_widget.dart';
 import 'package:provider/provider.dart';
 
@@ -11,17 +12,33 @@ import 'favorite_button.dart';
 Widget generalPasswordInformationRow(
     BuildContext context, PasswordViewModel password) {
   KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
-  int timestamp =
-      int.parse(keyChain.decrypt(password.cseKey, password.updated.toString()));
-  var date = DateTime.fromMillisecondsSinceEpoch(timestamp * 1000);
-  String formattedDate = DateFormat('yyyy-MM-dd – kk:mm').format(date);
-  return Row(
-    mainAxisSize: MainAxisSize.min,
+  String updated = formattedDate(
+      keyChain.decrypt(password.cseKey, password.updated.toString()));
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      FavoriteIcon(password),
-      Text(formattedDate),
-      const SizedBox(width: 5),
-      for (String tag in password.tags) tagWidget(context, tag)
+      Row(mainAxisSize: MainAxisSize.min, children: [
+        password.favIconImage != null
+            ? Image.memory((password.favIconImage!))
+            : const SizedBox.shrink(),
+        const SizedBox(width: 10),
+        Text(password.label)
+      ]),
+      Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          FavoriteIcon(password),
+          Text(updated),
+          const SizedBox(width: 5),
+          if (password.tags.isNotEmpty)
+            for (String tag in password.tags) tagWidget(context, tag),
+          if (password.tags.isEmpty)
+            TextButton(
+                onPressed: () =>
+                    showToast("not yet implemented", context: context),
+                child: const Text('add tag +'))
+        ],
+      ),
     ],
   );
 }

@@ -11,7 +11,8 @@ Map<String, PlutoCell> getPasswordCells(
   KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
   Map<String, PlutoCell> cells = {};
   cells[label] = PlutoCell(
-      value:
+      value: passwordViewModel.favIconString +
+          '~' +
           keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.label));
   cells[userName] = PlutoCell(
       value: keyChain.decrypt(

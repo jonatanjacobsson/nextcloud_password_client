@@ -10,6 +10,8 @@ const apiGetTagList = '/index.php/apps/passwords//api/1.0/tag/list';
 const apiPasswordDetail = 'model+revisions+tag-ids+shares';
 const apiGetServerSettingsList =
     '/index.php/apps/passwords/api/1.0/settings/list';
+const apiGetFavIcon =
+    '/index.php/apps/passwords/api/1.0/service/favicon/{domain}/32';
 const apiChallenge = 'challenge';
 const apiType = 'type';
 const apiPWDv1r1 = 'PWDv1r1';

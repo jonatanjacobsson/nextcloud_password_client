@@ -53,7 +53,7 @@ class NextcloudProvider {
           await Future.wait([
             receiveServerConfig(serverConfigViewModel),
             retrieveFolders(folderListViewModel),
-            retrievePasswords(passwordListViewModel),
+            retrievePasswords(context, passwordListViewModel),
             retrieveTags(tagListViewModel)
           ]);
           passwordListViewModel.setPasswordsInitially(context);
@@ -81,10 +81,10 @@ class NextcloudProvider {
   }
 
   static Future<void> retrievePasswords(
-      PasswordListViewModel passwordListViewModel) async {
+      BuildContext context, PasswordListViewModel passwordListViewModel) async {
     passwordListViewModel.passwordViewModels =
-        await NextcloudPasswordProvider.retrievePasswords(
-            url, userName, password, session);
+        await NextcloudPasswordProvider.retrievePasswords(url, userName,
+            password, session, context.read<ConfigViewModel>().keyChain);
   }
 
   static Future<void> retrieveFolders(

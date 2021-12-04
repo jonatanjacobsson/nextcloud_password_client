@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
-import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
-import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
-import 'package:nextcloud_password_client/widgets/single_elements/password_input.dart';
+import 'package:nextcloud_password_client/widgets/general_password_details.dart';
+import 'package:nextcloud_password_client/widgets/password_security_details.dart';
+import 'package:nextcloud_password_client/widgets/password_statistics_details.dart';
 import 'package:provider/provider.dart';
 
 Widget getPasswordDetailTab(BuildContext context, PasswordViewModel password) {
@@ -22,60 +21,11 @@ Widget getPasswordDetailTab(BuildContext context, PasswordViewModel password) {
     child: SingleChildScrollView(
       controller: _detailScrollController2,
       scrollDirection: Axis.horizontal,
-      child: Row(
+      child: Column(
         children: [
-          Row(
-            children: [
-              Column(
-                children: [
-                  Label(AppLocalizations.of(context)!.usernameColumn),
-                  const SizedBox(width: 10, height: 30),
-                  Label(AppLocalizations.of(context)!.passwordColumn),
-                ],
-              ),
-              const SizedBox(width: 30, height: 10),
-              Column(
-                children: [
-                  Label(configViewModel.keyChain
-                      .decrypt(password.cseKey, password.username)),
-                  const SizedBox(width: 10, height: 30),
-                  SizedBox(
-                      width: 400,
-                      height: 70,
-                      child: PasswordText(passwordController, '', null)),
-                ],
-              ),
-            ],
-          ),
-          const SizedBox(width: 150),
-          Row(
-            children: [
-              Column(
-                children: [
-                  Label(AppLocalizations.of(context)!.urlColumn),
-                  const SizedBox(width: 10, height: 30),
-                  Label(AppLocalizations.of(context)!.statusColumn),
-                ],
-              ),
-              const SizedBox(width: 30, height: 10),
-              Column(
-                children: [
-                  InkWell(
-                      child: Text(
-                        configViewModel.keyChain
-                            .decrypt(password.cseKey, password.url),
-                        style: const TextStyle(color: Colors.blueAccent),
-                      ),
-                      onTap: () => HttpUtils.openUrl(
-                          context,
-                          configViewModel.keyChain
-                              .decrypt(password.cseKey, password.url))),
-                  const SizedBox(width: 10, height: 30),
-                  Label(password.status.toString()),
-                ],
-              ),
-            ],
-          ),
+          Container(child: generalPasswordDetails(context, password)),
+          Container(child: passwordStatisticsDetails(context, password)),
+          Container(child: passwordSecurityDetails(context, password)),
         ],
       ),
     ),

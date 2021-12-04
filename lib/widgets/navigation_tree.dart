@@ -110,7 +110,7 @@ List<TreeNode> _createAllNodes(
   List<TreeNode> allNodes = [];
   allNodes.add(
     TreeNode(
-      content: OutlinedButton(
+      content: MaterialButton(
         onPressed: () {
           ViewState viewState = context.read<ViewState>();
           viewState.selectedFolder = apiRootFolder;
@@ -134,7 +134,7 @@ List<TreeNode> _createAllNodes(
       .addAll(_createFolders(folderViewModels, apiRootFolder, context, false));
   allNodes.add(
     TreeNode(
-      content: OutlinedButton(
+      content: MaterialButton(
         onPressed: () {
           ViewState viewState = context.read<ViewState>();
           viewState.selectedFolder = '';
@@ -156,7 +156,7 @@ List<TreeNode> _createAllNodes(
   allNodes.add(
     TreeNode(
       children: _getFavoriteNodes(context),
-      content: OutlinedButton(
+      content: MaterialButton(
         onPressed: () {},
         child: _nodeRow(const Icon(Icons.star), "favorite", context),
       ),
@@ -167,7 +167,7 @@ List<TreeNode> _createAllNodes(
   allNodes.add(
     TreeNode(
       children: _getShareNodes(context),
-      content: OutlinedButton(
+      content: MaterialButton(
         onPressed: () {},
         child: _nodeRow(const Icon(Icons.share), "shares", context),
       ),
@@ -178,7 +178,7 @@ List<TreeNode> _createAllNodes(
   allNodes.add(
     TreeNode(
       children: _getTagNodes(context),
-      content: OutlinedButton(
+      content: MaterialButton(
         onPressed: () {},
         child: _nodeRow(const Icon(MdiIcons.tagMultiple), "tags", context),
       ),
@@ -189,7 +189,7 @@ List<TreeNode> _createAllNodes(
   allNodes.add(
     TreeNode(
       children: _getSecurityNodes(context),
-      content: OutlinedButton(
+      content: MaterialButton(
         onPressed: () {},
         child:
             _nodeRow(const Icon(MdiIcons.shieldHalfFull), "security", context),
@@ -205,7 +205,7 @@ _getSecurityNodes(BuildContext context) {
   List<TreeNode> treeNodes = [];
   treeNodes.add(
     TreeNode(
-      content: OutlinedButton(
+      content: MaterialButton(
         onPressed: () {
           ViewState viewState = context.read<ViewState>();
           viewState.selectedFolder = '';
@@ -230,7 +230,7 @@ _getSecurityNodes(BuildContext context) {
   );
   treeNodes.add(
     TreeNode(
-      content: OutlinedButton(
+      content: MaterialButton(
         onPressed: () {
           ViewState viewState = context.read<ViewState>();
           viewState.selectedFolder = '';
@@ -255,7 +255,7 @@ _getSecurityNodes(BuildContext context) {
   );
   treeNodes.add(
     TreeNode(
-      content: OutlinedButton(
+      content: MaterialButton(
         onPressed: () {
           ViewState viewState = context.read<ViewState>();
           viewState.selectedFolder = '';
@@ -286,7 +286,7 @@ _getTagNodes(BuildContext context) {
       in context.read<TagListViewModel>().tagViewModels) {
     treeNodes.add(
       TreeNode(
-        content: OutlinedButton(
+        content: MaterialButton(
           onPressed: () {
             ViewState viewState = context.read<ViewState>();
             viewState.selectedFolder = '';
@@ -326,7 +326,7 @@ List<TreeNode> _getShareNodes(BuildContext context) {
   List<TreeNode> treeNodes = [];
   treeNodes.add(
     TreeNode(
-      content: OutlinedButton(
+      content: MaterialButton(
         onPressed: () {
           context
               .read<PasswordListViewModel>()
@@ -348,7 +348,7 @@ List<TreeNode> _getShareNodes(BuildContext context) {
   );
   treeNodes.add(
     TreeNode(
-      content: OutlinedButton(
+      content: MaterialButton(
         onPressed: () {
           context
               .read<PasswordListViewModel>()
@@ -381,7 +381,7 @@ List<TreeNode> _getFavoriteNodes(BuildContext context) {
 
   treeNodes.add(
     TreeNode(
-      content: OutlinedButton(
+      content: MaterialButton(
         onPressed: () {
           ViewState viewState = context.read<ViewState>();
           viewState.selectedFolder = '';
@@ -406,7 +406,7 @@ List<TreeNode> _getFavoriteNodes(BuildContext context) {
   for (TagViewModel tagViewModel in tagViewModels) {
     treeNodes.add(
       TreeNode(
-        content: OutlinedButton(
+        content: MaterialButton(
           onPressed: () {
             ViewState viewState = context.read<ViewState>();
             viewState.selectedFolder = '';
@@ -462,7 +462,7 @@ List<TreeNode> _createFolders(Map<String, List<FolderViewModel>> folderMap,
   return [
     TreeNode(
       children: currentLevelNodes,
-      content: OutlinedButton(
+      content: MaterialButton(
         onPressed: () {
           ViewState viewState = context.read<ViewState>();
           viewState.selectedFolder = currentFolder;

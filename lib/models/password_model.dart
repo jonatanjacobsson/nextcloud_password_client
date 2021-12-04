@@ -71,5 +71,10 @@ class PasswordModel extends BaseModel {
   ///list of all shares
   @HiveField(27)
   List<PasswordShareModel> shares = [];
+
+  ///favIcon as base64 String
+  @HiveField(28)
+  String favIconString = '';
+
   PasswordModel();
 }
