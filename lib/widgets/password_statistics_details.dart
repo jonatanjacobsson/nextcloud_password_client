@@ -17,46 +17,46 @@ Widget passwordStatisticsDetails(
   String lastEdited = formattedDate(
       keyChain.decrypt(password.cseKey, password.edited.toString()));
   return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      const Text('statistics'),
-      Column(
+      const Text(
+        'statistics',
+        style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+      ),
+      Row(
         children: [
-          Row(
-            children: [
-              const Text('created'),
-              Text(created),
-            ],
-          ),
-          Row(
-            children: [
-              const Text('last edited'),
-              Text(lastEdited),
-            ],
-          ),
-          Row(
-            children: [
-              const Text('id'),
-              Text(password.id),
-            ],
-          ),
-          Row(
-            children: [
-              const Text('folder'),
-              Text(keyChain.decrypt(folder.cseKey, folder.label)),
-            ],
-          ),
-          Row(
-            children: [
-              const Text('revisions'),
-              Text(password.revisions.length.toString() + ' revisions'),
-            ],
-          ),
-          Row(
-            children: [
-              const Text('shares'),
-              Text(password.shareViewModels.length.toString() + ' shares'),
-            ],
-          ),
+          const Text('created'),
+          Text(created),
+        ],
+      ),
+      Row(
+        children: [
+          const Text('last edited'),
+          Text(lastEdited),
+        ],
+      ),
+      Row(
+        children: [
+          const Text('id'),
+          Text(password.id),
+        ],
+      ),
+      Row(
+        children: [
+          const Text('folder'),
+          Text(keyChain.decrypt(folder.cseKey, folder.label)),
+        ],
+      ),
+      Row(
+        children: [
+          const Text('revisions'),
+          Text(password.revisions.length.toString() + ' revisions'),
+        ],
+      ),
+      Row(
+        children: [
+          const Text('shares'),
+          Text(password.shareViewModels.length.toString() + ' shares'),
         ],
       ),
     ],

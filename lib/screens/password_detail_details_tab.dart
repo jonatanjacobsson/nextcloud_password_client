@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
-import 'package:nextcloud_password_client/widgets/general_password_details.dart';
+import 'package:nextcloud_password_client/widgets/password_general_details.dart';
 import 'package:nextcloud_password_client/widgets/password_security_details.dart';
 import 'package:nextcloud_password_client/widgets/password_statistics_details.dart';
 import 'package:provider/provider.dart';

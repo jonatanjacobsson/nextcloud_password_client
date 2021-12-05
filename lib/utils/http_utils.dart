@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/io_client.dart';
 import 'package:nextcloud_password_client/constants/http_constants.dart';
@@ -74,7 +73,7 @@ class HttpUtils {
     return _headers;
   }
 
-  static void openUrl(BuildContext context, String _url) async {
+  static void openUrl(String _url) async {
     await canLaunch(_url) ? await launch(_url) : throw 'Could not launch $_url';
   }
 }

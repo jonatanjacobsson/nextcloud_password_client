@@ -29,8 +29,7 @@ class NextcloudPasswordProvider {
       http.Response favIconResponse =
           await HttpUtils.httpGet(favIconUrl, header);
       if (favIconResponse.statusCode == 200) {
-        pvm.favIconImage = favIconResponse.bodyBytes;
-        pvm.favIconString = base64.encode(pvm.favIconImage!);
+        pvm.favIconString = base64.encode(favIconResponse.bodyBytes!);
       }*/
       if (!models.containsKey(pvm.folder)) {
         models[pvm.folder] = [];

@@ -22,7 +22,7 @@ Widget getPasswordNotesTab(BuildContext context, PasswordViewModel password) {
       scrollDirection: Axis.horizontal,
       child: SingleChildScrollView(
         child: MarkdownBody(
-            onTapLink: (text, href, title) => HttpUtils.openUrl(context, href!),
+            onTapLink: (text, href, title) => HttpUtils.openUrl(href!),
             data: configViewModel.keyChain
                 .decrypt(password.cseKey, password.notes)),
       ),

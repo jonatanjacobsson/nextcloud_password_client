@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:nextcloud_password_client/models/password_model.dart';
 import 'package:nextcloud_password_client/models/password_revision_model.dart';
 import 'package:nextcloud_password_client/models/password_share_model.dart';
@@ -11,7 +9,7 @@ class PasswordViewModel extends PasswordModel
   List<PasswordRevisionViewModel> revisionViewModels = [];
   List<PasswordShareViewModel> shareViewModels = [];
   PasswordModel passwordModel = PasswordModel();
-  Uint8List? favIconImage;
+  List<dynamic> customFieldMap = [];
 
   PasswordViewModel();
 

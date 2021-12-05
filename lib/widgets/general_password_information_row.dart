@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_styled_toast/flutter_styled_toast.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
@@ -18,8 +20,8 @@ Widget generalPasswordInformationRow(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Row(mainAxisSize: MainAxisSize.min, children: [
-        password.favIconImage != null
-            ? Image.memory((password.favIconImage!))
+        password.favIconString.isNotEmpty
+            ? Image.memory((base64.decode(password.favIconString)))
             : const SizedBox.shrink(),
         const SizedBox(width: 10),
         Text(password.label)
