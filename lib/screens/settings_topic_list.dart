@@ -8,9 +8,12 @@ Widget settingsTopicList(BuildContext context) {
     itemCount: settingsItemsList.length,
     itemBuilder: (BuildContext context, int index) {
       return ListTile(
-          onTap: () => context.read<ViewState>().selectedSettingsItem =
-              settingsItems.values[index],
-          title: Text(settingsItemsList[index]));
+        onTap: () => context.read<ViewState>().selectedSettingsItem =
+            settingsItems.values[index],
+        title: Text(
+          settingsItemsList[index],
+        ),
+      );
     },
   );
 }

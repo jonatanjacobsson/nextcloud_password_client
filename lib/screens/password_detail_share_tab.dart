@@ -13,10 +13,15 @@ Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
       PasswordShareViewModel passwordShareViewModel =
           password.shareViewModels.elementAt(index);
       return ListTile(
-          //onTap: () => context.read<ViewState>().selectedSettingsItem =
-          //passwordViewModel.revisions.elementAt(index),
-          title: Text(keyChain.decrypt(
-              password.cseKey, passwordShareViewModel.receiver['name'])));
+        //onTap: () => context.read<ViewState>().selectedSettingsItem =
+        //passwordViewModel.revisions.elementAt(index),
+        title: Text(
+          keyChain.decrypt(
+            password.cseKey,
+            passwordShareViewModel.receiver['name'],
+          ),
+        ),
+      );
     },
   );
 }

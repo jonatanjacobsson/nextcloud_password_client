@@ -27,12 +27,13 @@ Widget generalPasswordDetails(
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      const Text(
+      Text(
         'General',
         style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
       ),
       Row(
-        mainAxisAlignment: MainAxisAlignment.start,
+        mainAxisSize: MainAxisSize.max,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Label(AppLocalizations.of(context)!.usernameColumn + ':'),
           Label(configViewModel.keyChain
@@ -71,59 +72,72 @@ Widget generalPasswordDetails(
 List<Widget> _getCustomFields(
     PasswordViewModel password, KeyChain keyChain, String webdavUrl) {
   List<Widget> customFields = [];
-  List<dynamic> customFieldList =
-      jsonDecode(keyChain.decrypt(password.cseKey, password.customFields));
-  for (dynamic field in customFieldList) {
-    String label = field['label'];
-    String value = field['value'];
-    switch (field['type']) {
-      case 'secret':
-        /*TextEditingController secretController = TextEditingController();
+  if (password.customFields.isNotEmpty) {
+    List<dynamic> customFieldList =
+        jsonDecode(keyChain.decrypt(password.cseKey, password.customFields));
+    for (dynamic field in customFieldList) {
+      String label = field['label'];
+      String value = field['value'];
+      switch (field['type']) {
+        case 'secret':
+          /*TextEditingController secretController = TextEditingController();
         customFields.add(Row(children: [
           Text(label),
           PasswordText(secretController, value, '')
         ]));*/
-        break;
-      case 'email':
-        customFields.add(Row(children: [
-          Text(label),
-          InkWell(
-              child: Text(
-                value,
-                style: const TextStyle(color: Colors.blueAccent),
-              ),
-              onTap: () => HttpUtils.openUrl('mailto:' + value))
-        ]));
-        break;
-      case 'url':
-        customFields.add(Row(children: [
-          Text(label),
-          InkWell(
-              child: Text(
-                field['value'],
-                style: const TextStyle(color: Colors.blueAccent),
-              ),
-              onTap: () => HttpUtils.openUrl(value))
-        ]));
-        break;
-      case 'file':
-        customFields.add(Row(children: [
-          Text(label),
-          InkWell(
-              child: Text(
-                field['value'],
-                style: const TextStyle(color: Colors.blueAccent),
-              ),
-              onTap: () => HttpUtils.openUrl(webdavUrl + value))
-        ]));
-
-        break;
-      case 'data':
-        break;
-      case 'text':
-      default:
-        customFields.add(Row(children: [Text(label), Text(value)]));
-        break;
+          break;
+        case 'email':
+          customFields.add(
+            Row(
+              children: [
+                Text(label),
+                InkWell(
+                    child: Text(
+                      value,
+                      style: const TextStyle(color: Colors.blueAccent),
+                    ),
+                    onTap: () => HttpUtils.openUrl('mailto:' + value))
+              ],
+            ),
+          );
+          break;
+        case 'url':
+          customFields.add(
+            Row(
+              children: [
+                Text(label),
+                InkWell(
+                    child: Text(
+                      field['value'],
+                      style: const TextStyle(color: Colors.blueAccent),
+                    ),
+                    onTap: () => HttpUtils.openUrl(value))
+              ],
+            ),
+          );
+          break;
+        case 'file':
+          customFields.add(
+            Row(
+              children: [
+                Text(label),
+                InkWell(
+                    child: Text(
+                      field['value'],
+                      style: const TextStyle(color: Colors.blueAccent),
+                    ),
+                    onTap: () => HttpUtils.openUrl(webdavUrl + value))
+              ],
+            ),
+          );
+          break;
+        case 'data':
+          break;
+        case 'text':
+        default:
+          customFields.add(Row(children: [Text(label), Text(value)]));
+          break;
+      }
     }
   }
   return customFields;

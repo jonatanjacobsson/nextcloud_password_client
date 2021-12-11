@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_simple_treeview/flutter_simple_treeview.dart';
 import 'package:flutter_styled_toast/flutter_styled_toast.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
@@ -125,7 +126,8 @@ List<TreeNode> _createAllNodes(
               .read<PasswordListViewModel>()
               .setPasswordsByFolder(context, apiRootFolder);
         },
-        child: _nodeRow(const Icon(MdiIcons.earth), "all", context),
+        child: _nodeRow(const Icon(MdiIcons.earth),
+            AppLocalizations.of(context)!.all, context),
       ),
       key: const ValueKey("all"),
     ),
@@ -147,7 +149,8 @@ List<TreeNode> _createAllNodes(
           viewState.persistViewState();
           context.read<PasswordListViewModel>().setRecentPasswords(context);
         },
-        child: _nodeRow(const Icon(Icons.timelapse_rounded), "recent", context),
+        child: _nodeRow(const Icon(Icons.timelapse_rounded),
+            AppLocalizations.of(context)!.recent, context),
       ),
       key: const ValueKey("recent"),
     ),
@@ -158,7 +161,8 @@ List<TreeNode> _createAllNodes(
       children: _getFavoriteNodes(context),
       content: MaterialButton(
         onPressed: () {},
-        child: _nodeRow(const Icon(Icons.star), "favorite", context),
+        child: _nodeRow(const Icon(Icons.star),
+            AppLocalizations.of(context)!.favorites, context),
       ),
       key: const ValueKey("favorite"),
     ),
@@ -169,7 +173,8 @@ List<TreeNode> _createAllNodes(
       children: _getShareNodes(context),
       content: MaterialButton(
         onPressed: () {},
-        child: _nodeRow(const Icon(Icons.share), "shares", context),
+        child: _nodeRow(const Icon(Icons.share),
+            AppLocalizations.of(context)!.shared, context),
       ),
       key: const ValueKey("shares"),
     ),
@@ -180,7 +185,8 @@ List<TreeNode> _createAllNodes(
       children: _getTagNodes(context),
       content: MaterialButton(
         onPressed: () {},
-        child: _nodeRow(const Icon(MdiIcons.tagMultiple), "tags", context),
+        child: _nodeRow(const Icon(MdiIcons.tagMultiple),
+            AppLocalizations.of(context)!.tags, context),
       ),
       key: const ValueKey("tags"),
     ),
@@ -191,8 +197,8 @@ List<TreeNode> _createAllNodes(
       children: _getSecurityNodes(context),
       content: MaterialButton(
         onPressed: () {},
-        child:
-            _nodeRow(const Icon(MdiIcons.shieldHalfFull), "security", context),
+        child: _nodeRow(const Icon(MdiIcons.shieldHalfFull),
+            AppLocalizations.of(context)!.security, context),
       ),
       key: const ValueKey("security"),
     ),
@@ -222,7 +228,7 @@ _getSecurityNodes(BuildContext context) {
         },
         child: _nodeRow(
             const Icon(MdiIcons.shieldHalfFull, color: Colors.green),
-            "secure",
+            AppLocalizations.of(context)!.secure,
             context),
       ),
       key: const ValueKey("secure"),
@@ -247,7 +253,7 @@ _getSecurityNodes(BuildContext context) {
         },
         child: _nodeRow(
             const Icon(MdiIcons.shieldHalfFull, color: Colors.amber),
-            "weak",
+            AppLocalizations.of(context)!.weak,
             context),
       ),
       key: const ValueKey("weak"),
@@ -271,7 +277,7 @@ _getSecurityNodes(BuildContext context) {
               .setSecurePasswords(context, Security.breached);
         },
         child: _nodeRow(const Icon(MdiIcons.shieldHalfFull, color: Colors.red),
-            "breached", context),
+            AppLocalizations.of(context)!.breached, context),
       ),
       key: const ValueKey("breached"),
     ),
@@ -341,7 +347,8 @@ List<TreeNode> _getShareNodes(BuildContext context) {
           viewState.selectedNode = Nodes.shared;
           viewState.persistViewState();
         },
-        child: _nodeRow(const Icon(MdiIcons.share), "shared with you", context),
+        child: _nodeRow(const Icon(MdiIcons.share),
+            AppLocalizations.of(context)!.sharedWithYou, context),
       ),
       key: const ValueKey("shared with you"),
     ),
@@ -363,7 +370,8 @@ List<TreeNode> _getShareNodes(BuildContext context) {
           viewState.selectedNode = Nodes.shared;
           viewState.persistViewState();
         },
-        child: _nodeRow(const Icon(MdiIcons.share), "shared by you", context),
+        child: _nodeRow(const Icon(MdiIcons.share),
+            AppLocalizations.of(context)!.sharedByYou, context),
       ),
       key: const ValueKey("shared by you"),
     ),
@@ -394,7 +402,8 @@ List<TreeNode> _getFavoriteNodes(BuildContext context) {
           viewState.persistViewState();
           context.read<PasswordListViewModel>().setFavoritePasswords(context);
         },
-        child: _nodeRow(const Icon(Icons.vpn_key), "passwords", context),
+        child: _nodeRow(const Icon(Icons.vpn_key),
+            AppLocalizations.of(context)!.passwords, context),
       ),
       key: const ValueKey('favorite_passwords'),
     ),
@@ -457,7 +466,7 @@ List<TreeNode> _createFolders(Map<String, List<FolderViewModel>> folderMap,
       context.read<FolderListViewModel>().getFolderById(currentFolder);
   if (folder.id.isEmpty) {
     folder.id = apiRootFolder;
-    folder.label = 'Folder';
+    folder.label = AppLocalizations.of(context)!.folder;
   }
   return [
     TreeNode(

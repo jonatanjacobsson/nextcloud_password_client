@@ -41,5 +41,22 @@
   "reportIssueMenuItem": "Einen Fehler melden",
   "aboutMenuItem": "Über",
   "accept": "bestätigen",
-  "decline": "abbrechen"
+  "decline": "abbrechen",
+  "logout": "abmelden",
+  "syncRate": "Abrufintervall",
+  "save": "speichern",
+  "about":"Über",
+  "recent": "kürzlich verwendet",
+  "all": "alle",
+  "favorites": "Favoriten",
+  "shared": "geteilt",
+  "tags": "Marker",
+  "security": "Sicherheit",
+  "secure": "sicher",
+  "weak": "schwach",
+  "breached": "kompromittiert",
+  "sharedWithYou": "Mit Dir geteilt",
+  "sharedByYou": "Von Dir geteilt",
+  "passwords": "Passwörter",
+  "folder": "Ordner"
 }

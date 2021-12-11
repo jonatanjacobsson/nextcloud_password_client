@@ -211,12 +211,13 @@ class PasswordListViewModel extends ChangeNotifier {
   void setRecentPasswords(BuildContext context) {
     plutoStateManager.removeRows(_passwordRows);
     _filteredPasswordViewModels = [];
+    _passwordRows = [];
     List<PasswordViewModel> sortedPasswordViewModels = [];
     for (var passwordViewModels in passwordViewModels.values) {
       sortedPasswordViewModels.addAll(passwordViewModels);
     }
     sortedPasswordViewModels.sort();
-    for (int i = 0; i <= 15; i++) {
+    for (int i = 1; i <= 15; i++) {
       _filteredPasswordViewModels.add(sortedPasswordViewModels[i]);
     }
     _passwordRows.addAll(getPasswordRows(context, _filteredPasswordViewModels));

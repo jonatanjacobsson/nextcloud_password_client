@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:nextcloud_password_client/constants/settings_list_items.dart';
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
 import 'package:nextcloud_password_client/provider/nextcloud_provider.dart';
@@ -17,7 +18,7 @@ Widget settingsDetailScreen(
         onPressed: () {
           context.read<ViewState>().handleLogout(context);
         },
-        child: const Text('logout'),
+        child: Text(AppLocalizations.of(context)!.logout),
       );
     case settingsItems.system:
       return Container(
@@ -27,7 +28,7 @@ Widget settingsDetailScreen(
             mainAxisAlignment: MainAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text("Syncrate"),
+              Text(AppLocalizations.of(context)!.syncRate),
               TextField(
                 controller: TextFieldController.refreshRateController,
                 keyboardType: TextInputType.number,
@@ -44,7 +45,7 @@ Widget settingsDetailScreen(
                         int.parse(
                             TextFieldController.refreshRateController.text));
                   },
-                  child: Text("save"))
+                  child: Text(AppLocalizations.of(context)!.save))
             ],
           ),
         ),
@@ -54,6 +55,6 @@ Widget settingsDetailScreen(
       return const ThemesDropDown();
 
     case settingsItems.about:
-      return const Text('about');
+      return Text(AppLocalizations.of(context)!.about);
   }
 }

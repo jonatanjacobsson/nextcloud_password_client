@@ -9,7 +9,7 @@ import 'package:nextcloud_password_client/widgets/formatted_date.dart';
 import 'package:nextcloud_password_client/widgets/tag_widget.dart';
 import 'package:provider/provider.dart';
 
-import 'favorite_button.dart';
+import '../favorite_button.dart';
 
 Widget generalPasswordInformationRow(
     BuildContext context, PasswordViewModel password) {

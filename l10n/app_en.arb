@@ -166,5 +166,73 @@
 
   "decline": "decline",
   "@decline": {
-    "description":  "decline"}
+    "description":  "decline"},
+
+  "logout": "logout",
+  "@logout": {
+    "description":  "logout from server"},
+
+  "syncRate": "synchronisation interval",
+  "@syncRate": {
+    "description":  "time between object retrieval from server"},
+
+  "save": "save",
+  "@save": {
+    "description":  "save"},
+
+  "about": "about",
+  "@about": {
+    "description":  "about the app"},
+
+  "recent": "recently used",
+  "@recent": {
+    "description":  "recently used passwords"},
+
+  "all": "all",
+  "@all": {
+    "description":  "all passwords"},
+
+  "favorites": "favorites",
+  "@favorites": {
+    "description":  "favorites passwords"},
+
+  "shared": "shared",
+  "@shared": {
+    "description":  "shared passwords"},
+
+  "tags": "tags",
+  "@tags": {
+    "description":  "tags of passwords"},
+
+  "security": "security",
+  "@security": {
+    "description":  "security level of passwords"},
+
+  "secure": "secure",
+  "@secure": {
+    "description":  "security level 'secure' of passwords"},
+
+  "weak": "weak",
+  "@weak": {
+    "description":  "security level 'weak' of passwords"},
+
+  "breached": "breached",
+  "@breached": {
+    "description":  "security level 'breached' of passwords"},
+
+  "sharedWithYou": "shared with you",
+  "@sharedWithYou": {
+    "description":  "passwords someone shared with you"},
+
+  "sharedByYou": "shared by you",
+  "@sharedByYou": {
+    "description":  "passwords you shared with someone"},
+
+  "passwords": "passwords",
+  "@passwords": {
+    "description":  "passwords"},
+
+  "folder": "folder",
+  "@folder": {
+    "description":  "folder"}
 }

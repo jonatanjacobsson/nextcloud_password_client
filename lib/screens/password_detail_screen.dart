@@ -7,7 +7,7 @@ import 'package:nextcloud_password_client/screens/password_detail_share_tab.dart
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
-import 'package:nextcloud_password_client/widgets/general_password_information_row.dart';
+import 'package:nextcloud_password_client/widgets/password_details/general_password_information_row.dart';
 import 'package:provider/provider.dart';
 
 Widget passwordDetailScreen(BuildContext context) {
