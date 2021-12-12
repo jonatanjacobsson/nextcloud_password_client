@@ -14,7 +14,7 @@ void handleMenuItemSelection(BuildContext context, String value) {
           'https://gitlab.com/j0chn/nextcloud-password-client/-/wikis/home');
       break;
     case donate:
-      HttpUtils.openUrl('https://buymeacoffee.com/j0chn');
+      HttpUtils.openUrl('https://www.ko-fi.com/j0chn');
       break;
     case reportBug:
       HttpUtils.openUrl(

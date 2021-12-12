@@ -12,4 +12,6 @@ class TextFieldController {
       TextEditingController();
   static TextEditingController passwordController = TextEditingController();
   static TextEditingController refreshRateController = TextEditingController();
+  static TextEditingController searchUserTextController =
+      TextEditingController();
 }

@@ -347,7 +347,7 @@ List<TreeNode> _getShareNodes(BuildContext context) {
           viewState.selectedNode = Nodes.shared;
           viewState.persistViewState();
         },
-        child: _nodeRow(const Icon(MdiIcons.share),
+        child: _nodeRow(const Icon(Icons.share),
             AppLocalizations.of(context)!.sharedWithYou, context),
       ),
       key: const ValueKey("shared with you"),
@@ -370,7 +370,7 @@ List<TreeNode> _getShareNodes(BuildContext context) {
           viewState.selectedNode = Nodes.shared;
           viewState.persistViewState();
         },
-        child: _nodeRow(const Icon(MdiIcons.share),
+        child: _nodeRow(const Icon(Icons.share),
             AppLocalizations.of(context)!.sharedByYou, context),
       ),
       key: const ValueKey("shared by you"),

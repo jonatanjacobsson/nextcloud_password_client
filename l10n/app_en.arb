@@ -298,6 +298,21 @@
 
     "statistics": "statistics",
     "@statistics": {
-      "description": "statistics"
-  }
+      "description": "statistical password details"
+  },
+  "themes": "Themes",
+  "@themes": {
+    "description": "themes"
+  },
+  "login": "Login",
+  "@login": {
+    "description": "login"
+  },
+    "general": "General",
+    "@general": {
+      "description": "general password details"
+  },
+  "share": "Share",
+  "@share": {
+    "description": "manage password shares"}
 }

@@ -26,12 +26,13 @@ class PasswordModelAdapter extends TypeAdapter<PasswordModel> {
       ..statusCode = fields[19] as String
       ..hash = fields[20] as String
       ..folder = fields[21] as String
-      ..share = fields[22] as String
+      ..share = fields[22] as PasswordShareModel
       ..shared = fields[23] as bool
       ..editable = fields[24] as bool
       ..revisions = (fields[25] as List).cast<PasswordRevisionModel>()
       ..tags = (fields[26] as List).cast<String>()
       ..shares = (fields[27] as List).cast<PasswordShareModel>()
+      ..favIconString = fields[28] as String
       ..id = fields[0] as String
       ..label = fields[1] as String
       ..revision = fields[2] as String
@@ -50,7 +51,7 @@ class PasswordModelAdapter extends TypeAdapter<PasswordModel> {
   @override
   void write(BinaryWriter writer, PasswordModel obj) {
     writer
-      ..writeByte(28)
+      ..writeByte(29)
       ..writeByte(13)
       ..write(obj.username)
       ..writeByte(14)
@@ -81,6 +82,8 @@ class PasswordModelAdapter extends TypeAdapter<PasswordModel> {
       ..write(obj.tags)
       ..writeByte(27)
       ..write(obj.shares)
+      ..writeByte(28)
+      ..write(obj.favIconString)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)

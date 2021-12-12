@@ -3,20 +3,15 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_styled_toast/flutter_styled_toast.dart';
-import 'package:nextcloud_password_client/utils/key_chain.dart';
-import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/widgets/formatted_date.dart';
 import 'package:nextcloud_password_client/widgets/tag_widget.dart';
-import 'package:provider/provider.dart';
 
 import '../favorite_button.dart';
 
 Widget generalPasswordInformationRow(
     BuildContext context, PasswordViewModel password) {
-  KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
-  String updated = formattedDate(
-      keyChain.decrypt(password.cseKey, password.updated.toString()));
+  String updated = formattedDate(password.updated.toString());
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [

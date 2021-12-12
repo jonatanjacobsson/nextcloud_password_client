@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_styled_toast/flutter_styled_toast.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_revision_view_model.dart';
@@ -14,17 +15,18 @@ Widget getPasswordRevisionTab(
     itemBuilder: (BuildContext context, int index) {
       PasswordRevisionViewModel passwordRevisionMViewModel =
           password.revisionViewModels.elementAt(index);
-      String date = formattedDate(int.parse(keyChain.decrypt(
-              passwordRevisionMViewModel.cseKey,
-              passwordRevisionMViewModel.created.toString()))
-          .toString());
+      String date = formattedDate(
+          passwordRevisionMViewModel.created.toString().toString());
 
       return ListTile(
-        //onTap: () => context.read<ViewState>().selectedSettingsItem =
-        //passwordViewModel.revisions.elementAt(index),
         title: Text(keyChain.decrypt(passwordRevisionMViewModel.cseKey,
-                passwordRevisionMViewModel.label) +
-            date),
+            passwordRevisionMViewModel.label)),
+        subtitle: Text(date),
+        trailing: IconButton(
+          icon: const Icon(Icons.restore),
+          onPressed: () => showToast("not yet implemented", context: context),
+        ),
+        leading: const Icon(Icons.eleven_mp),
       );
     },
   );

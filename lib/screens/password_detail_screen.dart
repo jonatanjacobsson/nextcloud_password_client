@@ -30,7 +30,7 @@ Widget passwordDetailScreen(BuildContext context) {
             tabs: [
               Tab(text: AppLocalizations.of(context)!.detailsColumn),
               Tab(text: AppLocalizations.of(context)!.notesColumn),
-              Tab(text: AppLocalizations.of(context)!.sharedColumn),
+              Tab(text: AppLocalizations.of(context)!.share),
               Tab(text: AppLocalizations.of(context)!.revisionColumn),
             ],
           ),

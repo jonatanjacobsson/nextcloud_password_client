@@ -99,11 +99,10 @@ class NextcloudAuthProvider {
         Sodium.cryptoPwhashAlgDefault,
       );
       final _secret = Sodium.bin2hex(_passwordHash);
-      Map<String, String> _body = {apiChallenge: _secret};
       http.Response _challengeResponse = await HttpUtils.httpPost(
         apiProtocol + _serverUrl + apiSessionOpen,
-        HttpUtils.getHeaders(_username, _password, contentType: false),
-        body: jsonEncode(_body),
+        HttpUtils.getHeaders(_username, _password),
+        body: jsonEncode({apiChallenge: _secret}),
       );
       if (_challengeResponse.statusCode == 200 &&
           json.decode(_challengeResponse.body)[apiSuccess]) {

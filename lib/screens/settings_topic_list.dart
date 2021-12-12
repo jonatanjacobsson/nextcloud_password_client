@@ -1,9 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:nextcloud_password_client/constants/settings_list_items.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:provider/provider.dart';
 
 Widget settingsTopicList(BuildContext context) {
+  List<String> settingsItemsList = [
+    AppLocalizations.of(context)!.login,
+    AppLocalizations.of(context)!.systemMenu,
+    AppLocalizations.of(context)!.themes,
+    AppLocalizations.of(context)!.about
+  ];
   return ListView.builder(
     itemCount: settingsItemsList.length,
     itemBuilder: (BuildContext context, int index) {

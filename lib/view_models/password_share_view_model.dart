@@ -2,11 +2,12 @@ import 'package:nextcloud_password_client/models/password_share_model.dart';
 
 class PasswordShareViewModel extends PasswordShareModel {
   PasswordShareModel passwordShareModel = PasswordShareModel();
+
   PasswordShareViewModel.fromModel(PasswordShareModel model) {
     passwordShareModel = model;
     refreshViewModel();
   }
-
+  PasswordShareViewModel();
   PasswordShareViewModel.fromMap(Map<String, dynamic> share) {
     passwordShareModel.id = id = share['id'];
     share['expires'] == null

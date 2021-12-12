@@ -13,10 +13,8 @@ Widget passwordStatisticsDetails(
   KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
   FolderViewModel folder =
       context.read<FolderListViewModel>().getFolderById(password.folder);
-  String created = formattedDate(
-      keyChain.decrypt(password.cseKey, password.created.toString()));
-  String lastEdited = formattedDate(
-      keyChain.decrypt(password.cseKey, password.edited.toString()));
+  String created = formattedDate(password.created.toString());
+  String lastEdited = formattedDate(password.edited.toString());
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [

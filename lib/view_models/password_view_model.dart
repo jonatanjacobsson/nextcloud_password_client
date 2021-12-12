@@ -9,6 +9,7 @@ class PasswordViewModel extends PasswordModel
   List<PasswordRevisionViewModel> revisionViewModels = [];
   List<PasswordShareViewModel> shareViewModels = [];
   PasswordModel passwordModel = PasswordModel();
+  PasswordShareViewModel passwordShare = PasswordShareViewModel();
   List<dynamic> customFieldMap = [];
 
   PasswordViewModel();
@@ -30,9 +31,11 @@ class PasswordViewModel extends PasswordModel
     passwordModel.hash = hash = password['hash'];
     passwordModel.folder = folder = password['folder'];
     passwordModel.revision = revision = password['revision'];
-    password['share'] == null
-        ? passwordModel.share = share = ''
-        : passwordModel.share = share = password['share'];
+    if (password['share'] != null) {
+      passwordShare = PasswordShareViewModel.fromMap(password['share']);
+      passwordModel.share = passwordShare.passwordShareModel;
+    }
+
     passwordModel.shared = shared = password['shared'];
     passwordModel.cseType = cseType = password['cseType'];
     passwordModel.cseKey = cseKey = password['cseKey'];
@@ -65,7 +68,7 @@ class PasswordViewModel extends PasswordModel
     hash = passwordModel.hash;
     folder = passwordModel.folder;
     revision = passwordModel.revision;
-    share = passwordModel.share;
+    share = PasswordShareViewModel.fromModel(passwordModel.share);
     shared = passwordModel.shared;
     cseType = passwordModel.cseType;
     cseKey = passwordModel.cseKey;
@@ -96,7 +99,7 @@ class PasswordViewModel extends PasswordModel
     passwordModel.hash = hash;
     passwordModel.folder = folder;
     passwordModel.revision = revision;
-    passwordModel.share = share;
+    passwordModel.share = passwordShare.passwordShareModel;
     passwordModel.shared = shared;
     passwordModel.cseType = cseType;
     passwordModel.cseKey = cseKey;

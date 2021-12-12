@@ -28,8 +28,8 @@ Widget generalPasswordDetails(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(
-        'General',
-        style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+        AppLocalizations.of(context)!.general,
+        style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
       ),
       Row(
         mainAxisSize: MainAxisSize.max,

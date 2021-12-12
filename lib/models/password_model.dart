@@ -49,7 +49,7 @@ class PasswordModel extends BaseModel {
   @HiveField(22)
 
   /// UUID of the share if the password was shared by someone else with the user
-  String share = '';
+  PasswordShareModel share = PasswordShareModel();
   @HiveField(23)
 
   /// True if the password is shared with other users
