@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:nextcloud_password_client/enums/themes.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:provider/provider.dart';
@@ -17,16 +18,16 @@ class _ThemesDropDownState extends State<ThemesDropDown> {
     selectedTheme = context.read<ConfigViewModel>().selectedTheme;
     return DropdownButton(
         value: selectedTheme,
-        items: const [
+        items: [
           DropdownMenuItem(
-            child: Text("Dark"),
+            child: Text(AppLocalizations.of(context)!.dark),
             value: Themes.dark,
           ),
           DropdownMenuItem(
-            child: Text("Light"),
+            child: Text(AppLocalizations.of(context)!.light),
             value: Themes.light,
           ),
-          DropdownMenuItem(
+          const DropdownMenuItem(
             child: Text("Nextcloud"),
             value: Themes.nextcloud,
           ),
@@ -35,7 +36,7 @@ class _ThemesDropDownState extends State<ThemesDropDown> {
             value: Themes.system,
           ),*/
           DropdownMenuItem(
-            child: Text("Custom"),
+            child: Text(AppLocalizations.of(context)!.custom),
             value: Themes.custom,
           ),
         ],

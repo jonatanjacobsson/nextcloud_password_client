@@ -58,5 +58,21 @@
   "sharedWithYou": "Mit Dir geteilt",
   "sharedByYou": "Von Dir geteilt",
   "passwords": "Passwörter",
-  "folder": "Ordner"
+  "folder": "Ordner",
+  "dark": "Dunkel",
+  "light": "Hell",
+  "custom": "Individuell",
+  "addTag": "Marker hinzufügen",
+  "expired": "unsicher (abgelaufen)",
+  "duplicate": "unsicher (duplikat)",
+  "sse1r1": "SSEv1r1 einfache Verschlüsselung (Gen. 1)",
+  "ssev1r2": "SSEv1r2 einfache Verschlüsselung (Gen. 2)",
+  "ssev2": "SSEv2 erweiterte Verschlüsselung (SSE V2)",
+  "noEncryption": "keine Verschlüsseung",
+  "serverEncryption": "Serververschlüsselung",
+  "clientEncryption": "Clientverschlüsselung",
+  "id": "ID",
+  "lastEdited": "zuletzt bearbeitet",
+  "created": "erstellt",
+  "statistics": "Statistiken"
 }

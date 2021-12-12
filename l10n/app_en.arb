@@ -90,149 +90,214 @@
   },
   "labelColumn": "Name",
   "@labelColumn": {
-    "description":  "Name for the password"},
-
+    "description": "Name for the password"
+  },
   "usernameColumn": "User",
   "@usernameColumn": {
-    "description":  "User for the password"},
-
+    "description": "User for the password"
+  },
   "passwordColumn": "Password",
   "@passwordColumn": {
-    "description":  "the password itself"},
-
+    "description": "the password itself"
+  },
   "urlColumn": "URL",
   "@urlColumn": {
-    "description":  "Url to the website of the password"},
-
+    "description": "Url to the website of the password"
+  },
   "detailsColumn": "Details",
   "@detailsColumn": {
-    "description":  "Details to the password"},
-
+    "description": "Details to the password"
+  },
   "notesColumn": "Notes",
   "@notesColumn": {
-    "description":  "Notes to the password"},
-
+    "description": "Notes to the password"
+  },
   "revisionColumn": "Revisions",
   "@revisionColumn": {
-    "description":  "Revisions to the password"},
-
+    "description": "Revisions to the password"
+  },
   "sharedColumn": "Shared",
   "@sharedColumn": {
-    "description":  "Is the password shared with other users"},
-
+    "description": "Is the password shared with other users"
+  },
   "statusColumn": "Status",
   "@statusColumn": {
-    "description":  "The passwords security status (secure, unsecure...)"},
-
+    "description": "The passwords security status (secure, unsecure...)"
+  },
   "systemMenu": "System",
   "@systemMenu": {
-    "description":  "String for the menu bar to display system"},
-
+    "description": "String for the menu bar to display system"
+  },
   "systemMenuTooltip": "Menu for system related topics",
   "@systemMenuTooltip": {
-    "description":  "Tooltip for menuButton for system related topics"},
-
+    "description": "Tooltip for menuButton for system related topics"
+  },
   "settingsMenuItem": "Settings",
   "@settingsMenuItem": {
-    "description":  "String for the menu item to display settings"},
-
+    "description": "String for the menu item to display settings"
+  },
   "helpMenu": "Help",
   "@HelpMenu": {
-    "description":  "String for the menu bar to display help"},
-
+    "description": "String for the menu bar to display help"
+  },
   "helpMenuTooltip": "Get help and further information",
   "@helpMenuTooltip": {
-    "description":  "Tooltip for menuButton for help and further information"},
-
+    "description": "Tooltip for menuButton for help and further information"
+  },
   "onlineHelpMenuItem": "Online-Help",
   "@onlineHelpMenuItem": {
-    "description":  "String for the menu item to display Online-Help"},
-
+    "description": "String for the menu item to display Online-Help"
+  },
   "donationMenuItem": "Donate",
   "@donationMenuItem": {
-    "description":  "String for the menu item to display Donate"},
-
+    "description": "String for the menu item to display Donate"
+  },
   "reportIssueMenuItem": "Report an issue",
   "@reportIssueMenuItem": {
-    "description":  "String for the menu item to display Report an issue"},
-
+    "description": "String for the menu item to display Report an issue"
+  },
   "aboutMenuItem": "About",
   "@aboutMenuItem": {
-    "description":  "String for the menu item to display About"},
-
+    "description": "String for the menu item to display About"
+  },
   "accept": "accept",
   "@accept": {
-    "description":  "accept"},
-
+    "description": "accept"
+  },
   "decline": "decline",
   "@decline": {
-    "description":  "decline"},
-
+    "description": "decline"
+  },
   "logout": "logout",
   "@logout": {
-    "description":  "logout from server"},
-
+    "description": "logout from server"
+  },
   "syncRate": "synchronisation interval",
   "@syncRate": {
-    "description":  "time between object retrieval from server"},
-
+    "description": "time between object retrieval from server"
+  },
   "save": "save",
   "@save": {
-    "description":  "save"},
-
+    "description": "save"
+  },
   "about": "about",
   "@about": {
-    "description":  "about the app"},
-
+    "description": "about the app"
+  },
   "recent": "recently used",
   "@recent": {
-    "description":  "recently used passwords"},
-
+    "description": "recently used passwords"
+  },
   "all": "all",
   "@all": {
-    "description":  "all passwords"},
-
+    "description": "all passwords"
+  },
   "favorites": "favorites",
   "@favorites": {
-    "description":  "favorites passwords"},
-
+    "description": "favorites passwords"
+  },
   "shared": "shared",
   "@shared": {
-    "description":  "shared passwords"},
-
+    "description": "shared passwords"
+  },
   "tags": "tags",
   "@tags": {
-    "description":  "tags of passwords"},
-
+    "description": "tags of passwords"
+  },
   "security": "security",
   "@security": {
-    "description":  "security level of passwords"},
-
+    "description": "security level of passwords"
+  },
   "secure": "secure",
   "@secure": {
-    "description":  "security level 'secure' of passwords"},
-
+    "description": "security level 'secure' of passwords"
+  },
   "weak": "weak",
   "@weak": {
-    "description":  "security level 'weak' of passwords"},
-
+    "description": "security level 'weak' of passwords"
+  },
   "breached": "breached",
   "@breached": {
-    "description":  "security level 'breached' of passwords"},
-
+    "description": "security level 'breached' of passwords"
+  },
   "sharedWithYou": "shared with you",
   "@sharedWithYou": {
-    "description":  "passwords someone shared with you"},
-
+    "description": "passwords someone shared with you"
+  },
   "sharedByYou": "shared by you",
   "@sharedByYou": {
-    "description":  "passwords you shared with someone"},
-
+    "description": "passwords you shared with someone"
+  },
   "passwords": "passwords",
   "@passwords": {
-    "description":  "passwords"},
-
+    "description": "passwords"
+  },
   "folder": "folder",
   "@folder": {
-    "description":  "folder"}
+    "description": "folder"
+  },
+  "dark": "Dark",
+  "@dark": {
+    "description": "dark theme"
+  },
+  "light": "Light",
+  "@light": {
+    "description": "light theme"
+  },
+  "custom": "Custom",
+  "@custom": {
+    "description": "custom theme"
+  },
+  "addTag": "add tag",
+  "@addTag": {
+    "description": "add tag to password"
+  },
+  "expired": "unsecure (expired)",
+  "@expired": {
+    "description": "the password is unsecure because it has not been changed in a long time"
+  },
+  "duplicate": "unsecure (duplicate)",
+  "@duplicate": {
+    "description": "the password is unsecure because it already use elsewhere"
+  },
+  "sse1r1": "SSEv1r1 Simple encryption (Gen. 1)",
+  "@sse1r1": {
+    "description": "SSEv1r1 Simple encryption (Gen. 1)"
+  },
+  "ssev1r2": "SSEv1r2 Simple encryption (Gen. 2)",
+  "@ssev1r2": {
+    "description": "SSEv1r2 Simple encryption (Gen. 2)"
+  },
+  "ssev2": "SSEv2 Advanced encryption (SSE V2)",
+  "@ssev2": {
+    "description": "SSEv2 Advanced encryption (SSE V2)"
+  },
+  "noEncryption": "No encryption",
+  "@noneEncryption": {
+    "description": "No encryption"
+  },
+  "serverEncryption": "server encryption",
+  "@serverEncryption": {
+    "description": "server encryption"
+  },
+  "clientEncryption": "client encryption",
+  "@clientEncryption": {
+    "description": "client encryption"},
+  "id": "ID",
+  "@id": {
+    "description": "ID"
+  },
+  "lastEdited": "last edited",
+  "@lastEdited": {
+    "description": "last edited"
+  },
+  "created": "created",
+  "@created": {
+    "description": "created"
+  },
+
+    "statistics": "statistics",
+    "@statistics": {
+      "description": "statistics"
+  }
 }

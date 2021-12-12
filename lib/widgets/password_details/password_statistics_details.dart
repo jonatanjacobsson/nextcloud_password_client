@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/folder_list_view_model.dart';
@@ -19,43 +20,43 @@ Widget passwordStatisticsDetails(
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      const Text(
-        'statistics',
-        style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+      Text(
+        AppLocalizations.of(context)!.statistics,
+        style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
       ),
       Row(
         children: [
-          const Text('created'),
+          Text(AppLocalizations.of(context)!.created),
           Text(created),
         ],
       ),
       Row(
         children: [
-          const Text('last edited'),
+          Text(AppLocalizations.of(context)!.lastEdited),
           Text(lastEdited),
         ],
       ),
       Row(
         children: [
-          const Text('id'),
+          Text(AppLocalizations.of(context)!.id),
           Text(password.id),
         ],
       ),
       Row(
         children: [
-          const Text('folder'),
+          Text(AppLocalizations.of(context)!.folder),
           Text(keyChain.decrypt(folder.cseKey, folder.label)),
         ],
       ),
       Row(
         children: [
-          const Text('revisions'),
+          Text(AppLocalizations.of(context)!.revisionColumn),
           Text(password.revisions.length.toString() + ' revisions'),
         ],
       ),
       Row(
         children: [
-          const Text('shares'),
+          Text(AppLocalizations.of(context)!.sharedColumn),
           Text(password.shareViewModels.length.toString() + ' shares'),
         ],
       ),

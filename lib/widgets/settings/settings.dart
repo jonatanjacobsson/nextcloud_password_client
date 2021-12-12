@@ -4,7 +4,7 @@ import 'package:nextcloud_password_client/constants/settings_list_items.dart';
 import 'package:nextcloud_password_client/screens/settings_detail_screen.dart';
 import 'package:nextcloud_password_client/screens/settings_topic_list.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
-import 'package:provider/src/provider.dart';
+import 'package:provider/provider.dart';
 
 Widget getSettings(BuildContext context) {
   settingsItems selectedSetting =

@@ -23,8 +23,12 @@ Widget passwordTags(PasswordViewModel password) {
         title: Text(
           label,
           style: TextStyle(
-              color: Color(
-                  int.parse(tagViewModel.color.replaceFirst('#', '0xff')))),
+            color: Color(
+              int.parse(
+                tagViewModel.color.replaceFirst('#', '0xff'),
+              ),
+            ),
+          ),
         ),
       );
     },

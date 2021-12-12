@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_styled_toast/flutter_styled_toast.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
@@ -36,9 +37,10 @@ Widget generalPasswordInformationRow(
             for (String tag in password.tags) tagWidget(context, tag),
           if (password.tags.isEmpty)
             TextButton(
-                onPressed: () =>
-                    showToast("not yet implemented", context: context),
-                child: const Text('add tag +'))
+              onPressed: () =>
+                  showToast("not yet implemented", context: context),
+              child: Text(AppLocalizations.of(context)!.addTag),
+            )
         ],
       ),
     ],
