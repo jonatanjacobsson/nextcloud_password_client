@@ -101,7 +101,7 @@ Flatpak publishes are planned but needs a stable release and no developer builds
 ### Windows
 1. Download and install [Microsoft Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe).
 2. Download [Libsodium 1.0.18](https://download.libsodium.org/libsodium/releases/libsodium-1.0.18-stable-msvc.zip) and place the `x64/Release/v143/dynamic/libsodium.dll` in your `C:\\Windows\System32` folder.
-3. Download the [ZIP](https://gitlab.com/j0chn/nextcloud_password_client/-/blob/main/windows_pbr_20211116.zip) and run the `nextcloud_password_client.exe`. 
+3. Download the [ZIP](npc_windows_20211213_pbr.zip) and run the `nextcloud_password_client.exe`. 
 
 ## Build your own / contribute
 When pulling / checking out the project please remove the os related folder only if you can't build the project.   
