@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_styled_toast/flutter_styled_toast.dart';
 import 'package:nextcloud_password_client/models/base_model.dart';
+import 'package:nextcloud_password_client/models/view_model_interface.dart';
 
 class FavoriteIcon extends StatefulWidget {
   bool favorite = false;
@@ -21,9 +21,10 @@ class _FavoriteIconState extends State<FavoriteIcon> {
       iconSize: 20,
       splashRadius: 20,
       onPressed: () {
-        widget.baseModel.favorite = widget.favorite = !widget.favorite;
+        widget.favorite = !widget.favorite;
+        (widget.baseModel as ViewModelInterface)
+            .setFavorite(context, widget.favorite);
         setState(() {});
-        showToast("not yet implemented", context:context);
       },
       icon: widget.favorite
           ? const Icon(Icons.star, color: Colors.yellow)

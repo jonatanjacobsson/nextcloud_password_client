@@ -314,5 +314,9 @@
   },
   "share": "Share",
   "@share": {
-    "description": "manage password shares"}
+    "description": "manage password shares"},
+
+  "passwordRemoteUpdateError": "The password could not be updated remotely. The changes are saved locally and might be overwritten from server again at some time",
+  "@passwordRemoteUpdateError": {
+    "description": "the password could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"}
 }

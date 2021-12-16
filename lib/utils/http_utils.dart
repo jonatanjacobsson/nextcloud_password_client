@@ -59,6 +59,12 @@ class HttpUtils {
     return _client.post(Uri.parse(_uri), headers: _headers, body: body);
   }
 
+  static Future<http.Response> httpUpdate(
+      String _uri, Map<String, String> _headers,
+      {String? body}) async {
+    return _client.patch(Uri.parse(_uri), headers: _headers, body: body);
+  }
+
   static Map<String, String> getHeaders(_username, _password,
       {String session = '', bool contentType = true}) {
     final _basicAuth =

@@ -1,11 +1,25 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_styled_toast/flutter_styled_toast.dart';
+import 'package:http/http.dart' as http;
+import 'package:nextcloud_password_client/constants/api_constants.dart';
 import 'package:nextcloud_password_client/models/password_model.dart';
 import 'package:nextcloud_password_client/models/password_revision_model.dart';
 import 'package:nextcloud_password_client/models/password_share_model.dart';
+import 'package:nextcloud_password_client/models/view_model_interface.dart';
+import 'package:nextcloud_password_client/utils/data_access_layer.dart';
+import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:nextcloud_password_client/view_models/password_revision_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_share_view_model.dart';
+import 'package:provider/provider.dart';
+
+import 'config_view_model.dart';
+import 'credentials_view_model.dart';
 
 class PasswordViewModel extends PasswordModel
-    implements Comparable<PasswordViewModel> {
+    implements Comparable<PasswordViewModel>, ViewModelInterface {
   List<PasswordRevisionViewModel> revisionViewModels = [];
   List<PasswordShareViewModel> shareViewModels = [];
   PasswordModel passwordModel = PasswordModel();
@@ -18,6 +32,7 @@ class PasswordViewModel extends PasswordModel
     passwordModel = model;
     refreshViewModel();
   }
+
   PasswordViewModel.fromMap(Map<String, dynamic> password) {
     passwordModel.id = id = password['id'];
     passwordModel.label = label = password['label'];
@@ -117,6 +132,40 @@ class PasswordViewModel extends PasswordModel
     passwordModel.shares = getShareModelFromViewModels();
   }
 
+  @override
+  Future<void> setFavorite(BuildContext context, bool newFavorite) async {
+    favorite = newFavorite;
+    passwordModel.favorite = favorite;
+    DataAccessLayer.savePassword(passwordModel);
+    notifyListeners();
+    String userName = context.read<CredentialsViewModel>().userName;
+    String password = context.read<CredentialsViewModel>().password;
+    String session = context.read<ConfigViewModel>().session;
+    HttpUtils.getHeaders(userName, password, session: session);
+    Map<String, String> header =
+        HttpUtils.getHeaders(userName, password, session: session);
+    String updateUrl = apiProtocol +
+        context.read<ConfigViewModel>().serverURL +
+        apiPasswordUpdate;
+    http.Response _passwordUpdateResponse = await HttpUtils.httpUpdate(
+        updateUrl, header,
+        body: getBodyForFavoriteUpdate());
+    if (_passwordUpdateResponse.statusCode == 200) {
+      var body = json.decode(_passwordUpdateResponse.body);
+      PasswordRevisionViewModel revision =
+          PasswordRevisionViewModel.fromPasswordModel(this);
+      revision.id = body['revision'];
+      revision.favorite = !revision.favorite;
+      revisionViewModels.add(revision);
+      revisions.add(revision.passwordRevisionModel);
+    } else {
+      showToast(AppLocalizations.of(context)!.passwordRemoteUpdateError,
+          duration: const Duration(seconds: 5), context: context);
+    }
+
+    notifyListeners();
+  }
+
   List<PasswordRevisionViewModel> getRevisionsFromAPI(revisions) {
     List<PasswordRevisionViewModel> models = [];
     for (Map<String, dynamic> revision in revisions) {
@@ -184,5 +233,17 @@ class PasswordViewModel extends PasswordModel
     } else {
       return 0;
     }
+  }
+
+  String getBodyForFavoriteUpdate() {
+    return jsonEncode({
+      'id': id,
+      'password': password,
+      'label': label,
+      'hash': hash,
+      'cseType': cseType,
+      'cseKey': cseKey,
+      'favorite': favorite
+    });
   }
 }

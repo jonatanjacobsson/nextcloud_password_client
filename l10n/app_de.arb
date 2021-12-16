@@ -78,5 +78,6 @@
   "themes": "Farbschema",
   "login": "Anmeldung",
   "general": "Allgemein",
-  "share": "Teilen"
+  "share": "Teilen",
+  "passwordRemoteUpdateError": "Das Password konnte auf dem Server nicht aktualisiert werden. Die Änderungen wurden lokal gespeichert und könnten später vom Server wieder überschrieben werden."
 }

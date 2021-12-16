@@ -70,7 +70,6 @@ Everything else will be implemented little by little.
 
 ### known bugs
 - custom fields of type 'secret' are not displayed
-- passwords can be marked as favorite within the GUI.Yet it is only a visual effect.
 - When text overflows it is not possible to scroll vertically
 - sorting of passwords is not persisted and reloaded ond next startup.
 - on windows it may happen that you enter two symbols instead of one (eg. {{ instead of {) (seems to be a problem with desktop support)

@@ -89,6 +89,10 @@ class DataAccessLayer {
     }
   }
 
+  static void savePassword(PasswordModel password) {
+    _passwordBox.put(password.id, password);
+  }
+
   static List<PasswordModel> loadPasswords() {
     return _passwordBox.isEmpty ? [] : _passwordBox.values.toList();
   }

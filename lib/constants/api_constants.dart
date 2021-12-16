@@ -6,8 +6,9 @@ const apiSessionKeepAlive =
 const apiGetFolderList = '/index.php/apps/passwords/api/1.0/folder/list';
 const apiGetPasswordList = '/index.php/apps/passwords/api/1.0/password/list';
 const apiGetPasswordShow = '/index.php/apps/passwords/api/1.0/password/show';
-const apiGetTagList = '/index.php/apps/passwords//api/1.0/tag/list';
+const apiGetTagList = '/index.php/apps/passwords/api/1.0/tag/list';
 const apiPasswordDetail = 'model+revisions+tag-ids+shares';
+const apiPasswordUpdate = '/index.php/apps/passwords/api/1.0/password/update';
 const apiGetServerSettingsList =
     '/index.php/apps/passwords/api/1.0/settings/list';
 const apiGetFavIcon =

@@ -1,4 +1,5 @@
 import 'package:nextcloud_password_client/models/password_revision_model.dart';
+import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 
 class PasswordRevisionViewModel extends PasswordRevisionModel {
   PasswordRevisionModel passwordRevisionModel = PasswordRevisionModel();
@@ -78,5 +79,32 @@ class PasswordRevisionViewModel extends PasswordRevisionModel {
     passwordRevisionModel.edited = edited;
     passwordRevisionModel.created = created;
     passwordRevisionModel.updated = updated;
+  }
+
+  PasswordRevisionViewModel.fromPasswordModel(
+      PasswordViewModel passwordViewModel) {
+    passwordRevisionModel.id = id = passwordViewModel.id;
+    passwordRevisionModel.label = label = passwordViewModel.label;
+    passwordRevisionModel.username = username = passwordViewModel.username;
+    passwordRevisionModel.password = password = passwordViewModel.password;
+    passwordRevisionModel.url = url = passwordViewModel.url;
+    passwordRevisionModel.notes = notes = passwordViewModel.notes;
+    passwordRevisionModel.customFields =
+        customFields = passwordViewModel.customFields;
+    passwordRevisionModel.status = status = passwordViewModel.status;
+    passwordRevisionModel.statusCode =
+        statusCode = passwordViewModel.statusCode;
+    passwordRevisionModel.hash = hash = passwordViewModel.hash;
+    passwordRevisionModel.folder = folder = passwordViewModel.folder;
+    passwordRevisionModel.cseType = cseType = passwordViewModel.cseType;
+    passwordRevisionModel.cseKey = cseKey = passwordViewModel.cseKey;
+    passwordRevisionModel.sseType = sseType = passwordViewModel.sseType;
+    passwordRevisionModel.client = client = passwordViewModel.client;
+    passwordRevisionModel.hidden = hidden = passwordViewModel.hidden;
+    passwordRevisionModel.trashed = trashed = passwordViewModel.trashed;
+    passwordRevisionModel.favorite = favorite = passwordViewModel.favorite;
+    passwordRevisionModel.edited = edited = passwordViewModel.edited;
+    passwordRevisionModel.created = created = passwordViewModel.created;
+    passwordRevisionModel.updated = updated = passwordViewModel.updated;
   }
 }
