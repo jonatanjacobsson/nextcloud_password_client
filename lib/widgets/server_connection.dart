@@ -1,6 +1,5 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/painting.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:nextcloud_password_client/constants/api_constants.dart';
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
@@ -18,7 +17,8 @@ Widget serverConnection(BuildContext context) {
     children: [
       Expanded(
         child: GeneralTextInput(TextFieldController.urlTextFieldController,
-            AppLocalizations.of(context)!.enterURL, apiProtocol, null),
+            labelText: AppLocalizations.of(context)!.enterURL,
+            prefixText: apiProtocol),
       ),
       Container(
         child: const ConnectionCheckButton(),

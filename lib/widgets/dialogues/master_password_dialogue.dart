@@ -20,21 +20,25 @@ class MasterPasswordDialogue {
           content: SingleChildScrollView(
             child: ListBody(
               children: <Widget>[
-                Column(children: <Widget>[
-                  PasswordText(
-                      TextFieldController.masterPasswordFieldController,
-                      AppLocalizations.of(context)!.enterMasterPassword,
-                      context.read<ViewState>().masterPasswordInputError
-                          ? AppLocalizations.of(context)!
-                              .masterPasswordException
-                          : null),
-                  Row(
-                    children: <Widget>[
-                      Label(AppLocalizations.of(context)!.saveMasterPassword),
-                      _SaveCredentialCheckBox(),
-                    ],
-                  )
-                ]),
+                Column(
+                  children: <Widget>[
+                    PasswordText(
+                        TextFieldController.masterPasswordFieldController,
+                        labelText:
+                            AppLocalizations.of(context)!.enterMasterPassword,
+                        errorText:
+                            context.read<ViewState>().masterPasswordInputError
+                                ? AppLocalizations.of(context)!
+                                    .masterPasswordException
+                                : null),
+                    Row(
+                      children: <Widget>[
+                        Label(AppLocalizations.of(context)!.saveMasterPassword),
+                        _SaveCredentialCheckBox(),
+                      ],
+                    )
+                  ],
+                ),
               ],
             ),
           ),

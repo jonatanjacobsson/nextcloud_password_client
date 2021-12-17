@@ -3,9 +3,11 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_styled_toast/flutter_styled_toast.dart';
+import 'package:nextcloud_password_client/controller/textfield_controller.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/widgets/formatted_date.dart';
+import 'package:nextcloud_password_client/widgets/single_elements/general_text_input.dart';
 import 'package:nextcloud_password_client/widgets/tag_widget.dart';
 import 'package:provider/provider.dart';
 
@@ -42,12 +44,11 @@ Widget generalPasswordInformationRow(
           const SizedBox(width: 5),
           if (password.tags.isNotEmpty)
             for (String tag in password.tags) tagWidget(context, tag),
-          if (password.tags.isEmpty)
-            TextButton(
-              onPressed: () =>
-                  showToast("not yet implemented", context: context),
-              child: Text(AppLocalizations.of(context)!.addTag),
-            )
+          SizedBox(
+              width: 200,
+              child: GeneralTextInput(TextFieldController.tagController,
+                  labelText: AppLocalizations.of(context)!.addTag,
+                  onEditingCompleted: () => showToast('not yet implemented'))),
         ],
       ),
     ],

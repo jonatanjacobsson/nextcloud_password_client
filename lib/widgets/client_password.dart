@@ -8,6 +8,6 @@ Widget clientPassword(BuildContext context) {
     margin: const EdgeInsets.symmetric(vertical: 10),
     alignment: Alignment.centerLeft,
     child: PasswordText(TextFieldController.clientPasswordFieldController,
-        AppLocalizations.of(context)!.clientPassword, null),
+        labelText: AppLocalizations.of(context)!.clientPassword),
   );
 }

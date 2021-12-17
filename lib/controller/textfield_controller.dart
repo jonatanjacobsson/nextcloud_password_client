@@ -14,4 +14,5 @@ class TextFieldController {
   static TextEditingController refreshRateController = TextEditingController();
   static TextEditingController searchUserTextController =
       TextEditingController();
+  static TextEditingController tagController = TextEditingController();
 }

@@ -30,11 +30,9 @@ Widget credentialInput(BuildContext context) {
 Widget _userNameRow(BuildContext context) {
   TextFieldController.userNameFieldController.text =
       context.read<CredentialsViewModel>().userName;
-  return GeneralTextInput(
-      TextFieldController.userNameFieldController,
-      AppLocalizations.of(context)!.userName,
-      '',
-      context.watch<ViewState>().credentialInputError
+  return GeneralTextInput(TextFieldController.userNameFieldController,
+      labelText: AppLocalizations.of(context)!.userName,
+      errorText: context.watch<ViewState>().credentialInputError
           ? AppLocalizations.of(context)!.credentialInputException
           : null);
 }
@@ -42,18 +40,17 @@ Widget _userNameRow(BuildContext context) {
 Widget _passwordRow(BuildContext context) {
   TextFieldController.passwordFieldController.text =
       context.read<CredentialsViewModel>().password;
-  return PasswordText(
-      TextFieldController.passwordFieldController,
-      AppLocalizations.of(context)!.password,
-      context.read<ViewState>().credentialInputError
+  return PasswordText(TextFieldController.passwordFieldController,
+      labelText: AppLocalizations.of(context)!.password,
+      errorText: context.read<ViewState>().credentialInputError
           ? AppLocalizations.of(context)!.credentialInputException
-          : null);
+          : '');
 }
 
 Widget _saveCredentialsRow(BuildContext context) {
   return Row(
     children: <Widget>[
-        Expanded(child: Label(AppLocalizations.of(context)!.saveCredentials)),
+      Expanded(child: Label(AppLocalizations.of(context)!.saveCredentials)),
       _saveCredentialCheckBox(context)
     ],
   );

@@ -19,15 +19,19 @@ class ClientPasswordDialogue {
           content: SingleChildScrollView(
             child: ListBody(
               children: <Widget>[
-                Column(children: <Widget>[
-                  PasswordText(
-                      TextFieldController.clientPasswordFieldController,
-                      AppLocalizations.of(context)!.enterClientPassword,
-                      context.read<ViewState>().clientPasswordInputError
-                          ? AppLocalizations.of(context)!
-                              .clientPasswordException
-                          : null),
-                ]),
+                Column(
+                  children: <Widget>[
+                    PasswordText(
+                        TextFieldController.clientPasswordFieldController,
+                        labelText:
+                            AppLocalizations.of(context)!.enterClientPassword,
+                        errorText:
+                            context.read<ViewState>().clientPasswordInputError
+                                ? AppLocalizations.of(context)!
+                                    .clientPasswordException
+                                : ''),
+                  ],
+                ),
               ],
             ),
           ),

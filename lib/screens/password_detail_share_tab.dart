@@ -34,7 +34,7 @@ Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
       ),
       SizedBox(
         child: GeneralTextInput(TextFieldController.userNameFieldController,
-            'Benutzer suchen', '', ''),
+            labelText: 'Benutzer suchen'),
         width: 400,
       ),
       Expanded(
