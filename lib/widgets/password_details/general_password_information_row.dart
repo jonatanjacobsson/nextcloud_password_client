@@ -43,7 +43,7 @@ Widget generalPasswordInformationRow(
           Text(updated),
           const SizedBox(width: 5),
           if (password.tags.isNotEmpty)
-            for (String tag in password.tags) tagWidget(context, tag),
+            for (String tag in password.tags) tagWidget(password, context, tag),
           SizedBox(
               width: 200,
               child: GeneralTextInput(TextFieldController.tagController,
