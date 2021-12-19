@@ -290,4 +290,9 @@ class PasswordViewModel extends PasswordModel
       'tags': tags.isEmpty ? [''] : tags
     });
   }
+
+  Future<void> addTag(String newTag) async {
+    tags.add(newTag);
+    notifyListeners();
+  }
 }

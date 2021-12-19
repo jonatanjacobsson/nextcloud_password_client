@@ -2,8 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:flutter_styled_toast/flutter_styled_toast.dart';
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
+import 'package:nextcloud_password_client/keyboard_shortcuts/add_new_tag.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/widgets/formatted_date.dart';
@@ -45,10 +45,19 @@ Widget generalPasswordInformationRow(
           if (password.tags.isNotEmpty)
             for (String tag in password.tags) tagWidget(password, context, tag),
           SizedBox(
-              width: 200,
-              child: GeneralTextInput(TextFieldController.tagController,
-                  labelText: AppLocalizations.of(context)!.addTag,
-                  onEditingCompleted: () => showToast('not yet implemented'))),
+            width: 200,
+            child: AddNewTagShortcut(
+              key: const Key('Test'),
+              onAddNewTagDetected: () {
+                password.addTag(TextFieldController.tagController.text);
+                TextFieldController.tagController.text = '';
+              },
+              child: GeneralTextInput(
+                TextFieldController.tagController,
+                labelText: AppLocalizations.of(context)!.addTag,
+              ),
+            ),
+          ),
         ],
       ),
     ],
