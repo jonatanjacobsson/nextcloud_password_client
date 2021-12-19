@@ -11,8 +11,10 @@ import 'package:nextcloud_password_client/models/password_share_model.dart';
 import 'package:nextcloud_password_client/models/view_model_interface.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/utils/http_utils.dart';
+import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/view_models/password_revision_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_share_view_model.dart';
+import 'package:nextcloud_password_client/view_models/tag_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/tag_view_model.dart';
 import 'package:provider/provider.dart';
 
@@ -291,8 +293,44 @@ class PasswordViewModel extends PasswordModel
     });
   }
 
-  Future<void> addTag(String newTag) async {
-    tags.add(newTag);
-    notifyListeners();
+  Future<void> addTag(BuildContext context, String newTag) async {
+    KeyChain keyChain = context.read<KeyChain>();
+    TagListViewModel tagListViewModel = context.read<TagListViewModel>();
+    String encryptedTag = keyChain.encrypt(newTag, keyChain.type, keyChain.current);
+    TagViewModel tag = tagListViewModel.getTagById(encryptedTag);
+    if(tag.label == encryptedTag){
+      tags.add(tag.label);
+      DataAccessLayer.savePassword(passwordModel);
+      notifyListeners();
+    }else{
+      TagViewModel tag = await tagListViewModel.createTag(context, encryptedTag);
+      tags.add(keyChain.decrypt(tag.cseKey, tag.label));
+      DataAccessLayer.savePassword(passwordModel);
+      notifyListeners();
+      String userName = context.read<CredentialsViewModel>().userName;
+      String password = context.read<CredentialsViewModel>().password;
+      String session = context.read<ConfigViewModel>().session;
+      Map<String, String> header =
+      HttpUtils.getHeaders(userName, password, session: session);
+      String updateUrl = apiProtocol +
+          context.read<ConfigViewModel>().serverURL +
+          apiPasswordUpdate;
+      http.Response _passwordUpdateResponse = await HttpUtils.httpUpdate(
+          updateUrl, header,
+          body: getBodyForTagUpdate());
+      if (_passwordUpdateResponse.statusCode == 200) {
+        var body = json.decode(_passwordUpdateResponse.body);
+        PasswordRevisionViewModel revision =
+        PasswordRevisionViewModel.fromPasswordModel(this);
+        revision.id = body['revision'];
+        revisionViewModels.add(revision);
+        revisions.add(revision.passwordRevisionModel);
+        notifyListeners();
+      } else {
+        showToast(AppLocalizations.of(context)!.passwordRemoteUpdateError,
+            duration: const Duration(seconds: 5), context: context);
+      }
+
+    }
   }
 }

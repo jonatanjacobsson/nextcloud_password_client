@@ -49,7 +49,7 @@ Widget generalPasswordInformationRow(
             child: AddNewTagShortcut(
               key: const Key('Test'),
               onAddNewTagDetected: () {
-                password.addTag(TextFieldController.tagController.text);
+                password.addTag(context,TextFieldController.tagController.text);
                 TextFieldController.tagController.text = '';
               },
               child: GeneralTextInput(

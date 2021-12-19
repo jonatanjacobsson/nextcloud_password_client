@@ -9,6 +9,8 @@ const apiGetPasswordShow = '/index.php/apps/passwords/api/1.0/password/show';
 const apiGetTagList = '/index.php/apps/passwords/api/1.0/tag/list';
 const apiPasswordDetail = 'model+revisions+tag-ids+shares';
 const apiPasswordUpdate = '/index.php/apps/passwords/api/1.0/password/update';
+const apiTagCreate ='/index.php/apps/passwords/api/1.0/tag/create';
+const apiTagShow ='/index.php/apps/passwords//api/1.0/tag/show';
 const apiGetServerSettingsList =
     '/index.php/apps/passwords/api/1.0/settings/list';
 const apiGetFavIcon =
