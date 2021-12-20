@@ -25,7 +25,7 @@ class AddNewTagShortcut extends StatelessWidget {
       },
       actions: {
         AddNewTagIntent:
-            CallbackAction(onInvoke: (e) => onAddNewTagDetected?.call()),
+            CallbackAction(onInvoke: (e) => onAddNewTagDetected.call()),
       },
       child: child,
     );

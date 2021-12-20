@@ -23,6 +23,7 @@ import 'package:nextcloud_password_client/models/tag_model.dart';
 import 'package:nextcloud_password_client/router/password_router_parser.dart';
 import 'package:nextcloud_password_client/router/router_delegate.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
+import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/utils/theme_utils.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
@@ -101,6 +102,8 @@ Future<StatelessWidget> myApp() async {
       viewState.isURLReachable = configViewModel.loginSucceeded;
   final parser = PasswordRouteParser();
   final delegate = PasswordRouterDelegate(viewState);
+  HttpUtils.setLoginData(credentialsViewModel.userName,
+      credentialsViewModel.password, configViewModel.session);
   configViewModel.loginSucceeded
       ? delegate.setInitialRoutePath(passwordScreenPageConfig)
       : delegate.setInitialRoutePath(loginPageConfig);

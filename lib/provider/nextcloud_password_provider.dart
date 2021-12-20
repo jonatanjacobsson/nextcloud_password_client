@@ -14,10 +14,8 @@ class NextcloudPasswordProvider {
       String password,
       String session,
       KeyChain keyChain) async {
-    Map<String, String> header =
-        HttpUtils.getHeaders(username, password, session: session);
     http.Response _passwordSessionResponse = await HttpUtils.httpPost(
-        url + apiGetPasswordList, header,
+        url + apiGetPasswordList,
         body: jsonEncode({'details': apiPasswordDetail}));
     var body = json.decode(_passwordSessionResponse.body);
     Map<String, List<PasswordViewModel>> models = {};

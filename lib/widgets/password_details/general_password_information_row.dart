@@ -6,12 +6,11 @@ import 'package:nextcloud_password_client/controller/textfield_controller.dart';
 import 'package:nextcloud_password_client/keyboard_shortcuts/add_new_tag.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
+import 'package:nextcloud_password_client/widgets/favorite_button.dart';
 import 'package:nextcloud_password_client/widgets/formatted_date.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/general_text_input.dart';
 import 'package:nextcloud_password_client/widgets/tag_widget.dart';
 import 'package:provider/provider.dart';
-
-import '../favorite_button.dart';
 
 Widget generalPasswordInformationRow(
     BuildContext context, PasswordViewModel password) {
@@ -49,7 +48,8 @@ Widget generalPasswordInformationRow(
             child: AddNewTagShortcut(
               key: const Key('Test'),
               onAddNewTagDetected: () {
-                password.addTag(context,TextFieldController.tagController.text);
+                password.addTag(
+                    context, TextFieldController.tagController.text);
                 TextFieldController.tagController.text = '';
               },
               child: GeneralTextInput(

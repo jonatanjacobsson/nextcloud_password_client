@@ -50,9 +50,9 @@ class NextcloudAuthProvider {
   }
 
   Future<void> _requestSession(String serverUrl) async {
-    http.Response _requestSessionResponse = await HttpUtils.httpGet(
-        apiProtocol + _serverUrl + apiSessionRequest,
-        HttpUtils.getHeaders(_username, _password));
+    HttpUtils.setLoginData(_username, _password, _session);
+    http.Response _requestSessionResponse =
+        await HttpUtils.httpGet(apiProtocol + _serverUrl + apiSessionRequest);
     final _apiResponse =
         json.decode(_requestSessionResponse.body) as Map<String, dynamic>;
     if (_requestSessionResponse.statusCode == successStatus) {
@@ -101,13 +101,13 @@ class NextcloudAuthProvider {
       final _secret = Sodium.bin2hex(_passwordHash);
       http.Response _challengeResponse = await HttpUtils.httpPost(
         apiProtocol + _serverUrl + apiSessionOpen,
-        HttpUtils.getHeaders(_username, _password),
         body: jsonEncode({apiChallenge: _secret}),
       );
       if (_challengeResponse.statusCode == 200 &&
           json.decode(_challengeResponse.body)[apiSuccess]) {
         _session = _context.read<ConfigViewModel>().session =
             _challengeResponse.headers['x-api-session'] as String;
+        HttpUtils.setLoginData(_username, _password, _session);
         _handleCSEv1r1(json.decode(_challengeResponse.body)['keys']['CSEv1r1']);
         _keepSessionAlive();
       } else {
@@ -144,8 +144,7 @@ class NextcloudAuthProvider {
     Future.delayed(
       const Duration(seconds: 40),
       () async {
-        await HttpUtils.httpGet(apiProtocol + _serverUrl + apiSessionKeepAlive,
-            HttpUtils.getHeaders(_username, _password));
+        await HttpUtils.httpGet(apiProtocol + _serverUrl + apiSessionKeepAlive);
         if (_session != '') _keepSessionAlive();
       },
     );
