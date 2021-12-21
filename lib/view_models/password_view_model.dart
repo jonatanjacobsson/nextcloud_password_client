@@ -280,7 +280,7 @@ class PasswordViewModel extends PasswordModel
   }
 
   Future<void> addTag(BuildContext context, String newTag) async {
-    KeyChain keyChain = context.read<KeyChain>();
+    KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
     TagListViewModel tagListViewModel = context.read<TagListViewModel>();
     String encryptedTag =
         keyChain.encrypt(newTag, keyChain.type, keyChain.current);

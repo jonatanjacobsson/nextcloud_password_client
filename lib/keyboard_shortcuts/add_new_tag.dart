@@ -18,16 +18,17 @@ class AddNewTagShortcut extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return FocusableActionDetector(
-      autofocus: true,
-      shortcuts: {
-        addNewTagKeySet: AddNewTagIntent(),
-      },
-      actions: {
-        AddNewTagIntent:
-            CallbackAction(onInvoke: (e) => onAddNewTagDetected.call()),
-      },
-      child: child,
-    );
-  }
+      return FocusableActionDetector(
+        autofocus: true,
+        shortcuts: {
+          addNewTagKeySet: AddNewTagIntent(),
+        },
+        actions: {
+          AddNewTagIntent:
+          CallbackAction(onInvoke: (e) => onAddNewTagDetected.call()),
+        },
+        child: child,
+      );
+    }
+
 }

@@ -46,18 +46,17 @@ Widget generalPasswordInformationRow(
           SizedBox(
             width: 200,
             child: AddNewTagShortcut(
-              key: const Key('Test'),
-              onAddNewTagDetected: () {
-                password.addTag(
-                    context, TextFieldController.tagController.text);
-                TextFieldController.tagController.text = '';
-              },
-              child: GeneralTextInput(
+  child:
+              GeneralTextInput(
                 TextFieldController.tagController,
                 labelText: AppLocalizations.of(context)!.addTag,
               ),
+  onAddNewTagDetected: () {
+    password.addTag(
+        context, TextFieldController.tagController.text);
+    TextFieldController.tagController.text = '';
+  }, key: const Key('test'),),
             ),
-          ),
         ],
       ),
     ],

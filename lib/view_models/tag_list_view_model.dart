@@ -88,7 +88,7 @@ class TagListViewModel extends ChangeNotifier {
   }
 
   String getBodyForTagCreation(BuildContext context, String encryptedTag) {
-    KeyChain keyChain = context.read<KeyChain>();
+    KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
 
     return jsonEncode({
       'label': encryptedTag,
