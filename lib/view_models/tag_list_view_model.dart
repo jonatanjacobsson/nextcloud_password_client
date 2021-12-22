@@ -44,6 +44,17 @@ class TagListViewModel extends ChangeNotifier {
     DataAccessLayer.persistTags(models);
   }
 
+  TagViewModel getTagByLabel(String tagLabel) {
+    TagViewModel model = TagViewModel();
+    for (TagViewModel tag in _tagViewModels) {
+      if (tag.label == tagLabel) {
+        model = tag;
+        break;
+      }
+    }
+    return model;
+  }
+
   TagViewModel getTagById(String tagID) {
     TagViewModel model = TagViewModel();
     for (TagViewModel tag in _tagViewModels) {
@@ -74,12 +85,12 @@ class TagListViewModel extends ChangeNotifier {
     TagViewModel newTag = TagViewModel();
     String updateUrl =
         apiProtocol + context.read<ConfigViewModel>().serverURL + apiTagCreate;
-    http.Response _tagCreationResponse = await HttpUtils.httpUpdate(updateUrl,
+    http.Response _tagCreationResponse = await HttpUtils.httpPost(updateUrl,
         body: getBodyForTagCreation(context, encryptedTag));
-    if (_tagCreationResponse.statusCode == 200) {
+    if (_tagCreationResponse.statusCode == 201) {
       var body = jsonDecode(_tagCreationResponse.body);
       newTag = await showTag(context, body['id']);
-      if (newTag.id = body['id']) {
+      if (newTag.id == body['id']) {
         _tagViewModels.add(newTag);
         notifyListeners();
       }
@@ -94,18 +105,18 @@ class TagListViewModel extends ChangeNotifier {
       'label': encryptedTag,
       'cseType': keyChain.type,
       'cseKey': keyChain.current,
-      'color': "#B22222"
+      'color': "#ffffff"
     });
   }
 
   Future<TagViewModel> showTag(BuildContext context, String tagId) async {
     TagViewModel newTag = TagViewModel();
-    String updateUrl =
+    String showUrl =
         apiProtocol + context.read<ConfigViewModel>().serverURL + apiTagShow;
-    http.Response _tagCreationResponse =
-        await HttpUtils.httpUpdate(updateUrl, body: jsonEncode({"id": tagId}));
-    if (_tagCreationResponse.statusCode == 200) {
-      newTag = TagViewModel.fromMap(jsonDecode(_tagCreationResponse.body));
+    http.Response _tagShowResponse =
+        await HttpUtils.httpPost(showUrl, body: jsonEncode({"id": tagId}));
+    if (_tagShowResponse.statusCode == 200) {
+      newTag = TagViewModel.fromMap(jsonDecode(_tagShowResponse.body));
     }
     return newTag;
   }

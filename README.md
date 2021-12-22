@@ -42,26 +42,17 @@ Everything else will be implemented little by little.
 ## Features
 ### already implemented
 - general theme support
-- logout function
+- logout function in account settings
 - set refresh interval (synchronization of passwords and folders)
 - credentials and folders/passwords are encrypted if/when saved locally
-- client can be secured with a password
-- check if the entered server can be reached
-- login with your user to that server
 - login to unsecured and master password secured instance
-- save your credentials locally
 - auto login if credentials are saved
-- relogin if credentials are not saved
-- save folders and passwords locally
 - when starting the app, folders and passwords are loaded from storage
-- folders and passwords are retrieved in background every 10 seconds
-- folders are displayed as tree
-- passwords are displayed as table
-- passwords are filtered to selected folder
+- folders and passwords are retrieved in background (refresh rate configurable in settings)
 
 ### planned
 - provide a settings screen (first steps are done)
-- change/delete/create folders and passwords
+- change/delete/create folders and passwords etc.
 - implement a splashscreen while loading
 - general UI / UX improvements
 - extend / correct themes
@@ -69,10 +60,13 @@ Everything else will be implemented little by little.
 - please open an [issue](https://gitlab.com/j0chn/nextcloud-password-client/-/issues)
 
 ### known bugs
+- adding / deleting a tag may cause an displaying / hiding problem because the server requests in background are 
+reloading the tag before it is deleted on server or the other way round
 - custom fields of type 'secret' are not displayed
 - When text overflows it is not possible to scroll vertically
 - sorting of passwords is not persisted and reloaded ond next startup.
-- on windows it may happen that you enter two symbols instead of one (eg. {{ instead of {) (seems to be a problem with desktop support)
+- on windows it may happen that you enter two symbols instead of one (eg. {{ instead of {) (seems to be a
+problem with desktop support)
 - you have to double tap a rows' cell to see password details (this is already [issued](https://github.com/bosskmk/pluto_grid/issues/256))
 
 ## Support

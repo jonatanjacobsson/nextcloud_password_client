@@ -10,7 +10,7 @@ import 'package:nextcloud_password_client/view_models/password_share_view_model.
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/widgets/password_grid/password_row.dart';
 import 'package:pluto_grid/pluto_grid.dart';
-import 'package:provider/src/provider.dart';
+import 'package:provider/provider.dart';
 
 class PasswordListViewModel extends ChangeNotifier {
   late PlutoGridStateManager plutoStateManager;
