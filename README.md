@@ -33,8 +33,9 @@ still see the old accounts' passwords / folder.
 Additionally, all your changes to the password are done locally. If you login at a later point, 
 your local changes will be overwritten and lost.
 #### progress related
-... 
-
+If you are coming from a version before December 24th you need to delete the configmodel.hive and configmodel.lock
+file within the <you documents>/nextcloud_password_client/ folder. If you do not do this the app won't start.  
+Reason is a newly added attribute which has to be persisted.
 ## Attention
 This app is under development and in an early state. A lot of functionality is missing and the UI is not yet optimized.</br>
 When using this app you are just able to retrieve your folders and passwords and navigate between them.
