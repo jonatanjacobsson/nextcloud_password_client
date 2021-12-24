@@ -27,6 +27,8 @@ class ConfigModel extends ChangeNotifier {
   Themes $selectedTheme = Themes.nextcloud;
   @HiveField(9)
   int $refreshRateInSeconds = 10;
+  @HiveField(10)
+  int $temporaryID = 0;
 
   ConfigModel();
 

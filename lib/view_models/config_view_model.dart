@@ -12,6 +12,12 @@ class ConfigViewModel extends ConfigModel {
 
   ConfigViewModel();
 
+  int geTemporaryID() {
+    $temporaryID += 1;
+    persistConfig();
+    return $temporaryID;
+  }
+
   @override
   Themes get selectedTheme => $selectedTheme;
 

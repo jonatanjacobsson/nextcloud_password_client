@@ -56,6 +56,7 @@ class ViewState extends ChangeNotifier {
   PlutoColumn? sortedColumn;
   @HiveField(10)
   PlutoColumnSort? columnSort;
+  bool inEditMode = false;
 
   ViewState();
   settingsItems get selectedSettingsItem => _selectedSettingsItem;

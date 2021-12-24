@@ -36,12 +36,14 @@ class NextcloudProvider {
       timer!.cancel();
     }
     timer = Timer.periodic(Duration(seconds: waitTime), (_) async {
-      if ((userName.isNotEmpty && password.isNotEmpty) ||
-          (context.read<FolderListViewModel>().folderViewModels.isEmpty &&
-              context
-                  .read<PasswordListViewModel>()
-                  .passwordViewModels
-                  .isEmpty)) {
+      if (((userName.isNotEmpty && password.isNotEmpty) ||
+              (context.read<FolderListViewModel>().folderViewModels.isEmpty &&
+                  context
+                      .read<PasswordListViewModel>()
+                      .passwordViewModels
+                      .isEmpty)) &&
+          !context.read<ViewState>().inEditMode) {
+        print('NextcloudProvider started');
         FolderListViewModel folderListViewModel =
             context.read<FolderListViewModel>();
         PasswordListViewModel passwordListViewModel =

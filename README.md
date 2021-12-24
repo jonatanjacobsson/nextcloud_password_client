@@ -60,8 +60,8 @@ Everything else will be implemented little by little.
 - please open an [issue](https://gitlab.com/j0chn/nextcloud-password-client/-/issues)
 
 ### known bugs
-- adding / deleting a tag may cause an displaying / hiding problem because the server requests in background are 
-reloading the tag before it is deleted on server or the other way round
+- adding / deleting a tag may cause a displaying / hiding problem because the server requests in background are
+  reloading the tag before it is deleted on server or the other way round (actually no bug)
 - custom fields of type 'secret' are not displayed
 - When text overflows it is not possible to scroll vertically
 - sorting of passwords is not persisted and reloaded ond next startup.

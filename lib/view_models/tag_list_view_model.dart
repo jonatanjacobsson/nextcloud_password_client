@@ -80,19 +80,19 @@ class TagListViewModel extends ChangeNotifier {
     return tagViewModels;
   }
 
-  Future<TagViewModel> createTag(
-      BuildContext context, String encryptedTag) async {
+  Future<TagViewModel> createTag(BuildContext context, TagViewModel tag) async {
     TagViewModel newTag = TagViewModel();
     String updateUrl =
         apiProtocol + context.read<ConfigViewModel>().serverURL + apiTagCreate;
     http.Response _tagCreationResponse = await HttpUtils.httpPost(updateUrl,
-        body: getBodyForTagCreation(context, encryptedTag));
+        body: getBodyForTagCreation(context, tag.label));
     if (_tagCreationResponse.statusCode == 201) {
       var body = jsonDecode(_tagCreationResponse.body);
       newTag = await showTag(context, body['id']);
       if (newTag.id == body['id']) {
         _tagViewModels.add(newTag);
         notifyListeners();
+        persistTags();
       }
     }
     return newTag;
@@ -119,5 +119,13 @@ class TagListViewModel extends ChangeNotifier {
       newTag = TagViewModel.fromMap(jsonDecode(_tagShowResponse.body));
     }
     return newTag;
+  }
+
+  void addTag(TagViewModel tag) {
+    _tagViewModels.add(tag);
+  }
+
+  void deleteTag(TagViewModel tag) {
+    _tagViewModels.remove(tag);
   }
 }

@@ -12,6 +12,7 @@ import 'package:nextcloud_password_client/models/view_model_interface.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
+import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_revision_view_model.dart';
@@ -282,6 +283,7 @@ class PasswordViewModel extends PasswordModel
   }
 
   Future<void> addTag(BuildContext context, String newTag) async {
+    context.read<ViewState>().inEditMode = true;
     KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
     PasswordListViewModel passwordList = context.read<PasswordListViewModel>();
     TagListViewModel tagListViewModel = context.read<TagListViewModel>();
@@ -290,23 +292,36 @@ class PasswordViewModel extends PasswordModel
     TagViewModel tag = tagListViewModel.getTagByLabel(encryptedTag);
     if (tag.label == encryptedTag) {
       tags.add(tag.id);
-      DataAccessLayer.savePassword(passwordModel);
       passwordList.notifyListeners();
       notifyListeners();
+      updatePassword(context);
     } else {
-      TagViewModel tag =
-          await tagListViewModel.createTag(context, encryptedTag);
-      tags.add(tag.id);
-      DataAccessLayer.savePassword(passwordModel);
+      TagViewModel tagTemp = TagViewModel();
+      tagTemp.label = encryptedTag;
+      tagTemp.id = context.read<ConfigViewModel>().geTemporaryID().toString();
+      tagTemp.refreshModel();
+      tagListViewModel.addTag(tagTemp);
+      tags.add(tagTemp.id);
+      passwordList.notifyListeners();
       notifyListeners();
+      DataAccessLayer.savePassword(passwordModel);
+      tagListViewModel.createTag(context, tagTemp).then((newTag) {
+        tags.remove(tagTemp.id);
+        tags.add(newTag.id);
+        tagListViewModel.deleteTag(tagTemp);
+        updatePassword(context);
+      });
     }
+  }
+
+  Future<void> updatePassword(BuildContext context) async {
     String updateUrl = apiProtocol +
         context.read<ConfigViewModel>().serverURL +
         apiPasswordUpdate;
-    http.Response _passwordUpdateResponse =
+    http.Response response =
         await HttpUtils.httpUpdate(updateUrl, body: getBodyForTagUpdate());
-    if (_passwordUpdateResponse.statusCode == 200) {
-      var body = json.decode(_passwordUpdateResponse.body);
+    if (response.statusCode == 200) {
+      var body = json.decode(response.body);
       PasswordRevisionViewModel revision =
           PasswordRevisionViewModel.fromPasswordModel(this);
       revision.id = body['revision'];
@@ -317,5 +332,7 @@ class PasswordViewModel extends PasswordModel
       showToast(AppLocalizations.of(context)!.passwordRemoteUpdateError,
           duration: const Duration(seconds: 5), context: context);
     }
+    context.read<ViewState>().inEditMode = false;
+    DataAccessLayer.savePassword(passwordModel);
   }
 }
