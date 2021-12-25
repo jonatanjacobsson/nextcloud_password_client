@@ -43,7 +43,6 @@ class NextcloudProvider {
                       .passwordViewModels
                       .isEmpty)) &&
           !context.read<ViewState>().inEditMode) {
-        print('NextcloudProvider started');
         FolderListViewModel folderListViewModel =
             context.read<FolderListViewModel>();
         PasswordListViewModel passwordListViewModel =

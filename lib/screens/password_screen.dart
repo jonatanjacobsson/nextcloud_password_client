@@ -1,13 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:multi_split_view/multi_split_view.dart';
+import 'package:nextcloud_password_client/keyboard_shortcuts/copy_to_clipboard.dart';
 import 'package:nextcloud_password_client/provider/nextcloud_provider.dart';
 import 'package:nextcloud_password_client/screens/password_detail_screen.dart';
 import 'package:nextcloud_password_client/screens/password_folder_screen.dart';
 import 'package:nextcloud_password_client/screens/password_grid_screen.dart';
 import 'package:nextcloud_password_client/screens/window_border.dart';
+import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/credentials_view_model.dart';
+import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
+import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/widgets/dialogues/client_password_dialogue.dart';
 import 'package:provider/provider.dart';
 
@@ -84,7 +89,28 @@ class _PasswordScreenState extends State<PasswordScreen> {
 
     return context.watch<ViewState>().clientAuthenticated ||
             context.read<CredentialsViewModel>().clientPassword.isEmpty
-        ? Scaffold(appBar: getWindowBorder(context, true), body: theme)
+        ? CopyToClipboard(
+            key: const Key("CopyToClipboard"),
+            child:
+                Scaffold(appBar: getWindowBorder(context, true), body: theme),
+            onCopyPassword: () {
+              String passwordID = context.read<ViewState>().selectedPassword;
+              KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
+              PasswordViewModel password = context
+                  .read<PasswordListViewModel>()
+                  .getPasswordById(passwordID);
+              Clipboard.setData(ClipboardData(
+                  text: keyChain.decrypt(password.cseKey, password.password)));
+            },
+            onCopyUser: () {
+              String passwordID = context.read<ViewState>().selectedPassword;
+              KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
+              PasswordViewModel password = context
+                  .read<PasswordListViewModel>()
+                  .getPasswordById(passwordID);
+              Clipboard.setData(ClipboardData(
+                  text: keyChain.decrypt(password.cseKey, password.username)));
+            })
         : Scaffold(
             appBar: getWindowBorder(context, true),
             body: const SizedBox.shrink());
