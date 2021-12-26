@@ -9,8 +9,10 @@ import 'package:nextcloud_password_client/widgets/single_elements/general_text_i
 import 'package:provider/provider.dart';
 
 Widget serverConnection(BuildContext context) {
-  TextFieldController.urlTextFieldController.text =
-      context.read<ConfigViewModel>().serverURL;
+  if (context.read<ConfigViewModel>().serverURL.isNotEmpty) {
+    TextFieldController.urlTextFieldController.text =
+        context.read<ConfigViewModel>().serverURL.substring(8);
+  }
   return Row(
     mainAxisAlignment: MainAxisAlignment.start,
     crossAxisAlignment: CrossAxisAlignment.center,
@@ -60,10 +62,11 @@ class _ConnectionCheckButtonState extends State<ConnectionCheckButton> {
     ConnectionCheckButton._loading = true;
     ConfigViewModel configViewModel = context.read<ConfigViewModel>();
     setState(() {});
-    configViewModel.serverURL = TextFieldController.urlTextFieldController.text;
+    configViewModel.serverURL =
+        apiProtocol + TextFieldController.urlTextFieldController.text;
     bool result = await context
         .read<ViewState>()
-        .checkURLreachability(apiProtocol + configViewModel.serverURL);
+        .checkURLreachability(configViewModel.serverURL);
     ConnectionCheckButton._loading = false;
     if (result) {
       _toolTip = AppLocalizations.of(context)!.serverReached;

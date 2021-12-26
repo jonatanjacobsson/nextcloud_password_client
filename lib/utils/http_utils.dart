@@ -10,11 +10,14 @@ class HttpUtils {
   static int? _status = 0;
   static bool? _result = false;
   static bool? _isUrlValid = false;
+  static String _url = '';
   static String _userName = '';
   static String _password = '';
   static String _session = '';
 
-  static setLoginData(String username, String password, String session) {
+  static setLoginData(
+      String url, String username, String password, String session) {
+    _url = url;
     _userName = username;
     _password = password;
     _session = session;
@@ -56,16 +59,17 @@ class HttpUtils {
   }
 
   static Future<http.Response> httpGet(String _uri) async {
-    return _client.get(Uri.parse(_uri), headers: HttpUtils._getHeaders());
+    return _client.get(Uri.parse(_url + _uri),
+        headers: HttpUtils._getHeaders());
   }
 
   static Future<http.Response> httpPost(String _uri, {String? body}) async {
-    return _client.post(Uri.parse(_uri),
+    return _client.post(Uri.parse(_url + _uri),
         headers: HttpUtils._getHeaders(), body: body);
   }
 
   static Future<http.Response> httpUpdate(String _uri, {String? body}) async {
-    return _client.patch(Uri.parse(_uri),
+    return _client.patch(Uri.parse(_url + _uri),
         headers: HttpUtils._getHeaders(), body: body);
   }
 

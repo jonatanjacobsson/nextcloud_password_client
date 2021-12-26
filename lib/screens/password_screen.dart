@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:multi_split_view/multi_split_view.dart';
-import 'package:nextcloud_password_client/keyboard_shortcuts/copy_to_clipboard.dart';
 import 'package:nextcloud_password_client/provider/nextcloud_provider.dart';
 import 'package:nextcloud_password_client/screens/password_detail_screen.dart';
 import 'package:nextcloud_password_client/screens/password_folder_screen.dart';
@@ -25,11 +24,11 @@ class PasswordScreen extends StatefulWidget {
 
 class _PasswordScreenState extends State<PasswordScreen> {
   MultiSplitViewController? folderSplitController;
-
+  List<LogicalKeyboardKey> shortcut = [];
   MultiSplitViewController? passwordSplitController;
-
   @override
   void initState() {
+    RawKeyboard.instance.addListener(_handleKeyDown);
     ViewState viewState = context.read<ViewState>();
     super.initState();
     WidgetsBinding.instance!.addPostFrameCallback((_) async {
@@ -89,31 +88,43 @@ class _PasswordScreenState extends State<PasswordScreen> {
 
     return context.watch<ViewState>().clientAuthenticated ||
             context.read<CredentialsViewModel>().clientPassword.isEmpty
-        ? CopyToClipboard(
-            key: const Key("CopyToClipboard"),
-            child:
-                Scaffold(appBar: getWindowBorder(context, true), body: theme),
-            onCopyPassword: () {
-              String passwordID = context.read<ViewState>().selectedPassword;
-              KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
-              PasswordViewModel password = context
-                  .read<PasswordListViewModel>()
-                  .getPasswordById(passwordID);
-              Clipboard.setData(ClipboardData(
-                  text: keyChain.decrypt(password.cseKey, password.password)));
-            },
-            onCopyUser: () {
-              String passwordID = context.read<ViewState>().selectedPassword;
-              KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
-              PasswordViewModel password = context
-                  .read<PasswordListViewModel>()
-                  .getPasswordById(passwordID);
-              Clipboard.setData(ClipboardData(
-                  text: keyChain.decrypt(password.cseKey, password.username)));
-            })
+        ? Scaffold(appBar: getWindowBorder(context, true), body: theme)
         : Scaffold(
             appBar: getWindowBorder(context, true),
             body: const SizedBox.shrink());
+  }
+
+  void _handleKeyDown(RawKeyEvent value) {
+    if (value is RawKeyDownEvent) {
+      final k = value.logicalKey;
+      shortcut.add(k);
+    }
+
+    if (value is RawKeyUpEvent) {
+      final k = value.logicalKey;
+      shortcut.remove(k);
+    }
+    if ((shortcut.contains(LogicalKeyboardKey.controlLeft) ||
+            shortcut.contains(LogicalKeyboardKey.controlRight)) &&
+        shortcut.contains(LogicalKeyboardKey.keyC)) {
+      String passwordID = context.read<ViewState>().selectedPassword;
+      KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
+      PasswordViewModel password =
+          context.read<PasswordListViewModel>().getPasswordById(passwordID);
+      Clipboard.setData(ClipboardData(
+          text: keyChain.decrypt(password.cseKey, password.password)));
+    }
+
+    if ((shortcut.contains(LogicalKeyboardKey.controlLeft) ||
+            shortcut.contains(LogicalKeyboardKey.controlRight)) &&
+        shortcut.contains(LogicalKeyboardKey.keyB)) {
+      String passwordID = context.read<ViewState>().selectedPassword;
+      KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
+      PasswordViewModel password =
+          context.read<PasswordListViewModel>().getPasswordById(passwordID);
+      Clipboard.setData(ClipboardData(
+          text: keyChain.decrypt(password.cseKey, password.username)));
+    }
   }
 
   Future<void> relogin(BuildContext context) async {

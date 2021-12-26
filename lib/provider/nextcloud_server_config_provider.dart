@@ -7,10 +7,9 @@ import 'package:nextcloud_password_client/models/server_config_model.dart';
 import 'package:nextcloud_password_client/utils/http_utils.dart';
 
 class NextcloudServerConfigProvider {
-  static Future<ServerConfigModel> retrieveServerConfig(
-      String url, String username, String password, String session) async {
+  static Future<ServerConfigModel> retrieveServerConfig() async {
     http.Response _requestSessionResponse =
-        await HttpUtils.httpGet(url + apiGetServerSettingsList);
+        await HttpUtils.httpGet(apiGetServerSettingsList);
     var body = json.decode(_requestSessionResponse.body);
     return ServerConfigModel.fromMap(body);
   }

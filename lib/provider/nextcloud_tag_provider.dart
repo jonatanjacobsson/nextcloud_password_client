@@ -7,10 +7,9 @@ import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:nextcloud_password_client/view_models/tag_view_model.dart';
 
 class NextcloudTagProvider {
-  static Future<List<TagViewModel>> retrieveTags(
-      String url, String username, String password, String session) async {
+  static Future<List<TagViewModel>> retrieveTags() async {
     http.Response _requestSessionResponse =
-        await HttpUtils.httpGet(url + apiGetTagList);
+        await HttpUtils.httpGet(apiGetTagList);
     var body = json.decode(_requestSessionResponse.body);
     List<TagViewModel> models = [];
     for (Map<String, dynamic> tag in body) {

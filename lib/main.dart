@@ -102,8 +102,11 @@ Future<StatelessWidget> myApp() async {
       viewState.isURLReachable = configViewModel.loginSucceeded;
   final parser = PasswordRouteParser();
   final delegate = PasswordRouterDelegate(viewState);
-  HttpUtils.setLoginData(credentialsViewModel.userName,
-      credentialsViewModel.password, configViewModel.session);
+  HttpUtils.setLoginData(
+      configViewModel.serverURL,
+      credentialsViewModel.userName,
+      credentialsViewModel.password,
+      configViewModel.session);
   configViewModel.loginSucceeded
       ? delegate.setInitialRoutePath(passwordScreenPageConfig)
       : delegate.setInitialRoutePath(loginPageConfig);

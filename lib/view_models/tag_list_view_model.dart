@@ -82,9 +82,7 @@ class TagListViewModel extends ChangeNotifier {
 
   Future<TagViewModel> createTag(BuildContext context, TagViewModel tag) async {
     TagViewModel newTag = TagViewModel();
-    String updateUrl =
-        apiProtocol + context.read<ConfigViewModel>().serverURL + apiTagCreate;
-    http.Response _tagCreationResponse = await HttpUtils.httpPost(updateUrl,
+    http.Response _tagCreationResponse = await HttpUtils.httpPost(apiTagCreate,
         body: getBodyForTagCreation(context, tag.label));
     if (_tagCreationResponse.statusCode == 201) {
       var body = jsonDecode(_tagCreationResponse.body);
@@ -111,10 +109,8 @@ class TagListViewModel extends ChangeNotifier {
 
   Future<TagViewModel> showTag(BuildContext context, String tagId) async {
     TagViewModel newTag = TagViewModel();
-    String showUrl =
-        apiProtocol + context.read<ConfigViewModel>().serverURL + apiTagShow;
     http.Response _tagShowResponse =
-        await HttpUtils.httpPost(showUrl, body: jsonEncode({"id": tagId}));
+        await HttpUtils.httpPost(apiTagShow, body: jsonEncode({"id": tagId}));
     if (_tagShowResponse.statusCode == 200) {
       newTag = TagViewModel.fromMap(jsonDecode(_tagShowResponse.body));
     }

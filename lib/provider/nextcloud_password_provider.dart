@@ -4,18 +4,13 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:nextcloud_password_client/constants/api_constants.dart';
 import 'package:nextcloud_password_client/utils/http_utils.dart';
-import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 
 class NextcloudPasswordProvider {
-  static Future<Map<String, List<PasswordViewModel>>> retrievePasswords(
-      String url,
-      String username,
-      String password,
-      String session,
-      KeyChain keyChain) async {
+  static Future<Map<String, List<PasswordViewModel>>>
+      retrievePasswords() async {
     http.Response _passwordSessionResponse = await HttpUtils.httpPost(
-        url + apiGetPasswordList,
+        apiGetPasswordList,
         body: jsonEncode({'details': apiPasswordDetail}));
     var body = json.decode(_passwordSessionResponse.body);
     Map<String, List<PasswordViewModel>> models = {};

@@ -141,11 +141,9 @@ class PasswordViewModel extends PasswordModel
     passwordModel.favorite = favorite;
     DataAccessLayer.savePassword(passwordModel);
     notifyListeners();
-    String updateUrl = apiProtocol +
-        context.read<ConfigViewModel>().serverURL +
-        apiPasswordUpdate;
-    http.Response _passwordUpdateResponse =
-        await HttpUtils.httpUpdate(updateUrl, body: getBodyForFavoriteUpdate());
+    http.Response _passwordUpdateResponse = await HttpUtils.httpUpdate(
+        apiPasswordUpdate,
+        body: getBodyForFavoriteUpdate());
     if (_passwordUpdateResponse.statusCode == 200) {
       var body = json.decode(_passwordUpdateResponse.body);
       PasswordRevisionViewModel revision =
@@ -250,11 +248,9 @@ class PasswordViewModel extends PasswordModel
     DataAccessLayer.savePassword(passwordModel);
     notifyListeners();
     context.read<PasswordListViewModel>().notifyListeners();
-    String updateUrl = apiProtocol +
-        context.read<ConfigViewModel>().serverURL +
-        apiPasswordUpdate;
-    http.Response _passwordUpdateResponse =
-        await HttpUtils.httpUpdate(updateUrl, body: getBodyForTagUpdate());
+    http.Response _passwordUpdateResponse = await HttpUtils.httpUpdate(
+        apiPasswordUpdate,
+        body: getBodyForTagUpdate());
     if (_passwordUpdateResponse.statusCode == 200) {
       var body = json.decode(_passwordUpdateResponse.body);
       PasswordRevisionViewModel revision =
@@ -315,11 +311,8 @@ class PasswordViewModel extends PasswordModel
   }
 
   Future<void> updatePassword(BuildContext context) async {
-    String updateUrl = apiProtocol +
-        context.read<ConfigViewModel>().serverURL +
-        apiPasswordUpdate;
-    http.Response response =
-        await HttpUtils.httpUpdate(updateUrl, body: getBodyForTagUpdate());
+    http.Response response = await HttpUtils.httpUpdate(apiPasswordUpdate,
+        body: getBodyForTagUpdate());
     if (response.statusCode == 200) {
       var body = json.decode(response.body);
       PasswordRevisionViewModel revision =

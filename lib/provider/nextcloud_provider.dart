@@ -54,8 +54,8 @@ class NextcloudProvider {
           await Future.wait([
             receiveServerConfig(serverConfigViewModel),
             retrieveFolders(folderListViewModel),
-            retrievePasswords(context, passwordListViewModel),
-            retrieveTags(tagListViewModel)
+            retrieveTags(tagListViewModel),
+            retrievePasswords(passwordListViewModel),
           ]);
           passwordListViewModel.setPasswordsInitially(context);
           if (context.read<ConfigViewModel>().useLocalCopy) {
@@ -82,29 +82,25 @@ class NextcloudProvider {
   }
 
   static Future<void> retrievePasswords(
-      BuildContext context, PasswordListViewModel passwordListViewModel) async {
+      PasswordListViewModel passwordListViewModel) async {
     passwordListViewModel.passwordViewModels =
-        await NextcloudPasswordProvider.retrievePasswords(url, userName,
-            password, session, context.read<ConfigViewModel>().keyChain);
+        await NextcloudPasswordProvider.retrievePasswords();
   }
 
   static Future<void> retrieveFolders(
       FolderListViewModel folderListViewModel) async {
     folderListViewModel.folderViewModels =
-        await NextcloudFolderProvider.retrieveFolders(
-            url, userName, password, session);
+        await NextcloudFolderProvider.retrieveFolders();
   }
 
   static Future<void> receiveServerConfig(
       ServerConfigViewModel serverConfigViewModel) async {
     serverConfigViewModel.serverConfigModel =
-        await NextcloudServerConfigProvider.retrieveServerConfig(
-            url, userName, password, session);
+        await NextcloudServerConfigProvider.retrieveServerConfig();
   }
 
   static Future<void> retrieveTags(TagListViewModel tagListViewModel) async {
-    tagListViewModel.tagViewModels = await NextcloudTagProvider.retrieveTags(
-        url, userName, password, session);
+    tagListViewModel.tagViewModels = await NextcloudTagProvider.retrieveTags();
   }
 
   static Future<void> handleRelogin(BuildContext context) async {
