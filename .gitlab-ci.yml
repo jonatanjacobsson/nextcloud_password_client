@@ -10,7 +10,7 @@ on:
     types:
       - created
       - edited
-
+jobs:
   build-linux:
     name: Linux
     runs-on: ubuntu-latest
