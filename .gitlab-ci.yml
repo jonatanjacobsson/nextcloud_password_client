@@ -37,6 +37,7 @@ build_windows:
   stage: coverage
   before_script: 
     - choco install flutter -y
+    - choco install vcredist-all
     - Import-Module "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"
     - refreshenv
   script:
@@ -81,7 +82,7 @@ build_linux_x86:
 
   artifacts:
     when: on_success
-    paths:
+    paths:openpriv/flutter-desktop
       - build/linux/x64/release/bundle/
 
 build_linux_arm64:
