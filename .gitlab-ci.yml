@@ -16,10 +16,8 @@ code_analyze:
   stage: coverage
   script: 
     - flutter pub get
-    - flutter pub run import_sorter:main --no-comments --exit-if-changed
     - flutter format lib/ test/ --set-exit-if-changed
     - flutter analyze 
-    - flutter pub run dart_code_metrics:metrics lib -r gitlab > code-quality-report.json || true
   artifacts:
     reports:
       codequality: code-quality-report.json
@@ -51,7 +49,7 @@ build_linux_x86:
   stage: coverage
   before_script:
     [
-      sudo apt update && sudo apt install curl clang cmake ninja-build pkg-config libgtk-3-dev libblkid-dev liblzma-dev libjsoncpp-dev cmake-data libjsoncpp1 libsecret-1-dev libsecret-1-0 librhash0 -y,
+      sudo apt update && sudo apt install curl clang cmake ninja-build pkg-config libgtk-3-dev libblkid-dev liblzma-dev libjsoncpp-dev cmake-data libjsoncpp1 libsodium-1-dev libsecret-1-dev libsecret-1-0 librhash0 -y,
     ]
   script: 
     - flutter config --enable-linux-desktop
