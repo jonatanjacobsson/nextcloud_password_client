@@ -34,8 +34,6 @@ test:
 build_windows:
   extends:
     - .shared_windows_runners
-    - Import-Module "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"
-    - refreshenv
   stage: coverage
   before_script: 
     - choco install flutter -y
@@ -44,22 +42,20 @@ build_windows:
   script:
     - flutter doctor
     - flutter config --enable-windows-desktop
-    - Import-Module "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"
-    - refreshenv
     - flutter clean
     - flutter pub get
     - flutter build windows --release -v
   artifacts:
     paths:
-    - Import-Module "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"
-    - refreshenv
+      - build/windows/runner/Release
+  allow_failure: true
+
 build_macos:
   extends:
     - .macos_saas_runners
   stage: coverage
   before_script: 
     - gem install cocoapods
-    - 
   script:
     - flutter doctor
     - flutter config --enable-macos-desktop
