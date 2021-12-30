@@ -96,6 +96,20 @@ Flatpak publishes are planned but needs a stable release and no developer builds
 2. Download [Libsodium 1.0.18](https://download.libsodium.org/libsodium/releases/libsodium-1.0.18-stable-msvc.zip) and place the `x64/Release/v143/dynamic/libsodium.dll` in your `C:\\Windows\System32` folder.
 3. Download the [ZIP](npc_windows_20211213_pbr.zip) and run the `nextcloud_password_client.exe`. 
 
+### Mac OS
+1. Install [Libsodium](https://libsodium.gitbook.io/doc/installation)
+Download tar ball file and do following  
+
+``` ./configure ```
+
+``` make && make check ```
+
+``` sudo make install ```
+
+2. Donwload [prebuild zip](https://gitlab.com/j0chn/nextcloud_password_client/-/blob/main/macos_prebuild.zip)
+3. Extract ZIP and run nextcloud_password_client.app
+
+Maybe you get an error when running the app. I am finding out how to avoid that.
 ## Build your own / contribute
 When pulling / checking out the project please remove the os related folder only if you can't build the project.   
 If you have to recreate the OS folder please use  
