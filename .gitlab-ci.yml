@@ -27,6 +27,7 @@ code_analyze:
     - flutter format lib/ test/ --set-exit-if-changed
     - flutter analyze shared_windows_runners
   artifacts:
+    paths: [./*.json]
     reports:
       codequality: code-quality-report.json
 
