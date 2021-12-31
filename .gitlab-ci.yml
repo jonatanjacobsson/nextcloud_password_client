@@ -24,11 +24,11 @@ code_analyze:
   stage: coverage
   script: 
     - flutter pub get
+    - flutter pub run import_sorter:main --no-comments --exit-if-changed
     - flutter format lib/ test/ --set-exit-if-changed
     - flutter analyze
     - flutter pub run dart_code_metrics:metrics lib -r gitlab > code-quality-report.json || true
   artifacts:
-    paths: [./*.json]
     reports:
       codequality: code-quality-report.json
 
@@ -43,7 +43,6 @@ build_windows:
   stage: coverage
   before_script: 
     - choco install flutter -y
-    - choco install vcredist-all -y
     - Import-Module "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"
     - refreshenv
   script:
@@ -63,13 +62,13 @@ build_macos:
   stage: coverage
   needs: [test]
   before_script: 
-    - gem install cocoapods
+    - gem installdocker_arm64 cocoapods
   script:
     - flutter doctor
-    - flutter config --enable-macos-desktop
+    - flutter condocker_arm64fig --enable-macos-desktop
     - flutter clean
     - flutter pub get
-    - cd macos
+    - cd macosdocker_arm64
     - pod install
     - pod update
     - cd ..
@@ -89,7 +88,7 @@ build_linux_x86:
   script: 
     - flutter config --enable-linux-desktop
     - flutter clean
-    - flutter pub get
+    - flutter pubdocker_arm64 get
     - flutter build linux --release -v
 
   artifacts:
@@ -106,7 +105,8 @@ build_linux_arm64:
     - flutter clean
     - flutter pub get
     - flutter build linux --release -v
-  tags: [docker_arm64]
+  tags: 
+    - docker_arm64
   only:
     - main
     - tags
