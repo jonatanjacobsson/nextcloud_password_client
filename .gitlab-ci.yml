@@ -25,7 +25,8 @@ code_analyze:
   script: 
     - flutter pub get
     - flutter format lib/ test/ --set-exit-if-changed
-    - flutter analyze shared_windows_runners
+    - flutter analyze
+    - flutter pub run dart_code_metrics:metrics lib -r gitlab > code-quality-report.json || true
   artifacts:
     paths: [./*.json]
     reports:
@@ -68,6 +69,10 @@ build_macos:
     - flutter config --enable-macos-desktop
     - flutter clean
     - flutter pub get
+    - cd macos
+    - pod install
+    - pod update
+    - cd ..
     - flutter build macos --release -v
   artifacts:
     paths:
