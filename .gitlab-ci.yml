@@ -42,7 +42,7 @@ build_windows:
   stage: coverage
   before_script: 
     - choco install flutter -y
-    - choco install vcredist-all
+    - choco install vcredist-all -y
     - Import-Module "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"
     - refreshenv
   script:
