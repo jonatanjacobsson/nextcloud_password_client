@@ -100,6 +100,7 @@ build_linux_x86:
       - build/linux/x64/release/bundle/
 
 build_linux_arm64:
+  image: fischerscode/flutter
   stage: coverage
   needs: [test]
   before_script: [flutter upgrade]
