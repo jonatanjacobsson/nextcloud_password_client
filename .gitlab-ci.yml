@@ -46,8 +46,6 @@ build_windows:
     - choco install flutter -y
     - choco install visualstudio2019community -y
     - choco install vcredist-all -y
-    - choco install visualstudio2017buildtools -y
-    - choco install visualstudio2022-workload-nativedesktop -y
     - Import-Module "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"
     - refreshenv
   script:
