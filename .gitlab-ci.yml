@@ -24,7 +24,7 @@ code_analyze:
   stage: coverage
   script: 
     - flutter pub get
-    - flutter pub run import_sorter:main --no-comments --exit-if-changed
+    # - flutter pub run import_sorter:main --no-comments --exit-if
     - flutter format lib/ test/ --set-exit-if-changed
     - flutter pub get
     - flutter analyze
@@ -46,6 +46,8 @@ build_windows:
     - choco install flutter -y
     - choco install visualstudio2019community -y
     - choco install vcredist-all -y
+    - choco install visualstudio2019-workload-nativedesktop -y
+    - choco install visualstudio2019-workload-vctools -y
     - Import-Module "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"
     - refreshenv
   script:
