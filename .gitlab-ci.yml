@@ -131,7 +131,9 @@ build_linux_arm64:
     - export RELEASE_TYPE=$(echo $CI_COMMIT_TAG | grep -oE "[a-z]+")
     - export RELEASE_VERSION=$(echo $CI_COMMIT_TAG | grep -oE "\d+\.\d+\.\d+")
     - export PACKAGE_REGISTRY_URL="${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/fluffychat/${RELEASE_VERSION}"
+
 upload-linux-x86:
+  stage: release
   extends: .release
   script:
     - tar czf package.tar.gz -C build/linux/x64/release/bundle/ .
@@ -139,9 +141,9 @@ upload-linux-x86:
       curl --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file package.tar.gz ${PACKAGE_REGISTRY_URL}/fluffychat-linux-x86.tar.gz
 
 release:
+  stage: release
   extends: .release
   image: registry.gitlab.com/gitlab-org/release-cli:latest
-
   script:
     - |
       release-cli create --name "Release ${CI_COMMIT_TAG}" --tag-name $CI_COMMIT_TAG \
