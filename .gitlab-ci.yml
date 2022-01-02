@@ -19,7 +19,6 @@ stages:
   - coverage
   - build
   - release
-  - deploy
 
 code_analyze:
   stage: coverage
@@ -130,7 +129,7 @@ build_linux_arm64:
   before_script:
     - export RELEASE_TYPE=$(echo $CI_COMMIT_TAG | grep -oE "[a-z]+")
     - export RELEASE_VERSION=$(echo $CI_COMMIT_TAG | grep -oE "\d+\.\d+\.\d+")
-    - export PACKAGE_REGISTRY_URL="${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/fluffychat/${RELEASE_VERSION}"
+    - export PACKAGE_REGISTRY_URL="${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/nextcloud_password_client/${RELEASE_VERSION}"
 
 upload-linux-x86:
   stage: release
@@ -138,7 +137,7 @@ upload-linux-x86:
   script:
     - tar czf package.tar.gz -C build/linux/x64/release/bundle/ .
     - |
-      curl --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file package.tar.gz ${PACKAGE_REGISTRY_URL}/fluffychat-linux-x86.tar.gz
+      curl --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file package.tar.gz ${PACKAGE_REGISTRY_URL}/nextcloud_password_client-linux-x86.tar.gz
 
 release:
   stage: release
@@ -147,4 +146,4 @@ release:
   script:
     - |
       release-cli create --name "Release ${CI_COMMIT_TAG}" --tag-name $CI_COMMIT_TAG \
-        --assets-link "{\"name\":\"fluffychat-linux-x86.tar.gz\",\"url\":\"${PACKAGE_REGISTRY_URL}/fluffychat-linux-x86.tar.gz\"}
+        --assets-link "{\"name\":\"nextcloud_password_client-linux-x86.tar.gz\",\"url\":\"${PACKAGE_REGISTRY_URL}/nextcloud_password_client-linux-x86.tar.gz\"}
