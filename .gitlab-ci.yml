@@ -17,6 +17,7 @@ variables:
 
 stages:
   - coverage
+  - build
   - release
   - deploy
 
@@ -41,7 +42,7 @@ build_windows:
   extends:
     - .shared_windows_runners
   needs: [test]
-  stage: coverage
+  stage: build
   before_script: 
     - choco install flutter -y
     - choco install visualstudio2019community -y
@@ -64,7 +65,7 @@ build_windows:
 build_macos:
   extends:
     - .macos_saas_runners
-  stage: coverage
+  stage: build
   needs: [test]
   before_script: 
     - gem install cocoapods
@@ -84,7 +85,7 @@ build_macos:
   allow_failure: true
 
 build_linux_x86:
-  stage: coverage
+  stage: build
   needs: [test]
   before_script:
     [
@@ -103,7 +104,7 @@ build_linux_x86:
 
 build_linux_arm64:
   image: fischerscode/flutter
-  stage: coverage
+  stage: build
   needs: [test]
   before_script: [flutter upgrade]
   script: 
