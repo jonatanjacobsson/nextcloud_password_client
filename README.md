@@ -1,5 +1,9 @@
 # Nexctloud Password Client
-
+Currently I am not developing the app.  
+At the moment I try to build a CD / CI pipeline to automatically compile the app and publish it to flathub and provide a linux / windows / mac build.  
+After that I will work on the users manual.  
+After finishing that I am going to create test methods.  
+You can find my plans in the [roadmap](https://gitlab.com/j0chn/nextcloud_password_client/-/wikis/Roadmap)
 ## About the app
 Nextcloud Passwords Client is a Flutter based application to manage passwords from the corresponding
 [Nextcloud Passwords](https://apps.nextcloud.com/apps/passwords) app.
@@ -61,6 +65,8 @@ Everything else will be implemented little by little.
 - please open an [issue](https://gitlab.com/j0chn/nextcloud-password-client/-/issues)
 
 ### known bugs
+- masterpassword eventually is not required even you did not save it (I think the session is still valid)
+- not really a bug but something I could check at least. The retrieved objects are not stored instantly and you have to wait a moment until they are persisted.
 - adding / deleting a tag may cause a displaying / hiding problem because the server requests in background are
   reloading the tag before it is deleted on server or the other way round (actually no bug)
 - custom fields of type 'secret' are not displayed
