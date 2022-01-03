@@ -114,9 +114,9 @@ build_linux_arm64:
     - flutter clean
     - flutter pub get
     - flutter build linux --release -v
-  only:
-    - main
-    - tags
+ # only:
+  #  - main
+  #  - tags
   allow_failure: true
   artifacts:
     when: on_success
