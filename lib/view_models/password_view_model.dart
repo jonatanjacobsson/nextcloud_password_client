@@ -1,9 +1,16 @@
+// Dart imports:
 import 'dart:convert';
 
+// Flutter imports:
 import 'package:flutter/material.dart';
+
+// Package imports:
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_styled_toast/flutter_styled_toast.dart';
 import 'package:http/http.dart' as http;
+import 'package:provider/provider.dart';
+
+// Project imports:
 import 'package:nextcloud_password_client/constants/api_constants.dart';
 import 'package:nextcloud_password_client/models/password_model.dart';
 import 'package:nextcloud_password_client/models/password_revision_model.dart';
@@ -19,7 +26,6 @@ import 'package:nextcloud_password_client/view_models/password_revision_view_mod
 import 'package:nextcloud_password_client/view_models/password_share_view_model.dart';
 import 'package:nextcloud_password_client/view_models/tag_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/tag_view_model.dart';
-import 'package:provider/provider.dart';
 
 class PasswordViewModel extends PasswordModel
     implements Comparable<PasswordViewModel>, ViewModelInterface {

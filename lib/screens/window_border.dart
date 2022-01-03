@@ -1,9 +1,14 @@
-import 'package:bitsdojo_window/bitsdojo_window.dart';
+// Flutter imports:
 import 'package:flutter/material.dart';
+
+// Package imports:
+import 'package:bitsdojo_window/bitsdojo_window.dart';
+import 'package:provider/provider.dart';
+
+// Project imports:
 import 'package:nextcloud_password_client/constants/widget_constants.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/widgets/menu/menu_row.dart';
-import 'package:provider/provider.dart';
 
 const borderColor = Color(0xFF805306);
 

@@ -1,4 +1,11 @@
+// Flutter imports:
 import 'package:flutter/material.dart';
+
+// Package imports:
+import 'package:pluto_grid/pluto_grid.dart';
+import 'package:provider/provider.dart';
+
+// Project imports:
 import 'package:nextcloud_password_client/constants/api_constants.dart';
 import 'package:nextcloud_password_client/enums/nodes.dart';
 import 'package:nextcloud_password_client/enums/security.dart';
@@ -9,8 +16,6 @@ import 'package:nextcloud_password_client/view_models/credentials_view_model.dar
 import 'package:nextcloud_password_client/view_models/password_share_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/widgets/password_grid/password_row.dart';
-import 'package:pluto_grid/pluto_grid.dart';
-import 'package:provider/provider.dart';
 
 class PasswordListViewModel extends ChangeNotifier {
   late PlutoGridStateManager plutoStateManager;

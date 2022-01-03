@@ -1,4 +1,7 @@
+// Flutter imports:
 import 'package:flutter/material.dart';
+
+// Project imports:
 import 'package:nextcloud_password_client/widgets/single_elements/general_text_input.dart';
 
 class PasswordText extends GeneralTextInput {

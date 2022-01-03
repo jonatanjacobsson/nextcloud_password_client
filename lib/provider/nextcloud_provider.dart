@@ -1,6 +1,13 @@
+// Dart imports:
 import 'dart:async';
 
+// Flutter imports:
 import 'package:flutter/cupertino.dart';
+
+// Package imports:
+import 'package:provider/provider.dart';
+
+// Project imports:
 import 'package:nextcloud_password_client/constants/api_constants.dart';
 import 'package:nextcloud_password_client/constants/exception_constants.dart';
 import 'package:nextcloud_password_client/enums/ok_code.dart';
@@ -22,7 +29,6 @@ import 'package:nextcloud_password_client/view_models/tag_list_view_model.dart';
 import 'package:nextcloud_password_client/widgets/dialogues/credential_dialogue.dart';
 import 'package:nextcloud_password_client/widgets/dialogues/master_password_dialogue.dart';
 import 'package:nextcloud_password_client/widgets/loading_overlay.dart';
-import 'package:provider/provider.dart';
 
 class NextcloudProvider {
   static late String url;

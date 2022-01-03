@@ -1,8 +1,13 @@
+// Flutter imports:
 import 'package:flutter/material.dart';
+
+// Package imports:
 import 'package:hive_flutter/hive_flutter.dart';
+
 part 'credentials_model.g.dart';
+
 @HiveType(typeId: 5)
-class CredentialsModel extends ChangeNotifier{
+class CredentialsModel extends ChangeNotifier {
   @HiveField(0)
   String userName = '';
   @HiveField(1)

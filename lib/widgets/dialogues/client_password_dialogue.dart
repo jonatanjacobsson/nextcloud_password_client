@@ -1,12 +1,16 @@
-import 'package:flutter/cupertino.dart';
+// Flutter imports:
 import 'package:flutter/material.dart';
+
+// Package imports:
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:provider/provider.dart';
+
+// Project imports:
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
 import 'package:nextcloud_password_client/enums/ok_code.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/credentials_view_model.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/password_input.dart';
-import 'package:provider/provider.dart';
 
 class ClientPasswordDialogue {
   static Future<void> showClientPasswordDialogue(BuildContext context) async {

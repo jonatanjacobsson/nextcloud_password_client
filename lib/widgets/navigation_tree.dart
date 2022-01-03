@@ -1,8 +1,14 @@
+// Flutter imports:
 import 'package:flutter/material.dart';
+
+// Package imports:
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_simple_treeview/flutter_simple_treeview.dart';
 import 'package:flutter_styled_toast/flutter_styled_toast.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:provider/provider.dart';
+
+// Project imports:
 import 'package:nextcloud_password_client/constants/api_constants.dart';
 import 'package:nextcloud_password_client/constants/widget_constants.dart';
 import 'package:nextcloud_password_client/enums/nodes.dart';
@@ -16,7 +22,6 @@ import 'package:nextcloud_password_client/view_models/password_list_view_model.d
 import 'package:nextcloud_password_client/view_models/tag_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/tag_view_model.dart';
 import 'package:nextcloud_password_client/widgets/favorite_button.dart';
-import 'package:provider/provider.dart';
 
 Widget createTree(BuildContext context) {
   final TreeController _treeController =

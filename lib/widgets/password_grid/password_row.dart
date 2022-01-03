@@ -1,9 +1,14 @@
+// Flutter imports:
 import 'package:flutter/material.dart';
+
+// Package imports:
+import 'package:pluto_grid/pluto_grid.dart';
+import 'package:provider/provider.dart';
+
+// Project imports:
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/widgets/password_grid/password_cell.dart';
-import 'package:pluto_grid/pluto_grid.dart';
-import 'package:provider/provider.dart';
 
 List<PlutoRow> getPasswordRows(BuildContext context,
     [List<PasswordViewModel>? models]) {

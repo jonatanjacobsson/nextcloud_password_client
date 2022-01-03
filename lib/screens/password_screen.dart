@@ -1,6 +1,12 @@
+// Flutter imports:
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
+// Package imports:
 import 'package:multi_split_view/multi_split_view.dart';
+import 'package:provider/provider.dart';
+
+// Project imports:
 import 'package:nextcloud_password_client/provider/nextcloud_provider.dart';
 import 'package:nextcloud_password_client/screens/password_detail_screen.dart';
 import 'package:nextcloud_password_client/screens/password_folder_screen.dart';
@@ -13,7 +19,6 @@ import 'package:nextcloud_password_client/view_models/credentials_view_model.dar
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/widgets/dialogues/client_password_dialogue.dart';
-import 'package:provider/provider.dart';
 
 class PasswordScreen extends StatefulWidget {
   const PasswordScreen({Key? key}) : super(key: key);

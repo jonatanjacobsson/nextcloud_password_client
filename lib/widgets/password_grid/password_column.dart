@@ -1,11 +1,16 @@
+// Flutter imports:
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+
+// Package imports:
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
-import 'package:nextcloud_password_client/constants/password_grid_header_constants.dart';
-import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:pluto_grid/pluto_grid.dart';
 import 'package:provider/provider.dart';
+
+// Project imports:
+import 'package:nextcloud_password_client/constants/password_grid_header_constants.dart';
+import 'package:nextcloud_password_client/utils/view_state.dart';
 
 List<PlutoColumn> getPasswordHeader(BuildContext context) {
   return [

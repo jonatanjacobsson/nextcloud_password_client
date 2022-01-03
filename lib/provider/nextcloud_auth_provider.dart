@@ -1,9 +1,16 @@
+// Dart imports:
 import 'dart:convert';
 import 'dart:typed_data';
 
+// Flutter imports:
 import 'package:flutter/material.dart';
+
+// Package imports:
 import 'package:http/http.dart' as http;
 import 'package:libsodium/libsodium.dart';
+import 'package:provider/provider.dart';
+
+// Project imports:
 import 'package:nextcloud_password_client/constants/api_constants.dart';
 import 'package:nextcloud_password_client/constants/exception_constants.dart';
 import 'package:nextcloud_password_client/constants/http_constants.dart';
@@ -13,7 +20,6 @@ import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/credentials_view_model.dart';
-import 'package:provider/provider.dart';
 
 class NextcloudAuthProvider {
   static NextcloudAuthProvider? _instance;

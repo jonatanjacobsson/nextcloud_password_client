@@ -1,6 +1,11 @@
+// Flutter imports:
 import 'package:flutter/material.dart';
 import 'package:flutter/src/gestures/events.dart';
+
+// Package imports:
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
+// Project imports:
 import 'package:nextcloud_password_client/constants/menu_constants.dart';
 import 'package:nextcloud_password_client/widgets/menu/selection_handler.dart';
 

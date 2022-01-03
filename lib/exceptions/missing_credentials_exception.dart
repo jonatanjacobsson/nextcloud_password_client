@@ -1,7 +1,9 @@
+// Project imports:
 import 'package:nextcloud_password_client/exceptions/general_exception.dart';
 
 class MissingCredentialsException extends GeneralException {
-  MissingCredentialsException(String msg, int errorCode) : super(msg, errorCode);
+  MissingCredentialsException(String msg, int errorCode)
+      : super(msg, errorCode);
 
   @override
   String toString() {

@@ -1,7 +1,14 @@
+// Dart imports:
 import 'dart:convert';
 
+// Flutter imports:
 import 'package:flutter/material.dart';
+
+// Package imports:
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:provider/provider.dart';
+
+// Project imports:
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
 import 'package:nextcloud_password_client/keyboard_shortcuts/add_new_tag.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
@@ -10,7 +17,6 @@ import 'package:nextcloud_password_client/widgets/favorite_button.dart';
 import 'package:nextcloud_password_client/widgets/formatted_date.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/general_text_input.dart';
 import 'package:nextcloud_password_client/widgets/tag_widget.dart';
-import 'package:provider/provider.dart';
 
 Widget generalPasswordInformationRow(
     BuildContext context, PasswordViewModel password) {

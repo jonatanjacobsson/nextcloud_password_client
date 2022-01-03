@@ -1,5 +1,8 @@
+// Flutter imports:
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+
+// Project imports:
 import 'package:nextcloud_password_client/constants/page_config_constants.dart';
 import 'package:nextcloud_password_client/enums/page_state.dart';
 import 'package:nextcloud_password_client/enums/routing_path.dart';
@@ -8,7 +11,6 @@ import 'package:nextcloud_password_client/screens/login_screen.dart';
 import 'package:nextcloud_password_client/screens/password_screen.dart';
 import 'package:nextcloud_password_client/screens/settings_screen.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
-
 import 'page_action.dart';
 
 class PasswordRouterDelegate extends RouterDelegate<PageConfiguration>
