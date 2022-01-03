@@ -35,7 +35,7 @@ code_analyze:
   stage: coverage
   script: 
     - flutter pub get
-    - flutter pub run import_sorter:main --no-comments --exit-if
+    - flutter pub run import_sorter:main --no-comments --exit-if-changed
     - flutter format lib/ test/ --set-exit-if-changed
     - flutter pub get
     - flutter analyze
