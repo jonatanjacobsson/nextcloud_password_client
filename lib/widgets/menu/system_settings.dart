@@ -1,6 +1,6 @@
 // Flutter imports:
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/src/gestures/events.dart';
 
 // Package imports:
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -46,6 +46,3 @@ Widget getSystemMenu(BuildContext context) {
       onHover: (event) => mpm.onSelected!('Test'),
       child: SizedBox(child: mpm, width: 20, height: 20));*/
 }
-
-void _updateLocation(
-    PointerHoverEvent event, BuildContext context, String value) {}
