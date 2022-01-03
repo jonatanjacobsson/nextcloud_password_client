@@ -135,14 +135,16 @@ build_linux_arm64:
     - export PACKAGE_REGISTRY_URL="${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/nextcloud_password_client/${RELEASE_VERSION}"
 
 upload-linux-x86:
+  needs: [build_linux_x86]
   stage: release
   extends: .release
   script:
     - tar czf package.tar.gz -C build/linux/x64/release/bundle/ .
     - |
       curl --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file package.tar.gz ${PACKAGE_REGISTRY_URL}/nextcloud_password_client-linux-x86.tar.gz
-
 release:
+  needs: 
+    - build_linux_x86
   stage: release
   extends: .release
   image: registry.gitlab.com/gitlab-org/release-cli:latest
