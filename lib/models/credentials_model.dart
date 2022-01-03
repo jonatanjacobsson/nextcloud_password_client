@@ -1,7 +1,5 @@
-// Flutter imports:
 import 'package:flutter/material.dart';
 
-// Package imports:
 import 'package:hive_flutter/hive_flutter.dart';
 
 part 'credentials_model.g.dart';

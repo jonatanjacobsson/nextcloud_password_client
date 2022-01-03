@@ -1,10 +1,7 @@
-// Flutter imports:
 import 'package:flutter/material.dart';
 
-// Package imports:
 import 'package:provider/provider.dart';
 
-// Project imports:
 import 'package:nextcloud_password_client/constants/menu_constants.dart';
 import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';

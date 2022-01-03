@@ -1,4 +1,3 @@
-// Package imports:
 import 'package:hive_flutter/hive_flutter.dart';
 
 part 'nodes.g.dart';

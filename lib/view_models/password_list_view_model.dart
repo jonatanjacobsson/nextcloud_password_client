@@ -1,11 +1,8 @@
-// Flutter imports:
 import 'package:flutter/material.dart';
 
-// Package imports:
 import 'package:pluto_grid/pluto_grid.dart';
 import 'package:provider/provider.dart';
 
-// Project imports:
 import 'package:nextcloud_password_client/constants/api_constants.dart';
 import 'package:nextcloud_password_client/enums/nodes.dart';
 import 'package:nextcloud_password_client/enums/security.dart';

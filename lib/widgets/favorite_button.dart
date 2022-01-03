@@ -1,7 +1,5 @@
-// Flutter imports:
 import 'package:flutter/material.dart';
 
-// Project imports:
 import 'package:nextcloud_password_client/models/base_model.dart';
 import 'package:nextcloud_password_client/models/view_model_interface.dart';
 

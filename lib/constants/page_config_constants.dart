@@ -1,4 +1,3 @@
-// Project imports:
 import 'package:nextcloud_password_client/constants/page_config_key_constants.dart';
 import 'package:nextcloud_password_client/constants/routing_paths_constants.dart';
 import 'package:nextcloud_password_client/enums/routing_path.dart';

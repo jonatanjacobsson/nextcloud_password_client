@@ -1,7 +1,5 @@
-// Flutter imports:
 import 'package:flutter/material.dart';
 
-// Project imports:
 import 'package:nextcloud_password_client/models/server_config_model.dart';
 
 class CustomThemes {

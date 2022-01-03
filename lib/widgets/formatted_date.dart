@@ -1,4 +1,3 @@
-// Package imports:
 import 'package:intl/intl.dart';
 
 String formattedDate(String unixTimestamp) {

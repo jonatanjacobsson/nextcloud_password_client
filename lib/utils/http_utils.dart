@@ -1,13 +1,10 @@
-// Dart imports:
 import 'dart:convert';
 import 'dart:io';
 
-// Package imports:
 import 'package:http/http.dart' as http;
 import 'package:http/io_client.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-// Project imports:
 import 'package:nextcloud_password_client/constants/http_constants.dart';
 
 class HttpUtils {

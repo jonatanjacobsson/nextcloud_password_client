@@ -1,7 +1,5 @@
-// Flutter imports:
 import 'package:flutter/cupertino.dart';
 
-// Package imports:
 import 'package:hive/hive.dart';
 
 part 'base_model.g.dart';

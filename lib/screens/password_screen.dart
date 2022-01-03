@@ -1,12 +1,9 @@
-// Flutter imports:
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-// Package imports:
 import 'package:multi_split_view/multi_split_view.dart';
 import 'package:provider/provider.dart';
 
-// Project imports:
 import 'package:nextcloud_password_client/provider/nextcloud_provider.dart';
 import 'package:nextcloud_password_client/screens/password_detail_screen.dart';
 import 'package:nextcloud_password_client/screens/password_folder_screen.dart';

@@ -1,7 +1,5 @@
-// Flutter imports:
 import 'package:flutter/cupertino.dart';
 
-// Package imports:
 import 'package:hive_flutter/hive_flutter.dart';
 
 part 'password_share_model.g.dart';
