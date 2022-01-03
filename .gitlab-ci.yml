@@ -25,7 +25,7 @@ code_analyze:
   script: 
     - flutter pub get
     # - flutter pub run import_sorter:main --no-comments --exit-if
-    - flutter format lib/ test/ --set-exit-if-changed
+    # - flutter format lib/ test/ --set-exit-if-changed
     - flutter pub get
     - flutter analyze
     - flutter pub run dart_code_metrics:metrics lib -r gitlab > code-quality-report.json || true
@@ -104,7 +104,7 @@ build_linux_x86:
 build_linux_arm64:
   image: fischerscode/flutter
   stage: build
-  # needs: [test]
+  needs: [test]
   before_script:
      - flutter upgrade
      - sudo apt update && sudo apt install curl clang cmake ninja-build pkg-config libgtk-3-dev libblkid-dev liblzma-dev libjsoncpp-dev cmake-data libjsoncpp1 libsodium-dev libsecret-1-dev libsecret-1-0 librhash0 -y,
@@ -114,9 +114,9 @@ build_linux_arm64:
     - flutter clean
     - flutter pub get
     - flutter build linux --release -v
- # only:
-  #  - main
-  #  - tags
+  only:
+   - main
+   - tags
   allow_failure: true
   artifacts:
     when: on_success
