@@ -1,5 +1,9 @@
 # Nexctloud Password Client
-
+Currently I am not developing the app.  
+At the moment I try to build a CD / CI pipeline to automatically compile the app and publish it to flathub and provide a linux / windows / mac build.  
+After that I will work on the users manual.  
+After finishing that I am going to create test methods.  
+You can find my plans in the [roadmap](-/wikis/Roadmap)
 ## About the app
 Nextcloud Passwords Client is a Flutter based application to manage passwords from the corresponding
 [Nextcloud Passwords](https://apps.nextcloud.com/apps/passwords) app.
