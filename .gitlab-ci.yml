@@ -72,27 +72,27 @@ test:
  #     - build/windows/runner/Release
  # allow_failure: true
 
-# build_macos:
- # extends:
- #   - .macos_saas_runners
- # stage: build
- # needs: [test]
- # before_script: 
- #   - gem install cocoapods
- # script:
- #   - flutter doctor
- #   - flutter config --enable-macos-desktop
- #   - flutter clean
- #   - flutter pub get
- #   - cd macos
- #   - pod install
- #   - pod update
- #   - cd ..
- #   - flutter build macos --release -v
- # artifacts:
- #   paths:
- #     - build/macos/runner/Release
- # allow_failure: true
+ build_macos:
+  extends:
+    - .macos_saas_runners
+  stage: build
+  needs: [test]
+  before_script: 
+    - gem install cocoapods
+  script:
+    - flutter doctor
+    - flutter config --enable-macos-desktop
+    - flutter clean
+    - flutter pub get
+    - cd macos
+    - pod install
+    - pod update
+    - cd ..
+    - flutter build macos --release -v
+  artifacts:
+    paths:
+      - build/macos/runner/Release
+  allow_failure: true
 
 build_linux_x86:
   stage: build
