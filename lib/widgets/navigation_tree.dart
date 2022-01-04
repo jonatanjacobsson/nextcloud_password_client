@@ -1,11 +1,14 @@
+// Flutter imports:
 import 'package:flutter/material.dart';
 
+// Package imports:
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_simple_treeview/flutter_simple_treeview.dart';
 import 'package:flutter_styled_toast/flutter_styled_toast.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:provider/provider.dart';
 
+// Project imports:
 import 'package:nextcloud_password_client/constants/api_constants.dart';
 import 'package:nextcloud_password_client/constants/widget_constants.dart';
 import 'package:nextcloud_password_client/enums/nodes.dart';
@@ -59,10 +62,8 @@ Widget createTree(BuildContext context) {
       if (viewState.selectedFolder.isNotEmpty) {
         parentFolders =
             folderListViewModel.getParentFolder(viewState.selectedFolder);
-        for (String folder in parentFolders) {
-          _treeController
-              .expandNode(ValueKey(viewState.selectedFolder + 'favorite'));
-        }
+        _treeController
+            .expandNode(ValueKey(viewState.selectedFolder + 'favorite'));
       } else if (viewState.selectedTag.isNotEmpty) {
         _treeController
             .expandNode(ValueKey(viewState.selectedTag + 'favorite'));
@@ -445,7 +446,7 @@ List<TreeNode> _getFavoriteNodes(BuildContext context) {
               ),
               keyChain.decrypt(tagViewModel.cseKey, tagViewModel.label),
               context,
-              favIcon: FavoriteIcon(tagViewModel)),
+              favIcon: FavoriteIcon(tagViewModel, tagViewModel.favorite)),
         ),
         key: ValueKey(tagViewModel.id + "favorite"),
       ),
@@ -495,7 +496,9 @@ List<TreeNode> _createFolders(Map<String, List<FolderViewModel>> folderMap,
                 .keyChain
                 .decrypt(folder.cseKey, folder.label),
             context,
-            favIcon: folder.id != apiRootFolder ? FavoriteIcon(folder) : null),
+            favIcon: folder.id != apiRootFolder
+                ? FavoriteIcon(folder, folder.favorite)
+                : null),
       ),
       key: favorite ? ValueKey(folder.id + 'favorite') : ValueKey(folder.id),
     )

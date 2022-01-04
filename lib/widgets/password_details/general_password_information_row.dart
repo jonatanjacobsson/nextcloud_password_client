@@ -1,10 +1,14 @@
+// Dart imports:
 import 'dart:convert';
 
+// Flutter imports:
 import 'package:flutter/material.dart';
 
+// Package imports:
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 
+// Project imports:
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
 import 'package:nextcloud_password_client/keyboard_shortcuts/add_new_tag.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
@@ -40,7 +44,7 @@ Widget generalPasswordInformationRow(
       Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          FavoriteIcon(password),
+          FavoriteIcon(password, password.favorite),
           Text(updated),
           const SizedBox(width: 5),
           if (password.tags.isNotEmpty)
@@ -48,9 +52,9 @@ Widget generalPasswordInformationRow(
           SizedBox(
             width: 200,
             child: AddNewTagShortcut(
-              child: GeneralTextInput(
+              child: getGeneralTextInput(
                 TextFieldController.tagController,
-                labelText: AppLocalizations.of(context)!.addTag,
+                label: AppLocalizations.of(context)!.addTag,
               ),
               onAddNewTagDetected: () {
                 password.addTag(

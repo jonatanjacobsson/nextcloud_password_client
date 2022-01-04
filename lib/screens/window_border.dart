@@ -1,8 +1,11 @@
+// Flutter imports:
 import 'package:flutter/material.dart';
 
+// Package imports:
 import 'package:bitsdojo_window/bitsdojo_window.dart';
 import 'package:provider/provider.dart';
 
+// Project imports:
 import 'package:nextcloud_password_client/constants/widget_constants.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/widgets/menu/menu_row.dart';
@@ -37,7 +40,7 @@ Widget getWindow(BuildContext context, bool createMenus) {
                   alignment: Alignment.center, child: const Text(appTitle)),
             ),
           ),
-          WindowButtons()
+          const WindowButtons()
         ],
       ),
     ),
@@ -58,6 +61,8 @@ final closeButtonColors = WindowButtonColors(
     iconMouseOver: Colors.white);
 
 class WindowButtons extends StatelessWidget {
+  const WindowButtons({Key? key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return Row(

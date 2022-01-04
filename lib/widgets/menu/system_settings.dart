@@ -1,30 +1,29 @@
-import 'package:flutter/gestures.dart';
+// Flutter imports:
 import 'package:flutter/material.dart';
 
+// Package imports:
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+// Project imports:
 import 'package:nextcloud_password_client/constants/menu_constants.dart';
 import 'package:nextcloud_password_client/widgets/menu/selection_handler.dart';
 
 class MyPopUpMenu<T> extends PopupMenuButton {
-  MyPopUpMenu(
-      {required PopupMenuItemBuilder itemBuilder,
+  final BuildContext context;
+  const MyPopUpMenu(this.context,
+      {Key? key,
+      required PopupMenuItemBuilder itemBuilder,
       String? tooltip,
       Widget? child})
-      : super(itemBuilder: itemBuilder, tooltip: tooltip, child: child);
-  late BuildContext context;
+      : super(
+            key: key, itemBuilder: itemBuilder, tooltip: tooltip, child: child);
+
   @override
-  // TODO: implement onSelected
   PopupMenuItemSelected? get onSelected =>
       (value) => handleMenuItemSelection(context, value);
-  void onHover(PointerEvent event, BuildContext context, String value) {
-    this.context = context;
-    onSelected!(value);
-  }
 }
 
 Widget getSystemMenu(BuildContext context) {
-  //PopupMenuButton mpm =
   return PopupMenuButton<String>(
     onSelected: (value) => handleMenuItemSelection(context, value),
     itemBuilder: (context) => <PopupMenuEntry<String>>[

@@ -1,5 +1,7 @@
+// Flutter imports:
 import 'package:flutter/material.dart';
 
+// Project imports:
 import 'package:nextcloud_password_client/screens/window_border.dart';
 import 'package:nextcloud_password_client/widgets/settings/settings.dart';
 

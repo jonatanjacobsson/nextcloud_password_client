@@ -1,4 +1,37 @@
+// Flutter imports:
 import 'package:flutter/material.dart';
+
+Widget getGeneralTextInput(TextEditingController textController,
+    {String? label,
+    String? prefix,
+    String? error,
+    bool? obscure,
+    VoidCallback? onEditingCompleted}) {
+  return TextField(
+    controller: textController,
+    showCursor: true,
+    maxLength: 50,
+    decoration: getInputDecoration(label: label, prefix: prefix, error: error),
+    onEditingComplete: onEditingCompleted,
+  );
+}
+
+InputDecoration getInputDecoration({
+  String? label,
+  String? prefix,
+  String? error,
+  Widget? suffixIcon,
+  bool? isDense,
+}) {
+  return InputDecoration(
+    labelText: label,
+    prefixText: prefix,
+    errorText: error,
+    border: const UnderlineInputBorder(),
+    isDense: isDense,
+    suffixIcon: suffixIcon,
+  );
+}
 
 class GeneralTextInput extends StatefulWidget {
   final TextEditingController textEditingController;
@@ -7,11 +40,12 @@ class GeneralTextInput extends StatefulWidget {
   final String? errorText;
   final VoidCallback? onEditingCompleted;
   const GeneralTextInput(this.textEditingController,
-      {this.labelText,
+      {Key? key,
+      this.labelText,
       this.prefixText,
       this.errorText,
-      this.onEditingCompleted,
-      Key? key});
+      this.onEditingCompleted})
+      : super(key: key);
 
   @override
   GeneralTextInputState createState() => GeneralTextInputState();

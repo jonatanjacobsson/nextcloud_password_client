@@ -1,8 +1,11 @@
+// Flutter imports:
 import 'package:flutter/material.dart';
 
+// Package imports:
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 
+// Project imports:
 import 'package:nextcloud_password_client/constants/api_constants.dart';
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
@@ -19,9 +22,8 @@ Widget serverConnection(BuildContext context) {
     crossAxisAlignment: CrossAxisAlignment.center,
     children: [
       Expanded(
-        child: GeneralTextInput(TextFieldController.urlTextFieldController,
-            labelText: AppLocalizations.of(context)!.enterURL,
-            prefixText: apiProtocol),
+        child: getGeneralTextInput(TextFieldController.urlTextFieldController,
+            label: AppLocalizations.of(context)!.enterURL, prefix: apiProtocol),
       ),
       Container(
         child: const ConnectionCheckButton(),

@@ -1,3 +1,4 @@
+// Project imports:
 import 'package:nextcloud_password_client/models/password_share_model.dart';
 
 class PasswordShareViewModel extends PasswordShareModel {

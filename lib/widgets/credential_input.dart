@@ -1,8 +1,11 @@
+// Flutter imports:
 import 'package:flutter/material.dart';
 
+// Package imports:
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 
+// Project imports:
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
@@ -32,9 +35,9 @@ Widget credentialInput(BuildContext context) {
 Widget _userNameRow(BuildContext context) {
   TextFieldController.userNameFieldController.text =
       context.read<CredentialsViewModel>().userName;
-  return GeneralTextInput(TextFieldController.userNameFieldController,
-      labelText: AppLocalizations.of(context)!.userName,
-      errorText: context.watch<ViewState>().credentialInputError
+  return getGeneralTextInput(TextFieldController.userNameFieldController,
+      label: AppLocalizations.of(context)!.userName,
+      error: context.watch<ViewState>().credentialInputError
           ? AppLocalizations.of(context)!.credentialInputException
           : null);
 }

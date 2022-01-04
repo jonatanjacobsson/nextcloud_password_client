@@ -1,5 +1,7 @@
+// Flutter imports:
 import 'package:flutter/material.dart';
 
+// Package imports:
 import 'package:hive_flutter/hive_flutter.dart';
 
 part 'server_config_model.g.dart';

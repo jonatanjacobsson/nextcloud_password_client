@@ -1,8 +1,11 @@
+// Dart imports:
 import 'dart:convert';
 
+// Package imports:
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
+// Project imports:
 import 'package:nextcloud_password_client/constants/persistence_constants.dart';
 import 'package:nextcloud_password_client/models/config_model.dart';
 import 'package:nextcloud_password_client/models/credentials_model.dart';
@@ -22,7 +25,7 @@ class DataAccessLayer {
   static late Box<TagModel> _tagBox;
 
   static Future<void> openBoxes() async {
-    final FlutterSecureStorage secureStorage = const FlutterSecureStorage();
+    const FlutterSecureStorage secureStorage = FlutterSecureStorage();
     if (!await secureStorage.containsKey(key: 'key')) {
       await secureStorage.write(
           key: 'key', value: base64UrlEncode(Hive.generateSecureKey()));

@@ -1,15 +1,14 @@
+// Flutter imports:
 import 'package:flutter/material.dart';
 
+// Project imports:
 import 'package:nextcloud_password_client/models/base_model.dart';
 import 'package:nextcloud_password_client/models/view_model_interface.dart';
 
 class FavoriteIcon extends StatefulWidget {
-  bool favorite = false;
-  late BaseModel baseModel;
-  FavoriteIcon(BaseModel object, {Key? key}) : super(key: key) {
-    favorite = object.favorite;
-    baseModel = object;
-  }
+  late final bool favorite;
+  final BaseModel baseModel;
+  FavoriteIcon(this.baseModel, this.favorite, {Key? key}) : super(key: key) {}
 
   @override
   State<StatefulWidget> createState() => _FavoriteIconState();

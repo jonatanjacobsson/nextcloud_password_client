@@ -1,5 +1,7 @@
+// Flutter imports:
 import 'package:flutter/material.dart';
 
+// Project imports:
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
 import 'package:nextcloud_password_client/view_models/password_share_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
@@ -30,8 +32,8 @@ Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
         ],
       ),
       SizedBox(
-        child: GeneralTextInput(TextFieldController.userNameFieldController,
-            labelText: 'Benutzer suchen'),
+        child: getGeneralTextInput(TextFieldController.userNameFieldController,
+            label: 'Benutzer suchen'),
         width: 400,
       ),
       Expanded(
