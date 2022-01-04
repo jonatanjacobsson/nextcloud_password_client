@@ -1,5 +1,5 @@
 // Flutter imports:
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 
 class ViewModelInterface {
   void setFavorite(BuildContext context, bool newFavorite) {}

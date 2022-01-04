@@ -44,7 +44,7 @@ Widget generalPasswordInformationRow(
       Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          FavoriteIcon(password, password.favorite),
+          FavoriteIcon(password),
           Text(updated),
           const SizedBox(width: 5),
           if (password.tags.isNotEmpty)
