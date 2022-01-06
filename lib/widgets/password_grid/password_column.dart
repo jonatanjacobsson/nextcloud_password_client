@@ -18,7 +18,7 @@ List<PlutoColumn> getPasswordHeader(BuildContext context) {
       field: label,
       type: PlutoColumnType.text(),
       renderer: (rendererContext) {
-        List<String> values = rendererContext.cell!.value.toString().split('~');
+        List<String> values = rendererContext.cell.value.toString().split('~');
         return Row(
           mainAxisSize: MainAxisSize.max,
           children: [
@@ -55,7 +55,7 @@ List<PlutoColumn> getPasswordHeader(BuildContext context) {
       field: shared,
       type: PlutoColumnType.text(),
       renderer: (rendererContext) {
-        bool value = rendererContext.cell!.value;
+        bool value = rendererContext.cell.value;
         return value
             ? const Icon(Icons.check, color: Colors.green)
             : const Icon(Icons.highlight_off, color: Colors.red);
@@ -66,7 +66,7 @@ List<PlutoColumn> getPasswordHeader(BuildContext context) {
         field: status,
         type: PlutoColumnType.text(),
         renderer: (rendererContext) {
-          switch (rendererContext.cell!.value) {
+          switch (rendererContext.cell.value) {
             case 0:
               return const Icon(MdiIcons.shieldHalfFull, color: Colors.green);
             case 1:
