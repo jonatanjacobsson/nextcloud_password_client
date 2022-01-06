@@ -1,15 +1,13 @@
 // Flutter imports:
 import 'package:flutter/material.dart';
-
 // Package imports:
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
-import 'package:pluto_grid/pluto_grid.dart';
-import 'package:provider/provider.dart';
-
 // Project imports:
 import 'package:nextcloud_password_client/constants/password_grid_header_constants.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
+import 'package:pluto_grid/pluto_grid.dart';
+import 'package:provider/provider.dart';
 
 List<PlutoColumn> getPasswordHeader(BuildContext context) {
   return [
@@ -18,15 +16,14 @@ List<PlutoColumn> getPasswordHeader(BuildContext context) {
       field: label,
       type: PlutoColumnType.text(),
       renderer: (rendererContext) {
-        List<String>? values =
-            rendererContext.cell?.value.toString().split('~');
+        List<String> values = rendererContext.cell!.value.toString().split('~');
         return Row(
           mainAxisSize: MainAxisSize.max,
           children: [
             //Image.memory(const Base64Decoder().convert(values[0])),
             const SizedBox(width: 10),
             Text(
-              values![1],
+              values[1],
               overflow: TextOverflow.fade,
             )
           ],
@@ -56,7 +53,7 @@ List<PlutoColumn> getPasswordHeader(BuildContext context) {
       field: shared,
       type: PlutoColumnType.text(),
       renderer: (rendererContext) {
-        bool value = rendererContext.cell?.value;
+        bool value = rendererContext.cell!.value;
         return value
             ? const Icon(Icons.check, color: Colors.green)
             : const Icon(Icons.highlight_off, color: Colors.red);
@@ -67,7 +64,7 @@ List<PlutoColumn> getPasswordHeader(BuildContext context) {
         field: status,
         type: PlutoColumnType.text(),
         renderer: (rendererContext) {
-          switch (rendererContext.cell?.value) {
+          switch (rendererContext.cell!.value) {
             case 0:
               return const Icon(MdiIcons.shieldHalfFull, color: Colors.green);
             case 1:
