@@ -446,7 +446,7 @@ List<TreeNode> _getFavoriteNodes(BuildContext context) {
               ),
               keyChain.decrypt(tagViewModel.cseKey, tagViewModel.label),
               context,
-              favIcon: FavoriteIcon(tagViewModel, tagViewModel.favorite)),
+              favIcon: FavoriteIcon(tagViewModel)),
         ),
         key: ValueKey(tagViewModel.id + "favorite"),
       ),
@@ -497,7 +497,7 @@ List<TreeNode> _createFolders(Map<String, List<FolderViewModel>> folderMap,
                 .decrypt(folder.cseKey, folder.label),
             context,
             favIcon: folder.id != apiRootFolder
-                ? FavoriteIcon(folder, folder.favorite)
+                ? FavoriteIcon(folder)
                 : null),
       ),
       key: favorite ? ValueKey(folder.id + 'favorite') : ValueKey(folder.id),

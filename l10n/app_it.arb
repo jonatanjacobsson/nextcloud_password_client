@@ -1,0 +1,6 @@
+{
+  "breached": "compromettersi",
+  "@breached": {
+    "description": "security level 'breached' of passwords"
+  }
+}

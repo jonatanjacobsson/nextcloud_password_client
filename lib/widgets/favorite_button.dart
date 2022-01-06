@@ -6,9 +6,8 @@ import 'package:nextcloud_password_client/models/base_model.dart';
 import 'package:nextcloud_password_client/models/view_model_interface.dart';
 
 class FavoriteIcon extends StatefulWidget {
-  late final bool favorite;
   final BaseModel baseModel;
-  FavoriteIcon(this.baseModel, this.favorite, {Key? key}) : super(key: key) {}
+  const FavoriteIcon(this.baseModel, {Key? key}) : super(key: key);
 
   @override
   State<StatefulWidget> createState() => _FavoriteIconState();
@@ -21,12 +20,12 @@ class _FavoriteIconState extends State<FavoriteIcon> {
       iconSize: 20,
       splashRadius: 20,
       onPressed: () {
-        widget.favorite = !widget.favorite;
+        widget.baseModel.favorite = !widget.baseModel.favorite;
         (widget.baseModel as ViewModelInterface)
-            .setFavorite(context, widget.favorite);
+            .setFavorite(context, widget.baseModel.favorite);
         setState(() {});
       },
-      icon: widget.favorite
+      icon: widget.baseModel.favorite
           ? const Icon(Icons.star, color: Colors.yellow)
           : const Icon(Icons.star_border, color: Colors.yellow),
     );

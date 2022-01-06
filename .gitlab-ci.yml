@@ -35,8 +35,8 @@ code_analyze:
   stage: coverage
   script: 
     - flutter pub get
-    - flutter pub run import_sorter:main --no-comments --exit-if-changed
     - flutter format lib/ test/ --set-exit-if-changed
+    - flutter pub run import_sorter:main --no-comments --exit-if-changed
     - flutter pub get
     - flutter analyze
     - flutter pub run dart_code_metrics:metrics lib -r gitlab > code-quality-report.json || true
@@ -73,26 +73,26 @@ test:
  # allow_failure: true
 
 # build_macos:
-#  extends:
-#   - .macos_saas_runners
-#  stage: build
-#  needs: [test]
-#  before_script: 
-#   - gem install cocoapods
-#  script:
-#   - flutter doctor
-#   - flutter config --enable-macos-desktop
-#   - flutter clean
-#   - flutter pub get
-#   - cd macos
-#   - pod install
-#   - pod update
-#   - cd ..
-#   - flutter build macos --release -v
-#  artifacts:
-#   paths:
-#     - build/macos/runner/Release
-#  allow_failure: true
+ # extends:
+ #  - .macos_saas_runners
+ #  stage: build
+ #  needs: [test]
+ #  before_script: 
+ #   - gem install cocoapods
+ #  script:
+ #   - flutter doctor
+ #   - flutter config --enable-macos-desktop
+ #   - flutter clean
+ #   - flutter pub get
+ #   - cd macos
+ #   - pod install
+ #   - pod update
+ #   - cd ..
+ #   - flutter build macos --release -v
+ #  artifacts:
+  #  paths:
+   #    - build/macos/runner/Release
+ #  allow_failure: true
 
 build_linux_x86:
   stage: build
