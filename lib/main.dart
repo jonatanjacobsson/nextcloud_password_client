@@ -1,8 +1,11 @@
+// Dart imports:
 import 'dart:async';
 import 'dart:io';
 
+// Flutter imports:
 import 'package:flutter/material.dart';
 
+// Package imports:
 import 'package:bitsdojo_window/bitsdojo_window.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_sodium/flutter_sodium.dart';
@@ -10,6 +13,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 
+// Project imports:
 import 'package:nextcloud_password_client/constants/page_config_constants.dart';
 import 'package:nextcloud_password_client/constants/persistence_constants.dart';
 import 'package:nextcloud_password_client/constants/widget_constants.dart';
