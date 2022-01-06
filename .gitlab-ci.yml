@@ -34,6 +34,7 @@ stages:
 code_analyze:
   stage: test
   script: 
+    - flutter dart pub upgrade --null-safety
     - flutter pub get
     - flutter format lib/ test/ --set-exit-if-changed
     - flutter pub run import_sorter:main --exit-if-changed
@@ -104,6 +105,7 @@ build_linux_x86:
   script: 
     - flutter config --enable-linux-desktop
     - flutter clean
+    - flutter pub upgrade --null-safety
     - flutter pub get
     - flutter build linux --release -v
 
