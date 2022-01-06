@@ -34,7 +34,7 @@ stages:
 code_analyze:
   stage: test
   script: 
-    - flutter dart pub upgrade --null-safety
+    - flutter pub upgrade --null-safety
     - flutter pub get
     - flutter format lib/ test/ --set-exit-if-changed
     - flutter pub run import_sorter:main --exit-if-changed
