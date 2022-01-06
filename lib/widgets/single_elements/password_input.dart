@@ -40,10 +40,14 @@ class _PasswordTextFieldState extends GeneralTextInputState {
 
 class PasswordInputDeco extends GeneralInputDeco {
   const PasswordInputDeco(suffixIcon, isDense, errorText, labelText)
-      : super(labelText: labelText, errorText: errorText);
+      : super(
+            isDense: isDense,
+            suffixIcon: suffixIcon,
+            labelText: labelText,
+            errorText: errorText);
 }
 
 class PasswordTextField extends GeneralTextField {
   const PasswordTextField(controller, obscureText, decoration, {Key? key})
-      : super(controller, decoration, key: key);
+      : super(controller, decoration, key: key, obscureText: obscureText);
 }

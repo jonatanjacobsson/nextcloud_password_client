@@ -20,11 +20,11 @@ Widget passwordGridScreen(BuildContext context) {
           onRowChecked: (event) => context.read<ViewState>().selectedPassword =
               event.row!.key.toString(),
           onSelected: (PlutoGridOnSelectedEvent event) {
-            ValueKey<String> key = event.row!.key as ValueKey<String>;
+            ValueKey<String> key = event.row?.key as ValueKey<String>;
             context.read<ViewState>().selectedPassword = key.value;
           },
           onLoaded: (PlutoGridOnLoadedEvent event) {
-            event.stateManager!.setSelectingMode(PlutoGridSelectingMode.none);
+            event.stateManager?.setSelectingMode(PlutoGridSelectingMode.none);
             PasswordListViewModel passwordListViewModel =
                 context.read<PasswordListViewModel>();
             passwordListViewModel.plutoStateManager = event.stateManager!;
@@ -32,7 +32,7 @@ Widget passwordGridScreen(BuildContext context) {
             PlutoRow? plutoRow = passwordListViewModel
                 .getRowByPassword(context.read<ViewState>().selectedPassword);
             if (plutoRow != null) {
-              event.stateManager!.setCurrentCell(
+              event.stateManager?.setCurrentCell(
                   plutoRow.cells.values.first, plutoRow.state.index);
             }
           },
