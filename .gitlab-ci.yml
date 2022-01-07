@@ -96,7 +96,7 @@ test:
 
 build_linux_x86:
   stage: build
-  needs: [test]
+  needs: [test, code_analyze]
   before_script:
     [
       sudo apt update && sudo apt install curl clang cmake ninja-build pkg-config libgtk-3-dev libblkid-dev liblzma-dev libjsoncpp-dev cmake-data libjsoncpp1 libsodium-dev libsecret-1-dev libsecret-1-0 librhash0 -y
@@ -136,12 +136,14 @@ build_linux_x86:
 
 upload-linux-x86:
   extends: .release
+  needs: [build_linux_x86]
   script:
     - tar czf package.tar.gz -C build/linux/x64/release/bundle/ .
     - |
       curl --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file package.tar.gz ${PACKAGE_REGISTRY_URL}/nextcloud_password_client-linux-x86.tar.gz
 
 release:
+  needs: [upload-linux-x86]
   extends: .release
   image: registry.gitlab.com/gitlab-org/release-cli:latest
   script:
