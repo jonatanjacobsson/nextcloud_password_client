@@ -8,7 +8,7 @@ You can find my plans in the [roadmap](https://gitlab.com/j0chn/nextcloud_passwo
 Nextcloud Passwords Client is a Flutter based application to manage passwords from the corresponding
 [Nextcloud Passwords](https://apps.nextcloud.com/apps/passwords) app.
 The focus  is set to desktop clients, especially linux.<p/>
-<img src= "assets/npc_logo.png" height="200" width="200"/>
+<img src= "desktop_files/npc_logo.svg" height="200" width="200"/>
 ### Screenshots
 
 <img src= "assets/Screenshot_1.png" height="200" width="200"/>
