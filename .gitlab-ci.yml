@@ -113,26 +113,26 @@ build_linux_x86:
     paths: 
       - build/linux/x64/release/bundle/
 
-# build_linux_arm64:
- # image: gwennguihal/flutter
- # stage: build
- # needs: [test]
- # before_script: [
- #     apt update && apt install curl clang cmake ninja-build pkg-config libgtk-3-dev libblkid-dev liblzma-dev libjsoncpp-dev cmake-data libjsoncpp1 libsodium-dev libsecret-1-dev libsecret-1-0 librhash0 -y    
- # ]
- # script: 
- #   - flutter config --enable-linux-desktop
- #   - flutter clean
- #   - flutter pub get
- #   - flutter build linux --release -v
- # only:
- #  - main
- #  - tags
- # allow_failure: true
- # artifacts:
- #   when: on_success
- #   paths:
- #     - build/linux/arm64/release/bundle/
+build_linux_arm64:
+   stage: build
+   needs: [test, code_analyze]
+   tags: [arm64_raspi]
+   before_script: [
+      sudo apt update && sudo apt install curl clang cmake ninja-build pkg-config libgtk-3-dev libblkid-dev liblzma-dev libjsoncpp-dev cmake-data libjsoncpp1 libsodium-dev libsecret-1-dev libsecret-1-0 librhash0 -y   
+   ]
+   script: 
+    - flutter config --enable-linux-desktop
+    - flutter clean
+    - flutter pub get
+    - flutter build linux --release -v
+   only:
+      - main
+      - tags
+   allow_failure: true
+   artifacts:
+     when: on_success
+     paths:
+       - build/linux/arm64/release/bundle/
 
 upload-linux-x86:
   extends: .release
