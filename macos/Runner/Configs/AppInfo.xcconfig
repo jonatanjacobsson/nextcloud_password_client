@@ -5,7 +5,7 @@
 // 'flutter create' template.
 
 // The application's name. By default this is also the title of the Flutter window.
-PRODUCT_NAME = nextcloud_passwords_client
+PRODUCT_NAME = nextcloud_password_client
 
 // The application's bundle identifier
 PRODUCT_BUNDLE_IDENTIFIER = com.example.nextcloudPasswordsClient

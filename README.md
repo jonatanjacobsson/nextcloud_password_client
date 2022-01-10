@@ -14,12 +14,12 @@ The focus  is set to desktop clients, especially linux.<p/>
 <img src= "assets/Screenshot_1.png" height="200" width="200"/>
 <img src= "assets/Screenshot_2.png" height="200" width="200"/>
 <img src= "assets/Screenshot_3.png" height="200" width="200"/>
-<img src= "assets/Screenshot_nextcloud_passwords_client_1.png" height="200" width="200"/>
-<img src= "assets/Screenshot_nextcloud_passwords_client_2.png" height="200" width="200"/> 
-<img src= "assets/Screenshot_nextcloud_passwords_client_3.png" height="200" width="200"/> 
-<img src= "assets/Screenshot_nextcloud_passwords_client_4.png" height="200" width="200"/> 
-<img src= "assets/Screenshot_nextcloud_passwords_client_5.png" height="200" width="200"/> 
-<img src= "assets/Screenshot_nextcloud_passwords_client_6.png" height="200" width="200"/>  
+<img src= "assets/Screenshot_nextcloud_password_client_1.png" height="200" width="200"/>
+<img src= "assets/Screenshot_nextcloud_password_client_2.png" height="200" width="200"/> 
+<img src= "assets/Screenshot_nextcloud_password_client_3.png" height="200" width="200"/> 
+<img src= "assets/Screenshot_nextcloud_password_client_4.png" height="200" width="200"/> 
+<img src= "assets/Screenshot_nextcloud_password_client_5.png" height="200" width="200"/> 
+<img src= "assets/Screenshot_nextcloud_password_client_6.png" height="200" width="200"/>  
 
 ## Worth mentioning
 ### repo
