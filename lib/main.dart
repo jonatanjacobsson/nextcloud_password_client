@@ -3,17 +3,12 @@ import 'dart:async';
 import 'dart:ffi';
 import 'dart:io';
 
-// Flutter imports:
-import 'package:flutter/material.dart';
-
 // Package imports:
 import 'package:bitsdojo_window/bitsdojo_window.dart';
+// Flutter imports:
+import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:provider/provider.dart';
-import 'package:sodium/sodium.dart';
-
 // Project imports:
 import 'package:nextcloud_password_client/constants/page_config_constants.dart';
 import 'package:nextcloud_password_client/constants/persistence_constants.dart';
@@ -42,6 +37,9 @@ import 'package:nextcloud_password_client/view_models/folder_list_view_model.dar
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/server_config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/tag_list_view_model.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:provider/provider.dart';
+import 'package:sodium/sodium.dart';
 
 void main() async {
   runZonedGuarded(() async {
@@ -72,11 +70,11 @@ void main() async {
 Future<void> initializeApp() async {
   String libName = '';
   if (Platform.isLinux) {
-    libName = 'lisodium.so';
+    libName = 'libsodium.so';
   } else if (Platform.isWindows) {
-    libName = 'lisodium.dll';
+    libName = 'libsodium.dll';
   } else if (Platform.isMacOS) {
-    libName = 'lisodium.dylib';
+    libName = 'libsodium.dylib';
   }
   final libsodium = DynamicLibrary.open(libName);
   await SodiumInit.init(libsodium);
