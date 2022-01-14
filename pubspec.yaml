@@ -42,6 +42,8 @@ dependencies:
   flutter_markdown: ^0.6.8
   material_design_icons_flutter: ^5.0.6295
   flutter_styled_toast: ^2.0.0
+  sodium: ^1.2.0+1
+  sodium_libs: ^1.1.1
 
 dev_dependencies:
   flutter_test:

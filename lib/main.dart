@@ -1,5 +1,6 @@
 // Dart imports:
 import 'dart:async';
+import 'dart:ffi';
 import 'dart:io';
 
 // Flutter imports:
@@ -12,6 +13,7 @@ import 'package:flutter_sodium/flutter_sodium.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
+import 'package:sodium/sodium.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/constants/page_config_constants.dart';
@@ -69,7 +71,17 @@ void main() async {
 }
 
 Future<void> initializeApp() async {
-  Sodium.init();
+  String libName = '';
+  if (Platform.isLinux) {
+    libName = 'lisodium.so';
+  } else if (Platform.isWindows) {
+    libName = 'lisodium.dll';
+  } else if (Platform.isMacOS) {
+    libName = 'lisodium.dylib';
+  }
+  final libsodium = DynamicLibrary.open(libName);
+  final sodium = await SodiumInit.init(libsodium);
+  // Sodium.init();
   await Hive.initFlutter(hiveFolder);
   Hive.registerAdapter(ConfigModelAdapter());
   Hive.registerAdapter(FolderModelAdapter());
