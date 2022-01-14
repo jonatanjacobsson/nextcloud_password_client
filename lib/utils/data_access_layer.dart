@@ -26,7 +26,9 @@ class DataAccessLayer {
 
   static Future<void> openBoxes() async {
     const FlutterSecureStorage secureStorage = FlutterSecureStorage();
-    if (!await secureStorage.containsKey(key: 'key')) {
+
+    if (await secureStorage.containsKey(key: 'key') &&
+        await secureStorage.read(key: 'key') != null) {
       await secureStorage.write(
           key: 'key', value: base64UrlEncode(Hive.generateSecureKey()));
     }
