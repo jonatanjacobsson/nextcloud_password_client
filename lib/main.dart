@@ -72,14 +72,24 @@ void main() async {
 Future<void> initializeApp() async {
   String libName = '';
   if (Platform.isLinux) {
-    libName = 'libsodium.so';
+    try {
+      libName = '/app/lib/libsodium.so';
+      final libsodium = DynamicLibrary.open(libName);
+      await SodiumInit.init(libsodium);
+    } catch (e) {
+      libName = '/usr/lib/libsodium.so';
+      final libsodium = DynamicLibrary.open(libName);
+      await SodiumInit.init(libsodium);
+    }
   } else if (Platform.isWindows) {
     libName = 'libsodium.dll';
+    final libsodium = DynamicLibrary.open(libName);
+    await SodiumInit.init(libsodium);
   } else if (Platform.isMacOS) {
     libName = 'libsodium.dylib';
+    final libsodium = DynamicLibrary.open(libName);
+    await SodiumInit.init(libsodium);
   }
-  final libsodium = DynamicLibrary.open(libName);
-  await SodiumInit.init(libsodium);
   // Sodium.init();
   await Hive.initFlutter(hiveFolder);
   Hive.registerAdapter(ConfigModelAdapter());
