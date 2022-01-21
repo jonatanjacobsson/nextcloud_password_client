@@ -71,7 +71,7 @@ class GeneralInputDeco extends InputDecoration {
       suffixIcon,
       labelText = '',
       prefixText = '',
-      errorText = ''})
+      String? errorText})
       : super(
           isDense: isDense,
           suffixIcon: suffixIcon,
