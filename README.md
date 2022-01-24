@@ -84,6 +84,7 @@ problem with desktop support)
 Feel free to </br>
 <a href="https://www.ko-fi.com/j0chn" target="_blank"><img src="https://cdn.ko-fi.com/cdn/kofi2.png?v=3" alt="Buy Me A Ko-Fi" height="41" width="174"></a>
 
+To help me translating the app, please go to [weblate](https://hosted.weblate.org/projects/nextcloud_password_client/translations/). Thank you.
 ## Thanks to
 - [Jonas Blatt](https://gitlab.com/joleaf/nc-passwords-app/) who provided some templates when I did not progress.  
 - Flutter Community supporting me when I stuck 
