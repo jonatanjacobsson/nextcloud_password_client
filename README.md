@@ -23,7 +23,11 @@ The focus  is set to desktop clients, especially linux.<p/>
 <img src= "assets/Screenshot_nextcloud_password_client_3.png" height="200" width="200"/> 
 <img src= "assets/Screenshot_nextcloud_password_client_4.png" height="200" width="200"/> 
 <img src= "assets/Screenshot_nextcloud_password_client_5.png" height="200" width="200"/> 
-<img src= "assets/Screenshot_nextcloud_password_client_6.png" height="200" width="200"/>  
+<img src= "assets/Screenshot_nextcloud_password_client_6.png" height="200" width="200"/>   
+
+## Get it from  
+
+<a href="https://www.microsoft.com/store/productId/9NXVZ0ZP6D5Z" target="_blank"><img src="https://static.wikia.nocookie.net/logopedia/images/4/48/Badge_windowsstore.png/revision/latest/scale-to-width-down/202?cb=20160422152629" alt="Download from Microsoft store" height="70" width="174"></a>
 
 ## Worth mentioning
 ### repo
