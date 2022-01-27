@@ -48,8 +48,10 @@ test:
   stage: test
   script: 
     - flutter test --coverage ./lib 
-    - lcov -r coverage/lcov.info '*/__test*__/*' -o coverage/lcov_cleaned.info
-    - genhtml coverage/lcov_cleaned.info --output=coverage
+    # - lcov -r coverage/lcov.info '*/__test*__/*' -o coverage/lcov_cleaned.info
+    # - genhtml coverage/lcov_cleaned.info --output=coverage
+    - lcov --list coverage/lcov.info
+    - genhtml coverage/lcov.info --output=coverage
   artifacts:
     paths:
       - coverage
