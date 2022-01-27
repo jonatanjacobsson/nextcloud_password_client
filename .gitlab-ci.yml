@@ -46,8 +46,13 @@ code_analyze:
 
 test:
   stage: test
-  script: [flutter test]
-
+  script: 
+    - flutter test --coverage ./lib 
+    - lcov -r coverage/lcov.info '*/__test*__/*' -o coverage/lcov_cleaned.info
+    - genhtml coverage/lcov_cleaned.info --output=coverage
+  artifacts:
+    paths:
+      - coverage
 # build_windows:
  # extends:
  #   - .shared_windows_runners
