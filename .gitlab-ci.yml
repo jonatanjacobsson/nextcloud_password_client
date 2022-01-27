@@ -53,6 +53,9 @@ test:
   artifacts:
     paths:
       - coverage
+  tags:
+    - shared
+
 # build_windows:
  # extends:
  #   - .shared_windows_runners
