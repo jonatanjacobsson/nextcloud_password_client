@@ -173,5 +173,5 @@ release:
   script:
     - |
       release-cli create --name "Release ${CI_COMMIT_TAG}" --tag-name $CI_COMMIT_TAG \
-        --assets-link "{\"name\":\"nextcloud_password_client-linux-x86.tar.gz\",\"url\":\"${PACKAGE_REGISTRY_URL}/nextcloud_password_client-linux-x86.tar.gz\"}"
+        --assets-link "{\"name\":\"nextcloud_password_client-linux-x86.tar.gz\",\"url\":\"${PACKAGE_REGISTRY_URL}/nextcloud_password_client-linux-x86.tar.gz\"}" \
         --assets-link "{\"name\":\"nextcloud_password_client-linux-arm64.tar.gz\",\"url\":\"${PACKAGE_REGISTRY_URL}/nextcloud_password_client-linux-arm64.tar.gz\"}"
