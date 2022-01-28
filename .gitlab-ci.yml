@@ -125,7 +125,7 @@ build_linux_x86:
 
 build_linux_arm64:
    stage: build
-   needs: [test]
+   # needs: [test]
    tags: 
      - j0chn
      - arm64
