@@ -1,6 +1,5 @@
 // Dart imports:
 import 'dart:async';
-import 'dart:ffi';
 import 'dart:io';
 
 // Flutter imports:
@@ -9,10 +8,10 @@ import 'package:flutter/material.dart';
 // Package imports:
 import 'package:bitsdojo_window/bitsdojo_window.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_sodium/flutter_sodium.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
-import 'package:sodium/sodium.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/constants/page_config_constants.dart';
@@ -70,27 +69,7 @@ void main() async {
 }
 
 Future<void> initializeApp() async {
-  String libName = '';
-  if (Platform.isLinux) {
-    try {
-      libName = '/app/lib/libsodium.so';
-      final libsodium = DynamicLibrary.open(libName);
-      await SodiumInit.init(libsodium);
-    } catch (e) {
-      libName = '/usr/lib/libsodium.so';
-      final libsodium = DynamicLibrary.open(libName);
-      await SodiumInit.init(libsodium);
-    }
-  } else if (Platform.isWindows) {
-    libName = 'libsodium.dll';
-    final libsodium = DynamicLibrary.open(libName);
-    await SodiumInit.init(libsodium);
-  } else if (Platform.isMacOS) {
-    libName = 'libsodium.dylib';
-    final libsodium = DynamicLibrary.open(libName);
-    await SodiumInit.init(libsodium);
-  }
-  // Sodium.init();
+  Sodium.init();
   await Hive.initFlutter(hiveFolder);
   Hive.registerAdapter(ConfigModelAdapter());
   Hive.registerAdapter(FolderModelAdapter());
