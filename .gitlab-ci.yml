@@ -133,8 +133,7 @@ build_linux_arm64:
      - raspberrypi
    before_script: 
       - sudo apt update && sudo apt install curl clang cmake ninja-build pkg-config libgtk-3-dev libblkid-dev liblzma-dev libjsoncpp-dev cmake-data libsodium-dev libsecret-1-dev libsecret-1-0 librhash0 -y   
-      - PATH="$PATH:/opt/flutter/bin"
-      - export PATH
+      - export PATH="$PATH:/opt/flutter/bin"
    script: 
     # - ssh-add <(echo "$SSHPRIVATE" | tr -d '\r')
     - flutter config --enable-linux-desktop
