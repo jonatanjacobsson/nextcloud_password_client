@@ -57,12 +57,13 @@ test:
     - shared
 
 build_windows:
-  image: openpriv/flutter-desktop
-  # extends:
-    # - .shared_windows_runners
+  extends:
+   - .shared_windows_runners
   needs: [test]
   stage: build
   before_script: 
+    - choco install windows-sdk-11-version-21h2-all -y
+    - choco install wixtoolset -y
     - choco install flutter -y
     - Import-Module "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"
     - refreshenv
