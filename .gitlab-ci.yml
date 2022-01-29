@@ -48,8 +48,6 @@ test:
   stage: test
   script: 
     - flutter test --coverage ./lib 
-    # - lcov -r coverage/lcov.info '*/__test*__/*' -o coverage/lcov_cleaned.info
-    # - genhtml coverage/lcov_cleaned.info --output=coverage
     - lcov --list coverage/lcov.info
     - genhtml coverage/lcov.info --output=coverage
   artifacts:
@@ -64,13 +62,14 @@ build_windows:
   needs: [test]
   stage: build
   before_script: 
-    - choco install flutter -y
+    - choco install microsoft-visual-cpp-build-tools
     - choco install visualstudio2019community -y
     - choco install vcredist-all -y
-    - choco install visualstudio2019-workload-nativedesktop -y
-    - choco install visualstudio2019-workload-vctools -y
+    - choco install visualstudio2022-workload-vctools -y
+    - choco install visualstudio2022-workload-nativedesktop -y
     - Import-Module "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"
     - refreshenv
+    - choco install flutter -y
   script:
     - flutter doctor
     - flutter config --enable-windows-desktop
