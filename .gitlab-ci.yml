@@ -62,14 +62,9 @@ build_windows:
   needs: [test]
   stage: build
   before_script: 
-    - choco install vcredist-all -y
-    - choco install microsoft-visual-cpp-build-tools -y
-    - choco install visualstudio2019community -y
-    - choco install visualstudio2022-workload-vctools -y
-    - choco install visualstudio2022-workload-nativedesktop -y
+    - choco install flutter -y
     - Import-Module "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"
     - refreshenv
-    - choco install flutter -y
   script:
     - flutter doctor
     - flutter config --enable-windows-desktop
