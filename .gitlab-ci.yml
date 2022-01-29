@@ -57,8 +57,9 @@ test:
     - shared
 
 build_windows:
-  extends:
-    - .shared_windows_runners
+  image: openpriv/flutter-desktop
+  # extends:
+    # - .shared_windows_runners
   needs: [test]
   stage: build
   before_script: 
