@@ -62,9 +62,10 @@ build_windows:
   needs: [test]
   stage: build
   before_script: 
-    - choco install microsoft-visual-cpp-build-tools
-    - choco install visualstudio2019community -y
     - choco install vcredist-all -y
+    - choco install microsoft-visual-cpp-build-tools
+    - choco install visualcppbuildtools
+    - choco install visualstudio2019community -y
     - choco install visualstudio2022-workload-vctools -y
     - choco install visualstudio2022-workload-nativedesktop -y
     - Import-Module "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"
