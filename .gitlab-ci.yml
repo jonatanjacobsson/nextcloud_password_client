@@ -63,8 +63,8 @@ build_windows:
   stage: build
   before_script: 
     - choco install vcredist-all -y
-    - choco install microsoft-visual-cpp-build-tools
-    - choco install visualcppbuildtools
+    - choco install microsoft-visual-cpp-build-tools -y
+    - choco install visualcppbuildtools -y
     - choco install visualstudio2019community -y
     - choco install visualstudio2022-workload-vctools -y
     - choco install visualstudio2022-workload-nativedesktop -y
