@@ -4,7 +4,7 @@
 [![coverage report](https://gitlab.com/j0chn/nextcloud_password_client/badges/main/coverage.svg)](https://gitlab.com/j0chn/nextcloud_password_client/-/commits/main)
 
 Currently I am not developing the app.  
-At the moment I try to build a CD / CI pipeline to automatically compile the app and publish it to flathub and provide a linux / windows / mac build.  
+At the moment I try to build a CD / CI job to automatically compile the app for windows.  
 After finishing that I am going to create test methods.  
 You can find my plans in the [roadmap](https://gitlab.com/j0chn/nextcloud_password_client/-/wikis/Roadmap)
 
