@@ -1,7 +1,6 @@
 // Project imports:
 import 'package:nextcloud_password_client/interfaces/secure_storage_interface.dart';
 import 'package:nextcloud_password_client/models/credentials_model.dart';
-import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 
 class CredentialsViewModel extends CredentialsModel {
   CredentialsModel credentialsModel = CredentialsModel();

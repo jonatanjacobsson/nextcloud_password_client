@@ -10,131 +10,80 @@ import 'package:nextcloud_password_client/utils/view_state.dart';
 
 class DataAccessMock implements DataAccessInterface {
   @override
-  void closeBoxes() {
-    // TODO: implement closeBoxes
-  }
+  void closeBoxes() {}
 
   @override
-  void deleteBoxes() {
-    // TODO: implement deleteBoxes
-  }
+  void deleteBoxes() {}
 
   @override
-  void deleteConfig() {
-    // TODO: implement deleteConfig
-  }
+  void deleteConfig() {}
 
   @override
-  void deleteCredentials() {
-    // TODO: implement deleteCredentials
-  }
+  void deleteCredentials() {}
 
   @override
-  void deleteFolder() {
-    // TODO: implement deleteFolder
-  }
+  void deleteFolder() {}
 
   @override
-  void deletePasswords() {
-    // TODO: implement deletePasswords
-  }
+  void deletePasswords() {}
 
   @override
-  void deleteViewState() {
-    // TODO: implement deleteViewState
-  }
+  void deleteViewState() {}
 
   @override
-  Future<void> handleLogout() {
-    // TODO: implement handleLogout
-    throw UnimplementedError();
-  }
+  Future<void> handleLogout() async {}
 
   @override
-  ConfigModel? loadConfig() {
-    // TODO: implement loadConfig
-    throw UnimplementedError();
-  }
+  ConfigModel? loadConfig() {}
 
   @override
-  CredentialsModel? loadCredentials() {
-    // TODO: implement loadCredentials
-    throw UnimplementedError();
-  }
+  CredentialsModel? loadCredentials() {}
 
   @override
   List<FolderModel> loadFolder() {
-    // TODO: implement loadFolder
-    throw UnimplementedError();
+    return [];
   }
 
   @override
   List<PasswordModel> loadPasswords() {
-    // TODO: implement loadPasswords
-    throw UnimplementedError();
+    return [];
   }
 
   @override
-  ServerConfigModel? loadServerConfig() {
-    // TODO: implement loadServerConfig
-    throw UnimplementedError();
-  }
+  ServerConfigModel? loadServerConfig() {}
 
   @override
   List<TagModel> loadTags() {
-    // TODO: implement loadTags
-    throw UnimplementedError();
+    return [];
   }
 
   @override
-  ViewState? loadViewState() {
-    // TODO: implement loadViewState
-    throw UnimplementedError();
-  }
+  ViewState? loadViewState() {}
 
   @override
-  Future<void> openBoxes() {
-    // TODO: implement openBoxes
-    throw UnimplementedError();
-  }
+  Future<void> openBoxes() async {}
 
   @override
-  void persistConfig(ConfigModel configModel) {
-    // TODO: implement persistConfig
-  }
+  void persistConfig(ConfigModel configModel) {}
 
   @override
-  void persistCredentials(CredentialsModel credentialsModel) {
-    // TODO: implement persistCredentials
-  }
+  void persistCredentials(CredentialsModel credentialsModel) {}
 
   @override
-  void persistFolder(List<FolderModel> folderModels) {
-    // TODO: implement persistFolder
-  }
+  void persistFolder(List<FolderModel> folderModels) {}
 
   @override
-  void persistPasswords(List<PasswordModel> passwordModels) {
-    // TODO: implement persistPasswords
-  }
+  void persistPasswords(List<PasswordModel> passwordModels) {}
 
   @override
-  void persistServerConfig(ServerConfigModel serverConfigModel) {
-    // TODO: implement persistServerConfig
-  }
+  void persistServerConfig(ServerConfigModel serverConfigModel) {}
 
   @override
-  void persistTags(List<TagModel> tagModels) {
-    // TODO: implement persistTags
-  }
+  void persistTags(List<TagModel> tagModels) {}
 
   @override
-  void persistViewState(ViewState viewState) {
-    // TODO: implement persistViewState
-  }
+  void persistViewState(ViewState viewState) {}
 
   @override
-  void savePassword(PasswordModel password) {
-    // TODO: implement savePassword
-  }
+  void savePassword(PasswordModel password) {}
 }

@@ -17,7 +17,6 @@ import 'package:nextcloud_password_client/models/password_model.dart';
 import 'package:nextcloud_password_client/models/password_revision_model.dart';
 import 'package:nextcloud_password_client/models/password_share_model.dart';
 import 'package:nextcloud_password_client/models/view_model_interface.dart';
-import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
