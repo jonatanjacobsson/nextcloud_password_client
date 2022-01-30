@@ -63,6 +63,7 @@ build_windows:
   stage: build
   before_script: 
     - choco install windows-sdk-11-version-21h2-all -y
+    - choco install visualstudio2019-workload-nativedesktop -y
     - choco install flutter -y
     - Import-Module "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"
     - refreshenv
