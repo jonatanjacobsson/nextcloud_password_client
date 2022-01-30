@@ -1,10 +1,11 @@
 // Project imports:
+import 'package:nextcloud_password_client/interfaces/secure_storage_interface.dart';
 import 'package:nextcloud_password_client/models/server_config_model.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 
 class ServerConfigViewModel extends ServerConfigModel {
   ServerConfigModel _serverConfigModel = ServerConfigModel();
-
+  late DataAccessInterface dataAccessLayer;
   set serverConfigModel(ServerConfigModel serverConfigModel) {
     _serverConfigModel = serverConfigModel;
     refreshViewModel();
@@ -104,11 +105,11 @@ class ServerConfigViewModel extends ServerConfigModel {
 
   void persistConfig() async {
     refreshDataModel();
-    DataAccessLayer.persistServerConfig(_serverConfigModel);
+    dataAccessLayer.persistServerConfig(_serverConfigModel);
   }
 
   void loadConfig() {
-    _serverConfigModel = DataAccessLayer.loadServerConfig()!;
+    _serverConfigModel = dataAccessLayer.loadServerConfig()!;
   }
 
   void handleLogout() {

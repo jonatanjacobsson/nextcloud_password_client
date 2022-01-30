@@ -1,10 +1,11 @@
 // Project imports:
+import 'package:nextcloud_password_client/interfaces/secure_storage_interface.dart';
 import 'package:nextcloud_password_client/models/credentials_model.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 
 class CredentialsViewModel extends CredentialsModel {
   CredentialsModel credentialsModel = CredentialsModel();
-
+  late DataAccessInterface dataAccessLayer;
   CredentialsViewModel();
 
   Future<void> initialize() async {
@@ -37,11 +38,11 @@ class CredentialsViewModel extends CredentialsModel {
     if (!saveMasterPassword) {
       credentialsModel.masterPassword = '';
     }
-    DataAccessLayer.persistCredentials(credentialsModel);
+    dataAccessLayer.persistCredentials(credentialsModel);
   }
 
   void loadCredentials() {
-    credentialsModel = DataAccessLayer.loadCredentials()!;
+    credentialsModel = dataAccessLayer.loadCredentials()!;
   }
 
   void handleLogout() {

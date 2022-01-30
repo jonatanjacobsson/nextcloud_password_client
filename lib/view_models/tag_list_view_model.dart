@@ -10,6 +10,7 @@ import 'package:provider/provider.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/constants/api_constants.dart';
+import 'package:nextcloud_password_client/interfaces/secure_storage_interface.dart';
 import 'package:nextcloud_password_client/models/tag_model.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/utils/http_utils.dart';
@@ -19,7 +20,7 @@ import 'config_view_model.dart';
 
 class TagListViewModel extends ChangeNotifier {
   List<TagViewModel> _tagViewModels = [];
-
+  late DataAccessInterface dataAccessLayer;
   TagListViewModel();
 
   List<TagViewModel> get tagViewModels => _tagViewModels;
@@ -34,7 +35,7 @@ class TagListViewModel extends ChangeNotifier {
   }
 
   void loadTags() {
-    List<TagModel> models = DataAccessLayer.loadTags();
+    List<TagModel> models = dataAccessLayer.loadTags();
     for (TagModel tag in models) {
       tagViewModels.add(TagViewModel.fromModel(tag));
     }
@@ -46,7 +47,7 @@ class TagListViewModel extends ChangeNotifier {
     for (TagViewModel tag in tagViewModels) {
       models.add(tag.tagModel);
     }
-    DataAccessLayer.persistTags(models);
+    dataAccessLayer.persistTags(models);
   }
 
   TagViewModel getTagByLabel(String tagLabel) {

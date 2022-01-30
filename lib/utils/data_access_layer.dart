@@ -7,6 +7,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/constants/persistence_constants.dart';
+import 'package:nextcloud_password_client/interfaces/secure_storage_interface.dart';
 import 'package:nextcloud_password_client/models/config_model.dart';
 import 'package:nextcloud_password_client/models/credentials_model.dart';
 import 'package:nextcloud_password_client/models/folder_model.dart';
@@ -15,16 +16,22 @@ import 'package:nextcloud_password_client/models/server_config_model.dart';
 import 'package:nextcloud_password_client/models/tag_model.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 
-class DataAccessLayer {
-  static late Box<ConfigModel> _configBox;
-  static late Box<ServerConfigModel> _serverConfigBox;
-  static late Box<FolderModel> _folderBox;
-  static late Box<PasswordModel> _passwordBox;
-  static late Box<CredentialsModel> _credentialBox;
-  static late Box<ViewState> _viewStateBox;
-  static late Box<TagModel> _tagBox;
+class DataAccessLayer implements DataAccessInterface {
+  late Box<ConfigModel> _configBox;
+  late Box<ServerConfigModel> _serverConfigBox;
+  late Box<FolderModel> _folderBox;
+  late Box<PasswordModel> _passwordBox;
+  late Box<CredentialsModel> _credentialBox;
+  late Box<ViewState> _viewStateBox;
+  late Box<TagModel> _tagBox;
 
-  static Future<void> openBoxes() async {
+  static final DataAccessLayer _instance = DataAccessLayer._internal();
+  factory DataAccessLayer() => _instance;
+
+  DataAccessLayer._internal();
+
+  @override
+  Future<void> openBoxes() async {
     const FlutterSecureStorage secureStorage = FlutterSecureStorage();
 
     if (!await secureStorage.containsKey(key: 'key') &&
@@ -49,81 +56,100 @@ class DataAccessLayer {
         await Hive.openBox<CredentialsModel>(persistenceCredentialBox);
   }
 
-  static ConfigModel? loadConfig() {
+  @override
+  ConfigModel? loadConfig() {
     return _configBox.containsKey(persistenceConfigKey)
         ? _configBox.get(persistenceConfigKey)
         : ConfigModel();
   }
 
-  static void persistConfig(ConfigModel configModel) {
+  @override
+  void persistConfig(ConfigModel configModel) {
     _configBox.put(persistenceConfigKey, configModel);
   }
 
-  static void persistServerConfig(ServerConfigModel serverConfigModel) {
+  @override
+  void persistServerConfig(ServerConfigModel serverConfigModel) {
     _serverConfigBox.put(persistenceServerConfigKey, serverConfigModel);
   }
 
-  static ServerConfigModel? loadServerConfig() {
+  @override
+  ServerConfigModel? loadServerConfig() {
     return _serverConfigBox.containsKey(persistenceServerConfigKey)
         ? _serverConfigBox.get(persistenceServerConfigKey)
         : ServerConfigModel();
   }
 
-  static ViewState? loadViewState() {
-    return _viewStateBox.containsKey(persistenceViewStateKey)
+  @override
+  ViewState? loadViewState() {
+    ViewState? viewState;
+    viewState = _viewStateBox.containsKey(persistenceViewStateKey)
         ? _viewStateBox.get(persistenceViewStateKey)
         : ViewState();
+    viewState?.dataAccessLayer = this;
+    return viewState;
   }
 
-  static void persistViewState(ViewState viewState) {
+  @override
+  void persistViewState(ViewState viewState) {
     _viewStateBox.put(persistenceViewStateKey, viewState);
   }
 
-  static void persistFolder(List<FolderModel> folderModels) {
+  @override
+  void persistFolder(List<FolderModel> folderModels) {
     for (var folder in folderModels) {
       _folderBox.put(folder.id, folder);
     }
   }
 
-  static List<FolderModel> loadFolder() {
+  @override
+  List<FolderModel> loadFolder() {
     return _folderBox.isEmpty ? [] : _folderBox.values.toList();
   }
 
-  static void persistPasswords(List<PasswordModel> passwordModels) {
+  @override
+  void persistPasswords(List<PasswordModel> passwordModels) {
     for (var password in passwordModels) {
       _passwordBox.put(password.id, password);
     }
   }
 
-  static void savePassword(PasswordModel password) {
+  @override
+  void savePassword(PasswordModel password) {
     _passwordBox.put(password.id, password);
   }
 
-  static List<PasswordModel> loadPasswords() {
+  @override
+  List<PasswordModel> loadPasswords() {
     return _passwordBox.isEmpty ? [] : _passwordBox.values.toList();
   }
 
-  static void persistCredentials(CredentialsModel credentialsModel) {
+  @override
+  void persistCredentials(CredentialsModel credentialsModel) {
     _credentialBox.put(persistenceCredentialKey, credentialsModel);
   }
 
-  static CredentialsModel? loadCredentials() {
+  @override
+  CredentialsModel? loadCredentials() {
     return _credentialBox.containsKey(persistenceCredentialKey)
         ? _credentialBox.get(persistenceCredentialKey)
         : CredentialsModel();
   }
 
-  static void persistTags(List<TagModel> tagModels) {
+  @override
+  void persistTags(List<TagModel> tagModels) {
     for (var tag in tagModels) {
       _tagBox.put(tag.id, tag);
     }
   }
 
-  static List<TagModel> loadTags() {
+  @override
+  List<TagModel> loadTags() {
     return _tagBox.isEmpty ? [] : _tagBox.values.toList();
   }
 
-  static void closeBoxes() async {
+  @override
+  void closeBoxes() async {
     _viewStateBox.compact().then((value) => _viewStateBox.close());
     _folderBox.compact().then((value) => _folderBox.close());
     _passwordBox.compact().then((value) => _passwordBox.close());
@@ -132,31 +158,38 @@ class DataAccessLayer {
     _configBox.compact().then((value) => _configBox.close());
   }
 
-  static void deleteConfig() {
+  @override
+  void deleteConfig() {
     _configBox.clear();
   }
 
-  static void deleteCredentials() {
+  @override
+  void deleteCredentials() {
     _credentialBox.clear();
   }
 
-  static void deleteViewState() {
+  @override
+  void deleteViewState() {
     _viewStateBox.clear();
   }
 
-  static void deletePasswords() {
+  @override
+  void deletePasswords() {
     _passwordBox.clear();
   }
 
-  static void deleteFolder() {
+  @override
+  void deleteFolder() {
     _folderBox.clear();
   }
 
-  static Future<void> handleLogout() async {
+  @override
+  Future<void> handleLogout() async {
     deleteBoxes();
   }
 
-  static void deleteBoxes() {
+  @override
+  void deleteBoxes() {
     deleteConfig();
     deleteCredentials();
     deleteViewState();

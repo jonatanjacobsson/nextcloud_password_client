@@ -13,6 +13,7 @@ import 'package:nextcloud_password_client/enums/nodes.dart';
 import 'package:nextcloud_password_client/enums/ok_code.dart';
 import 'package:nextcloud_password_client/enums/page_state.dart';
 import 'package:nextcloud_password_client/enums/security.dart';
+import 'package:nextcloud_password_client/interfaces/secure_storage_interface.dart';
 import 'package:nextcloud_password_client/router/page_action.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
@@ -61,6 +62,7 @@ class ViewState extends ChangeNotifier {
   @HiveField(10)
   PlutoColumnSort? columnSort;
   bool inEditMode = false;
+  late DataAccessInterface dataAccessLayer;
 
   ViewState();
   settingsItems get selectedSettingsItem => _selectedSettingsItem;
@@ -211,7 +213,7 @@ class ViewState extends ChangeNotifier {
   }
 
   void persistViewState() {
-    DataAccessLayer.persistViewState(this);
+    DataAccessLayer().persistViewState(this);
   }
 
   void showSettings() {
@@ -225,11 +227,11 @@ class ViewState extends ChangeNotifier {
 
   Future<void> handleAppClosing() async {
     persistViewState();
-    DataAccessLayer.closeBoxes();
+    dataAccessLayer.closeBoxes();
   }
 
   Future<void> initialize() async {
-    ViewState viewState = DataAccessLayer.loadViewState()!;
+    ViewState viewState = dataAccessLayer.loadViewState()!;
     _selectedNode = viewState.selectedNode;
     _selectedFolder = viewState.selectedFolder;
     _selectedTag = viewState.selectedTag;
@@ -248,7 +250,7 @@ class ViewState extends ChangeNotifier {
     context.read<CredentialsViewModel>().handleLogout();
     context.read<FolderListViewModel>().handleLogout();
     context.read<PasswordListViewModel>().handleLogout();
-    DataAccessLayer.handleLogout();
+    dataAccessLayer.handleLogout();
     resetViewState();
   }
 

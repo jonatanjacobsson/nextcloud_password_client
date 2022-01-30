@@ -12,6 +12,7 @@ import 'package:provider/provider.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/constants/api_constants.dart';
+import 'package:nextcloud_password_client/interfaces/secure_storage_interface.dart';
 import 'package:nextcloud_password_client/models/password_model.dart';
 import 'package:nextcloud_password_client/models/password_revision_model.dart';
 import 'package:nextcloud_password_client/models/password_share_model.dart';
@@ -29,6 +30,7 @@ import 'package:nextcloud_password_client/view_models/tag_view_model.dart';
 
 class PasswordViewModel extends PasswordModel
     implements Comparable<PasswordViewModel>, ViewModelInterface {
+  late DataAccessInterface dataAccessLayer;
   List<PasswordRevisionViewModel> revisionViewModels = [];
   List<PasswordShareViewModel> shareViewModels = [];
   PasswordModel passwordModel = PasswordModel();
@@ -145,7 +147,7 @@ class PasswordViewModel extends PasswordModel
   Future<void> setFavorite(BuildContext context, bool newFavorite) async {
     favorite = newFavorite;
     passwordModel.favorite = favorite;
-    DataAccessLayer.savePassword(passwordModel);
+    dataAccessLayer.savePassword(passwordModel);
     notifyListeners();
     http.Response _passwordUpdateResponse = await HttpUtils.httpUpdate(
         apiPasswordUpdate,
@@ -251,7 +253,7 @@ class PasswordViewModel extends PasswordModel
       BuildContext context, TagViewModel tagViewModel) async {
     tags.remove(tagViewModel.id);
     passwordModel.tags = tags;
-    DataAccessLayer.savePassword(passwordModel);
+    dataAccessLayer.savePassword(passwordModel);
     notifyListeners();
     context.read<PasswordListViewModel>().notifyListeners();
     http.Response _passwordUpdateResponse = await HttpUtils.httpUpdate(
@@ -306,7 +308,7 @@ class PasswordViewModel extends PasswordModel
       tags.add(tagTemp.id);
       passwordList.notifyListeners();
       notifyListeners();
-      DataAccessLayer.savePassword(passwordModel);
+      dataAccessLayer.savePassword(passwordModel);
       tagListViewModel.createTag(context, tagTemp).then((newTag) {
         tags.remove(tagTemp.id);
         tags.add(newTag.id);
@@ -332,6 +334,6 @@ class PasswordViewModel extends PasswordModel
           duration: const Duration(seconds: 5), context: context);
     }
     context.read<ViewState>().inEditMode = false;
-    DataAccessLayer.savePassword(passwordModel);
+    dataAccessLayer.savePassword(passwordModel);
   }
 }

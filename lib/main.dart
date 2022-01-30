@@ -20,6 +20,7 @@ import 'package:nextcloud_password_client/constants/widget_constants.dart';
 import 'package:nextcloud_password_client/enums/nodes.dart';
 import 'package:nextcloud_password_client/enums/security.dart';
 import 'package:nextcloud_password_client/enums/themes.dart';
+import 'package:nextcloud_password_client/interfaces/secure_storage_interface.dart';
 import 'package:nextcloud_password_client/models/config_model.dart';
 import 'package:nextcloud_password_client/models/credentials_model.dart';
 import 'package:nextcloud_password_client/models/folder_model.dart';
@@ -84,17 +85,25 @@ Future<void> initializeApp() async {
   Hive.registerAdapter(TagModelAdapter());
   Hive.registerAdapter(SecurityAdapter());
   Hive.registerAdapter(NodesAdapter());
-  await DataAccessLayer.openBoxes();
+  await DataAccessLayer().openBoxes();
 }
 
 Future<StatelessWidget> myApp() async {
+  DataAccessInterface dataAccessLayer = DataAccessLayer();
   ConfigViewModel configViewModel = ConfigViewModel();
+  configViewModel.dataAccessLayer = dataAccessLayer;
   ServerConfigViewModel serverConfigViewModel = ServerConfigViewModel();
+  serverConfigViewModel.dataAccessLayer = dataAccessLayer;
   ViewState viewState = ViewState();
+  viewState.dataAccessLayer = dataAccessLayer;
   FolderListViewModel folderListViewModel = FolderListViewModel();
+  folderListViewModel.dataAccessLayer = dataAccessLayer;
   TagListViewModel tagListViewModel = TagListViewModel();
+  tagListViewModel.dataAccessLayer = dataAccessLayer;
   PasswordListViewModel passwordListViewModel = PasswordListViewModel();
+  passwordListViewModel.dataAccessLayer = dataAccessLayer;
   CredentialsViewModel credentialsViewModel = CredentialsViewModel();
+  credentialsViewModel.dataAccessLayer = dataAccessLayer;
   await Future.wait([
     configViewModel.initialize(),
     serverConfigViewModel.initialize(),

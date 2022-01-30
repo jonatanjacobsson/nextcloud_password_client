@@ -2,12 +2,14 @@
 import 'package:flutter/material.dart';
 
 // Project imports:
+import 'package:nextcloud_password_client/interfaces/secure_storage_interface.dart';
 import 'package:nextcloud_password_client/models/folder_model.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/view_models/folder_view_model.dart';
 
 class FolderListViewModel extends ChangeNotifier {
   Map<String, List<FolderViewModel>> _folderViewModels = {};
+  late DataAccessInterface dataAccessLayer;
 
   FolderListViewModel();
 
@@ -23,7 +25,7 @@ class FolderListViewModel extends ChangeNotifier {
   }
 
   void loadFolder() {
-    List<FolderModel> models = DataAccessLayer.loadFolder();
+    List<FolderModel> models = dataAccessLayer.loadFolder();
     for (FolderModel folder in models) {
       if (!_folderViewModels.containsKey(folder.parent)) {
         _folderViewModels[folder.parent] = [];
@@ -38,7 +40,7 @@ class FolderListViewModel extends ChangeNotifier {
     for (List<FolderModel> folder in _folderViewModels.values) {
       models.addAll(folder);
     }
-    DataAccessLayer.persistFolder(models);
+    dataAccessLayer.persistFolder(models);
   }
 
   FolderViewModel getFolderById(String folderID) {

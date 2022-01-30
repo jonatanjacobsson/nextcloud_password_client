@@ -9,6 +9,7 @@ import 'package:provider/provider.dart';
 import 'package:nextcloud_password_client/constants/api_constants.dart';
 import 'package:nextcloud_password_client/enums/nodes.dart';
 import 'package:nextcloud_password_client/enums/security.dart';
+import 'package:nextcloud_password_client/interfaces/secure_storage_interface.dart';
 import 'package:nextcloud_password_client/models/password_model.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
@@ -18,6 +19,7 @@ import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/widgets/password_grid/password_row.dart';
 
 class PasswordListViewModel extends ChangeNotifier {
+  late DataAccessInterface dataAccessLayer;
   late PlutoGridStateManager plutoStateManager;
 
   Map<String, List<PasswordViewModel>> _passwordViewModels = {};
@@ -77,7 +79,7 @@ class PasswordListViewModel extends ChangeNotifier {
   }
 
   void loadPasswords() {
-    List<PasswordModel> models = DataAccessLayer.loadPasswords();
+    List<PasswordModel> models = dataAccessLayer.loadPasswords();
     for (PasswordModel password in models) {
       if (!_passwordViewModels.containsKey(password.folder)) {
         _passwordViewModels[password.folder] = [];
@@ -95,7 +97,7 @@ class PasswordListViewModel extends ChangeNotifier {
         models.add(password.passwordModel);
       }
     }
-    DataAccessLayer.persistPasswords(models);
+    dataAccessLayer.persistPasswords(models);
   }
 
   PasswordViewModel getPasswordById(String passwordID) {
