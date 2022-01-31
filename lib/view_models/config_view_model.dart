@@ -1,15 +1,34 @@
+// Package imports:
+import 'package:equatable/equatable.dart';
+
 // Project imports:
 import 'package:nextcloud_password_client/enums/themes.dart';
 import 'package:nextcloud_password_client/interfaces/secure_storage_interface.dart';
 import 'package:nextcloud_password_client/models/config_model.dart';
 
-class ConfigViewModel extends ConfigModel {
+class ConfigViewModel extends ConfigModel with EquatableMixin {
   ConfigModel _configModel = ConfigModel();
   late DataAccessInterface dataAccessLayer;
   Future<void> initialize() async {
     loadConfig();
     refreshViewModel();
   }
+
+  @override
+  List<Object?> get props => [
+        serverURL,
+        $useLocalCopy,
+        masterPasswordRequired,
+        $saveCredentials,
+        $saveMasterPassword,
+        loginSucceeded,
+        session,
+        keyChain,
+        $selectedTheme,
+        $refreshRateInSeconds,
+        $temporaryID,
+        _configModel
+      ];
 
   ConfigViewModel();
 

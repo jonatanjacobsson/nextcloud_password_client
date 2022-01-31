@@ -5,7 +5,6 @@
 list(APPEND FLUTTER_PLUGIN_LIST
   bitsdojo_window_linux
   flutter_secure_storage_linux
-  sodium_libs
   url_launcher_linux
 )
 
