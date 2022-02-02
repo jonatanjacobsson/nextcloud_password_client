@@ -47,7 +47,7 @@ code_analyze:
 test:
   stage: test
   script: 
-    - flutter test --coverage ./lib 
+    - flutter test --null-assertions --coverage ./lib 
     - lcov --list coverage/lcov.info
     - genhtml coverage/lcov.info --output=coverage
   artifacts:

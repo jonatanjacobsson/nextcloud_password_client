@@ -39,8 +39,7 @@ class KeyChain {
       return encryptedValue;
     }
     if (_keychain[id] == null) {
-      throw DecryptException(
-          decryptionKeyNotFoundError, decryptionKeyNotFoundErrorCode);
+      throw DecryptException(decryptionKeyNotFoundError);
     }
     final vals = Sodium.hex2bin(encryptedValue);
     final nonce = vals.sublist(0, Sodium.cryptoSecretboxNoncebytes);

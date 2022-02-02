@@ -7,7 +7,8 @@ import 'package:nextcloud_password_client/models/server_config_model.dart';
 import 'package:nextcloud_password_client/themes/nextcloud_theme.dart';
 
 class ThemeUtils {
-  static ThemeData getTheme(Themes theme, ServerConfigModel serverConfigModel) {
+  static ThemeData getTheme(
+      Themes theme, ServerConfigModel? serverConfigModel) {
     switch (theme) {
       /* case Themes.system:
         return SystemTheme();*/
@@ -19,6 +20,7 @@ class ThemeUtils {
         return CustomThemes.customTheme;
       case Themes.nextcloud:
       default:
+        serverConfigModel ??= ServerConfigModel();
         return CustomThemes.getNextcloudTheme(serverConfigModel);
     }
   }
