@@ -48,6 +48,8 @@ test:
   stage: test
   script: 
     - flutter test --null-assertions --coverage ./lib 
+    - flutter pub global activate remove_from_coverage
+    - flutter pub global run remove_from_coverage:remove_from_coverage -f coverage/lcov.info -r '\.g\.dart$'
     - lcov --list coverage/lcov.info
     - genhtml coverage/lcov.info --output=coverage
   artifacts:
