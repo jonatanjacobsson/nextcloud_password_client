@@ -5,7 +5,6 @@
 list(APPEND FLUTTER_PLUGIN_LIST
   bitsdojo_window_windows
   flutter_secure_storage_windows
-  sodium_libs
   url_launcher_windows
 )
 
