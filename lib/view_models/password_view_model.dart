@@ -12,11 +12,11 @@ import 'package:provider/provider.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/constants/api_constants.dart';
-import 'package:nextcloud_password_client/interfaces/secure_storage_interface.dart';
 import 'package:nextcloud_password_client/models/password_model.dart';
 import 'package:nextcloud_password_client/models/password_revision_model.dart';
 import 'package:nextcloud_password_client/models/password_share_model.dart';
 import 'package:nextcloud_password_client/models/view_model_interface.dart';
+import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
@@ -29,7 +29,7 @@ import 'package:nextcloud_password_client/view_models/tag_view_model.dart';
 
 class PasswordViewModel extends PasswordModel
     implements Comparable<PasswordViewModel>, ViewModelInterface {
-  late DataAccessInterface dataAccessLayer;
+  late DataAccessLayer dataAccessLayer;
   List<PasswordRevisionViewModel> revisionViewModels = [];
   List<PasswordShareViewModel> shareViewModels = [];
   PasswordModel passwordModel = PasswordModel();

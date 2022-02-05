@@ -20,7 +20,6 @@ import 'package:nextcloud_password_client/constants/widget_constants.dart';
 import 'package:nextcloud_password_client/enums/nodes.dart';
 import 'package:nextcloud_password_client/enums/security.dart';
 import 'package:nextcloud_password_client/enums/themes.dart';
-import 'package:nextcloud_password_client/interfaces/secure_storage_interface.dart';
 import 'package:nextcloud_password_client/models/config_model.dart';
 import 'package:nextcloud_password_client/models/credentials_model.dart';
 import 'package:nextcloud_password_client/models/folder_model.dart';
@@ -89,7 +88,7 @@ Future<void> initializeApp() async {
 }
 
 Future<StatelessWidget> myApp() async {
-  DataAccessInterface dataAccessLayer = DataAccessLayer();
+  DataAccessLayer dataAccessLayer = DataAccessLayer();
   ConfigViewModel configViewModel = ConfigViewModel();
   configViewModel.dataAccessLayer = dataAccessLayer;
   ServerConfigViewModel serverConfigViewModel = ServerConfigViewModel();

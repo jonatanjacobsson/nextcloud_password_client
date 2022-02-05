@@ -13,7 +13,6 @@ import 'package:nextcloud_password_client/enums/nodes.dart';
 import 'package:nextcloud_password_client/enums/ok_code.dart';
 import 'package:nextcloud_password_client/enums/page_state.dart';
 import 'package:nextcloud_password_client/enums/security.dart';
-import 'package:nextcloud_password_client/interfaces/secure_storage_interface.dart';
 import 'package:nextcloud_password_client/router/page_action.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
@@ -62,7 +61,7 @@ class ViewState extends ChangeNotifier {
   @HiveField(10)
   PlutoColumnSort? columnSort;
   bool inEditMode = false;
-  late DataAccessInterface dataAccessLayer;
+  late DataAccessLayer dataAccessLayer;
 
   ViewState();
   settingsItems get selectedSettingsItem => _selectedSettingsItem;

@@ -10,8 +10,8 @@ import 'package:provider/provider.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/constants/api_constants.dart';
-import 'package:nextcloud_password_client/interfaces/secure_storage_interface.dart';
 import 'package:nextcloud_password_client/models/tag_model.dart';
+import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/view_models/tag_view_model.dart';
@@ -19,7 +19,7 @@ import 'config_view_model.dart';
 
 class TagListViewModel extends ChangeNotifier {
   List<TagViewModel> _tagViewModels = [];
-  late DataAccessInterface dataAccessLayer;
+  late DataAccessLayer dataAccessLayer;
   TagListViewModel();
 
   List<TagViewModel> get tagViewModels => _tagViewModels;

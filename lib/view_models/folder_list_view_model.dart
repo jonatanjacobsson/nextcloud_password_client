@@ -2,13 +2,13 @@
 import 'package:flutter/material.dart';
 
 // Project imports:
-import 'package:nextcloud_password_client/interfaces/secure_storage_interface.dart';
 import 'package:nextcloud_password_client/models/folder_model.dart';
+import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/view_models/folder_view_model.dart';
 
 class FolderListViewModel extends ChangeNotifier {
   Map<String, List<FolderViewModel>> _folderViewModels = {};
-  late DataAccessInterface dataAccessLayer;
+  late DataAccessLayer dataAccessLayer;
 
   FolderListViewModel();
 
