@@ -10,6 +10,7 @@ import 'package:provider/provider.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/constants/api_constants.dart';
+import 'package:nextcloud_password_client/interfaces/view_model_interface.dart';
 import 'package:nextcloud_password_client/models/tag_model.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/utils/http_utils.dart';
@@ -17,7 +18,7 @@ import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/view_models/tag_view_model.dart';
 import 'config_view_model.dart';
 
-class TagListViewModel extends ChangeNotifier {
+class TagListViewModel extends ChangeNotifier implements ViewModelInterface {
   List<TagViewModel> _tagViewModels = [];
   late DataAccessLayer dataAccessLayer;
   TagListViewModel();
@@ -29,11 +30,13 @@ class TagListViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  @override
   Future<void> initialize() async {
-    loadTags();
+    loadModel();
   }
 
-  void loadTags() {
+  @override
+  void loadModel() {
     List<TagModel> models = dataAccessLayer.loadTags();
     for (TagModel tag in models) {
       tagViewModels.add(TagViewModel.fromModel(tag));
@@ -41,7 +44,9 @@ class TagListViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> persistTags() async {
+  @override
+  Future<void> persistModel(
+      [bool firstBool = false, bool secondBool = false]) async {
     List<TagModel> models = [];
     for (TagViewModel tag in tagViewModels) {
       models.add(tag.tagModel);
@@ -71,6 +76,7 @@ class TagListViewModel extends ChangeNotifier {
     return model;
   }
 
+  @override
   void handleLogout() {
     _tagViewModels.clear();
   }
@@ -95,7 +101,7 @@ class TagListViewModel extends ChangeNotifier {
       if (newTag.id == body['id']) {
         _tagViewModels.add(newTag);
         notifyListeners();
-        persistTags();
+        persistModel();
       }
     }
     return newTag;
@@ -128,5 +134,19 @@ class TagListViewModel extends ChangeNotifier {
 
   void deleteTag(TagViewModel tag) {
     _tagViewModels.remove(tag);
+  }
+
+  @override
+  void refreshDataModel() {
+    for (TagViewModel tagViewModel in _tagViewModels) {
+      tagViewModel.refreshDataModel();
+    }
+  }
+
+  @override
+  void refreshViewModel() {
+    for (TagViewModel tagViewModel in _tagViewModels) {
+      tagViewModel.refreshViewModel();
+    }
   }
 }

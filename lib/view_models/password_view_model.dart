@@ -12,10 +12,10 @@ import 'package:provider/provider.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/constants/api_constants.dart';
+import 'package:nextcloud_password_client/interfaces/password_objects_interface.dart';
 import 'package:nextcloud_password_client/models/password_model.dart';
 import 'package:nextcloud_password_client/models/password_revision_model.dart';
 import 'package:nextcloud_password_client/models/password_share_model.dart';
-import 'package:nextcloud_password_client/models/view_model_interface.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
@@ -28,7 +28,7 @@ import 'package:nextcloud_password_client/view_models/tag_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/tag_view_model.dart';
 
 class PasswordViewModel extends PasswordModel
-    implements Comparable<PasswordViewModel>, ViewModelInterface {
+    implements Comparable<PasswordViewModel>, PasswordObjectsInterface {
   late DataAccessLayer dataAccessLayer;
   List<PasswordRevisionViewModel> revisionViewModels = [];
   List<PasswordShareViewModel> shareViewModels = [];
@@ -111,7 +111,7 @@ class PasswordViewModel extends PasswordModel
     shareViewModels = getShareViewModelFromModel(passwordModel);
   }
 
-  refreshModel() {
+  refreshDataModel() {
     passwordModel.id = id;
     passwordModel.label = label;
     passwordModel.username = username;
@@ -302,7 +302,7 @@ class PasswordViewModel extends PasswordModel
       TagViewModel tagTemp = TagViewModel();
       tagTemp.label = encryptedTag;
       tagTemp.id = context.read<ConfigViewModel>().geTemporaryID().toString();
-      tagTemp.refreshModel();
+      tagTemp.refreshDataModel();
       tagListViewModel.addTag(tagTemp);
       tags.add(tagTemp.id);
       passwordList.notifyListeners();

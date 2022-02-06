@@ -46,7 +46,7 @@ class FolderViewModel extends FolderModel {
     edited = folderModel.edited;
   }
 
-  void refreshModel() {
+  void refreshDataModel() {
     folderModel.id = id;
     folderModel.label = label;
     folderModel.parent = parent;

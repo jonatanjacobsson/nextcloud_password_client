@@ -56,7 +56,7 @@ void _handleDialogButtonPress(BuildContext context) async {
   CredentialsViewModel credentialsViewModel =
       context.read<CredentialsViewModel>();
   ConfigViewModel configViewModel = context.read<ConfigViewModel>();
-  configViewModel.persistConfig();
+  configViewModel.persistModel();
   ViewState viewState = context.read<ViewState>();
   String userName = TextFieldController.userNameFieldController.text;
   String password = TextFieldController.passwordFieldController.text;
@@ -73,7 +73,7 @@ void _handleDialogButtonPress(BuildContext context) async {
       return;
     }
   }
-  credentialsViewModel.persistCredentials(
+  credentialsViewModel.persistModel(
       configViewModel.saveCredentials, configViewModel.saveMasterPassword);
   Navigator.of(context).pop();
 }

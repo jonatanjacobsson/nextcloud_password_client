@@ -9,6 +9,7 @@ import 'package:provider/provider.dart';
 import 'package:nextcloud_password_client/constants/api_constants.dart';
 import 'package:nextcloud_password_client/enums/nodes.dart';
 import 'package:nextcloud_password_client/enums/security.dart';
+import 'package:nextcloud_password_client/interfaces/view_model_interface.dart';
 import 'package:nextcloud_password_client/models/password_model.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
@@ -17,7 +18,8 @@ import 'package:nextcloud_password_client/view_models/password_share_view_model.
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/widgets/password_grid/password_row.dart';
 
-class PasswordListViewModel extends ChangeNotifier {
+class PasswordListViewModel extends ChangeNotifier
+    implements ViewModelInterface {
   late DataAccessLayer dataAccessLayer;
   late PlutoGridStateManager plutoStateManager;
 
@@ -73,11 +75,13 @@ class PasswordListViewModel extends ChangeNotifier {
     resetPlutoGrid(context);
   }
 
+  @override
   Future<void> initialize() async {
-    loadPasswords();
+    loadModel();
   }
 
-  void loadPasswords() {
+  @override
+  void loadModel() {
     List<PasswordModel> models = dataAccessLayer.loadPasswords();
     for (PasswordModel password in models) {
       if (!_passwordViewModels.containsKey(password.folder)) {
@@ -89,7 +93,9 @@ class PasswordListViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> persistPasswords() async {
+  @override
+  Future<void> persistModel(
+      [bool firstBool = false, bool secondBool = false]) async {
     List<PasswordModel> models = [];
     for (List<PasswordViewModel> viewModels in _passwordViewModels.values) {
       for (PasswordViewModel password in viewModels) {
@@ -117,6 +123,7 @@ class PasswordListViewModel extends ChangeNotifier {
     return model;
   }
 
+  @override
   void handleLogout() {
     _passwordViewModels.clear();
   }
@@ -271,5 +278,23 @@ class PasswordListViewModel extends ChangeNotifier {
       }
     }
     return plutoRow;
+  }
+
+  @override
+  void refreshDataModel() {
+    for (var passwordViewModels in passwordViewModels.values) {
+      for (PasswordViewModel passwordViewModel in passwordViewModels) {
+        passwordViewModel.refreshDataModel();
+      }
+    }
+  }
+
+  @override
+  void refreshViewModel() {
+    for (var passwordViewModels in passwordViewModels.values) {
+      for (PasswordViewModel passwordViewModel in passwordViewModels) {
+        passwordViewModel.refreshViewModel();
+      }
+    }
   }
 }

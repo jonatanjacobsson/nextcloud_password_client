@@ -47,7 +47,7 @@ class TagViewModel extends TagModel {
     edited = tagModel.edited;
   }
 
-  void refreshModel() {
+  void refreshDataModel() {
     tagModel.id = id;
     tagModel.label = label;
     tagModel.revision = revision;

@@ -1,19 +1,21 @@
 // Project imports:
+import 'package:nextcloud_password_client/interfaces/view_model_interface.dart';
 import 'package:nextcloud_password_client/models/credentials_model.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 
-class CredentialsViewModel extends CredentialsModel {
+class CredentialsViewModel extends CredentialsModel
+    implements ViewModelInterface {
   CredentialsModel credentialsModel = CredentialsModel();
   late DataAccessLayer dataAccessLayer;
   CredentialsViewModel();
-
+  @override
   Future<void> initialize() async {
-    loadCredentials();
+    loadModel();
     refreshViewModel();
   }
 
   CredentialsModel get configModel => credentialsModel;
-
+  @override
   void refreshDataModel() {
     credentialsModel.userName = userName;
     credentialsModel.password = password;
@@ -21,6 +23,7 @@ class CredentialsViewModel extends CredentialsModel {
     credentialsModel.clientPassword = clientPassword;
   }
 
+  @override
   void refreshViewModel() {
     userName = credentialsModel.userName;
     password = credentialsModel.password;
@@ -28,22 +31,25 @@ class CredentialsViewModel extends CredentialsModel {
     clientPassword = credentialsModel.clientPassword;
   }
 
-  void persistCredentials(bool saveCredentials, bool saveMasterPassword) {
+  @override
+  void persistModel([bool firstBool = false, bool secondBool = false]) {
     refreshDataModel();
-    if (!saveCredentials) {
+    if (!firstBool) {
       credentialsModel.userName = '';
       credentialsModel.password = '';
     }
-    if (!saveMasterPassword) {
+    if (!secondBool) {
       credentialsModel.masterPassword = '';
     }
     dataAccessLayer.persistCredentials(credentialsModel);
   }
 
-  void loadCredentials() {
+  @override
+  void loadModel() {
     credentialsModel = dataAccessLayer.loadCredentials()!;
   }
 
+  @override
   void handleLogout() {
     credentialsModel = CredentialsModel();
     refreshViewModel();

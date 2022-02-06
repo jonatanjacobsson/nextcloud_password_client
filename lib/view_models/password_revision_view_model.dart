@@ -58,7 +58,7 @@ class PasswordRevisionViewModel extends PasswordRevisionModel {
     updated = passwordRevisionModel.updated;
   }
 
-  refreshModel() {
+  refreshDataModel() {
     passwordRevisionModel.id = id;
     passwordRevisionModel.label = label;
     passwordRevisionModel.username = username;

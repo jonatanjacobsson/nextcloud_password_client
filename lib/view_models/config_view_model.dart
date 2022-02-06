@@ -3,14 +3,19 @@ import 'package:equatable/equatable.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/enums/themes.dart';
+import 'package:nextcloud_password_client/interfaces/view_model_interface.dart';
 import 'package:nextcloud_password_client/models/config_model.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 
-class ConfigViewModel extends ConfigModel with EquatableMixin {
+class ConfigViewModel extends ConfigModel
+    with EquatableMixin
+    implements ViewModelInterface {
   ConfigModel _configModel = ConfigModel();
   late DataAccessLayer dataAccessLayer;
+
+  @override
   Future<void> initialize() async {
-    loadConfig();
+    loadModel();
     refreshViewModel();
   }
 
@@ -34,7 +39,7 @@ class ConfigViewModel extends ConfigModel with EquatableMixin {
 
   int geTemporaryID() {
     $temporaryID += 1;
-    persistConfig();
+    persistModel();
     return $temporaryID;
   }
 
@@ -80,6 +85,7 @@ class ConfigViewModel extends ConfigModel with EquatableMixin {
     notifyListeners();
   }
 
+  @override
   void refreshDataModel() {
     _configModel.serverURL = serverURL;
     _configModel.$useLocalCopy = $useLocalCopy;
@@ -93,6 +99,7 @@ class ConfigViewModel extends ConfigModel with EquatableMixin {
     _configModel.$refreshRateInSeconds = $refreshRateInSeconds;
   }
 
+  @override
   void refreshViewModel() {
     serverURL = _configModel.serverURL;
     $useLocalCopy = _configModel.$useLocalCopy;
@@ -106,15 +113,18 @@ class ConfigViewModel extends ConfigModel with EquatableMixin {
     $refreshRateInSeconds = _configModel.$refreshRateInSeconds;
   }
 
-  void persistConfig() async {
+  @override
+  void persistModel([bool firstBool = false, bool secondBool = false]) async {
     refreshDataModel();
     dataAccessLayer.persistConfig(_configModel);
   }
 
-  void loadConfig() {
+  @override
+  void loadModel() {
     _configModel = dataAccessLayer.loadConfig()!;
   }
 
+  @override
   void handleLogout() {
     _configModel = ConfigModel();
     refreshViewModel();

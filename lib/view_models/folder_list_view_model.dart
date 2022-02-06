@@ -2,11 +2,12 @@
 import 'package:flutter/material.dart';
 
 // Project imports:
+import 'package:nextcloud_password_client/interfaces/view_model_interface.dart';
 import 'package:nextcloud_password_client/models/folder_model.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/view_models/folder_view_model.dart';
 
-class FolderListViewModel extends ChangeNotifier {
+class FolderListViewModel extends ChangeNotifier implements ViewModelInterface {
   Map<String, List<FolderViewModel>> _folderViewModels = {};
   late DataAccessLayer dataAccessLayer;
 
@@ -19,11 +20,13 @@ class FolderListViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  @override
   Future<void> initialize() async {
-    loadFolder();
+    loadModel();
   }
 
-  void loadFolder() {
+  @override
+  void loadModel() {
     List<FolderModel> models = dataAccessLayer.loadFolder();
     for (FolderModel folder in models) {
       if (!_folderViewModels.containsKey(folder.parent)) {
@@ -34,7 +37,9 @@ class FolderListViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> persistFolder() async {
+  @override
+  Future<void> persistModel(
+      [bool firstBool = false, bool secondBool = false]) async {
     List<FolderModel> models = [];
     for (List<FolderModel> folder in _folderViewModels.values) {
       models.addAll(folder);
@@ -54,6 +59,7 @@ class FolderListViewModel extends ChangeNotifier {
     return model;
   }
 
+  @override
   void handleLogout() {
     _folderViewModels.clear();
   }
@@ -81,5 +87,23 @@ class FolderListViewModel extends ChangeNotifier {
       }
     }
     return parents;
+  }
+
+  @override
+  void refreshDataModel() {
+    for (List<FolderViewModel> folderViewModels in _folderViewModels.values) {
+      for (FolderViewModel folderViewModel in folderViewModels) {
+        folderViewModel.refreshDataModel();
+      }
+    }
+  }
+
+  @override
+  void refreshViewModel() {
+    for (List<FolderViewModel> folderViewModels in _folderViewModels.values) {
+      for (FolderViewModel folderViewModel in folderViewModels) {
+        folderViewModel.refreshViewModel();
+      }
+    }
   }
 }

@@ -49,6 +49,18 @@ class MockDataAccessLayer extends _i1.Mock implements _i2.DataAccessLayer {
           returnValueForMissingStub: _i4.ConfigModel()));
 
   @override
+  _i5.ServerConfigModel? loadServerConfig() =>
+      (super.noSuchMethod(Invocation.method(#loadServerConfig, []),
+          returnValue: _i5.ServerConfigModel(),
+          returnValueForMissingStub: _i5.ServerConfigModel()));
+
+  @override
+  _i9.CredentialsModel? loadCredentials() =>
+      (super.noSuchMethod(Invocation.method(#loadCredentials, []),
+          returnValue: _i9.CredentialsModel(),
+          returnValueForMissingStub: _i9.CredentialsModel()));
+
+  @override
   void persistConfig(_i4.ConfigModel? configModel) =>
       super.noSuchMethod(Invocation.method(#persistConfig, [configModel]),
           returnValueForMissingStub: null);

@@ -5,6 +5,7 @@ import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 class ServerConfigViewModel extends ServerConfigModel {
   ServerConfigModel _serverConfigModel = ServerConfigModel();
   late DataAccessLayer dataAccessLayer;
+  ServerConfigModel get serverConfigModel => _serverConfigModel;
   set serverConfigModel(ServerConfigModel serverConfigModel) {
     _serverConfigModel = serverConfigModel;
     refreshViewModel();
@@ -12,7 +13,7 @@ class ServerConfigViewModel extends ServerConfigModel {
   }
 
   Future<void> initialize() async {
-    loadConfig();
+    loadServerConfig();
     refreshViewModel();
   }
 
@@ -107,7 +108,7 @@ class ServerConfigViewModel extends ServerConfigModel {
     dataAccessLayer.persistServerConfig(_serverConfigModel);
   }
 
-  void loadConfig() {
+  void loadServerConfig() {
     _serverConfigModel = dataAccessLayer.loadServerConfig()!;
   }
 

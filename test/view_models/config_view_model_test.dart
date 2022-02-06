@@ -7,7 +7,7 @@ import 'package:mockito/mockito.dart';
 import 'package:nextcloud_password_client/enums/themes.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
-import 'config_view_model_test.mocks.dart';
+import 'shared_mocks.mocks.dart';
 
 @GenerateMocks([DataAccessLayer])
 void main() {
@@ -46,7 +46,7 @@ void main() {
     configViewModel.selectedTheme = Themes.dark;
     expect(configViewModel.selectedTheme, Themes.dark);
   });
-  test('refreshing data model', () {
+  test('refresh data model', () {
     ConfigViewModel cvm = ConfigViewModel();
     cvm.dataAccessLayer = dataAccessLayer;
     cvm.refreshRateInSeconds = 30;
@@ -57,7 +57,7 @@ void main() {
         cvm.refreshRateInSeconds == cvm.configModel.refreshRateInSeconds, true);
   });
 
-  test('refreshing view model', () {
+  test('refresh view model', () {
     ConfigViewModel cvm = ConfigViewModel();
     cvm.dataAccessLayer = dataAccessLayer;
     expect(cvm.loginSucceeded == cvm.configModel.loginSucceeded, true);
@@ -66,7 +66,7 @@ void main() {
     cvm.refreshViewModel();
     expect(cvm.loginSucceeded == cvm.configModel.loginSucceeded, true);
   });
-  test('logout is called', () {
+  test('handle logout', () {
     ConfigViewModel cvm = ConfigViewModel();
     cvm.dataAccessLayer = dataAccessLayer;
     cvm.loginSucceeded = true;
@@ -74,23 +74,33 @@ void main() {
     cvm.handleLogout();
     expect(cvm.loginSucceeded == cvm.configModel.loginSucceeded, true);
   });
-  test('persist config is called', () {
+  test('persist config', () {
     ConfigViewModel cvm = ConfigViewModel();
     cvm.dataAccessLayer = dataAccessLayer;
     cvm.configModel.$refreshRateInSeconds = 30;
     expect(cvm.$refreshRateInSeconds == cvm.configModel.$refreshRateInSeconds,
         false);
 
-    when(cvm.persistConfig()).thenAnswer((_) {
+    when(cvm.persistModel()).thenAnswer((_) {
       verify(() => dataAccessLayer.persistConfig(cvm.configModel)).called(1);
       expect(cvm.$refreshRateInSeconds == cvm.configModel.$refreshRateInSeconds,
           true);
     });
   });
-  test('load config is called', () {
+  test('load config', () {
     ConfigViewModel cvm = ConfigViewModel();
+    clearInteractions(dataAccessLayer);
     cvm.dataAccessLayer = dataAccessLayer;
-    when(cvm.loadConfig()).thenAnswer((_) {
+    when(cvm.loadModel()).thenAnswer((_) {
+      verify(() => dataAccessLayer.loadConfig()).called(1);
+    });
+  });
+
+  test('initialize', () {
+    ConfigViewModel cvm = ConfigViewModel();
+    clearInteractions(dataAccessLayer);
+    cvm.dataAccessLayer = dataAccessLayer;
+    when(cvm.initialize()).thenAnswer((_) async {
       verify(() => dataAccessLayer.loadConfig()).called(1);
     });
   });

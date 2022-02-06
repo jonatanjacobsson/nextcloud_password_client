@@ -15,7 +15,7 @@ void main() {
   test('Refresh FolderModel', () {
     FolderViewModel folder = FolderViewModel();
     folder.id = 'Test';
-    folder.refreshModel();
+    folder.refreshDataModel();
     expect(folder.id, folder.folderModel.id);
   });
 }

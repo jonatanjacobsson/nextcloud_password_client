@@ -37,7 +37,7 @@ class PasswordShareViewModel extends PasswordShareModel {
     receiver = passwordShareModel.receiver;
   }
 
-  refreshModel() {
+  refreshDataModel() {
     passwordShareModel.id = id;
     passwordShareModel.expires;
     passwordShareModel.editable;
