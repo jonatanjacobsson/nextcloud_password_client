@@ -69,7 +69,7 @@ build_windows:
     - refreshenv
     #- choco install windows-sdk-11-version-21h2-all -y
     - choco install vcredist140 -y
-    - choco install visualstudio2022buildtools -y --add Microsoft.VisualStudio.Component.VC.ATL
+    #- choco install visualstudio2022buildtools -y --add Microsoft.VisualStudio.Component.VC.ATL
     - choco install visualstudio2019-workload-nativedesktop -y --add Microsoft.VisualStudio.Component.VC.ATL
     - choco install visualstudio2019-workload-vctools -y --add Microsoft.VisualStudio.Component.VC.ATL
     - choco install minisign -y
