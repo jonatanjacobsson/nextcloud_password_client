@@ -10,18 +10,17 @@ class PasswordShareViewModel extends PasswordShareModel {
   }
   PasswordShareViewModel();
   PasswordShareViewModel.fromMap(Map<String, dynamic> share) {
-    passwordShareModel.id = id = share['id'];
-    share['expires'] == null
-        ? passwordShareModel.expires = expires = 000000000000000
-        : passwordShareModel.expires = expires = share['expires'];
-    passwordShareModel.editable = editable = share['editable'];
-    passwordShareModel.password = password = share['password'];
-    passwordShareModel.shareable = shareable = share['shareable'];
-    passwordShareModel.updatePending = updatePending = share['updatePending'];
-    passwordShareModel.owner = owner = share['owner'];
-    passwordShareModel.receiver = receiver = share['receiver'];
-    passwordShareModel.created = created = share['created'];
-    passwordShareModel.updated = updated = share['updated'];
+    passwordShareModel.id = id = share['id'] ?? id;
+    passwordShareModel.expires = expires = share['expires'] ?? expires;
+    passwordShareModel.editable = editable = share['editable'] ?? editable;
+    passwordShareModel.password = password = share['password'] ?? password;
+    passwordShareModel.shareable = shareable = share['shareable'] ?? shareable;
+    passwordShareModel.updatePending =
+        updatePending = share['updatePending'] ?? updatePending;
+    passwordShareModel.owner = owner = share['owner'] ?? owner;
+    passwordShareModel.receiver = receiver = share['receiver'] ?? receiver;
+    passwordShareModel.created = created = share['created'] ?? created;
+    passwordShareModel.updated = updated = share['updated'] ?? updated;
   }
 
   void refreshViewModel() {

@@ -151,46 +151,74 @@ class ServerConfigModel extends ChangeNotifier {
   ServerConfigModel();
   ServerConfigModel.fromMap(Map<String, dynamic> serverConfig) {
     userPasswordGeneratorStrength =
-        serverConfig['user.password.generator.strength'];
+        serverConfig['user.password.generator.strength'] ??
+            userPasswordGeneratorStrength;
     userPasswordGeneratorNumbers =
-        serverConfig['user.password.generator.numbers'];
+        serverConfig['user.password.generator.numbers'] ??
+            userPasswordGeneratorNumbers;
     userPasswordGeneratorSpecial =
-        serverConfig['user.password.generator.special'];
+        serverConfig['user.password.generator.special'] ??
+            userPasswordGeneratorSpecial;
     usePasswordSecurityDuplicates =
-        serverConfig['user.password.security.duplicates'];
-    usePasswordSecurityAge = serverConfig['user.password.security.age'];
-    usePasswordSecurityAge = serverConfig['user.password.security.age'];
-    userPasswordSecurityHash = serverConfig['user.password.security.hash'];
-    useMailSecurity = serverConfig['user.mail.security'];
-    userMailShares = serverConfig['user.mail.shares'];
-    userNotificationSecurity = serverConfig['user.notification.security'];
-    userNotificationShares = serverConfig['user.notification.shares'];
-    userNotificationErrors = serverConfig['user.notification.errors'];
-    userNotificationAdmin = serverConfig['user.notification.admin'];
-    userEncryptionSse = serverConfig['user.encryption.sse'];
-    userEncryptionCse = serverConfig['user.encryption.cse'];
-    userSharingEditable = serverConfig['user.sharing.editable'];
-    userSharingResharing = serverConfig['user.sharing.resharing'];
-    userSessionLifetime = serverConfig['user.session.lifetime'];
-    serverVersion = serverConfig['server.version'];
-    serverAppVersion = serverConfig['server.app.version'];
-    serverBaseUrl = serverConfig['server.baseUrl'];
-    serverBaseUrlWebdav = serverConfig['server.baseUrl.webdav'];
-    serverSharingEnabled = serverConfig['server.sharing.enabled'];
-    serverSharingResharing = serverConfig['server.sharing.resharing'];
-    serverSharingAutocomplete = serverConfig['server.sharing.autocomplete'];
+        serverConfig['user.password.security.duplicates'] ??
+            usePasswordSecurityDuplicates;
+    usePasswordSecurityAge =
+        serverConfig['user.password.security.age'] ?? usePasswordSecurityAge;
+    usePasswordSecurityAge =
+        serverConfig['user.password.security.age'] ?? usePasswordSecurityAge;
+    userPasswordSecurityHash =
+        serverConfig['user.password.security.hash'] ?? userPasswordSecurityHash;
+    useMailSecurity = serverConfig['user.mail.security'] ?? useMailSecurity;
+    userMailShares = serverConfig['user.mail.shares'] ?? userMailShares;
+    userNotificationSecurity =
+        serverConfig['user.notification.security'] ?? userNotificationSecurity;
+    userNotificationShares =
+        serverConfig['user.notification.shares'] ?? userNotificationShares;
+    userNotificationErrors =
+        serverConfig['user.notification.errors'] ?? userNotificationErrors;
+    userNotificationAdmin =
+        serverConfig['user.notification.admin'] ?? userNotificationAdmin;
+    userEncryptionSse =
+        serverConfig['user.encryption.sse'] ?? userEncryptionSse;
+    userEncryptionCse =
+        serverConfig['user.encryption.cse'] ?? userEncryptionCse;
+    userSharingEditable =
+        serverConfig['user.sharing.editable'] ?? userSharingEditable;
+    userSharingResharing =
+        serverConfig['user.sharing.resharing'] ?? userSharingResharing;
+    userSessionLifetime =
+        serverConfig['user.session.lifetime'] ?? userSessionLifetime;
+    serverVersion = serverConfig['server.version'] ?? serverVersion;
+    serverAppVersion = serverConfig['server.app.version'] ?? serverAppVersion;
+    serverBaseUrl = serverConfig['server.baseUrl'] ?? serverBaseUrl;
+    serverBaseUrlWebdav =
+        serverConfig['server.baseUrl.webdav'] ?? serverBaseUrlWebdav;
+    serverSharingEnabled =
+        serverConfig['server.sharing.enabled'] ?? serverSharingEnabled;
+    serverSharingResharing =
+        serverConfig['server.sharing.resharing'] ?? serverSharingResharing;
+    serverSharingAutocomplete = serverConfig['server.sharing.autocomplete'] ??
+        serverSharingAutocomplete;
     for (dynamic item in serverConfig['server.sharing.types']) {
       serverSharingTypes.add(item);
     }
-    serverThemeColorPrimary = serverConfig['server.theme.color.primary'];
-    serverThemeColorText = serverConfig['server.theme.color.text'];
-    serverThemeColorBackground = serverConfig['server.theme.color.background'];
-    serverThemeBackground = serverConfig['server.theme.background'];
-    serverThemeLogo = serverConfig['server.theme.logo'];
-    serverThemeLabel = serverConfig['server.theme.label'];
-    serverThemeAppIcon = serverConfig['server.theme.app.icon'];
-    serverThemeFolderIcon = serverConfig['server.theme.folder.icon'];
-    serverHandbookUrl = serverConfig['server.handbook.url'];
-    serverPerformance = serverConfig['server.performance'];
+    serverThemeColorPrimary =
+        serverConfig['server.theme.color.primary'] ?? serverThemeColorPrimary;
+    serverThemeColorText =
+        serverConfig['server.theme.color.text'] ?? serverThemeColorText;
+    serverThemeColorBackground =
+        serverConfig['server.theme.color.background'] ??
+            serverThemeColorBackground;
+    serverThemeBackground =
+        serverConfig['server.theme.background'] ?? serverThemeBackground;
+    serverThemeLogo = serverConfig['server.theme.logo'] ?? serverThemeLogo;
+    serverThemeLabel = serverConfig['server.theme.label'] ?? serverThemeLabel;
+    serverThemeAppIcon =
+        serverConfig['server.theme.app.icon'] ?? serverThemeAppIcon;
+    serverThemeFolderIcon =
+        serverConfig['server.theme.folder.icon'] ?? serverThemeFolderIcon;
+    serverHandbookUrl =
+        serverConfig['server.handbook.url'] ?? serverHandbookUrl;
+    serverPerformance = serverConfig['server.performance'] ?? serverPerformance;
   }
 }

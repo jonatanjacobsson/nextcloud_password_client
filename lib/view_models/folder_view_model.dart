@@ -13,20 +13,20 @@ class FolderViewModel extends FolderModel {
 
   FolderViewModel.fromMap(Map<String, dynamic> folder) {
     folderModel = FolderModel();
-    folderModel.id = id = folder['id'];
-    folderModel.label = label = folder['label'];
-    folderModel.parent = parent = folder['parent'];
-    folderModel.revision = revision = folder['revision'];
-    folderModel.cseType = cseType = folder['cseType'];
-    folderModel.cseKey = cseKey = folder['cseKey'];
-    folderModel.sseType = sseType = folder['sseType'];
-    folderModel.client = client = folder['client'];
-    folderModel.hidden = hidden = folder['hidden'];
-    folderModel.trashed = trashed = folder['trashed'];
-    folderModel.favorite = favorite = folder['favorite'];
-    folderModel.created = created = folder['created'];
-    folderModel.updated = updated = folder['updated'];
-    folderModel.edited = edited = folder['edited'];
+    folderModel.id = id = folder['id'] ?? id;
+    folderModel.label = label = folder['label'] ?? label;
+    folderModel.parent = parent = folder['parent'] ?? parent;
+    folderModel.revision = revision = folder['revision'] ?? revision;
+    folderModel.cseType = cseType = folder['cseType'] ?? cseType;
+    folderModel.cseKey = cseKey = folder['cseKey'] ?? cseKey;
+    folderModel.sseType = sseType = folder['sseType'] ?? sseType;
+    folderModel.client = client = folder['client'] ?? client;
+    folderModel.hidden = hidden = folder['hidden'] ?? hidden;
+    folderModel.trashed = trashed = folder['trashed'] ?? trashed;
+    folderModel.favorite = favorite = folder['favorite'] ?? favorite;
+    folderModel.created = created = folder['created'] ?? created;
+    folderModel.updated = updated = folder['updated'] ?? updated;
+    folderModel.edited = edited = folder['edited'] ?? edited;
   }
 
   void refreshViewModel() {

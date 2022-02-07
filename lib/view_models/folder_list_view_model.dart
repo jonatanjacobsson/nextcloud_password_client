@@ -50,9 +50,9 @@ class FolderListViewModel extends ChangeNotifier implements ViewModelInterface {
   FolderViewModel getFolderById(String folderID) {
     FolderViewModel model = FolderViewModel();
     _folderViewModels.forEach((key, value) {
-      for (var element in value) {
-        if (element.id == folderID) {
-          model = element;
+      for (var folderViewModel in value) {
+        if (folderViewModel.id == folderID) {
+          model = folderViewModel;
         }
       }
     });

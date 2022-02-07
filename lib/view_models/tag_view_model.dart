@@ -13,20 +13,20 @@ class TagViewModel extends TagModel {
 
   TagViewModel.fromMap(Map<String, dynamic> tag) {
     tagModel = TagModel();
-    tagModel.id = id = tag['id'];
-    tagModel.label = label = tag['label'];
-    tagModel.revision = revision = tag['revision'];
-    tagModel.cseType = cseType = tag['cseType'];
-    tagModel.cseKey = cseKey = tag['cseKey'];
-    tagModel.sseType = sseType = tag['sseType'];
-    tagModel.client = client = tag['client'];
-    tagModel.color = tag['color'];
-    tagModel.hidden = hidden = tag['hidden'];
-    tagModel.trashed = trashed = tag['trashed'];
-    tagModel.favorite = favorite = tag['favorite'];
-    tagModel.created = created = tag['created'];
-    tagModel.updated = updated = tag['updated'];
-    tagModel.edited = edited = tag['edited'];
+    tagModel.id = id = tag['id'] ?? id;
+    tagModel.label = label = tag['label'] ?? label;
+    tagModel.revision = revision = tag['revision'] ?? revision;
+    tagModel.cseType = cseType = tag['cseType'] ?? cseType;
+    tagModel.cseKey = cseKey = tag['cseKey'] ?? cseKey;
+    tagModel.sseType = sseType = tag['sseType'] ?? sseType;
+    tagModel.client = client = tag['client'] ?? client;
+    tagModel.color = tag['color'] ?? color;
+    tagModel.hidden = hidden = tag['hidden'] ?? hidden;
+    tagModel.trashed = trashed = tag['trashed'] ?? trashed;
+    tagModel.favorite = favorite = tag['favorite'] ?? favorite;
+    tagModel.created = created = tag['created'] ?? created;
+    tagModel.updated = updated = tag['updated'] ?? updated;
+    tagModel.edited = edited = tag['edited'] ?? edited;
     refreshViewModel();
   }
 

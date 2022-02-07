@@ -44,35 +44,37 @@ class PasswordViewModel extends PasswordModel
   }
 
   PasswordViewModel.fromMap(Map<String, dynamic> password) {
-    passwordModel.id = id = password['id'];
-    passwordModel.label = label = password['label'];
-    passwordModel.username = username = password['username'];
-    passwordModel.password = this.password = password['password'];
-    passwordModel.url = url = password['url'];
-    passwordModel.notes = notes = password['notes'];
-    passwordModel.customFields = customFields = password['customFields'];
-    passwordModel.status = status = password['status'];
-    passwordModel.statusCode = statusCode = password['statusCode'];
-    passwordModel.hash = hash = password['hash'];
-    passwordModel.folder = folder = password['folder'];
-    passwordModel.revision = revision = password['revision'];
+    passwordModel.id = id = password['id'] ?? id;
+    passwordModel.label = label = password['label'] ?? label;
+    passwordModel.username = username = password['username'] ?? username;
+    passwordModel.password = this.password = password['password'] ?? password;
+    passwordModel.url = url = password['url'] ?? url;
+    passwordModel.notes = notes = password['notes'] ?? notes;
+    passwordModel.customFields =
+        customFields = password['customFields'] ?? customFields;
+    passwordModel.status = status = password['status'] ?? status;
+    passwordModel.statusCode =
+        statusCode = password['statusCode'] ?? statusCode;
+    passwordModel.hash = hash = password['hash'] ?? hash;
+    passwordModel.folder = folder = password['folder'] ?? folder;
+    passwordModel.revision = revision = password['revision'] ?? revision;
     if (password['share'] != null) {
       passwordShare = PasswordShareViewModel.fromMap(password['share']);
       passwordModel.share = passwordShare.passwordShareModel;
     }
 
-    passwordModel.shared = shared = password['shared'];
-    passwordModel.cseType = cseType = password['cseType'];
-    passwordModel.cseKey = cseKey = password['cseKey'];
-    passwordModel.sseType = sseType = password['sseType'];
-    passwordModel.client = client = password['client'];
-    passwordModel.hidden = hidden = password['hidden'];
-    passwordModel.trashed = trashed = password['trashed'];
-    passwordModel.favorite = favorite = password['favorite'];
-    passwordModel.editable = editable = password['editable'];
-    passwordModel.edited = edited = password['edited'];
-    passwordModel.created = created = password['created'];
-    passwordModel.updated = updated = password['updated'];
+    passwordModel.shared = shared = password['shared'] ?? shared;
+    passwordModel.cseType = cseType = password['cseType'] ?? cseType;
+    passwordModel.cseKey = cseKey = password['cseKey'] ?? cseKey;
+    passwordModel.sseType = sseType = password['sseType'] ?? sseType;
+    passwordModel.client = client = password['client'] ?? client;
+    passwordModel.hidden = hidden = password['hidden'] ?? hidden;
+    passwordModel.trashed = trashed = password['trashed'] ?? trashed;
+    passwordModel.favorite = favorite = password['favorite'] ?? favorite;
+    passwordModel.editable = editable = password['editable'] ?? editable;
+    passwordModel.edited = edited = password['edited'] ?? edited;
+    passwordModel.created = created = password['created'] ?? created;
+    passwordModel.updated = updated = password['updated'] ?? updated;
     revisionViewModels = getRevisionsFromAPI(password['revisions']);
     passwordModel.revisions = getRevisionModelFromViewModels();
     passwordModel.tags = tags = getTagIdsFromAPI(password['tags']);

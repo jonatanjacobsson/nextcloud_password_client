@@ -10,28 +10,32 @@ class PasswordRevisionViewModel extends PasswordRevisionModel {
   }
 
   PasswordRevisionViewModel.fromMap(Map<String, dynamic> revision) {
-    passwordRevisionModel.id = id = revision['id'];
-    passwordRevisionModel.label = label = revision['label'];
-    passwordRevisionModel.username = username = revision['username'];
-    passwordRevisionModel.password = password = revision['password'];
-    passwordRevisionModel.url = url = revision['url'];
-    passwordRevisionModel.notes = notes = revision['notes'];
+    passwordRevisionModel.id = id = revision['id'] ?? id;
+    passwordRevisionModel.label = label = revision['label'] ?? label;
+    passwordRevisionModel.username =
+        username = revision['username'] ?? username;
+    passwordRevisionModel.password =
+        password = revision['password'] ?? password;
+    passwordRevisionModel.url = url = revision['url'] ?? url;
+    passwordRevisionModel.notes = notes = revision['notes'] ?? notes;
     passwordRevisionModel.customFields =
-        customFields = revision['customFields'];
-    passwordRevisionModel.status = status = revision['status'];
-    passwordRevisionModel.statusCode = statusCode = revision['statusCode'];
-    passwordRevisionModel.hash = hash = revision['hash'];
-    passwordRevisionModel.folder = folder = revision['folder'];
-    passwordRevisionModel.cseType = cseType = revision['cseType'];
-    passwordRevisionModel.cseKey = cseKey = revision['cseKey'];
-    passwordRevisionModel.sseType = sseType = revision['sseType'];
-    passwordRevisionModel.client = client = revision['client'];
-    passwordRevisionModel.hidden = hidden = revision['hidden'];
-    passwordRevisionModel.trashed = trashed = revision['trashed'];
-    passwordRevisionModel.favorite = favorite = revision['favorite'];
-    passwordRevisionModel.edited = edited = revision['edited'];
-    passwordRevisionModel.created = created = revision['created'];
-    passwordRevisionModel.updated = updated = revision['updated'];
+        customFields = revision['customFields'] ?? customFields;
+    passwordRevisionModel.status = status = revision['status'] ?? status;
+    passwordRevisionModel.statusCode =
+        statusCode = revision['statusCode'] ?? statusCode;
+    passwordRevisionModel.hash = hash = revision['hash'] ?? hash;
+    passwordRevisionModel.folder = folder = revision['folder'] ?? folder;
+    passwordRevisionModel.cseType = cseType = revision['cseType'] ?? cseType;
+    passwordRevisionModel.cseKey = cseKey = revision['cseKey'] ?? cseKey;
+    passwordRevisionModel.sseType = sseType = revision['sseType'] ?? sseType;
+    passwordRevisionModel.client = client = revision['client'] ?? client;
+    passwordRevisionModel.hidden = hidden = revision['hidden'] ?? hidden;
+    passwordRevisionModel.trashed = trashed = revision['trashed'] ?? trashed;
+    passwordRevisionModel.favorite =
+        favorite = revision['favorite'] ?? favorite;
+    passwordRevisionModel.edited = edited = revision['edited'] ?? edited;
+    passwordRevisionModel.created = created = revision['created'] ?? created;
+    passwordRevisionModel.updated = updated = revision['updated'] ?? updated;
   }
 
   void refreshViewModel() {
