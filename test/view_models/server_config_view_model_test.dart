@@ -19,7 +19,7 @@ void main() {
     scvm.serverBaseUrl = 'test.test.org';
     expect(scvm.serverBaseUrl == scvm.serverConfigModel.serverBaseUrl, false);
     scvm.refreshDataModel();
-    expect(scvm.serverBaseUrl == scvm.serverConfigModel.serverBaseUrl, true);
+    expect(scvm.serverBaseUrl, scvm.serverConfigModel.serverBaseUrl);
   });
 
   test('refresh view model', () {
@@ -36,9 +36,7 @@ void main() {
         false);
     scvm.refreshViewModel();
     expect(
-        scvm.serverSharingEnabled ==
-            scvm.serverConfigModel.serverSharingEnabled,
-        true);
+        scvm.serverSharingEnabled, scvm.serverConfigModel.serverSharingEnabled);
   });
 
   test('handle logout', () {
@@ -47,7 +45,7 @@ void main() {
     scvm.serverVersion = '1.2.3';
     expect(scvm.serverVersion == scvm.serverConfigModel.serverVersion, false);
     scvm.handleLogout();
-    expect(scvm.serverVersion == scvm.serverConfigModel.serverVersion, true);
+    expect(scvm.serverVersion, scvm.serverConfigModel.serverVersion);
   });
   test('persist config', () {
     ServerConfigViewModel scvm = ServerConfigViewModel();
@@ -60,8 +58,7 @@ void main() {
       verify(() => dataAccessLayer.persistServerConfig(scvm.serverConfigModel))
           .called(1);
       expect(
-          scvm.serverThemeAppIcon == scvm.serverConfigModel.serverThemeAppIcon,
-          true);
+          scvm.serverThemeAppIcon, scvm.serverConfigModel.serverThemeAppIcon);
     });
   });
   test('load config', () {

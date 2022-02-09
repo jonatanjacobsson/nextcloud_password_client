@@ -27,17 +27,17 @@ void main() {
     cvm.userName = 'testUser';
     expect(cvm.userName == cvm.configModel.userName, false);
     cvm.refreshDataModel();
-    expect(cvm.userName == cvm.configModel.userName, true);
+    expect(cvm.userName, cvm.configModel.userName);
   });
 
   test('refresh view model', () {
     CredentialsViewModel cvm = CredentialsViewModel();
     cvm.dataAccessLayer = dataAccessLayer;
-    expect(cvm.clientPassword == cvm.configModel.clientPassword, true);
+    expect(cvm.clientPassword, cvm.configModel.clientPassword);
     cvm.configModel.clientPassword = 'antotherPassword';
     expect(cvm.clientPassword == cvm.configModel.clientPassword, false);
     cvm.refreshViewModel();
-    expect(cvm.clientPassword == cvm.configModel.clientPassword, true);
+    expect(cvm.clientPassword, cvm.configModel.clientPassword);
   });
 
   test('persist credentials', () {
@@ -51,7 +51,7 @@ void main() {
       verify(() => dataAccessLayer.persistCredentials(cvm.credentialsModel))
           .called(1);
     });
-    expect(cvm.password == cvm.configModel.password, true);
+    expect(cvm.password, cvm.configModel.password);
     expect(cvm.masterPassword == cvm.configModel.masterPassword, false);
 
     cvm.password = 'AnotherPassword';
@@ -63,7 +63,7 @@ void main() {
           .called(1);
     });
     expect(cvm.password == cvm.configModel.password, false);
-    expect(cvm.masterPassword == cvm.configModel.masterPassword, true);
+    expect(cvm.masterPassword, cvm.configModel.masterPassword);
   });
 
   test('load credentials', () {
@@ -81,6 +81,6 @@ void main() {
     cvm.masterPassword = 'testValue';
     expect(cvm.masterPassword == cvm.configModel.masterPassword, false);
     cvm.handleLogout();
-    expect(cvm.masterPassword == cvm.configModel.masterPassword, true);
+    expect(cvm.masterPassword, cvm.configModel.masterPassword);
   });
 }

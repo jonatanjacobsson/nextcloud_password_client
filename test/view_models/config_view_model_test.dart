@@ -53,18 +53,17 @@ void main() {
     expect(cvm.refreshRateInSeconds == cvm.configModel.refreshRateInSeconds,
         false);
     cvm.refreshDataModel();
-    expect(
-        cvm.refreshRateInSeconds == cvm.configModel.refreshRateInSeconds, true);
+    expect(cvm.refreshRateInSeconds, cvm.configModel.refreshRateInSeconds);
   });
 
   test('refresh view model', () {
     ConfigViewModel cvm = ConfigViewModel();
     cvm.dataAccessLayer = dataAccessLayer;
-    expect(cvm.loginSucceeded == cvm.configModel.loginSucceeded, true);
+    expect(cvm.loginSucceeded, cvm.configModel.loginSucceeded);
     cvm.configModel.loginSucceeded = true;
     expect(cvm.loginSucceeded == cvm.configModel.loginSucceeded, false);
     cvm.refreshViewModel();
-    expect(cvm.loginSucceeded == cvm.configModel.loginSucceeded, true);
+    expect(cvm.loginSucceeded, cvm.configModel.loginSucceeded);
   });
   test('handle logout', () {
     ConfigViewModel cvm = ConfigViewModel();
@@ -72,7 +71,7 @@ void main() {
     cvm.loginSucceeded = true;
     expect(cvm.loginSucceeded == cvm.configModel.loginSucceeded, false);
     cvm.handleLogout();
-    expect(cvm.loginSucceeded == cvm.configModel.loginSucceeded, true);
+    expect(cvm.loginSucceeded, cvm.configModel.loginSucceeded);
   });
   test('persist config', () {
     ConfigViewModel cvm = ConfigViewModel();
@@ -83,8 +82,7 @@ void main() {
 
     when(cvm.persistModel()).thenAnswer((_) {
       verify(() => dataAccessLayer.persistConfig(cvm.configModel)).called(1);
-      expect(cvm.$refreshRateInSeconds == cvm.configModel.$refreshRateInSeconds,
-          true);
+      expect(cvm.$refreshRateInSeconds, cvm.configModel.$refreshRateInSeconds);
     });
   });
   test('load config', () {
