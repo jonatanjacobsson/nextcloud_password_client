@@ -11,17 +11,19 @@ import 'dart:io';
 
 // Package imports:
 import 'package:mockito/mockito.dart' as _i1;
+
 // Project imports:
 import 'package:nextcloud_password_client/models/config_model.dart' as _i4;
 import 'package:nextcloud_password_client/models/credentials_model.dart' as _i9;
 import 'package:nextcloud_password_client/models/folder_model.dart' as _i7;
 import 'package:nextcloud_password_client/models/password_model.dart' as _i8;
-import 'package:nextcloud_password_client/models/server_config_model.dart'
-    as _i5;
 import 'package:nextcloud_password_client/models/tag_model.dart' as _i10;
 import 'package:nextcloud_password_client/utils/data_access_layer.dart' as _i2;
 import 'package:nextcloud_password_client/utils/view_state.dart' as _i6;
 import 'package:nextcloud_password_client/view_models/folder_view_model.dart';
+
+import 'package:nextcloud_password_client/models/server_config_model.dart'
+    as _i5;
 
 // ignore_for_file: avoid_redundant_argument_values
 // ignore_for_file: avoid_setters_without_getters

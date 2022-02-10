@@ -1,7 +1,8 @@
 // Flutter imports:
-import 'package:equatable/equatable.dart';
 import 'package:flutter/cupertino.dart';
+
 // Package imports:
+import 'package:equatable/equatable.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 part 'password_share_model.g.dart';

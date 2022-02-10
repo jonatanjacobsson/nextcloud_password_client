@@ -3,6 +3,7 @@ import 'dart:core';
 
 // Package imports:
 import 'package:hive_flutter/hive_flutter.dart';
+
 // Project imports:
 import 'package:nextcloud_password_client/models/base_model.dart';
 import 'package:nextcloud_password_client/models/password_revision_model.dart';

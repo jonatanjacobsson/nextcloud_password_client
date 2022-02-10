@@ -1,15 +1,16 @@
 // Flutter imports:
 import 'package:flutter/foundation.dart';
+
 // Package imports:
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
+
 // Project imports:
 import 'package:nextcloud_password_client/models/folder_model.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/view_models/folder_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/folder_view_model.dart';
-
 import 'shared_mocks.mocks.dart';
 
 @GenerateMocks([DataAccessLayer])

@@ -7,6 +7,7 @@
 
 // Package imports:
 import 'package:flutter_test/flutter_test.dart';
+
 // Project imports:
 import 'package:nextcloud_password_client/view_models/folder_view_model.dart';
 
