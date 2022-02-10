@@ -116,4 +116,92 @@ class ServerConfigViewModel extends ServerConfigModel {
     _serverConfigModel = ServerConfigModel();
     refreshViewModel();
   }
+
+  ServerConfigViewModel.fromMap(Map<String, dynamic> serverConfig) {
+    _serverConfigModel = ServerConfigModel();
+    _serverConfigModel.userPasswordGeneratorStrength =
+        userPasswordGeneratorStrength =
+            serverConfig['user.password.generator.strength'] ??
+                userPasswordGeneratorStrength;
+    _serverConfigModel.userPasswordGeneratorNumbers =
+        userPasswordGeneratorNumbers =
+            serverConfig['user.password.generator.numbers'] ??
+                userPasswordGeneratorNumbers;
+    _serverConfigModel.userPasswordGeneratorSpecial =
+        userPasswordGeneratorSpecial =
+            serverConfig['user.password.generator.special'] ??
+                userPasswordGeneratorSpecial;
+    _serverConfigModel.usePasswordSecurityDuplicates =
+        usePasswordSecurityDuplicates =
+            serverConfig['user.password.security.duplicates'] ??
+                usePasswordSecurityDuplicates;
+    _serverConfigModel.usePasswordSecurityAge = usePasswordSecurityAge =
+        serverConfig['user.password.security.age'] ?? usePasswordSecurityAge;
+    _serverConfigModel.usePasswordSecurityAge = usePasswordSecurityAge =
+        serverConfig['user.password.security.age'] ?? usePasswordSecurityAge;
+    _serverConfigModel.userPasswordSecurityHash = userPasswordSecurityHash =
+        serverConfig['user.password.security.hash'] ?? userPasswordSecurityHash;
+    _serverConfigModel.useMailSecurity =
+        useMailSecurity = serverConfig['user.mail.security'] ?? useMailSecurity;
+    _serverConfigModel.userMailShares =
+        userMailShares = serverConfig['user.mail.shares'] ?? userMailShares;
+    _serverConfigModel.userNotificationSecurity = userNotificationSecurity =
+        serverConfig['user.notification.security'] ?? userNotificationSecurity;
+    _serverConfigModel.userNotificationShares = userNotificationShares =
+        serverConfig['user.notification.shares'] ?? userNotificationShares;
+    _serverConfigModel.userNotificationErrors = userNotificationErrors =
+        serverConfig['user.notification.errors'] ?? userNotificationErrors;
+    _serverConfigModel.userNotificationAdmin = userNotificationAdmin =
+        serverConfig['user.notification.admin'] ?? userNotificationAdmin;
+    _serverConfigModel.userEncryptionSse = userEncryptionSse =
+        serverConfig['user.encryption.sse'] ?? userEncryptionSse;
+    _serverConfigModel.userEncryptionCse = userEncryptionCse =
+        serverConfig['user.encryption.cse'] ?? userEncryptionCse;
+    _serverConfigModel.userSharingEditable = userSharingEditable =
+        serverConfig['user.sharing.editable'] ?? userSharingEditable;
+    _serverConfigModel.userSharingResharing = userSharingResharing =
+        serverConfig['user.sharing.resharing'] ?? userSharingResharing;
+    _serverConfigModel.userSessionLifetime = userSessionLifetime =
+        serverConfig['user.session.lifetime'] ?? userSessionLifetime;
+    _serverConfigModel.serverVersion =
+        serverVersion = serverConfig['server.version'] ?? serverVersion;
+    _serverConfigModel.serverAppVersion = serverAppVersion =
+        serverConfig['server.app.version'] ?? serverAppVersion;
+    _serverConfigModel.serverBaseUrl =
+        serverBaseUrl = serverConfig['server.baseUrl'] ?? serverBaseUrl;
+    _serverConfigModel.serverBaseUrlWebdav = serverBaseUrlWebdav =
+        serverConfig['server.baseUrl.webdav'] ?? serverBaseUrlWebdav;
+    _serverConfigModel.serverSharingEnabled = serverSharingEnabled =
+        serverConfig['server.sharing.enabled'] ?? serverSharingEnabled;
+    _serverConfigModel.serverSharingResharing = serverSharingResharing =
+        serverConfig['server.sharing.resharing'] ?? serverSharingResharing;
+    _serverConfigModel.serverSharingAutocomplete = serverSharingAutocomplete =
+        serverConfig['server.sharing.autocomplete'] ??
+            serverSharingAutocomplete;
+    for (dynamic item in serverConfig['server.sharing.types']) {
+      _serverConfigModel.serverSharingTypes.add(item);
+      serverSharingTypes.add(item);
+    }
+    _serverConfigModel.serverThemeColorPrimary = serverThemeColorPrimary =
+        serverConfig['server.theme.color.primary'] ?? serverThemeColorPrimary;
+    _serverConfigModel.serverThemeColorText = serverThemeColorText =
+        serverConfig['server.theme.color.text'] ?? serverThemeColorText;
+    _serverConfigModel.serverThemeColorBackground = serverThemeColorBackground =
+        serverConfig['server.theme.color.background'] ??
+            serverThemeColorBackground;
+    _serverConfigModel.serverThemeBackground = serverThemeBackground =
+        serverConfig['server.theme.background'] ?? serverThemeBackground;
+    _serverConfigModel.serverThemeLogo =
+        serverThemeLogo = serverConfig['server.theme.logo'] ?? serverThemeLogo;
+    _serverConfigModel.serverThemeLabel = serverThemeLabel =
+        serverConfig['server.theme.label'] ?? serverThemeLabel;
+    _serverConfigModel.serverThemeAppIcon = serverThemeAppIcon =
+        serverConfig['server.theme.app.icon'] ?? serverThemeAppIcon;
+    _serverConfigModel.serverThemeFolderIcon = serverThemeFolderIcon =
+        serverConfig['server.theme.folder.icon'] ?? serverThemeFolderIcon;
+    _serverConfigModel.serverHandbookUrl = serverHandbookUrl =
+        serverConfig['server.handbook.url'] ?? serverHandbookUrl;
+    _serverConfigModel.serverPerformance = serverPerformance =
+        serverConfig['server.performance'] ?? serverPerformance;
+  }
 }

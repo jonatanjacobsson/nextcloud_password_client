@@ -1,6 +1,5 @@
 // Flutter imports:
 import 'package:flutter/material.dart';
-
 // Package imports:
 import 'package:hive_flutter/hive_flutter.dart';
 
@@ -149,76 +148,4 @@ class ServerConfigModel extends ChangeNotifier {
   ///An integer value indicating the server performance preference. 0 is a slow server where requests should be avoided (max 1 simultaneous request), 5 is a fast server which can handle many requests (x * 3 simultaneous requests), 6 is for unlimited requests.
   int serverPerformance = 2;
   ServerConfigModel();
-  ServerConfigModel.fromMap(Map<String, dynamic> serverConfig) {
-    userPasswordGeneratorStrength =
-        serverConfig['user.password.generator.strength'] ??
-            userPasswordGeneratorStrength;
-    userPasswordGeneratorNumbers =
-        serverConfig['user.password.generator.numbers'] ??
-            userPasswordGeneratorNumbers;
-    userPasswordGeneratorSpecial =
-        serverConfig['user.password.generator.special'] ??
-            userPasswordGeneratorSpecial;
-    usePasswordSecurityDuplicates =
-        serverConfig['user.password.security.duplicates'] ??
-            usePasswordSecurityDuplicates;
-    usePasswordSecurityAge =
-        serverConfig['user.password.security.age'] ?? usePasswordSecurityAge;
-    usePasswordSecurityAge =
-        serverConfig['user.password.security.age'] ?? usePasswordSecurityAge;
-    userPasswordSecurityHash =
-        serverConfig['user.password.security.hash'] ?? userPasswordSecurityHash;
-    useMailSecurity = serverConfig['user.mail.security'] ?? useMailSecurity;
-    userMailShares = serverConfig['user.mail.shares'] ?? userMailShares;
-    userNotificationSecurity =
-        serverConfig['user.notification.security'] ?? userNotificationSecurity;
-    userNotificationShares =
-        serverConfig['user.notification.shares'] ?? userNotificationShares;
-    userNotificationErrors =
-        serverConfig['user.notification.errors'] ?? userNotificationErrors;
-    userNotificationAdmin =
-        serverConfig['user.notification.admin'] ?? userNotificationAdmin;
-    userEncryptionSse =
-        serverConfig['user.encryption.sse'] ?? userEncryptionSse;
-    userEncryptionCse =
-        serverConfig['user.encryption.cse'] ?? userEncryptionCse;
-    userSharingEditable =
-        serverConfig['user.sharing.editable'] ?? userSharingEditable;
-    userSharingResharing =
-        serverConfig['user.sharing.resharing'] ?? userSharingResharing;
-    userSessionLifetime =
-        serverConfig['user.session.lifetime'] ?? userSessionLifetime;
-    serverVersion = serverConfig['server.version'] ?? serverVersion;
-    serverAppVersion = serverConfig['server.app.version'] ?? serverAppVersion;
-    serverBaseUrl = serverConfig['server.baseUrl'] ?? serverBaseUrl;
-    serverBaseUrlWebdav =
-        serverConfig['server.baseUrl.webdav'] ?? serverBaseUrlWebdav;
-    serverSharingEnabled =
-        serverConfig['server.sharing.enabled'] ?? serverSharingEnabled;
-    serverSharingResharing =
-        serverConfig['server.sharing.resharing'] ?? serverSharingResharing;
-    serverSharingAutocomplete = serverConfig['server.sharing.autocomplete'] ??
-        serverSharingAutocomplete;
-    for (dynamic item in serverConfig['server.sharing.types']) {
-      serverSharingTypes.add(item);
-    }
-    serverThemeColorPrimary =
-        serverConfig['server.theme.color.primary'] ?? serverThemeColorPrimary;
-    serverThemeColorText =
-        serverConfig['server.theme.color.text'] ?? serverThemeColorText;
-    serverThemeColorBackground =
-        serverConfig['server.theme.color.background'] ??
-            serverThemeColorBackground;
-    serverThemeBackground =
-        serverConfig['server.theme.background'] ?? serverThemeBackground;
-    serverThemeLogo = serverConfig['server.theme.logo'] ?? serverThemeLogo;
-    serverThemeLabel = serverConfig['server.theme.label'] ?? serverThemeLabel;
-    serverThemeAppIcon =
-        serverConfig['server.theme.app.icon'] ?? serverThemeAppIcon;
-    serverThemeFolderIcon =
-        serverConfig['server.theme.folder.icon'] ?? serverThemeFolderIcon;
-    serverHandbookUrl =
-        serverConfig['server.handbook.url'] ?? serverHandbookUrl;
-    serverPerformance = serverConfig['server.performance'] ?? serverPerformance;
-  }
 }

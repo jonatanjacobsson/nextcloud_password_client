@@ -10,77 +10,109 @@ import 'shared_mocks.mocks.dart';
 
 @GenerateMocks([DataAccessLayer])
 void main() {
-  final configViewModel = CredentialsViewModel();
   MockDataAccessLayer dataAccessLayer = MockDataAccessLayer();
-  configViewModel.dataAccessLayer = dataAccessLayer;
+
   test('initialize', () {
-    CredentialsViewModel cvm = CredentialsViewModel();
-    cvm.dataAccessLayer = dataAccessLayer;
-    when(cvm.initialize()).thenAnswer((_) async {
+    CredentialsViewModel credentialsViewModel = CredentialsViewModel();
+    credentialsViewModel.dataAccessLayer = dataAccessLayer;
+    when(credentialsViewModel.initialize()).thenAnswer((_) async {
       verify(() => dataAccessLayer.loadConfig()).called(1);
     });
   });
 
   test('refresh data model', () {
-    CredentialsViewModel cvm = CredentialsViewModel();
-    cvm.dataAccessLayer = dataAccessLayer;
-    cvm.userName = 'testUser';
-    expect(cvm.userName == cvm.configModel.userName, false);
-    cvm.refreshDataModel();
-    expect(cvm.userName, cvm.configModel.userName);
+    CredentialsViewModel credentialsViewModel = CredentialsViewModel();
+    credentialsViewModel.dataAccessLayer = dataAccessLayer;
+    credentialsViewModel.userName = 'testUser';
+    expect(
+        credentialsViewModel.userName ==
+            credentialsViewModel.configModel.userName,
+        false);
+    credentialsViewModel.refreshDataModel();
+    expect(credentialsViewModel.userName,
+        credentialsViewModel.configModel.userName);
   });
 
   test('refresh view model', () {
-    CredentialsViewModel cvm = CredentialsViewModel();
-    cvm.dataAccessLayer = dataAccessLayer;
-    expect(cvm.clientPassword, cvm.configModel.clientPassword);
-    cvm.configModel.clientPassword = 'antotherPassword';
-    expect(cvm.clientPassword == cvm.configModel.clientPassword, false);
-    cvm.refreshViewModel();
-    expect(cvm.clientPassword, cvm.configModel.clientPassword);
+    CredentialsViewModel credentialsViewModel = CredentialsViewModel();
+    credentialsViewModel.dataAccessLayer = dataAccessLayer;
+    expect(credentialsViewModel.clientPassword,
+        credentialsViewModel.configModel.clientPassword);
+    credentialsViewModel.configModel.clientPassword = 'antotherPassword';
+    expect(
+        credentialsViewModel.clientPassword ==
+            credentialsViewModel.configModel.clientPassword,
+        false);
+    credentialsViewModel.refreshViewModel();
+    expect(credentialsViewModel.clientPassword,
+        credentialsViewModel.configModel.clientPassword);
   });
 
   test('persist credentials', () {
-    CredentialsViewModel cvm = CredentialsViewModel();
-    cvm.dataAccessLayer = dataAccessLayer;
-    cvm.password = 'TestPassword';
-    cvm.masterPassword = 'TestMaster';
-    expect(cvm.password == cvm.configModel.password, false);
-    expect(cvm.masterPassword == cvm.configModel.masterPassword, false);
-    when(cvm.persistModel(true, false)).thenAnswer((_) {
-      verify(() => dataAccessLayer.persistCredentials(cvm.credentialsModel))
-          .called(1);
+    CredentialsViewModel credentialsViewModel = CredentialsViewModel();
+    credentialsViewModel.dataAccessLayer = dataAccessLayer;
+    credentialsViewModel.password = 'TestPassword';
+    credentialsViewModel.masterPassword = 'TestMaster';
+    expect(
+        credentialsViewModel.password ==
+            credentialsViewModel.configModel.password,
+        false);
+    expect(
+        credentialsViewModel.masterPassword ==
+            credentialsViewModel.configModel.masterPassword,
+        false);
+    when(credentialsViewModel.persistModel(true, false)).thenAnswer((_) {
+      verify(() => dataAccessLayer
+          .persistCredentials(credentialsViewModel.credentialsModel)).called(1);
     });
-    expect(cvm.password, cvm.configModel.password);
-    expect(cvm.masterPassword == cvm.configModel.masterPassword, false);
+    expect(credentialsViewModel.password,
+        credentialsViewModel.configModel.password);
+    expect(
+        credentialsViewModel.masterPassword ==
+            credentialsViewModel.configModel.masterPassword,
+        false);
 
-    cvm.password = 'AnotherPassword';
-    cvm.masterPassword = 'AnotherMaster';
-    expect(cvm.password == cvm.configModel.password, false);
-    expect(cvm.masterPassword == cvm.configModel.masterPassword, false);
-    when(cvm.persistModel(false, true)).thenAnswer((_) {
-      verify(() => dataAccessLayer.persistCredentials(cvm.credentialsModel))
-          .called(1);
+    credentialsViewModel.password = 'AnotherPassword';
+    credentialsViewModel.masterPassword = 'AnotherMaster';
+    expect(
+        credentialsViewModel.password ==
+            credentialsViewModel.configModel.password,
+        false);
+    expect(
+        credentialsViewModel.masterPassword ==
+            credentialsViewModel.configModel.masterPassword,
+        false);
+    when(credentialsViewModel.persistModel(false, true)).thenAnswer((_) {
+      verify(() => dataAccessLayer
+          .persistCredentials(credentialsViewModel.credentialsModel)).called(1);
     });
-    expect(cvm.password == cvm.configModel.password, false);
-    expect(cvm.masterPassword, cvm.configModel.masterPassword);
+    expect(
+        credentialsViewModel.password ==
+            credentialsViewModel.configModel.password,
+        false);
+    expect(credentialsViewModel.masterPassword,
+        credentialsViewModel.configModel.masterPassword);
   });
 
   test('load credentials', () {
-    CredentialsViewModel cvm = CredentialsViewModel();
+    CredentialsViewModel credentialsViewModel = CredentialsViewModel();
     clearInteractions(dataAccessLayer);
-    cvm.dataAccessLayer = dataAccessLayer;
-    when(cvm.loadModel()).thenAnswer((_) async {
+    credentialsViewModel.dataAccessLayer = dataAccessLayer;
+    when(credentialsViewModel.loadModel()).thenAnswer((_) async {
       verify(() => dataAccessLayer.loadConfig()).called(1);
     });
   });
 
   test('handle logout', () {
-    CredentialsViewModel cvm = CredentialsViewModel();
-    cvm.dataAccessLayer = dataAccessLayer;
-    cvm.masterPassword = 'testValue';
-    expect(cvm.masterPassword == cvm.configModel.masterPassword, false);
-    cvm.handleLogout();
-    expect(cvm.masterPassword, cvm.configModel.masterPassword);
+    CredentialsViewModel credentialsViewModel = CredentialsViewModel();
+    credentialsViewModel.dataAccessLayer = dataAccessLayer;
+    credentialsViewModel.masterPassword = 'testValue';
+    expect(
+        credentialsViewModel.masterPassword ==
+            credentialsViewModel.configModel.masterPassword,
+        false);
+    credentialsViewModel.handleLogout();
+    expect(credentialsViewModel.masterPassword,
+        credentialsViewModel.configModel.masterPassword);
   });
 }

@@ -11,94 +11,120 @@ import 'shared_mocks.mocks.dart';
 
 @GenerateMocks([DataAccessLayer])
 void main() {
-  final configViewModel = ConfigViewModel();
   MockDataAccessLayer dataAccessLayer = MockDataAccessLayer();
-  configViewModel.dataAccessLayer = dataAccessLayer;
   test('temporary Id should be incremented', () {
+    ConfigViewModel configViewModel = ConfigViewModel();
+    configViewModel.dataAccessLayer = dataAccessLayer;
     expect(configViewModel.geTemporaryID(), 1);
     expect(configViewModel.geTemporaryID(), 2);
   });
 
   test('refresh rate attribute should be changed', () {
+    ConfigViewModel configViewModel = ConfigViewModel();
+    configViewModel.dataAccessLayer = dataAccessLayer;
     expect(configViewModel.refreshRateInSeconds, 10);
     configViewModel.refreshRateInSeconds = 20;
     expect(configViewModel.refreshRateInSeconds, 20);
   });
 
   test('save master password attribute should be changed', () {
+    ConfigViewModel configViewModel = ConfigViewModel();
+    configViewModel.dataAccessLayer = dataAccessLayer;
     expect(configViewModel.saveMasterPassword, false);
     configViewModel.saveMasterPassword = true;
     expect(configViewModel.saveMasterPassword, true);
   });
   test('use local copy attribute should be changed', () {
+    ConfigViewModel configViewModel = ConfigViewModel();
+    configViewModel.dataAccessLayer = dataAccessLayer;
     expect(configViewModel.useLocalCopy, false);
     configViewModel.useLocalCopy = true;
     expect(configViewModel.useLocalCopy, true);
   });
   test('save credentials attribute should be changed', () {
+    ConfigViewModel configViewModel = ConfigViewModel();
+    configViewModel.dataAccessLayer = dataAccessLayer;
     expect(configViewModel.saveCredentials, false);
     configViewModel.saveCredentials = true;
     expect(configViewModel.saveCredentials, true);
   });
 
   test('theme attribute should be changed', () {
+    ConfigViewModel configViewModel = ConfigViewModel();
+    configViewModel.dataAccessLayer = dataAccessLayer;
     expect(configViewModel.selectedTheme, Themes.nextcloud);
     configViewModel.selectedTheme = Themes.dark;
     expect(configViewModel.selectedTheme, Themes.dark);
   });
   test('refresh data model', () {
-    ConfigViewModel cvm = ConfigViewModel();
-    cvm.dataAccessLayer = dataAccessLayer;
-    cvm.refreshRateInSeconds = 30;
-    expect(cvm.refreshRateInSeconds == cvm.configModel.refreshRateInSeconds,
+    ConfigViewModel configViewModel = ConfigViewModel();
+    configViewModel.dataAccessLayer = dataAccessLayer;
+    configViewModel.refreshRateInSeconds = 30;
+    expect(
+        configViewModel.refreshRateInSeconds ==
+            configViewModel.configModel.refreshRateInSeconds,
         false);
-    cvm.refreshDataModel();
-    expect(cvm.refreshRateInSeconds, cvm.configModel.refreshRateInSeconds);
+    configViewModel.refreshDataModel();
+    expect(configViewModel.refreshRateInSeconds,
+        configViewModel.configModel.refreshRateInSeconds);
   });
 
   test('refresh view model', () {
-    ConfigViewModel cvm = ConfigViewModel();
-    cvm.dataAccessLayer = dataAccessLayer;
-    expect(cvm.loginSucceeded, cvm.configModel.loginSucceeded);
-    cvm.configModel.loginSucceeded = true;
-    expect(cvm.loginSucceeded == cvm.configModel.loginSucceeded, false);
-    cvm.refreshViewModel();
-    expect(cvm.loginSucceeded, cvm.configModel.loginSucceeded);
+    ConfigViewModel configViewModel = ConfigViewModel();
+    configViewModel.dataAccessLayer = dataAccessLayer;
+    expect(configViewModel.loginSucceeded,
+        configViewModel.configModel.loginSucceeded);
+    configViewModel.configModel.loginSucceeded = true;
+    expect(
+        configViewModel.loginSucceeded ==
+            configViewModel.configModel.loginSucceeded,
+        false);
+    configViewModel.refreshViewModel();
+    expect(configViewModel.loginSucceeded,
+        configViewModel.configModel.loginSucceeded);
   });
   test('handle logout', () {
-    ConfigViewModel cvm = ConfigViewModel();
-    cvm.dataAccessLayer = dataAccessLayer;
-    cvm.loginSucceeded = true;
-    expect(cvm.loginSucceeded == cvm.configModel.loginSucceeded, false);
-    cvm.handleLogout();
-    expect(cvm.loginSucceeded, cvm.configModel.loginSucceeded);
+    ConfigViewModel configViewModel = ConfigViewModel();
+    configViewModel.dataAccessLayer = dataAccessLayer;
+    configViewModel.loginSucceeded = true;
+    expect(
+        configViewModel.loginSucceeded ==
+            configViewModel.configModel.loginSucceeded,
+        false);
+    configViewModel.handleLogout();
+    expect(configViewModel.loginSucceeded,
+        configViewModel.configModel.loginSucceeded);
   });
   test('persist config', () {
-    ConfigViewModel cvm = ConfigViewModel();
-    cvm.dataAccessLayer = dataAccessLayer;
-    cvm.configModel.$refreshRateInSeconds = 30;
-    expect(cvm.$refreshRateInSeconds == cvm.configModel.$refreshRateInSeconds,
+    ConfigViewModel configViewModel = ConfigViewModel();
+    configViewModel.dataAccessLayer = dataAccessLayer;
+    configViewModel.configModel.$refreshRateInSeconds = 30;
+    expect(
+        configViewModel.$refreshRateInSeconds ==
+            configViewModel.configModel.$refreshRateInSeconds,
         false);
 
-    when(cvm.persistModel()).thenAnswer((_) {
-      verify(() => dataAccessLayer.persistConfig(cvm.configModel)).called(1);
-      expect(cvm.$refreshRateInSeconds, cvm.configModel.$refreshRateInSeconds);
+    when(configViewModel.persistModel()).thenAnswer((_) {
+      verify(() => dataAccessLayer.persistConfig(configViewModel.configModel))
+          .called(1);
+      expect(configViewModel.$refreshRateInSeconds,
+          configViewModel.configModel.$refreshRateInSeconds);
     });
   });
   test('load config', () {
-    ConfigViewModel cvm = ConfigViewModel();
+    ConfigViewModel configViewModel = ConfigViewModel();
     clearInteractions(dataAccessLayer);
-    cvm.dataAccessLayer = dataAccessLayer;
-    when(cvm.loadModel()).thenAnswer((_) {
+    configViewModel.dataAccessLayer = dataAccessLayer;
+    when(configViewModel.loadModel()).thenAnswer((_) {
       verify(() => dataAccessLayer.loadConfig()).called(1);
     });
   });
 
   test('initialize', () {
-    ConfigViewModel cvm = ConfigViewModel();
+    ConfigViewModel configViewModel = ConfigViewModel();
     clearInteractions(dataAccessLayer);
-    cvm.dataAccessLayer = dataAccessLayer;
-    when(cvm.initialize()).thenAnswer((_) async {
+    configViewModel.dataAccessLayer = dataAccessLayer;
+    when(configViewModel.initialize()).thenAnswer((_) async {
       verify(() => dataAccessLayer.loadConfig()).called(1);
     });
   });

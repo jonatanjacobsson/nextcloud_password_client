@@ -2,64 +2,64 @@
 import 'package:nextcloud_password_client/models/folder_model.dart';
 
 class FolderViewModel extends FolderModel {
-  FolderModel folderModel = FolderModel();
-
+  FolderModel _folderModel = FolderModel();
+  FolderModel get folderModel => _folderModel;
   FolderViewModel();
 
   FolderViewModel.fromModel(FolderModel model) {
-    folderModel = model;
+    _folderModel = model;
     refreshViewModel();
   }
 
   FolderViewModel.fromMap(Map<String, dynamic> folder) {
-    folderModel = FolderModel();
-    folderModel.id = id = folder['id'] ?? id;
-    folderModel.label = label = folder['label'] ?? label;
-    folderModel.parent = parent = folder['parent'] ?? parent;
-    folderModel.revision = revision = folder['revision'] ?? revision;
-    folderModel.cseType = cseType = folder['cseType'] ?? cseType;
-    folderModel.cseKey = cseKey = folder['cseKey'] ?? cseKey;
-    folderModel.sseType = sseType = folder['sseType'] ?? sseType;
-    folderModel.client = client = folder['client'] ?? client;
-    folderModel.hidden = hidden = folder['hidden'] ?? hidden;
-    folderModel.trashed = trashed = folder['trashed'] ?? trashed;
-    folderModel.favorite = favorite = folder['favorite'] ?? favorite;
-    folderModel.created = created = folder['created'] ?? created;
-    folderModel.updated = updated = folder['updated'] ?? updated;
-    folderModel.edited = edited = folder['edited'] ?? edited;
+    _folderModel = FolderModel();
+    _folderModel.id = id = folder['id'] ?? id;
+    _folderModel.label = label = folder['label'] ?? label;
+    _folderModel.parent = parent = folder['parent'] ?? parent;
+    _folderModel.revision = revision = folder['revision'] ?? revision;
+    _folderModel.cseType = cseType = folder['cseType'] ?? cseType;
+    _folderModel.cseKey = cseKey = folder['cseKey'] ?? cseKey;
+    _folderModel.sseType = sseType = folder['sseType'] ?? sseType;
+    _folderModel.client = client = folder['client'] ?? client;
+    _folderModel.hidden = hidden = folder['hidden'] ?? hidden;
+    _folderModel.trashed = trashed = folder['trashed'] ?? trashed;
+    _folderModel.favorite = favorite = folder['favorite'] ?? favorite;
+    _folderModel.created = created = folder['created'] ?? created;
+    _folderModel.updated = updated = folder['updated'] ?? updated;
+    _folderModel.edited = edited = folder['edited'] ?? edited;
   }
 
   void refreshViewModel() {
-    id = folderModel.id;
-    label = folderModel.label;
-    parent = folderModel.parent;
-    revision = folderModel.revision;
-    cseType = folderModel.cseType;
-    cseKey = folderModel.cseKey;
-    sseType = folderModel.sseType;
-    client = folderModel.client;
-    hidden = folderModel.hidden;
-    trashed = folderModel.trashed;
-    favorite = folderModel.favorite;
-    created = folderModel.created;
-    updated = folderModel.updated;
-    edited = folderModel.edited;
+    id = _folderModel.id;
+    label = _folderModel.label;
+    parent = _folderModel.parent;
+    revision = _folderModel.revision;
+    cseType = _folderModel.cseType;
+    cseKey = _folderModel.cseKey;
+    sseType = _folderModel.sseType;
+    client = _folderModel.client;
+    hidden = _folderModel.hidden;
+    trashed = _folderModel.trashed;
+    favorite = _folderModel.favorite;
+    created = _folderModel.created;
+    updated = _folderModel.updated;
+    edited = _folderModel.edited;
   }
 
   void refreshDataModel() {
-    folderModel.id = id;
-    folderModel.label = label;
-    folderModel.parent = parent;
-    folderModel.revision = revision;
-    folderModel.cseType = cseType;
-    folderModel.cseKey = cseKey;
-    folderModel.sseType = sseType;
-    folderModel.client = client;
-    folderModel.hidden = hidden;
-    folderModel.trashed = trashed;
-    folderModel.favorite = favorite;
-    folderModel.created = created;
-    folderModel.updated = updated;
-    folderModel.edited = edited;
+    _folderModel.id = id;
+    _folderModel.label = label;
+    _folderModel.parent = parent;
+    _folderModel.revision = revision;
+    _folderModel.cseType = cseType;
+    _folderModel.cseKey = cseKey;
+    _folderModel.sseType = sseType;
+    _folderModel.client = client;
+    _folderModel.hidden = hidden;
+    _folderModel.trashed = trashed;
+    _folderModel.favorite = favorite;
+    _folderModel.created = created;
+    _folderModel.updated = updated;
+    _folderModel.edited = edited;
   }
 }

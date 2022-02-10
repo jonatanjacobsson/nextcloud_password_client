@@ -3,7 +3,6 @@ import 'dart:core';
 
 // Package imports:
 import 'package:hive_flutter/hive_flutter.dart';
-
 // Project imports:
 import 'package:nextcloud_password_client/models/base_model.dart';
 import 'package:nextcloud_password_client/models/password_revision_model.dart';
@@ -80,5 +79,25 @@ class PasswordModel extends BaseModel {
   @HiveField(28)
   String favIconString = '';
 
+  @override
+  List<Object?> get props => [
+        super.props,
+        username,
+        password,
+        url,
+        notes,
+        customFields,
+        status,
+        statusCode,
+        hash,
+        folder,
+        share,
+        shared,
+        editable,
+        revision,
+        tags,
+        shares,
+        favIconString
+      ];
   PasswordModel();
 }

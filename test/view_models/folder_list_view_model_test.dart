@@ -1,26 +1,21 @@
-// Dart imports:
-import 'dart:math';
-
 // Flutter imports:
 import 'package:flutter/foundation.dart';
-
 // Package imports:
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
-
 // Project imports:
 import 'package:nextcloud_password_client/models/folder_model.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/view_models/folder_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/folder_view_model.dart';
+
 import 'shared_mocks.mocks.dart';
 
 @GenerateMocks([DataAccessLayer])
 void main() {
   MockDataAccessLayer dataAccessLayer = MockDataAccessLayer();
-  FolderListViewModel folderListViewModel = FolderListViewModel();
-  folderListViewModel.dataAccessLayer = dataAccessLayer;
+
   Map<String, List<FolderViewModel>> folderViewModels = {};
   for (FolderModel folder in dataAccessLayer.loadFolder()) {
     if (!folderViewModels.containsKey(folder.parent)) {
@@ -34,19 +29,24 @@ void main() {
   });
 
   test('initialize', () {
+    FolderListViewModel folderListViewModel = FolderListViewModel();
     clearInteractions(dataAccessLayer);
+    folderListViewModel.dataAccessLayer = dataAccessLayer;
     when(folderListViewModel.initialize()).thenAnswer((_) async {
       expect(folderViewModels == folderListViewModel.folderViewModels, true);
       verify(() => dataAccessLayer.loadFolder()).called(1);
     });
   });
   test('setFolderViewModels', () {
-    folderListViewModel.folderViewModels = {};
+    FolderListViewModel folderListViewModel = FolderListViewModel();
+    folderListViewModel.dataAccessLayer = dataAccessLayer;
     folderListViewModel.folderViewModels = folderViewModels;
     expect(folderViewModels, folderListViewModel.folderViewModels);
   });
 
   test('persistModel', () {
+    FolderListViewModel folderListViewModel = FolderListViewModel();
+    folderListViewModel.dataAccessLayer = dataAccessLayer;
     when(folderListViewModel.persistModel()).thenAnswer((_) async {
       verify(() => dataAccessLayer
               .persistFolder([folderViewModels.values.first.first.folderModel]))
@@ -55,6 +55,8 @@ void main() {
   });
 
   test('getFolderById', () {
+    FolderListViewModel folderListViewModel = FolderListViewModel();
+    folderListViewModel.dataAccessLayer = dataAccessLayer;
     folderListViewModel.folderViewModels = folderViewModels;
     FolderViewModel localFolder = folderViewModels.values.first.first;
     FolderViewModel folder = folderListViewModel.getFolderById(localFolder.id);
@@ -62,6 +64,8 @@ void main() {
   });
 
   test('getFavoriteFolder', () {
+    FolderListViewModel folderListViewModel = FolderListViewModel();
+    folderListViewModel.dataAccessLayer = dataAccessLayer;
     folderListViewModel.folderViewModels = folderViewModels;
     List<FolderViewModel> favorites = [];
     for (List<FolderViewModel> folderViewModels in folderViewModels.values) {
@@ -81,6 +85,8 @@ void main() {
   });
 
   test('getParentFolder', () {
+    FolderListViewModel folderListViewModel = FolderListViewModel();
+    folderListViewModel.dataAccessLayer = dataAccessLayer;
     folderListViewModel.folderViewModels = folderViewModels;
     List<String> parents = [];
     List<String> parentsFromListViewModel = [];
@@ -101,8 +107,50 @@ void main() {
   });
 
   test('logout', () {
+    FolderListViewModel folderListViewModel = FolderListViewModel();
+    folderListViewModel.dataAccessLayer = dataAccessLayer;
     folderListViewModel.folderViewModels = folderViewModels;
     folderListViewModel.handleLogout();
     expect(folderListViewModel.folderViewModels.isEmpty, true);
+  });
+  test('refreshDataModel', () {
+    FolderListViewModel folderListViewModel = FolderListViewModel();
+    folderListViewModel.dataAccessLayer = dataAccessLayer;
+    folderListViewModel.folderViewModels = folderViewModels;
+    List<FolderModel> localModels = [];
+    List<FolderModel> listViewModels = [];
+
+    for (List<FolderViewModel> folderViewModelsFor in folderViewModels.values) {
+      for (FolderViewModel folderViewModel in folderViewModelsFor) {
+        folderViewModel.hidden = folderViewModel.folderModel.hidden = true;
+        folderViewModel.client = folderViewModel.folderModel.client = 'test';
+        localModels.add(folderViewModel.folderModel);
+      }
+    }
+    // expect(listEquals(localModels, listViewModels), false);
+
+    for (List<FolderViewModel> folderViewModelsFor
+        in folderListViewModel.folderViewModels.values) {
+      for (FolderViewModel folderViewModel in folderViewModelsFor) {
+        folderViewModel.client = 'test';
+        folderViewModel.hidden = true;
+        listViewModels.add(folderViewModel.folderModel);
+      }
+    }
+    folderListViewModel.refreshDataModel();
+    listViewModels.clear();
+    for (List<FolderViewModel> folderViewModels
+        in folderListViewModel.folderViewModels.values) {
+      for (FolderViewModel folderViewModel in folderViewModels) {
+        listViewModels.add(folderViewModel.folderModel);
+      }
+    }
+    expect(listEquals(localModels, listViewModels), true);
+  });
+
+  test('refreshViewModel', () {
+    FolderListViewModel folderListViewModel = FolderListViewModel();
+    folderListViewModel.dataAccessLayer = dataAccessLayer;
+    folderListViewModel.folderViewModels = folderViewModels;
   });
 }

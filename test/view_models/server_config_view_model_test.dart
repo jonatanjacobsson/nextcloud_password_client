@@ -10,71 +10,81 @@ import 'shared_mocks.mocks.dart';
 
 @GenerateMocks([DataAccessLayer])
 void main() {
-  ServerConfigViewModel serverConfigViewModel = ServerConfigViewModel();
   DataAccessLayer dataAccessLayer = MockDataAccessLayer();
-  serverConfigViewModel.dataAccessLayer = dataAccessLayer;
   test('refresh data model', () {
-    ServerConfigViewModel scvm = ServerConfigViewModel();
-    scvm.dataAccessLayer = dataAccessLayer;
-    scvm.serverBaseUrl = 'test.test.org';
-    expect(scvm.serverBaseUrl == scvm.serverConfigModel.serverBaseUrl, false);
-    scvm.refreshDataModel();
-    expect(scvm.serverBaseUrl, scvm.serverConfigModel.serverBaseUrl);
+    ServerConfigViewModel serverConfigViewModel = ServerConfigViewModel();
+    serverConfigViewModel.dataAccessLayer = dataAccessLayer;
+    serverConfigViewModel.serverBaseUrl = 'test.test.org';
+    expect(
+        serverConfigViewModel.serverBaseUrl ==
+            serverConfigViewModel.serverConfigModel.serverBaseUrl,
+        false);
+    serverConfigViewModel.refreshDataModel();
+    expect(serverConfigViewModel.serverBaseUrl,
+        serverConfigViewModel.serverConfigModel.serverBaseUrl);
   });
 
   test('refresh view model', () {
-    ServerConfigViewModel scvm = ServerConfigViewModel();
-    scvm.dataAccessLayer = dataAccessLayer;
+    ServerConfigViewModel serverConfigViewModel = ServerConfigViewModel();
+    serverConfigViewModel.dataAccessLayer = dataAccessLayer;
     expect(
-        scvm.serverSharingEnabled ==
-            scvm.serverConfigModel.serverSharingEnabled,
+        serverConfigViewModel.serverSharingEnabled ==
+            serverConfigViewModel.serverConfigModel.serverSharingEnabled,
         true);
-    scvm.serverSharingEnabled = false;
+    serverConfigViewModel.serverSharingEnabled = false;
     expect(
-        scvm.serverSharingEnabled ==
-            scvm.serverConfigModel.serverSharingEnabled,
+        serverConfigViewModel.serverSharingEnabled ==
+            serverConfigViewModel.serverConfigModel.serverSharingEnabled,
         false);
-    scvm.refreshViewModel();
-    expect(
-        scvm.serverSharingEnabled, scvm.serverConfigModel.serverSharingEnabled);
+    serverConfigViewModel.refreshViewModel();
+    expect(serverConfigViewModel.serverSharingEnabled,
+        serverConfigViewModel.serverConfigModel.serverSharingEnabled);
   });
 
   test('handle logout', () {
-    ServerConfigViewModel scvm = ServerConfigViewModel();
-    scvm.dataAccessLayer = dataAccessLayer;
-    scvm.serverVersion = '1.2.3';
-    expect(scvm.serverVersion == scvm.serverConfigModel.serverVersion, false);
-    scvm.handleLogout();
-    expect(scvm.serverVersion, scvm.serverConfigModel.serverVersion);
+    ServerConfigViewModel serverConfigViewModel = ServerConfigViewModel();
+    serverConfigViewModel.dataAccessLayer = dataAccessLayer;
+    serverConfigViewModel.serverVersion = '1.2.3';
+    expect(
+        serverConfigViewModel.serverVersion ==
+            serverConfigViewModel.serverConfigModel.serverVersion,
+        false);
+    serverConfigViewModel.handleLogout();
+    expect(serverConfigViewModel.serverVersion,
+        serverConfigViewModel.serverConfigModel.serverVersion);
   });
   test('persist config', () {
-    ServerConfigViewModel scvm = ServerConfigViewModel();
-    scvm.dataAccessLayer = dataAccessLayer;
-    scvm.serverConfigModel.serverThemeAppIcon = 'test';
-    expect(scvm.serverThemeAppIcon == scvm.serverConfigModel.serverThemeAppIcon,
+    ServerConfigViewModel serverConfigViewModel = ServerConfigViewModel();
+    serverConfigViewModel.dataAccessLayer = dataAccessLayer;
+    serverConfigViewModel.serverConfigModel.serverThemeAppIcon = 'test';
+    expect(
+        serverConfigViewModel.serverThemeAppIcon ==
+            serverConfigViewModel.serverConfigModel.serverThemeAppIcon,
         false);
 
-    when(scvm.persistConfig()).thenAnswer((_) {
-      verify(() => dataAccessLayer.persistServerConfig(scvm.serverConfigModel))
-          .called(1);
-      expect(
-          scvm.serverThemeAppIcon, scvm.serverConfigModel.serverThemeAppIcon);
+    when(serverConfigViewModel.persistConfig()).thenAnswer((_) {
+      verify(() => dataAccessLayer.persistServerConfig(
+          serverConfigViewModel.serverConfigModel)).called(1);
+      expect(serverConfigViewModel.serverThemeAppIcon,
+          serverConfigViewModel.serverConfigModel.serverThemeAppIcon);
     });
   });
   test('load config', () {
-    ServerConfigViewModel scvm = ServerConfigViewModel();
+    ServerConfigViewModel serverConfigViewModel = ServerConfigViewModel();
+
     clearInteractions(dataAccessLayer);
-    scvm.dataAccessLayer = dataAccessLayer;
-    when(scvm.loadServerConfig()).thenAnswer((_) {
+    serverConfigViewModel.dataAccessLayer = dataAccessLayer;
+    when(serverConfigViewModel.loadServerConfig()).thenAnswer((_) {
       verify(() => dataAccessLayer.loadConfig()).called(1);
     });
   });
 
   test('initialize', () {
-    ServerConfigViewModel scvm = ServerConfigViewModel();
+    ServerConfigViewModel serverConfigViewModel = ServerConfigViewModel();
+
     clearInteractions(dataAccessLayer);
-    scvm.dataAccessLayer = dataAccessLayer;
-    when(scvm.initialize()).thenAnswer((_) async {
+    serverConfigViewModel.dataAccessLayer = dataAccessLayer;
+    when(serverConfigViewModel.initialize()).thenAnswer((_) async {
       verify(() => dataAccessLayer.loadConfig()).called(1);
     });
   });

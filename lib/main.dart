@@ -2,17 +2,13 @@
 import 'dart:async';
 import 'dart:io';
 
-// Flutter imports:
-import 'package:flutter/material.dart';
-
 // Package imports:
 import 'package:bitsdojo_window/bitsdojo_window.dart';
+// Flutter imports:
+import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_sodium/flutter_sodium.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:provider/provider.dart';
-
 // Project imports:
 import 'package:nextcloud_password_client/constants/page_config_constants.dart';
 import 'package:nextcloud_password_client/constants/persistence_constants.dart';
@@ -24,7 +20,6 @@ import 'package:nextcloud_password_client/models/config_model.dart';
 import 'package:nextcloud_password_client/models/credentials_model.dart';
 import 'package:nextcloud_password_client/models/folder_model.dart';
 import 'package:nextcloud_password_client/models/password_model.dart';
-import 'package:nextcloud_password_client/models/password_revision_model.dart';
 import 'package:nextcloud_password_client/models/password_share_model.dart';
 import 'package:nextcloud_password_client/models/server_config_model.dart';
 import 'package:nextcloud_password_client/models/tag_model.dart';
@@ -41,6 +36,8 @@ import 'package:nextcloud_password_client/view_models/folder_list_view_model.dar
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/server_config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/tag_list_view_model.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:provider/provider.dart';
 
 void main() async {
   runZonedGuarded(() async {
@@ -79,7 +76,6 @@ Future<void> initializeApp() async {
   Hive.registerAdapter(ThemesAdapter());
   Hive.registerAdapter(ViewStateAdapter());
   Hive.registerAdapter(ServerConfigModelAdapter());
-  Hive.registerAdapter(PasswordRevisionModelAdapter());
   Hive.registerAdapter(PasswordShareModelAdapter());
   Hive.registerAdapter(TagModelAdapter());
   Hive.registerAdapter(SecurityAdapter());

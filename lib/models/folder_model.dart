@@ -16,5 +16,8 @@ class FolderModel extends BaseModel {
 
   @HiveField(14)
   List<FolderRevisionModel> revisions = [];
+
+  @override
+  List<Object?> get props => [super.props, parent, revision];
   FolderModel();
 }
