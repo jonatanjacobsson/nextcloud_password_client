@@ -65,8 +65,6 @@ test:
   artifacts:
     paths:
       - coverage
-  tags:
-    - shared
 
 build_windows:
   extends:
