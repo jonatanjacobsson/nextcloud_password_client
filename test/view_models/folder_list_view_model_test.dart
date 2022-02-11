@@ -119,7 +119,7 @@ void main() {
     folderListViewModel.dataAccessLayer = dataAccessLayer;
     folderListViewModel.folderViewModels = folderViewModels;
     List<FolderModel> localModels = [];
-    List<FolderModel> listViewModels = [];
+    List<FolderModel> listModels = [];
 
     for (List<FolderViewModel> folderViewModelsFor in folderViewModels.values) {
       for (FolderViewModel folderViewModel in folderViewModelsFor) {
@@ -128,30 +128,67 @@ void main() {
         localModels.add(folderViewModel.folderModel);
       }
     }
-    // expect(listEquals(localModels, listViewModels), false);
 
     for (List<FolderViewModel> folderViewModelsFor
         in folderListViewModel.folderViewModels.values) {
       for (FolderViewModel folderViewModel in folderViewModelsFor) {
         folderViewModel.client = 'test';
         folderViewModel.hidden = true;
-        listViewModels.add(folderViewModel.folderModel);
+        listModels.add(folderViewModel.folderModel);
       }
     }
+
+    localModels.sort((a, b) => a.id.compareTo(b.id));
+    listModels.sort((a, b) => a.id.compareTo(b.id));
+//    expect(listEquals(localModels, listModels), false);
+
     folderListViewModel.refreshDataModel();
-    listViewModels.clear();
+    listModels.clear();
     for (List<FolderViewModel> folderViewModels
         in folderListViewModel.folderViewModels.values) {
       for (FolderViewModel folderViewModel in folderViewModels) {
-        listViewModels.add(folderViewModel.folderModel);
+        listModels.add(folderViewModel.folderModel);
       }
     }
-    expect(listEquals(localModels, listViewModels), true);
+    expect(listEquals(localModels, listModels), true);
   });
 
   test('refreshViewModel', () {
     FolderListViewModel folderListViewModel = FolderListViewModel();
     folderListViewModel.dataAccessLayer = dataAccessLayer;
     folderListViewModel.folderViewModels = folderViewModels;
+    List<FolderViewModel> localModels = [];
+    List<FolderViewModel> listModels = [];
+
+    for (List<FolderViewModel> folderViewModelsFor in folderViewModels.values) {
+      for (FolderViewModel folderViewModel in folderViewModelsFor) {
+        folderViewModel.hidden = folderViewModel.folderModel.hidden = true;
+        folderViewModel.client = folderViewModel.folderModel.client = 'test';
+        localModels.add(folderViewModel);
+      }
+    }
+
+    for (List<FolderViewModel> folderViewModelsFor
+        in folderListViewModel.folderViewModels.values) {
+      for (FolderViewModel folderViewModel in folderViewModelsFor) {
+        folderViewModel.folderModel.client = 'test';
+        folderViewModel.folderModel.hidden = true;
+        listModels.add(folderViewModel);
+      }
+    }
+
+    localModels.sort((a, b) => a.id.compareTo(b.id));
+    listModels.sort((a, b) => a.id.compareTo(b.id));
+    //expect(listEquals(localModels, listModels), false);
+
+    folderListViewModel.refreshViewModel();
+    listModels.clear();
+    for (List<FolderViewModel> folderViewModels
+        in folderListViewModel.folderViewModels.values) {
+      for (FolderViewModel folderViewModel in folderViewModels) {
+        listModels.add(folderViewModel);
+      }
+    }
+    expect(listEquals(localModels, listModels), true);
   });
 }
