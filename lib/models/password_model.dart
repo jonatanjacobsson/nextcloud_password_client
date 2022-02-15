@@ -6,7 +6,6 @@ import 'package:hive_flutter/hive_flutter.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/models/base_model.dart';
-import 'package:nextcloud_password_client/models/password_revision_model.dart';
 import 'package:nextcloud_password_client/models/password_share_model.dart';
 
 part 'password_model.g.dart';
@@ -66,7 +65,7 @@ class PasswordModel extends BaseModel {
 
   ///list of all revisions
   @HiveField(25)
-  List<PasswordRevisionModel> revisions = [];
+  List<PasswordModel> revisions = [];
 
   ///list of all tags
   @HiveField(26)

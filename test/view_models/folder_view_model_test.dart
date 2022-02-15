@@ -23,7 +23,7 @@ void main() {
     expect(folderViewModelFromMap, folderViewModelLocal);
   });
 
-  test('fromMap', () {
+  test('fromModel', () {
     FolderViewModel folderViewModelFromModel =
         FolderViewModel.fromModel(folderViewModelLocal);
     expect(folderViewModelFromModel, folderViewModelLocal);

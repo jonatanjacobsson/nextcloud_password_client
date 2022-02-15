@@ -29,7 +29,7 @@ class PasswordModelAdapter extends TypeAdapter<PasswordModel> {
       ..share = fields[22] as PasswordShareModel
       ..shared = fields[23] as bool
       ..editable = fields[24] as bool
-      ..revisions = (fields[25] as List).cast<PasswordRevisionModel>()
+      ..revisions = (fields[25] as List).cast<PasswordModel>()
       ..tags = (fields[26] as List).cast<String>()
       ..shares = (fields[27] as List).cast<PasswordShareModel>()
       ..favIconString = fields[28] as String
