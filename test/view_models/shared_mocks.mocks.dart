@@ -17,10 +17,12 @@ import 'package:nextcloud_password_client/models/config_model.dart' as _i4;
 import 'package:nextcloud_password_client/models/credentials_model.dart' as _i9;
 import 'package:nextcloud_password_client/models/folder_model.dart' as _i7;
 import 'package:nextcloud_password_client/models/password_model.dart' as _i8;
+import 'package:nextcloud_password_client/models/password_share_model.dart';
 import 'package:nextcloud_password_client/models/tag_model.dart' as _i10;
 import 'package:nextcloud_password_client/utils/data_access_layer.dart' as _i2;
 import 'package:nextcloud_password_client/utils/view_state.dart' as _i6;
 import 'package:nextcloud_password_client/view_models/folder_view_model.dart';
+import 'package:nextcloud_password_client/view_models/password_share_view_model.dart';
 
 import 'package:nextcloud_password_client/models/server_config_model.dart'
     as _i5;
@@ -40,6 +42,7 @@ import 'package:nextcloud_password_client/models/server_config_model.dart'
 class MockDataAccessLayer extends _i1.Mock implements _i2.DataAccessLayer {
   Map<String, dynamic> samples = {};
   List<_i7.FolderModel> folders = [];
+  List<PasswordShareModel> shares = [];
   MockDataAccessLayer() {
     _i1.throwOnMissingStub(this);
     final file = File('test/assets/SamplePasswords.json').readAsStringSync();
@@ -47,6 +50,11 @@ class MockDataAccessLayer extends _i1.Mock implements _i2.DataAccessLayer {
     for (Map<String, dynamic> folder in samples['folders']) {
       FolderViewModel folderViewModel = FolderViewModel.fromMap(folder);
       folders.add(folderViewModel.folderModel);
+    }
+    for (Map<String, dynamic> share in samples['shares']) {
+      PasswordShareViewModel passwordShareViewModel =
+          PasswordShareViewModel.fromMap(share);
+      shares.add(passwordShareViewModel.passwordShareModel);
     }
   }
 
