@@ -4,12 +4,21 @@ import 'package:mockito/annotations.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
+import 'package:nextcloud_password_client/view_models/password_share_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'shared_mocks.mocks.dart';
 
 @GenerateMocks([DataAccessLayer])
 void main() {
   MockDataAccessLayer dataAccessLayer = MockDataAccessLayer();
+
+  PasswordShareViewModel passwordShareView = PasswordShareViewModel();
+  passwordShareView.created = 20220215050423;
+  passwordShareView.editable = false;
+  passwordShareView.expires = 20230123043123;
+  passwordShareView.id = 'fae0bb8b-1234-ertf-45df-64ded6771525';
+  passwordShareView.owner = 'you';
+  passwordShareView.receiver = 'me';
 
   PasswordViewModel passwordViewModel = PasswordViewModel();
   passwordViewModel.id = 'b92dfd4f-e9cd-479a-9dd8-a01b0cec2a76';
@@ -29,6 +38,8 @@ void main() {
   ];
   passwordViewModel.customFields =
       '[{label: Amaton Prime Pin, type: secret, value: 1234, id: 0, blank: false}, {label: E-Mail, type: email, value: mail@amazon.com, id: 1, blank: false}]';
+  passwordViewModel.passwordShareView = passwordShareView;
+  passwordViewModel.passwordModel.share = passwordShareView.passwordShareModel;
 
   test('fromMap', () {
     PasswordViewModel passwordViewModelFromMap =

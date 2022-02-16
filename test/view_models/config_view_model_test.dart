@@ -49,6 +49,25 @@ void main() {
     expect(configViewModel.saveCredentials, true);
   });
 
+  test('getPros', () {
+    ConfigViewModel configViewModel = ConfigViewModel();
+    List<Object?> properties = [
+      configViewModel.serverURL,
+      configViewModel.$useLocalCopy,
+      configViewModel.masterPasswordRequired,
+      configViewModel.$saveCredentials,
+      configViewModel.$saveMasterPassword,
+      configViewModel.loginSucceeded,
+      configViewModel.session,
+      configViewModel.keyChain,
+      configViewModel.$selectedTheme,
+      configViewModel.$refreshRateInSeconds,
+      configViewModel.$temporaryID,
+      configViewModel.configModel
+    ];
+    expect(properties, configViewModel.props);
+  });
+
   test('theme attribute should be changed', () {
     ConfigViewModel configViewModel = ConfigViewModel();
     configViewModel.dataAccessLayer = dataAccessLayer;

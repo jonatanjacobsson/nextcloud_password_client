@@ -31,9 +31,9 @@ class PasswordViewModel extends PasswordModel
   List<PasswordViewModel> revisionViewModels = [];
   List<PasswordShareViewModel> shareViewModels = [];
   PasswordModel _passwordModel = PasswordModel();
-  PasswordShareViewModel _passwordShare = PasswordShareViewModel();
+  PasswordShareViewModel passwordShareView = PasswordShareViewModel();
   PasswordModel get passwordModel => _passwordModel;
-  PasswordShareViewModel get passwordShare => _passwordShare;
+  PasswordShareViewModel get passwordShare => passwordShareView;
   PasswordViewModel();
 
   PasswordViewModel.fromModel(PasswordModel model) {
@@ -57,8 +57,8 @@ class PasswordViewModel extends PasswordModel
     _passwordModel.folder = folder = password['folder'] ?? folder;
     _passwordModel.revision = revision = password['revision'] ?? revision;
     if (password['share'] != null) {
-      _passwordShare = PasswordShareViewModel.fromMap(password['share']);
-      _passwordModel.share = _passwordShare.passwordShareModel;
+      passwordShareView = PasswordShareViewModel.fromMap(password['share']);
+      _passwordModel.share = passwordShareView.passwordShareModel;
     }
 
     _passwordModel.shared = shared = password['shared'] ?? shared;
@@ -109,7 +109,7 @@ class PasswordViewModel extends PasswordModel
     revisionViewModels = getRevisionViewModelsFromModels(_passwordModel);
     tags = _passwordModel.tags;
     shareViewModels = getShareViewModelFromModels(_passwordModel);
-    _passwordShare = PasswordShareViewModel.fromModel(_passwordModel.share);
+    passwordShareView = PasswordShareViewModel.fromModel(_passwordModel.share);
   }
 
   refreshDataModel() {
@@ -125,7 +125,7 @@ class PasswordViewModel extends PasswordModel
     _passwordModel.hash = hash;
     _passwordModel.folder = folder;
     _passwordModel.revision = revision;
-    _passwordModel.share = _passwordShare.passwordShareModel;
+    _passwordModel.share = passwordShareView.passwordShareModel;
     _passwordModel.shared = shared;
     _passwordModel.cseType = cseType;
     _passwordModel.cseKey = cseKey;

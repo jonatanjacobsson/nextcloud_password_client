@@ -48,6 +48,7 @@ void main() {
   test('persistModel', () {
     FolderListViewModel folderListViewModel = FolderListViewModel();
     folderListViewModel.dataAccessLayer = dataAccessLayer;
+    folderListViewModel.folderViewModels = folderViewModels;
     when(folderListViewModel.persistModel()).thenAnswer((_) async {
       verify(() => dataAccessLayer
               .persistFolder([folderViewModels.values.first.first.folderModel]))
