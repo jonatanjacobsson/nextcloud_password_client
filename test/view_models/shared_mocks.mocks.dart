@@ -45,7 +45,7 @@ class MockDataAccessLayer extends _i1.Mock implements _i2.DataAccessLayer {
   List<PasswordShareModel> shares = [];
   MockDataAccessLayer() {
     _i1.throwOnMissingStub(this);
-    final file = File('test/assets/SamplePasswords.json').readAsStringSync();
+    final file = File('test/assets/SampleData.json').readAsStringSync();
     samples = jsonDecode(file);
     for (Map<String, dynamic> folder in samples['folders']) {
       FolderViewModel folderViewModel = FolderViewModel.fromMap(folder);

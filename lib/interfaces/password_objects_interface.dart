@@ -1,6 +1,6 @@
 // Flutter imports:
 import 'package:flutter/material.dart';
 
-class PasswordObjectsInterface {
+abstract class PasswordObjectsInterface {
   void setFavorite(BuildContext context, bool newFavorite) {}
 }

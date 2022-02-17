@@ -2,12 +2,13 @@
 import 'package:flutter/material.dart';
 
 // Package imports:
+import 'package:equatable/equatable.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 part 'server_config_model.g.dart';
 
 @HiveType(typeId: 7)
-class ServerConfigModel extends ChangeNotifier {
+class ServerConfigModel extends ChangeNotifier with EquatableMixin {
   @HiveField(0)
 
   ///  The strength of generated passwords, a value between 0 (weak) and 4 (strong)
@@ -149,4 +150,43 @@ class ServerConfigModel extends ChangeNotifier {
   ///An integer value indicating the server performance preference. 0 is a slow server where requests should be avoided (max 1 simultaneous request), 5 is a fast server which can handle many requests (x * 3 simultaneous requests), 6 is for unlimited requests.
   int serverPerformance = 2;
   ServerConfigModel();
+
+  @override
+  List<Object?> get props => [
+        userPasswordGeneratorStrength,
+        userPasswordGeneratorNumbers,
+        userPasswordGeneratorSpecial,
+        usePasswordSecurityDuplicates,
+        usePasswordSecurityAge,
+        userPasswordSecurityHash,
+        useMailSecurity,
+        userMailShares,
+        userNotificationSecurity,
+        userNotificationShares,
+        userNotificationErrors,
+        userNotificationAdmin,
+        userEncryptionSse,
+        userEncryptionCse,
+        userSharingEditable,
+        userSharingResharing,
+        userSessionLifetime,
+        serverVersion,
+        serverAppVersion,
+        serverBaseUrl,
+        serverBaseUrlWebdav,
+        serverSharingEnabled,
+        serverSharingResharing,
+        serverSharingAutocomplete,
+        serverSharingTypes,
+        serverThemeColorPrimary,
+        serverThemeColorText,
+        serverThemeColorBackground,
+        serverThemeBackground,
+        serverThemeLogo,
+        serverThemeLabel,
+        serverThemeAppIcon,
+        serverThemeFolderIcon,
+        serverHandbookUrl,
+        serverPerformance
+      ];
 }

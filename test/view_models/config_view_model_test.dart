@@ -49,7 +49,7 @@ void main() {
     expect(configViewModel.saveCredentials, true);
   });
 
-  test('getPros', () {
+  test('getProps', () {
     ConfigViewModel configViewModel = ConfigViewModel();
     List<Object?> properties = [
       configViewModel.serverURL,

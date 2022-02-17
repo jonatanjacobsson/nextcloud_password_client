@@ -180,7 +180,6 @@ class ServerConfigViewModel extends ServerConfigModel {
             serverSharingAutocomplete;
     for (dynamic item in serverConfig['server.sharing.types']) {
       _serverConfigModel.serverSharingTypes.add(item);
-      serverSharingTypes.add(item);
     }
     _serverConfigModel.serverThemeColorPrimary = serverThemeColorPrimary =
         serverConfig['server.theme.color.primary'] ?? serverThemeColorPrimary;

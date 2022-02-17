@@ -4,88 +4,141 @@ import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 
 // Project imports:
+import 'package:nextcloud_password_client/models/server_config_model.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/view_models/server_config_view_model.dart';
 import 'shared_mocks.mocks.dart';
 
 @GenerateMocks([DataAccessLayer])
 void main() {
-  DataAccessLayer dataAccessLayer = MockDataAccessLayer();
-  test('refresh data model', () {
+  MockDataAccessLayer dataAccessLayer = MockDataAccessLayer();
+
+  test("fromMap", () {
     ServerConfigViewModel serverConfigViewModel = ServerConfigViewModel();
     serverConfigViewModel.dataAccessLayer = dataAccessLayer;
-    serverConfigViewModel.serverBaseUrl = 'test.test.org';
+    serverConfigViewModel.serverThemeBackground = '#000000';
+    serverConfigViewModel.serverThemeLogo = 'none';
+    serverConfigViewModel.serverThemeLabel = 'Testcloud';
+    serverConfigViewModel.serverThemeAppIcon = 'someIcon';
+    serverConfigViewModel.serverThemeFolderIcon = 'otherIcon';
+    serverConfigViewModel.serverHandbookUrl = 'guide.unit.os';
+    serverConfigViewModel.serverPerformance = 1;
+    serverConfigViewModel.serverThemeColorPrimary = '#745bca';
+    serverConfigViewModel.serverThemeColorText = '#ffffff';
+    serverConfigViewModel.serverThemeColorBackground = '#ffffff';
+    serverConfigViewModel.userSessionLifetime = 1600;
+    serverConfigViewModel.serverVersion = '20220217';
+    serverConfigViewModel.serverAppVersion = '2022.02.12';
+    serverConfigViewModel.serverBaseUrl = 'test.unit.os';
+    serverConfigViewModel.serverBaseUrlWebdav = 'webdav.code.os';
+    serverConfigViewModel.serverSharingEnabled = true;
+    serverConfigViewModel.serverSharingResharing = false;
+    serverConfigViewModel.serverSharingAutocomplete = false;
+    serverConfigViewModel.serverSharingTypes = ['user'];
+    serverConfigViewModel.userPasswordGeneratorStrength = 1;
+    serverConfigViewModel.userPasswordGeneratorNumbers = false;
+    serverConfigViewModel.userPasswordGeneratorSpecial = true;
+    serverConfigViewModel.usePasswordSecurityDuplicates = true;
+    serverConfigViewModel.usePasswordSecurityAge = 2;
+    serverConfigViewModel.userPasswordSecurityHash = 60;
+    serverConfigViewModel.useMailSecurity = false;
+    serverConfigViewModel.userMailShares = false;
+    serverConfigViewModel.userNotificationSecurity = true;
+    serverConfigViewModel.userNotificationShares = true;
+    serverConfigViewModel.userNotificationErrors = true;
+    serverConfigViewModel.userNotificationAdmin = true;
+    serverConfigViewModel.userEncryptionSse = 1;
+    serverConfigViewModel.userEncryptionCse = 1;
+    serverConfigViewModel.userSharingEditable = false;
+    serverConfigViewModel.userSharingResharing = false;
+    ServerConfigViewModel serverConfigView =
+        ServerConfigViewModel.fromMap(dataAccessLayer.samples['serverConfig']);
+    expect(serverConfigViewModel, serverConfigView);
+  });
+  test('refresh data model', () {
+    ServerConfigViewModel serverConfigView = ServerConfigViewModel();
+    serverConfigView.serverBaseUrl = 'test.test.org';
     expect(
-        serverConfigViewModel.serverBaseUrl ==
-            serverConfigViewModel.serverConfigModel.serverBaseUrl,
+        serverConfigView.serverBaseUrl ==
+            serverConfigView.serverConfigModel.serverBaseUrl,
         false);
-    serverConfigViewModel.refreshDataModel();
-    expect(serverConfigViewModel.serverBaseUrl,
-        serverConfigViewModel.serverConfigModel.serverBaseUrl);
+    serverConfigView.refreshDataModel();
+    expect(serverConfigView.serverBaseUrl,
+        serverConfigView.serverConfigModel.serverBaseUrl);
   });
 
   test('refresh view model', () {
-    ServerConfigViewModel serverConfigViewModel = ServerConfigViewModel();
-    serverConfigViewModel.dataAccessLayer = dataAccessLayer;
+    ServerConfigViewModel serverConfigView = ServerConfigViewModel();
     expect(
-        serverConfigViewModel.serverSharingEnabled ==
-            serverConfigViewModel.serverConfigModel.serverSharingEnabled,
+        serverConfigView.serverSharingEnabled ==
+            serverConfigView.serverConfigModel.serverSharingEnabled,
         true);
-    serverConfigViewModel.serverSharingEnabled = false;
+    serverConfigView.serverSharingEnabled = false;
     expect(
-        serverConfigViewModel.serverSharingEnabled ==
-            serverConfigViewModel.serverConfigModel.serverSharingEnabled,
+        serverConfigView.serverSharingEnabled ==
+            serverConfigView.serverConfigModel.serverSharingEnabled,
         false);
-    serverConfigViewModel.refreshViewModel();
-    expect(serverConfigViewModel.serverSharingEnabled,
-        serverConfigViewModel.serverConfigModel.serverSharingEnabled);
+    serverConfigView.refreshViewModel();
+    expect(serverConfigView.serverSharingEnabled,
+        serverConfigView.serverConfigModel.serverSharingEnabled);
   });
 
   test('handle logout', () {
-    ServerConfigViewModel serverConfigViewModel = ServerConfigViewModel();
-    serverConfigViewModel.dataAccessLayer = dataAccessLayer;
-    serverConfigViewModel.serverVersion = '1.2.3';
+    ServerConfigViewModel serverConfigView = ServerConfigViewModel();
+    serverConfigView.serverVersion = '1.2.3';
     expect(
-        serverConfigViewModel.serverVersion ==
-            serverConfigViewModel.serverConfigModel.serverVersion,
+        serverConfigView.serverVersion ==
+            serverConfigView.serverConfigModel.serverVersion,
         false);
-    serverConfigViewModel.handleLogout();
-    expect(serverConfigViewModel.serverVersion,
-        serverConfigViewModel.serverConfigModel.serverVersion);
+    serverConfigView.handleLogout();
+    expect(serverConfigView.serverVersion,
+        serverConfigView.serverConfigModel.serverVersion);
   });
   test('persist config', () {
-    ServerConfigViewModel serverConfigViewModel = ServerConfigViewModel();
-    serverConfigViewModel.dataAccessLayer = dataAccessLayer;
-    serverConfigViewModel.serverConfigModel.serverThemeAppIcon = 'test';
+    ServerConfigViewModel serverConfigView = ServerConfigViewModel();
+    serverConfigView.dataAccessLayer = dataAccessLayer;
+    serverConfigView.serverConfigModel.serverThemeAppIcon = 'test';
     expect(
-        serverConfigViewModel.serverThemeAppIcon ==
-            serverConfigViewModel.serverConfigModel.serverThemeAppIcon,
+        serverConfigView.serverThemeAppIcon ==
+            serverConfigView.serverConfigModel.serverThemeAppIcon,
         false);
 
-    when(serverConfigViewModel.persistConfig()).thenAnswer((_) {
-      verify(() => dataAccessLayer.persistServerConfig(
-          serverConfigViewModel.serverConfigModel)).called(1);
-      expect(serverConfigViewModel.serverThemeAppIcon,
-          serverConfigViewModel.serverConfigModel.serverThemeAppIcon);
+    when(serverConfigView.persistConfig()).thenAnswer((_) {
+      verify(() => dataAccessLayer
+          .persistServerConfig(serverConfigView.serverConfigModel)).called(1);
+      expect(serverConfigView.serverThemeAppIcon,
+          serverConfigView.serverConfigModel.serverThemeAppIcon);
     });
   });
   test('load config', () {
-    ServerConfigViewModel serverConfigViewModel = ServerConfigViewModel();
+    ServerConfigViewModel serverConfigView = ServerConfigViewModel();
 
     clearInteractions(dataAccessLayer);
-    serverConfigViewModel.dataAccessLayer = dataAccessLayer;
-    when(serverConfigViewModel.loadServerConfig()).thenAnswer((_) {
+    serverConfigView.dataAccessLayer = dataAccessLayer;
+    when(serverConfigView.loadServerConfig()).thenAnswer((_) {
       verify(() => dataAccessLayer.loadConfig()).called(1);
     });
   });
 
   test('initialize', () {
-    ServerConfigViewModel serverConfigViewModel = ServerConfigViewModel();
+    ServerConfigViewModel serverConfigView = ServerConfigViewModel();
 
     clearInteractions(dataAccessLayer);
-    serverConfigViewModel.dataAccessLayer = dataAccessLayer;
-    when(serverConfigViewModel.initialize()).thenAnswer((_) async {
+    serverConfigView.dataAccessLayer = dataAccessLayer;
+    when(serverConfigView.initialize()).thenAnswer((_) async {
       verify(() => dataAccessLayer.loadConfig()).called(1);
     });
+  });
+  test("setServerConfiGModel", () {
+    ServerConfigViewModel serverConfigView = ServerConfigViewModel();
+    ServerConfigModel serverConfigModel = ServerConfigViewModel();
+    serverConfigModel.serverAppVersion = "1234567";
+    expect(
+        serverConfigView.serverAppVersion != serverConfigModel.serverAppVersion,
+        true);
+    serverConfigView.serverConfigModel = serverConfigModel;
+
+    expect(serverConfigView.serverAppVersion,
+        serverConfigView.serverConfigModel.serverAppVersion);
   });
 }
