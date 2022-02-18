@@ -7,7 +7,7 @@ import 'package:mockito/mockito.dart';
 import 'package:nextcloud_password_client/models/server_config_model.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/view_models/server_config_view_model.dart';
-import 'shared_mocks.mocks.dart';
+import 'shared.mocks.dart';
 
 @GenerateMocks([DataAccessLayer])
 void main() {
@@ -52,6 +52,22 @@ void main() {
     serverConfigViewModel.userSharingEditable = false;
     serverConfigViewModel.userSharingResharing = false;
     ServerConfigViewModel serverConfigView =
+        ServerConfigViewModel.fromMap(dataAccessLayer.samples['serverConfig']);
+    expect(serverConfigViewModel, serverConfigView);
+    serverConfigViewModel.serverSharingAutocomplete = true;
+    serverConfigViewModel.userPasswordGeneratorStrength = 1;
+    serverConfigViewModel.userPasswordGeneratorNumbers = false;
+    serverConfigViewModel.userPasswordGeneratorSpecial = false;
+    serverConfigViewModel.usePasswordSecurityDuplicates = true;
+    serverConfigViewModel.serverThemeColorBackground = '#ffffff';
+    Map<String, dynamic> config = dataAccessLayer.samples['serverConfig'];
+    config.remove('user.password.generator.strength');
+    config.remove('user.password.generator.numbers');
+    config.remove('user.password.generator.special');
+    config.remove('user.password.security.duplicates');
+    config.remove('server.sharing.autocomplete');
+    config.remove('server.theme.color.background');
+    serverConfigView =
         ServerConfigViewModel.fromMap(dataAccessLayer.samples['serverConfig']);
     expect(serverConfigViewModel, serverConfigView);
   });

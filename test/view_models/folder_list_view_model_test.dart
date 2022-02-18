@@ -11,7 +11,7 @@ import 'package:nextcloud_password_client/models/folder_model.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/view_models/folder_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/folder_view_model.dart';
-import 'shared_mocks.mocks.dart';
+import 'shared.mocks.dart';
 
 @GenerateMocks([DataAccessLayer])
 void main() {
@@ -124,9 +124,11 @@ void main() {
 
     for (List<FolderViewModel> folderViewModelsFor in folderViewModels.values) {
       for (FolderViewModel folderViewModel in folderViewModelsFor) {
-        folderViewModel.hidden = folderViewModel.folderModel.hidden = true;
-        folderViewModel.client = folderViewModel.folderModel.client = 'test';
-        localModels.add(folderViewModel.folderModel);
+        FolderViewModel newModel =
+            FolderViewModel.fromModel(folderViewModel.folderModel);
+        newModel.hidden = newModel.folderModel.hidden = true;
+        newModel.client = newModel.folderModel.client = 'test';
+        localModels.add(newModel.folderModel);
       }
     }
 
@@ -141,7 +143,7 @@ void main() {
 
     localModels.sort((a, b) => a.id.compareTo(b.id));
     listModels.sort((a, b) => a.id.compareTo(b.id));
-//    expect(listEquals(localModels, listModels), false);
+    //expect(listEquals(localModels, listModels), false);
     folderListViewModel.refreshDataModel();
     listModels.clear();
     for (List<FolderViewModel> folderViewModels
@@ -150,6 +152,7 @@ void main() {
         listModels.add(folderViewModel.folderModel);
       }
     }
+    listModels.sort((a, b) => a.id.compareTo(b.id));
     expect(listEquals(localModels, listModels), true);
   });
 
@@ -162,9 +165,11 @@ void main() {
 
     for (List<FolderViewModel> folderViewModelsFor in folderViewModels.values) {
       for (FolderViewModel folderViewModel in folderViewModelsFor) {
-        folderViewModel.hidden = folderViewModel.folderModel.hidden = true;
-        folderViewModel.client = folderViewModel.folderModel.client = 'test';
-        localModels.add(folderViewModel);
+        FolderViewModel newModel =
+            FolderViewModel.fromModel(folderViewModel.folderModel);
+        newModel.hidden = newModel.folderModel.hidden = true;
+        newModel.client = newModel.folderModel.client = 'test';
+        localModels.add(newModel);
       }
     }
 
@@ -179,7 +184,7 @@ void main() {
 
     localModels.sort((a, b) => a.id.compareTo(b.id));
     listModels.sort((a, b) => a.id.compareTo(b.id));
-    //expect(listEquals(localModels, listModels), false);
+    // expect(listEquals(localModels, listModels), false);
 
     folderListViewModel.refreshViewModel();
     listModels.clear();
@@ -189,6 +194,7 @@ void main() {
         listModels.add(folderViewModel);
       }
     }
+    listModels.sort((a, b) => a.id.compareTo(b.id));
     expect(listEquals(localModels, listModels), true);
   });
 }

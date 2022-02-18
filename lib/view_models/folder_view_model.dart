@@ -7,8 +7,9 @@ class FolderViewModel extends FolderModel {
   FolderViewModel();
 
   FolderViewModel.fromModel(FolderModel model) {
-    _folderModel = model;
-    refreshViewModel();
+    _folderModel = FolderModel();
+    refreshModel(fromModel: model, toModel: this);
+    refreshModel(fromModel: this, toModel: _folderModel);
   }
 
   FolderViewModel.fromMap(Map<String, dynamic> folder) {
@@ -29,37 +30,21 @@ class FolderViewModel extends FolderModel {
     _folderModel.edited = edited = folder['edited'] ?? edited;
   }
 
-  void refreshViewModel() {
-    id = _folderModel.id;
-    label = _folderModel.label;
-    parent = _folderModel.parent;
-    revision = _folderModel.revision;
-    cseType = _folderModel.cseType;
-    cseKey = _folderModel.cseKey;
-    sseType = _folderModel.sseType;
-    client = _folderModel.client;
-    hidden = _folderModel.hidden;
-    trashed = _folderModel.trashed;
-    favorite = _folderModel.favorite;
-    created = _folderModel.created;
-    updated = _folderModel.updated;
-    edited = _folderModel.edited;
-  }
-
-  void refreshDataModel() {
-    _folderModel.id = id;
-    _folderModel.label = label;
-    _folderModel.parent = parent;
-    _folderModel.revision = revision;
-    _folderModel.cseType = cseType;
-    _folderModel.cseKey = cseKey;
-    _folderModel.sseType = sseType;
-    _folderModel.client = client;
-    _folderModel.hidden = hidden;
-    _folderModel.trashed = trashed;
-    _folderModel.favorite = favorite;
-    _folderModel.created = created;
-    _folderModel.updated = updated;
-    _folderModel.edited = edited;
+  void refreshModel(
+      {required FolderModel fromModel, required FolderModel toModel}) {
+    toModel.id = fromModel.id;
+    toModel.label = fromModel.label;
+    toModel.parent = fromModel.parent;
+    toModel.revision = fromModel.revision;
+    toModel.cseType = fromModel.cseType;
+    toModel.cseKey = fromModel.cseKey;
+    toModel.sseType = fromModel.sseType;
+    toModel.client = fromModel.client;
+    toModel.hidden = fromModel.hidden;
+    toModel.trashed = fromModel.trashed;
+    toModel.favorite = fromModel.favorite;
+    toModel.created = fromModel.created;
+    toModel.updated = fromModel.updated;
+    toModel.edited = fromModel.edited;
   }
 }

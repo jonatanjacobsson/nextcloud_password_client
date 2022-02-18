@@ -93,7 +93,8 @@ class FolderListViewModel extends ChangeNotifier implements ViewModelInterface {
   void refreshDataModel() {
     for (List<FolderViewModel> folderViewModels in _folderViewModels.values) {
       for (FolderViewModel folderViewModel in folderViewModels) {
-        folderViewModel.refreshDataModel();
+        folderViewModel.refreshModel(
+            fromModel: folderViewModel, toModel: folderViewModel.folderModel);
       }
     }
   }
@@ -102,7 +103,8 @@ class FolderListViewModel extends ChangeNotifier implements ViewModelInterface {
   void refreshViewModel() {
     for (List<FolderViewModel> folderViewModels in _folderViewModels.values) {
       for (FolderViewModel folderViewModel in folderViewModels) {
-        folderViewModel.refreshViewModel();
+        folderViewModel.refreshModel(
+            fromModel: folderViewModel.folderModel, toModel: folderViewModel);
       }
     }
   }
