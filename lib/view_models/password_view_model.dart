@@ -37,8 +37,9 @@ class PasswordViewModel extends PasswordModel
   PasswordViewModel();
 
   PasswordViewModel.fromModel(PasswordModel model) {
-    _passwordModel = model;
-    refreshViewModel();
+    _passwordModel = PasswordModel();
+    refreshViewModel(model);
+    refreshDataModel(this);
   }
 
   PasswordViewModel.fromMap(Map<String, dynamic> password) {
@@ -60,7 +61,6 @@ class PasswordViewModel extends PasswordModel
       passwordShareView = PasswordShareViewModel.fromMap(password['share']);
       _passwordModel.share = passwordShareView.passwordShareModel;
     }
-
     _passwordModel.shared = shared = password['shared'] ?? shared;
     _passwordModel.cseType = cseType = password['cseType'] ?? cseType;
     _passwordModel.cseKey = cseKey = password['cseKey'] ?? cseKey;
@@ -79,67 +79,46 @@ class PasswordViewModel extends PasswordModel
     shareViewModels = getSharesFromAPI(password['shares'] ?? []);
     _passwordModel.shares = getShareModelsFromViewModels();
   }
+  void refreshModel(
+      {required PasswordModel fromModel, required PasswordModel toModel}) {
+    toModel.id = fromModel.id;
+    toModel.label = fromModel.label;
+    toModel.username = fromModel.username;
+    toModel.password = fromModel.password;
+    toModel.url = fromModel.url;
+    toModel.notes = fromModel.notes;
+    toModel.customFields = fromModel.customFields;
+    toModel.status = fromModel.status;
+    toModel.statusCode = fromModel.statusCode;
+    toModel.hash = fromModel.hash;
+    toModel.folder = fromModel.folder;
+    toModel.revision = fromModel.revision;
+    toModel.share = fromModel.share;
+    toModel.shared = fromModel.shared;
+    toModel.cseType = fromModel.cseType;
+    toModel.cseKey = fromModel.cseKey;
+    toModel.sseType = fromModel.sseType;
+    toModel.client = fromModel.client;
+    toModel.hidden = fromModel.hidden;
+    toModel.trashed = fromModel.trashed;
+    toModel.favorite = fromModel.favorite;
+    toModel.editable = fromModel.editable;
+    toModel.edited = fromModel.edited;
+    toModel.created = fromModel.created;
+    toModel.updated = fromModel.updated;
+    toModel.tags = fromModel.tags;
+  }
 
-  void refreshViewModel() {
-    id = _passwordModel.id;
-    label = _passwordModel.label;
-    username = _passwordModel.username;
-    password = _passwordModel.password;
-    url = _passwordModel.url;
-    notes = _passwordModel.notes;
-    customFields = _passwordModel.customFields;
-    status = _passwordModel.status;
-    statusCode = _passwordModel.statusCode;
-    hash = _passwordModel.hash;
-    folder = _passwordModel.folder;
-    revision = _passwordModel.revision;
-    share = _passwordModel.share;
-    shared = _passwordModel.shared;
-    cseType = _passwordModel.cseType;
-    cseKey = _passwordModel.cseKey;
-    sseType = _passwordModel.sseType;
-    client = _passwordModel.client;
-    hidden = _passwordModel.hidden;
-    trashed = _passwordModel.trashed;
-    favorite = _passwordModel.favorite;
-    editable = _passwordModel.editable;
-    edited = _passwordModel.edited;
-    created = _passwordModel.created;
-    updated = _passwordModel.updated;
+  void refreshViewModel(PasswordModel passwordModel) {
+    refreshModel(fromModel: passwordModel, toModel: this);
     revisionViewModels = getRevisionViewModelsFromModels(_passwordModel);
-    tags = _passwordModel.tags;
     shareViewModels = getShareViewModelFromModels(_passwordModel);
     passwordShareView = PasswordShareViewModel.fromModel(_passwordModel.share);
   }
 
-  refreshDataModel() {
-    _passwordModel.id = id;
-    _passwordModel.label = label;
-    _passwordModel.username = username;
-    _passwordModel.password = password;
-    _passwordModel.url = url;
-    _passwordModel.notes = notes;
-    _passwordModel.customFields = customFields;
-    _passwordModel.status = status;
-    _passwordModel.statusCode = statusCode;
-    _passwordModel.hash = hash;
-    _passwordModel.folder = folder;
-    _passwordModel.revision = revision;
-    _passwordModel.share = passwordShareView.passwordShareModel;
-    _passwordModel.shared = shared;
-    _passwordModel.cseType = cseType;
-    _passwordModel.cseKey = cseKey;
-    _passwordModel.sseType = sseType;
-    _passwordModel.client = client;
-    _passwordModel.hidden = hidden;
-    _passwordModel.trashed = trashed;
-    _passwordModel.favorite = favorite;
-    _passwordModel.editable = editable;
-    _passwordModel.edited = edited;
-    _passwordModel.created = created;
-    _passwordModel.updated = updated;
+  refreshDataModel(PasswordViewModel passwordViewModel) {
+    refreshModel(fromModel: passwordViewModel, toModel: _passwordModel);
     _passwordModel.revisions = getRevisionModelFromViewModels();
-    _passwordModel.tags = tags;
     _passwordModel.shares = getShareModelsFromViewModels();
   }
 
@@ -302,7 +281,7 @@ class PasswordViewModel extends PasswordModel
       TagViewModel tagTemp = TagViewModel();
       tagTemp.label = encryptedTag;
       tagTemp.id = context.read<ConfigViewModel>().geTemporaryID().toString();
-      tagTemp.refreshDataModel();
+      tagTemp.refreshModel(fromModel: tagTemp, toModel: tagTemp.tagModel);
       tagListViewModel.addTag(tagTemp);
       tags.add(tagTemp.id);
       passwordList.notifyListeners();

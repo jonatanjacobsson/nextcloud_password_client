@@ -41,7 +41,9 @@ void main() {
             passwordShareViewModelLocal.owner,
         false);
 
-    passwordShareViewModelLocal.refreshDataModel();
+    passwordShareViewModelLocal.refreshModel(
+        fromModel: passwordShareViewModelLocal,
+        toModel: passwordShareViewModelLocal.passwordShareModel);
     expect(passwordShareViewModelLocal.passwordShareModel.owner,
         passwordShareViewModelLocal.owner);
   });
@@ -53,7 +55,9 @@ void main() {
             passwordShareViewModelLocal.updated,
         false);
 
-    passwordShareViewModelLocal.refreshViewModel();
+    passwordShareViewModelLocal.refreshModel(
+        fromModel: passwordShareViewModelLocal.passwordShareModel,
+        toModel: passwordShareViewModelLocal);
     expect(passwordShareViewModelLocal.passwordShareModel.updated,
         passwordShareViewModelLocal.updated);
   });

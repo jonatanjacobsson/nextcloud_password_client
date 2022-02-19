@@ -284,7 +284,7 @@ class PasswordListViewModel extends ChangeNotifier
   void refreshDataModel() {
     for (var passwordViewModels in passwordViewModels.values) {
       for (PasswordViewModel passwordViewModel in passwordViewModels) {
-        passwordViewModel.refreshDataModel();
+        passwordViewModel.refreshDataModel(passwordViewModel);
       }
     }
   }
@@ -293,7 +293,7 @@ class PasswordListViewModel extends ChangeNotifier
   void refreshViewModel() {
     for (var passwordViewModels in passwordViewModels.values) {
       for (PasswordViewModel passwordViewModel in passwordViewModels) {
-        passwordViewModel.refreshViewModel();
+        passwordViewModel.refreshViewModel(passwordViewModel.passwordModel);
       }
     }
   }

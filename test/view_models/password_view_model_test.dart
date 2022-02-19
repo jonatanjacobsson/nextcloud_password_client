@@ -22,6 +22,9 @@ void main() {
   passwordShareView.id = 'fae0bb8b-1234-ertf-45df-64ded6771525';
   passwordShareView.owner = 'you';
   passwordShareView.receiver = 'me';
+  passwordShareView.refreshModel(
+      fromModel: passwordShareView,
+      toModel: passwordShareView.passwordShareModel);
 
   PasswordViewModel passwordViewModel = PasswordViewModel();
   passwordViewModel.id = 'b92dfd4f-e9cd-479a-9dd8-a01b0cec2a76';
@@ -43,16 +46,20 @@ void main() {
       '[{label: Amaton Prime Pin, type: secret, value: 1234, id: 0, blank: false}, {label: E-Mail, type: email, value: mail@amazon.com, id: 1, blank: false}]';
   passwordViewModel.passwordShareView = passwordShareView;
   passwordViewModel.passwordModel.share = passwordShareView.passwordShareModel;
+  passwordViewModel.refreshDataModel(passwordViewModel);
 
   test('fromMap', () {
     PasswordViewModel passwordViewModelFromMap =
         PasswordViewModel.fromMap(dataAccessLayer.samples['passwords'][3]);
+    passwordViewModelFromMap.passwordShareView = passwordShareView;
+    passwordViewModelFromMap.passwordModel.share =
+        passwordShareView.passwordShareModel;
     expect(passwordViewModelFromMap, passwordViewModel);
   });
 
   test('fromModel', () {
     PasswordViewModel passwordViewModelFromModel =
-        PasswordViewModel.fromModel(passwordViewModel);
+        PasswordViewModel.fromModel(passwordViewModel.passwordModel);
     expect(passwordViewModelFromModel, passwordViewModel);
   });
 
@@ -61,7 +68,7 @@ void main() {
     expect(passwordViewModel.passwordModel.client == passwordViewModel.client,
         false);
 
-    passwordViewModel.refreshDataModel();
+    passwordViewModel.refreshDataModel(passwordViewModel);
     expect(passwordViewModel.passwordModel.client, passwordViewModel.client);
   });
 
@@ -70,7 +77,7 @@ void main() {
     expect(passwordViewModel.passwordModel.trashed == passwordViewModel.trashed,
         false);
 
-    passwordViewModel.refreshViewModel();
+    passwordViewModel.refreshViewModel(passwordViewModel.passwordModel);
     expect(passwordViewModel.passwordModel.trashed, passwordViewModel.trashed);
   });
 }

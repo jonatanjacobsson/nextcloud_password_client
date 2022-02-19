@@ -139,14 +139,16 @@ class TagListViewModel extends ChangeNotifier implements ViewModelInterface {
   @override
   void refreshDataModel() {
     for (TagViewModel tagViewModel in _tagViewModels) {
-      tagViewModel.refreshDataModel();
+      tagViewModel.refreshModel(
+          fromModel: tagViewModel, toModel: tagViewModel.tagModel);
     }
   }
 
   @override
   void refreshViewModel() {
     for (TagViewModel tagViewModel in _tagViewModels) {
-      tagViewModel.refreshViewModel();
+      tagViewModel.refreshModel(
+          fromModel: tagViewModel.tagModel, toModel: tagViewModel);
     }
   }
 }

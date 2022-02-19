@@ -87,30 +87,25 @@ class ConfigViewModel extends ConfigModel
 
   @override
   void refreshDataModel() {
-    _configModel.serverURL = serverURL;
-    _configModel.$useLocalCopy = $useLocalCopy;
-    _configModel.masterPasswordRequired = masterPasswordRequired;
-    _configModel.$saveCredentials = $saveCredentials;
-    _configModel.$saveMasterPassword = $saveMasterPassword;
-    _configModel.loginSucceeded = loginSucceeded;
-    _configModel.session = session;
-    _configModel.keyChain = keyChain;
-    _configModel.$selectedTheme = $selectedTheme;
-    _configModel.$refreshRateInSeconds = $refreshRateInSeconds;
+    refreshModel(fromModel: this, toModel: _configModel);
   }
 
   @override
   void refreshViewModel() {
-    serverURL = _configModel.serverURL;
-    $useLocalCopy = _configModel.$useLocalCopy;
-    masterPasswordRequired = _configModel.masterPasswordRequired;
-    $saveCredentials = _configModel.saveCredentials;
-    $saveMasterPassword = _configModel.$saveMasterPassword;
-    loginSucceeded = _configModel.loginSucceeded;
-    session = _configModel.session;
-    keyChain = _configModel.keyChain;
-    $selectedTheme = _configModel.$selectedTheme;
-    $refreshRateInSeconds = _configModel.$refreshRateInSeconds;
+    refreshModel(fromModel: _configModel, toModel: this);
+  }
+
+  refreshModel({required ConfigModel fromModel, required ConfigModel toModel}) {
+    toModel.serverURL = fromModel.serverURL;
+    toModel.$useLocalCopy = fromModel.$useLocalCopy;
+    toModel.masterPasswordRequired = fromModel.masterPasswordRequired;
+    toModel.$saveCredentials = fromModel.saveCredentials;
+    toModel.$saveMasterPassword = fromModel.$saveMasterPassword;
+    toModel.loginSucceeded = fromModel.loginSucceeded;
+    toModel.session = fromModel.session;
+    toModel.keyChain = fromModel.keyChain;
+    toModel.$selectedTheme = fromModel.$selectedTheme;
+    toModel.$refreshRateInSeconds = fromModel.$refreshRateInSeconds;
   }
 
   @override

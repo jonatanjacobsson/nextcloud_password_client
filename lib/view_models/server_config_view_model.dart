@@ -8,103 +8,62 @@ class ServerConfigViewModel extends ServerConfigModel {
   ServerConfigModel get serverConfigModel => _serverConfigModel;
   set serverConfigModel(ServerConfigModel serverConfigModel) {
     _serverConfigModel = serverConfigModel;
-    refreshViewModel();
+    refreshModel(fromModel: _serverConfigModel, toModel: this);
     notifyListeners();
   }
 
   Future<void> initialize() async {
     loadServerConfig();
-    refreshViewModel();
+    refreshModel(fromModel: _serverConfigModel, toModel: this);
   }
 
   ServerConfigViewModel();
-
-  void refreshDataModel() {
-    _serverConfigModel.userPasswordGeneratorStrength =
-        userPasswordGeneratorStrength;
-    _serverConfigModel.userPasswordGeneratorNumbers =
-        userPasswordGeneratorNumbers;
-    _serverConfigModel.userPasswordGeneratorSpecial =
-        userPasswordGeneratorSpecial;
-    _serverConfigModel.usePasswordSecurityDuplicates =
-        usePasswordSecurityDuplicates;
-    _serverConfigModel.usePasswordSecurityAge = usePasswordSecurityAge;
-    _serverConfigModel.userPasswordSecurityHash = userPasswordSecurityHash;
-    _serverConfigModel.useMailSecurity = useMailSecurity;
-    _serverConfigModel.userMailShares = userMailShares;
-    _serverConfigModel.userNotificationSecurity = userNotificationSecurity;
-    _serverConfigModel.userNotificationShares = userNotificationShares;
-    _serverConfigModel.userNotificationErrors = userNotificationErrors;
-    _serverConfigModel.userNotificationAdmin = userNotificationAdmin;
-    _serverConfigModel.userEncryptionSse = userEncryptionSse;
-    _serverConfigModel.userEncryptionCse = userEncryptionCse;
-    _serverConfigModel.userSharingEditable = userSharingEditable;
-    _serverConfigModel.userSharingResharing = userSharingResharing;
-    _serverConfigModel.userSessionLifetime = userSessionLifetime;
-    _serverConfigModel.serverVersion = serverVersion;
-    _serverConfigModel.serverAppVersion = serverAppVersion;
-    _serverConfigModel.serverBaseUrl = serverBaseUrl;
-    _serverConfigModel.serverBaseUrlWebdav = serverBaseUrlWebdav;
-    _serverConfigModel.serverSharingEnabled = serverSharingEnabled;
-    _serverConfigModel.serverSharingResharing = serverSharingResharing;
-    _serverConfigModel.serverSharingAutocomplete = serverSharingAutocomplete;
-    _serverConfigModel.serverSharingTypes = serverSharingTypes;
-    _serverConfigModel.serverThemeColorPrimary = serverThemeColorPrimary;
-    _serverConfigModel.serverThemeColorText = serverThemeColorText;
-    _serverConfigModel.serverThemeColorBackground = serverThemeColorBackground;
-    _serverConfigModel.serverThemeBackground = serverThemeBackground;
-    _serverConfigModel.serverThemeLogo = serverThemeLogo;
-    _serverConfigModel.serverThemeLabel = serverThemeLabel;
-    _serverConfigModel.serverThemeAppIcon = serverThemeAppIcon;
-    _serverConfigModel.serverThemeFolderIcon = serverThemeFolderIcon;
-    _serverConfigModel.serverHandbookUrl = serverHandbookUrl;
-    _serverConfigModel.serverPerformance = serverPerformance;
-  }
-
-  void refreshViewModel() {
-    userPasswordGeneratorStrength =
-        _serverConfigModel.userPasswordGeneratorStrength;
-    userPasswordGeneratorNumbers =
-        _serverConfigModel.userPasswordGeneratorNumbers;
-    userPasswordGeneratorSpecial =
-        _serverConfigModel.userPasswordGeneratorSpecial;
-    usePasswordSecurityDuplicates =
-        _serverConfigModel.usePasswordSecurityDuplicates;
-    usePasswordSecurityAge = _serverConfigModel.usePasswordSecurityAge;
-    userPasswordSecurityHash = _serverConfigModel.userPasswordSecurityHash;
-    useMailSecurity = _serverConfigModel.useMailSecurity;
-    userMailShares = _serverConfigModel.userMailShares;
-    userNotificationSecurity = _serverConfigModel.userNotificationSecurity;
-    userNotificationShares = _serverConfigModel.userNotificationShares;
-    userNotificationErrors = _serverConfigModel.userNotificationErrors;
-    userNotificationAdmin = _serverConfigModel.userNotificationAdmin;
-    userEncryptionSse = _serverConfigModel.userEncryptionSse;
-    userEncryptionCse = _serverConfigModel.userEncryptionCse;
-    userSharingEditable = _serverConfigModel.userSharingEditable;
-    userSharingResharing = _serverConfigModel.userSharingResharing;
-    userSessionLifetime = _serverConfigModel.userSessionLifetime;
-    serverVersion = _serverConfigModel.serverVersion;
-    serverAppVersion = _serverConfigModel.serverAppVersion;
-    serverBaseUrl = _serverConfigModel.serverBaseUrl;
-    serverBaseUrlWebdav = _serverConfigModel.serverBaseUrlWebdav;
-    serverSharingEnabled = _serverConfigModel.serverSharingEnabled;
-    serverSharingResharing = _serverConfigModel.serverSharingResharing;
-    serverSharingAutocomplete = _serverConfigModel.serverSharingAutocomplete;
-    serverSharingTypes = _serverConfigModel.serverSharingTypes;
-    serverThemeColorPrimary = _serverConfigModel.serverThemeColorPrimary;
-    serverThemeColorText = _serverConfigModel.serverThemeColorText;
-    serverThemeColorBackground = _serverConfigModel.serverThemeColorBackground;
-    serverThemeBackground = _serverConfigModel.serverThemeBackground;
-    serverThemeLogo = _serverConfigModel.serverThemeLogo;
-    serverThemeLabel = _serverConfigModel.serverThemeLabel;
-    serverThemeAppIcon = _serverConfigModel.serverThemeAppIcon;
-    serverThemeFolderIcon = _serverConfigModel.serverThemeFolderIcon;
-    serverHandbookUrl = _serverConfigModel.serverHandbookUrl;
-    serverPerformance = _serverConfigModel.serverPerformance;
+  void refreshModel(
+      {required ServerConfigModel fromModel,
+      required ServerConfigModel toModel}) {
+    toModel.userPasswordGeneratorStrength =
+        fromModel.userPasswordGeneratorStrength;
+    toModel.userPasswordGeneratorNumbers =
+        fromModel.userPasswordGeneratorNumbers;
+    toModel.userPasswordGeneratorSpecial =
+        fromModel.userPasswordGeneratorSpecial;
+    toModel.usePasswordSecurityDuplicates =
+        fromModel.usePasswordSecurityDuplicates;
+    toModel.usePasswordSecurityAge = fromModel.usePasswordSecurityAge;
+    toModel.userPasswordSecurityHash = fromModel.userPasswordSecurityHash;
+    toModel.useMailSecurity = fromModel.useMailSecurity;
+    toModel.userMailShares = fromModel.userMailShares;
+    toModel.userNotificationSecurity = fromModel.userNotificationSecurity;
+    toModel.userNotificationShares = fromModel.userNotificationShares;
+    toModel.userNotificationErrors = fromModel.userNotificationErrors;
+    toModel.userNotificationAdmin = fromModel.userNotificationAdmin;
+    _serverConfigModel.userEncryptionSse = fromModel.userEncryptionSse;
+    toModel.userEncryptionCse = fromModel.userEncryptionCse;
+    toModel.userSharingEditable = fromModel.userSharingEditable;
+    toModel.userSharingResharing = fromModel.userSharingResharing;
+    toModel.userSessionLifetime = fromModel.userSessionLifetime;
+    toModel.serverVersion = fromModel.serverVersion;
+    toModel.serverAppVersion = fromModel.serverAppVersion;
+    toModel.serverBaseUrl = fromModel.serverBaseUrl;
+    toModel.serverBaseUrlWebdav = fromModel.serverBaseUrlWebdav;
+    toModel.serverSharingEnabled = fromModel.serverSharingEnabled;
+    toModel.serverSharingResharing = fromModel.serverSharingResharing;
+    toModel.serverSharingAutocomplete = fromModel.serverSharingAutocomplete;
+    toModel.serverSharingTypes = fromModel.serverSharingTypes;
+    toModel.serverThemeColorPrimary = fromModel.serverThemeColorPrimary;
+    toModel.serverThemeColorText = fromModel.serverThemeColorText;
+    toModel.serverThemeColorBackground = fromModel.serverThemeColorBackground;
+    toModel.serverThemeBackground = fromModel.serverThemeBackground;
+    toModel.serverThemeLogo = fromModel.serverThemeLogo;
+    toModel.serverThemeLabel = fromModel.serverThemeLabel;
+    toModel.serverThemeAppIcon = fromModel.serverThemeAppIcon;
+    toModel.serverThemeFolderIcon = fromModel.serverThemeFolderIcon;
+    toModel.serverHandbookUrl = fromModel.serverHandbookUrl;
+    toModel.serverPerformance = fromModel.serverPerformance;
   }
 
   void persistConfig() async {
-    refreshDataModel();
+    refreshModel(fromModel: this, toModel: _serverConfigModel);
     dataAccessLayer.persistServerConfig(_serverConfigModel);
   }
 
@@ -114,7 +73,7 @@ class ServerConfigViewModel extends ServerConfigModel {
 
   void handleLogout() {
     _serverConfigModel = ServerConfigModel();
-    refreshViewModel();
+    refreshModel(fromModel: _serverConfigModel, toModel: this);
   }
 
   ServerConfigViewModel.fromMap(Map<String, dynamic> serverConfig) {

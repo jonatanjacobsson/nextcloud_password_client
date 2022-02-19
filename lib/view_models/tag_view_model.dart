@@ -2,65 +2,47 @@
 import 'package:nextcloud_password_client/models/tag_model.dart';
 
 class TagViewModel extends TagModel {
-  TagModel tagModel = TagModel();
-
+  TagModel _tagModel = TagModel();
+  TagModel get tagModel => _tagModel;
   TagViewModel();
 
   TagViewModel.fromModel(TagModel model) {
-    tagModel = model;
-    refreshViewModel();
+    _tagModel = TagViewModel();
+    refreshModel(fromModel: model, toModel: this);
+    refreshModel(fromModel: model, toModel: _tagModel);
   }
 
   TagViewModel.fromMap(Map<String, dynamic> tag) {
-    tagModel = TagModel();
-    tagModel.id = id = tag['id'] ?? id;
-    tagModel.label = label = tag['label'] ?? label;
-    tagModel.revision = revision = tag['revision'] ?? revision;
-    tagModel.cseType = cseType = tag['cseType'] ?? cseType;
-    tagModel.cseKey = cseKey = tag['cseKey'] ?? cseKey;
-    tagModel.sseType = sseType = tag['sseType'] ?? sseType;
-    tagModel.client = client = tag['client'] ?? client;
-    tagModel.color = tag['color'] ?? color;
-    tagModel.hidden = hidden = tag['hidden'] ?? hidden;
-    tagModel.trashed = trashed = tag['trashed'] ?? trashed;
-    tagModel.favorite = favorite = tag['favorite'] ?? favorite;
-    tagModel.created = created = tag['created'] ?? created;
-    tagModel.updated = updated = tag['updated'] ?? updated;
-    tagModel.edited = edited = tag['edited'] ?? edited;
-    refreshViewModel();
+    _tagModel = TagModel();
+    _tagModel.id = id = tag['id'] ?? id;
+    _tagModel.label = label = tag['label'] ?? label;
+    _tagModel.revision = revision = tag['revision'] ?? revision;
+    _tagModel.cseType = cseType = tag['cseType'] ?? cseType;
+    _tagModel.cseKey = cseKey = tag['cseKey'] ?? cseKey;
+    _tagModel.sseType = sseType = tag['sseType'] ?? sseType;
+    _tagModel.client = client = tag['client'] ?? client;
+    _tagModel.color = tag['color'] ?? color;
+    _tagModel.hidden = hidden = tag['hidden'] ?? hidden;
+    _tagModel.trashed = trashed = tag['trashed'] ?? trashed;
+    _tagModel.favorite = favorite = tag['favorite'] ?? favorite;
+    _tagModel.created = created = tag['created'] ?? created;
+    _tagModel.updated = updated = tag['updated'] ?? updated;
+    _tagModel.edited = edited = tag['edited'] ?? edited;
   }
-
-  void refreshViewModel() {
+  void refreshModel({required TagModel fromModel, required TagModel toModel}) {
     id = tagModel.id;
-    label = tagModel.label;
-    revision = tagModel.revision;
-    cseType = tagModel.cseType;
-    cseKey = tagModel.cseKey;
-    sseType = tagModel.sseType;
-    client = tagModel.client;
-    color = tagModel.color;
-    hidden = tagModel.hidden;
-    trashed = tagModel.trashed;
-    favorite = tagModel.favorite;
-    created = tagModel.created;
-    updated = tagModel.updated;
-    edited = tagModel.edited;
-  }
-
-  void refreshDataModel() {
-    tagModel.id = id;
-    tagModel.label = label;
-    tagModel.revision = revision;
-    tagModel.cseType = cseType;
-    tagModel.cseKey = cseKey;
-    tagModel.sseType = sseType;
-    tagModel.client = client;
-    tagModel.color = color;
-    tagModel.hidden = hidden;
-    tagModel.trashed = trashed;
-    tagModel.favorite = favorite;
-    tagModel.created = created;
-    tagModel.updated = updated;
-    tagModel.edited = edited;
+    toModel.label = fromModel.label;
+    toModel.revision = fromModel.revision;
+    toModel.cseType = fromModel.cseType;
+    toModel.cseKey = fromModel.cseKey;
+    toModel.sseType = fromModel.sseType;
+    toModel.client = fromModel.client;
+    toModel.color = fromModel.color;
+    toModel.hidden = fromModel.hidden;
+    toModel.trashed = fromModel.trashed;
+    toModel.favorite = fromModel.favorite;
+    toModel.created = fromModel.created;
+    toModel.updated = fromModel.updated;
+    toModel.edited = fromModel.edited;
   }
 }

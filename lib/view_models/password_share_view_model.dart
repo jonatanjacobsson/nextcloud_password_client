@@ -5,8 +5,9 @@ class PasswordShareViewModel extends PasswordShareModel {
   PasswordShareModel _passwordShareModel = PasswordShareModel();
 
   PasswordShareViewModel.fromModel(PasswordShareModel model) {
-    _passwordShareModel = model;
-    refreshViewModel();
+    _passwordShareModel = PasswordShareModel();
+    refreshModel(fromModel: model, toModel: _passwordShareModel);
+    refreshModel(fromModel: model, toModel: this);
   }
   PasswordShareViewModel();
   PasswordShareModel get passwordShareModel => _passwordShareModel;
@@ -24,29 +25,18 @@ class PasswordShareViewModel extends PasswordShareModel {
     _passwordShareModel.updated = updated = share['updated'] ?? updated;
   }
 
-  void refreshViewModel() {
-    id = _passwordShareModel.id;
-    password = _passwordShareModel.password;
-    created = _passwordShareModel.created;
-    updated = _passwordShareModel.updated;
-    expires = _passwordShareModel.expires;
-    editable = _passwordShareModel.editable;
-    shareable = _passwordShareModel.shareable;
-    updatePending = _passwordShareModel.updatePending;
-    owner = _passwordShareModel.owner;
-    receiver = _passwordShareModel.receiver;
-  }
-
-  refreshDataModel() {
-    _passwordShareModel.id = id;
-    _passwordShareModel.expires = expires;
-    _passwordShareModel.editable = editable;
-    _passwordShareModel.password = password;
-    _passwordShareModel.shareable = shareable;
-    _passwordShareModel.updatePending = updatePending;
-    _passwordShareModel.owner = owner;
-    _passwordShareModel.receiver = receiver;
-    _passwordShareModel.created = created;
-    _passwordShareModel.updated = updated;
+  void refreshModel(
+      {required PasswordShareModel fromModel,
+      required PasswordShareModel toModel}) {
+    toModel.id = fromModel.id;
+    toModel.password = fromModel.password;
+    toModel.created = fromModel.created;
+    toModel.updated = fromModel.updated;
+    toModel.expires = fromModel.expires;
+    toModel.editable = fromModel.editable;
+    toModel.shareable = fromModel.shareable;
+    toModel.updatePending = fromModel.updatePending;
+    toModel.owner = fromModel.owner;
+    toModel.receiver = fromModel.receiver;
   }
 }

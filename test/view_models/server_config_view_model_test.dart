@@ -78,7 +78,9 @@ void main() {
         serverConfigView.serverBaseUrl ==
             serverConfigView.serverConfigModel.serverBaseUrl,
         false);
-    serverConfigView.refreshDataModel();
+    serverConfigView.refreshModel(
+        fromModel: serverConfigView,
+        toModel: serverConfigView.serverConfigModel);
     expect(serverConfigView.serverBaseUrl,
         serverConfigView.serverConfigModel.serverBaseUrl);
   });
@@ -94,7 +96,9 @@ void main() {
         serverConfigView.serverSharingEnabled ==
             serverConfigView.serverConfigModel.serverSharingEnabled,
         false);
-    serverConfigView.refreshViewModel();
+    serverConfigView.refreshModel(
+        fromModel: serverConfigView.serverConfigModel,
+        toModel: serverConfigView);
     expect(serverConfigView.serverSharingEnabled,
         serverConfigView.serverConfigModel.serverSharingEnabled);
   });
