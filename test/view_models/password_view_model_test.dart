@@ -9,7 +9,7 @@ import 'package:mockito/annotations.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/view_models/password_share_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
-import 'shared.mocks.dart';
+import '../shared.mocks.dart';
 
 @GenerateMocks([DataAccessLayer, BuildContext])
 void main() {
@@ -65,19 +65,19 @@ void main() {
 
   test('refreshDataModel', () {
     passwordViewModel.client = 'TestClient';
-    expect(passwordViewModel.passwordModel.client == passwordViewModel.client,
+    expect(passwordViewModel.passwordModel.props == passwordViewModel.props,
         false);
 
     passwordViewModel.refreshDataModel(passwordViewModel);
-    expect(passwordViewModel.passwordModel.client, passwordViewModel.client);
+    expect(passwordViewModel.passwordModel.props, passwordViewModel.props);
   });
 
   test('refreshViewModel', () {
     passwordViewModel.passwordModel.trashed = true;
-    expect(passwordViewModel.passwordModel.trashed == passwordViewModel.trashed,
+    expect(passwordViewModel.passwordModel.props == passwordViewModel.props,
         false);
 
     passwordViewModel.refreshViewModel(passwordViewModel.passwordModel);
-    expect(passwordViewModel.passwordModel.trashed, passwordViewModel.trashed);
+    expect(passwordViewModel.passwordModel.props, passwordViewModel.props);
   });
 }

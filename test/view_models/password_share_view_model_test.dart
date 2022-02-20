@@ -5,7 +5,7 @@ import 'package:mockito/annotations.dart';
 // Project imports:
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/view_models/password_share_view_model.dart';
-import 'shared.mocks.dart';
+import '../shared.mocks.dart';
 
 @GenerateMocks([DataAccessLayer])
 void main() {
@@ -37,28 +37,28 @@ void main() {
   test('refreshDataModel', () {
     passwordShareViewModelLocal.owner = 'TestClient';
     expect(
-        passwordShareViewModelLocal.passwordShareModel.owner ==
-            passwordShareViewModelLocal.owner,
+        passwordShareViewModelLocal.passwordShareModel.props ==
+            passwordShareViewModelLocal.props,
         false);
 
     passwordShareViewModelLocal.refreshModel(
         fromModel: passwordShareViewModelLocal,
         toModel: passwordShareViewModelLocal.passwordShareModel);
-    expect(passwordShareViewModelLocal.passwordShareModel.owner,
-        passwordShareViewModelLocal.owner);
+    expect(passwordShareViewModelLocal.passwordShareModel.props,
+        passwordShareViewModelLocal.props);
   });
 
   test('refreshViewModel', () {
     passwordShareViewModelLocal.passwordShareModel.updated = 123;
     expect(
-        passwordShareViewModelLocal.passwordShareModel.updated ==
-            passwordShareViewModelLocal.updated,
+        passwordShareViewModelLocal.passwordShareModel.props ==
+            passwordShareViewModelLocal.props,
         false);
 
     passwordShareViewModelLocal.refreshModel(
         fromModel: passwordShareViewModelLocal.passwordShareModel,
         toModel: passwordShareViewModelLocal);
-    expect(passwordShareViewModelLocal.passwordShareModel.updated,
-        passwordShareViewModelLocal.updated);
+    expect(passwordShareViewModelLocal.passwordShareModel.props,
+        passwordShareViewModelLocal.props);
   });
 }

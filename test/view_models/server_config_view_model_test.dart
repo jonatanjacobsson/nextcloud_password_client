@@ -7,7 +7,7 @@ import 'package:mockito/mockito.dart';
 import 'package:nextcloud_password_client/models/server_config_model.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/view_models/server_config_view_model.dart';
-import 'shared.mocks.dart';
+import '../shared.mocks.dart';
 
 @GenerateMocks([DataAccessLayer])
 void main() {
@@ -74,60 +74,45 @@ void main() {
   test('refresh data model', () {
     ServerConfigViewModel serverConfigView = ServerConfigViewModel();
     serverConfigView.serverBaseUrl = 'test.test.org';
-    expect(
-        serverConfigView.serverBaseUrl ==
-            serverConfigView.serverConfigModel.serverBaseUrl,
+    expect(serverConfigView.props == serverConfigView.serverConfigModel.props,
         false);
     serverConfigView.refreshModel(
         fromModel: serverConfigView,
         toModel: serverConfigView.serverConfigModel);
-    expect(serverConfigView.serverBaseUrl,
-        serverConfigView.serverConfigModel.serverBaseUrl);
+    expect(serverConfigView.props, serverConfigView.serverConfigModel.props);
   });
 
   test('refresh view model', () {
     ServerConfigViewModel serverConfigView = ServerConfigViewModel();
-    expect(
-        serverConfigView.serverSharingEnabled ==
-            serverConfigView.serverConfigModel.serverSharingEnabled,
-        true);
+    expect(serverConfigView.props, serverConfigView.serverConfigModel.props);
     serverConfigView.serverSharingEnabled = false;
-    expect(
-        serverConfigView.serverSharingEnabled ==
-            serverConfigView.serverConfigModel.serverSharingEnabled,
+    expect(serverConfigView.props == serverConfigView.serverConfigModel.props,
         false);
     serverConfigView.refreshModel(
         fromModel: serverConfigView.serverConfigModel,
         toModel: serverConfigView);
-    expect(serverConfigView.serverSharingEnabled,
-        serverConfigView.serverConfigModel.serverSharingEnabled);
+    expect(serverConfigView.props, serverConfigView.serverConfigModel.props);
   });
 
   test('handle logout', () {
     ServerConfigViewModel serverConfigView = ServerConfigViewModel();
     serverConfigView.serverVersion = '1.2.3';
-    expect(
-        serverConfigView.serverVersion ==
-            serverConfigView.serverConfigModel.serverVersion,
+    expect(serverConfigView.props == serverConfigView.serverConfigModel.props,
         false);
     serverConfigView.handleLogout();
-    expect(serverConfigView.serverVersion,
-        serverConfigView.serverConfigModel.serverVersion);
+    expect(serverConfigView.props, serverConfigView.serverConfigModel.props);
   });
   test('persist config', () {
     ServerConfigViewModel serverConfigView = ServerConfigViewModel();
     serverConfigView.dataAccessLayer = dataAccessLayer;
     serverConfigView.serverConfigModel.serverThemeAppIcon = 'test';
-    expect(
-        serverConfigView.serverThemeAppIcon ==
-            serverConfigView.serverConfigModel.serverThemeAppIcon,
+    expect(serverConfigView.props == serverConfigView.serverConfigModel.props,
         false);
 
     when(serverConfigView.persistConfig()).thenAnswer((_) {
       verify(() => dataAccessLayer
           .persistServerConfig(serverConfigView.serverConfigModel)).called(1);
-      expect(serverConfigView.serverThemeAppIcon,
-          serverConfigView.serverConfigModel.serverThemeAppIcon);
+      expect(serverConfigView.props, serverConfigView.serverConfigModel.props);
     });
   });
   test('load config', () {
@@ -153,12 +138,9 @@ void main() {
     ServerConfigViewModel serverConfigView = ServerConfigViewModel();
     ServerConfigModel serverConfigModel = ServerConfigViewModel();
     serverConfigModel.serverAppVersion = "1234567";
-    expect(
-        serverConfigView.serverAppVersion != serverConfigModel.serverAppVersion,
-        true);
+    expect(serverConfigView.props != serverConfigModel.props, true);
     serverConfigView.serverConfigModel = serverConfigModel;
 
-    expect(serverConfigView.serverAppVersion,
-        serverConfigView.serverConfigModel.serverAppVersion);
+    expect(serverConfigView.props, serverConfigView.serverConfigModel.props);
   });
 }

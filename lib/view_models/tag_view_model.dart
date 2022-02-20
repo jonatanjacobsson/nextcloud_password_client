@@ -21,7 +21,7 @@ class TagViewModel extends TagModel {
     _tagModel.cseKey = cseKey = tag['cseKey'] ?? cseKey;
     _tagModel.sseType = sseType = tag['sseType'] ?? sseType;
     _tagModel.client = client = tag['client'] ?? client;
-    _tagModel.color = tag['color'] ?? color;
+    _tagModel.color = color = tag['color'] ?? color;
     _tagModel.hidden = hidden = tag['hidden'] ?? hidden;
     _tagModel.trashed = trashed = tag['trashed'] ?? trashed;
     _tagModel.favorite = favorite = tag['favorite'] ?? favorite;
@@ -30,7 +30,7 @@ class TagViewModel extends TagModel {
     _tagModel.edited = edited = tag['edited'] ?? edited;
   }
   void refreshModel({required TagModel fromModel, required TagModel toModel}) {
-    id = tagModel.id;
+    toModel.id = fromModel.id;
     toModel.label = fromModel.label;
     toModel.revision = fromModel.revision;
     toModel.cseType = fromModel.cseType;

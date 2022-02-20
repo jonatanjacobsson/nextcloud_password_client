@@ -5,7 +5,7 @@ import 'package:mockito/annotations.dart';
 // Project imports:
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/view_models/folder_view_model.dart';
-import 'shared.mocks.dart';
+import '../shared.mocks.dart';
 
 @GenerateMocks([DataAccessLayer])
 void main() {
@@ -31,26 +31,21 @@ void main() {
 
   test('refreshDataModel', () {
     folderViewModelLocal.client = 'TestClient';
-    expect(
-        folderViewModelLocal.folderModel.client == folderViewModelLocal.client,
+    expect(folderViewModelLocal.folderModel.props == folderViewModelLocal.props,
         false);
 
     folderViewModelLocal.refreshModel(
         fromModel: folderViewModelLocal,
         toModel: folderViewModelLocal.folderModel);
-    expect(
-        folderViewModelLocal.folderModel.client, folderViewModelLocal.client);
+    expect(folderViewModelLocal.folderModel.props, folderViewModelLocal.props);
 
     folderViewModelLocal.folderModel.trashed = true;
-    expect(
-        folderViewModelLocal.folderModel.trashed ==
-            folderViewModelLocal.trashed,
+    expect(folderViewModelLocal.folderModel.props == folderViewModelLocal.props,
         false);
 
     folderViewModelLocal.refreshModel(
         fromModel: folderViewModelLocal.folderModel,
         toModel: folderViewModelLocal);
-    expect(
-        folderViewModelLocal.folderModel.trashed, folderViewModelLocal.trashed);
+    expect(folderViewModelLocal.folderModel.props, folderViewModelLocal.props);
   });
 }

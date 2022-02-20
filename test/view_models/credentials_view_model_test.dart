@@ -6,7 +6,7 @@ import 'package:mockito/mockito.dart';
 // Project imports:
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/view_models/credentials_view_model.dart';
-import 'shared.mocks.dart';
+import '../shared.mocks.dart';
 
 @GenerateMocks([DataAccessLayer])
 void main() {
@@ -25,12 +25,12 @@ void main() {
     credentialsViewModel.dataAccessLayer = dataAccessLayer;
     credentialsViewModel.userName = 'testUser';
     expect(
-        credentialsViewModel.userName ==
-            credentialsViewModel.credentialsModel.userName,
+        credentialsViewModel.props ==
+            credentialsViewModel.credentialsModel.props,
         false);
     credentialsViewModel.refreshDataModel();
-    expect(credentialsViewModel.userName,
-        credentialsViewModel.credentialsModel.userName);
+    expect(credentialsViewModel.props,
+        credentialsViewModel.credentialsModel.props);
   });
 
   test('refresh view model', () {
@@ -40,12 +40,12 @@ void main() {
         credentialsViewModel.credentialsModel.clientPassword);
     credentialsViewModel.credentialsModel.clientPassword = 'antotherPassword';
     expect(
-        credentialsViewModel.clientPassword ==
-            credentialsViewModel.credentialsModel.clientPassword,
+        credentialsViewModel.props ==
+            credentialsViewModel.credentialsModel.props,
         false);
     credentialsViewModel.refreshViewModel();
-    expect(credentialsViewModel.clientPassword,
-        credentialsViewModel.credentialsModel.clientPassword);
+    expect(credentialsViewModel.props,
+        credentialsViewModel.credentialsModel.props);
   });
 
   test('persist credentials', () {
@@ -54,12 +54,12 @@ void main() {
     credentialsViewModel.password = 'TestPassword';
     credentialsViewModel.masterPassword = 'TestMaster';
     expect(
-        credentialsViewModel.password ==
-            credentialsViewModel.credentialsModel.password,
+        credentialsViewModel.props ==
+            credentialsViewModel.credentialsModel.props,
         false);
     expect(
-        credentialsViewModel.masterPassword ==
-            credentialsViewModel.credentialsModel.masterPassword,
+        credentialsViewModel.props ==
+            credentialsViewModel.credentialsModel.props,
         false);
     when(credentialsViewModel.persistModel(true, false)).thenAnswer((_) {
       verify(() => dataAccessLayer

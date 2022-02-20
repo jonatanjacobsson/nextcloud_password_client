@@ -25,6 +25,7 @@ import 'package:nextcloud_password_client/utils/data_access_layer.dart' as _i5;
 import 'package:nextcloud_password_client/utils/view_state.dart' as _i9;
 import 'package:nextcloud_password_client/view_models/folder_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_share_view_model.dart';
+import 'package:nextcloud_password_client/view_models/tag_view_model.dart';
 
 import 'package:nextcloud_password_client/models/credentials_model.dart'
     as _i12;
@@ -68,6 +69,7 @@ class MockDataAccessLayer extends _i1.Mock implements _i5.DataAccessLayer {
   Map<String, dynamic> samples = {};
   List<_i10.FolderModel> folders = [];
   List<PasswordShareModel> shares = [];
+  List<_i13.TagModel> tags = [];
   MockDataAccessLayer() {
     _i1.throwOnMissingStub(this);
     final file = File('test/assets/SampleData.json').readAsStringSync();
@@ -80,6 +82,11 @@ class MockDataAccessLayer extends _i1.Mock implements _i5.DataAccessLayer {
       PasswordShareViewModel passwordShareViewModel =
           PasswordShareViewModel.fromMap(share);
       shares.add(passwordShareViewModel.passwordShareModel);
+    }
+
+    for (Map<String, dynamic> tag in samples['tags']) {
+      TagViewModel tagViewModel = TagViewModel.fromMap(tag);
+      tags.add(tagViewModel.tagModel);
     }
   }
 
@@ -150,7 +157,7 @@ class MockDataAccessLayer extends _i1.Mock implements _i5.DataAccessLayer {
   @override
   List<_i13.TagModel> loadTags() =>
       (super.noSuchMethod(Invocation.method(#loadTags, []),
-          returnValue: <_i13.TagModel>[]) as List<_i13.TagModel>);
+          returnValue: tags, returnValueForMissingStub: tags));
   @override
   void closeBoxes() => super.noSuchMethod(Invocation.method(#closeBoxes, []),
       returnValueForMissingStub: null);

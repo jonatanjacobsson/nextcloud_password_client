@@ -7,7 +7,7 @@ import 'package:mockito/mockito.dart';
 import 'package:nextcloud_password_client/enums/themes.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
-import 'shared.mocks.dart';
+import '../shared.mocks.dart';
 
 @GenerateMocks([DataAccessLayer])
 void main() {
@@ -49,25 +49,6 @@ void main() {
     expect(configViewModel.saveCredentials, true);
   });
 
-  test('getProps', () {
-    ConfigViewModel configViewModel = ConfigViewModel();
-    List<Object?> properties = [
-      configViewModel.serverURL,
-      configViewModel.$useLocalCopy,
-      configViewModel.masterPasswordRequired,
-      configViewModel.$saveCredentials,
-      configViewModel.$saveMasterPassword,
-      configViewModel.loginSucceeded,
-      configViewModel.session,
-      configViewModel.keyChain,
-      configViewModel.$selectedTheme,
-      configViewModel.$refreshRateInSeconds,
-      configViewModel.$temporaryID,
-      configViewModel.configModel
-    ];
-    expect(properties, configViewModel.props);
-  });
-
   test('theme attribute should be changed', () {
     ConfigViewModel configViewModel = ConfigViewModel();
     configViewModel.dataAccessLayer = dataAccessLayer;
@@ -79,55 +60,38 @@ void main() {
     ConfigViewModel configViewModel = ConfigViewModel();
     configViewModel.dataAccessLayer = dataAccessLayer;
     configViewModel.refreshRateInSeconds = 30;
-    expect(
-        configViewModel.refreshRateInSeconds ==
-            configViewModel.configModel.refreshRateInSeconds,
-        false);
+    expect(configViewModel.props == configViewModel.configModel.props, false);
     configViewModel.refreshDataModel();
-    expect(configViewModel.refreshRateInSeconds,
-        configViewModel.configModel.refreshRateInSeconds);
+    expect(configViewModel.props, configViewModel.configModel.props);
   });
 
   test('refresh view model', () {
     ConfigViewModel configViewModel = ConfigViewModel();
     configViewModel.dataAccessLayer = dataAccessLayer;
-    expect(configViewModel.loginSucceeded,
-        configViewModel.configModel.loginSucceeded);
+    expect(configViewModel.props, configViewModel.configModel.props);
     configViewModel.configModel.loginSucceeded = true;
-    expect(
-        configViewModel.loginSucceeded ==
-            configViewModel.configModel.loginSucceeded,
-        false);
+    expect(configViewModel.props == configViewModel.configModel.props, false);
     configViewModel.refreshViewModel();
-    expect(configViewModel.loginSucceeded,
-        configViewModel.configModel.loginSucceeded);
+    expect(configViewModel.props, configViewModel.configModel.props);
   });
   test('handle logout', () {
     ConfigViewModel configViewModel = ConfigViewModel();
     configViewModel.dataAccessLayer = dataAccessLayer;
     configViewModel.loginSucceeded = true;
-    expect(
-        configViewModel.loginSucceeded ==
-            configViewModel.configModel.loginSucceeded,
-        false);
+    expect(configViewModel.props == configViewModel.configModel.props, false);
     configViewModel.handleLogout();
-    expect(configViewModel.loginSucceeded,
-        configViewModel.configModel.loginSucceeded);
+    expect(configViewModel.props, configViewModel.configModel.props);
   });
   test('persist config', () {
     ConfigViewModel configViewModel = ConfigViewModel();
     configViewModel.dataAccessLayer = dataAccessLayer;
     configViewModel.configModel.$refreshRateInSeconds = 30;
-    expect(
-        configViewModel.$refreshRateInSeconds ==
-            configViewModel.configModel.$refreshRateInSeconds,
-        false);
+    expect(configViewModel.props == configViewModel.configModel.props, false);
 
     when(configViewModel.persistModel()).thenAnswer((_) {
       verify(() => dataAccessLayer.persistConfig(configViewModel.configModel))
           .called(1);
-      expect(configViewModel.$refreshRateInSeconds,
-          configViewModel.configModel.$refreshRateInSeconds);
+      expect(configViewModel.props, configViewModel.configModel.props);
     });
   });
   test('load config', () {

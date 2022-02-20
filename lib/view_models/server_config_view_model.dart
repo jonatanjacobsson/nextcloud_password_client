@@ -18,6 +18,7 @@ class ServerConfigViewModel extends ServerConfigModel {
   }
 
   ServerConfigViewModel();
+
   void refreshModel(
       {required ServerConfigModel fromModel,
       required ServerConfigModel toModel}) {

@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 // Package imports:
+import 'package:equatable/equatable.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 // Project imports:
@@ -11,7 +12,7 @@ import 'package:nextcloud_password_client/utils/key_chain.dart';
 part 'config_model.g.dart';
 
 @HiveType(typeId: 0)
-class ConfigModel extends ChangeNotifier {
+class ConfigModel extends ChangeNotifier with EquatableMixin {
   @HiveField(0)
   String serverURL = '';
   @HiveField(1)
@@ -46,4 +47,18 @@ class ConfigModel extends ChangeNotifier {
   Themes get selectedTheme => $selectedTheme;
 
   int get refreshRateInSeconds => $refreshRateInSeconds;
+
+  @override
+  List<Object?> get props => [
+        serverURL,
+        $useLocalCopy,
+        masterPasswordRequired,
+        $saveCredentials,
+        $saveMasterPassword,
+        loginSucceeded,
+        session,
+        $selectedTheme,
+        $refreshRateInSeconds,
+        $temporaryID,
+      ];
 }
