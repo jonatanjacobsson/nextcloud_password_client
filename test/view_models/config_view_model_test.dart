@@ -22,9 +22,9 @@ void main() {
   test('refresh rate attribute should be changed', () {
     ConfigViewModel configViewModel = ConfigViewModel();
     configViewModel.dataAccessLayer = dataAccessLayer;
-    expect(configViewModel.refreshRateInSeconds, 10);
+    expect(configViewModel.$refreshRateInSeconds, 10);
     configViewModel.refreshRateInSeconds = 20;
-    expect(configViewModel.refreshRateInSeconds, 20);
+    expect(configViewModel.$refreshRateInSeconds, 20);
   });
 
   test('save master password attribute should be changed', () {

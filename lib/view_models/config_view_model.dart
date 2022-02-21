@@ -1,5 +1,4 @@
 // Package imports:
-import 'package:equatable/equatable.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/enums/themes.dart';
@@ -38,9 +37,6 @@ class ConfigViewModel extends ConfigModel implements ViewModelInterface {
   bool get useLocalCopy => $useLocalCopy;
 
   ConfigModel get configModel => _configModel;
-
-  @override
-  int get refreshRateInSeconds => $refreshRateInSeconds;
 
   set selectedTheme(Themes theme) {
     $selectedTheme = theme;
