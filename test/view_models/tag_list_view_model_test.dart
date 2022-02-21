@@ -1,12 +1,10 @@
 // Package imports:
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/annotations.dart';
-import 'package:mockito/mockito.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/models/tag_model.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
-import 'package:nextcloud_password_client/view_models/tag_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/tag_view_model.dart';
 import '../shared.mocks.dart';
 
