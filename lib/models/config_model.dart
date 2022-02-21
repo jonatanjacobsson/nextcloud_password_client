@@ -46,8 +46,6 @@ class ConfigModel extends ChangeNotifier with EquatableMixin {
 
   Themes get selectedTheme => $selectedTheme;
 
-  int get refreshRateInSeconds => $refreshRateInSeconds;
-
   @override
   List<Object?> get props => [
         serverURL,

@@ -73,11 +73,19 @@ class PasswordViewModel extends PasswordModel
     _passwordModel.edited = edited = password['edited'] ?? edited;
     _passwordModel.created = created = password['created'] ?? created;
     _passwordModel.updated = updated = password['updated'] ?? updated;
-    revisionViewModels = getRevisionsFromAPI(password['revisions'] ?? []);
-    _passwordModel.revisions = getRevisionModelFromViewModels();
-    _passwordModel.tags = tags = getTagIdsFromAPI(password['tags']);
-    shareViewModels = getSharesFromAPI(password['shares'] ?? []);
-    _passwordModel.shares = getShareModelsFromViewModels();
+    if (password['revisions'] != null) {
+      //var revisions = json.decode(password['revisions']);
+      revisionViewModels =
+          getRevisionsFromAPI(List.castFrom(password['revisions']));
+      _passwordModel.revisions = getRevisionModelFromViewModels();
+    }
+    if (password['tags'] != null) {
+      _passwordModel.tags = tags = getTagIdsFromAPI(password['tags']);
+    }
+    if (password['shares'] != null) {
+      shareViewModels = getSharesFromAPI(password['shares']);
+      _passwordModel.shares = getShareModelsFromViewModels();
+    }
   }
   void refreshModel(
       {required PasswordModel fromModel, required PasswordModel toModel}) {
@@ -116,7 +124,7 @@ class PasswordViewModel extends PasswordModel
     passwordShareView = PasswordShareViewModel.fromModel(_passwordModel.share);
   }
 
-  refreshDataModel(PasswordViewModel passwordViewModel) {
+  void refreshDataModel(PasswordViewModel passwordViewModel) {
     refreshModel(fromModel: passwordViewModel, toModel: _passwordModel);
     _passwordModel.revisions = getRevisionModelFromViewModels();
     _passwordModel.shares = getShareModelsFromViewModels();
