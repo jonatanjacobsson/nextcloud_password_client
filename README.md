@@ -1,7 +1,13 @@
 # Nexctloud Password Client
 ## Status
-[![pipeline status](https://gitlab.com/j0chn/nextcloud_password_client/badges/main/pipeline.svg)](https://gitlab.com/j0chn/nextcloud_password_client/-/commits/main) 
-[![coverage report](https://gitlab.com/j0chn/nextcloud_password_client/badges/main/coverage.svg)](https://gitlab.com/j0chn/nextcloud_password_client/-/commits/main)
+[![pipeline status](https://gitlab.com/j0chn/nextcloud_password_client/badges/main/pipeline.svg)](https://gitlab.com/j0chn/nextcloud_password_client/-/commits/main)
+[![coverage report](https://gitlab.com/j0chn/nextcloud_password_client/badges/main/coverage.svg)](https://gitlab.com/j0chn/nextcloud_password_client/-/commits/main) 
+![Lines of code](https://img.shields.io/tokei/lines/gitlab.com/j0chn/nextcloud_password_client)  
+
+
+[![Weblate project translated](https://img.shields.io/weblate/progress/nextcloud_password_client)](https://hosted.weblate.org/projects/nextcloud_password_client/translations/)
+
+[![Discord](https://img.shields.io/discord/924751179991363694)](https://discord.gg/C6PbpjPYB7)
 
 Currently I am not developing the app.  
 At the moment I try to build a CD / CI job to automatically compile the app for windows.  
