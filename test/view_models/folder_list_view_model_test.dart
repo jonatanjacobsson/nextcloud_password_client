@@ -41,14 +41,20 @@ void main() {
   test('setFolderViewModels', () {
     FolderListViewModel folderListViewModel = FolderListViewModel();
     folderListViewModel.dataAccessLayer = dataAccessLayer;
-    folderListViewModel.folderViewModels = folderViewModels;
+    folderListViewModel.folderViewModels =
+        folderListViewModel.folderViewModels =
+            Map<String, List<FolderViewModel>>.from(folderViewModels);
+
     expect(folderViewModels, folderListViewModel.folderViewModels);
   });
 
   test('persistModel', () {
     FolderListViewModel folderListViewModel = FolderListViewModel();
     folderListViewModel.dataAccessLayer = dataAccessLayer;
-    folderListViewModel.folderViewModels = folderViewModels;
+    folderListViewModel.folderViewModels =
+        folderListViewModel.folderViewModels =
+            Map<String, List<FolderViewModel>>.from(folderViewModels);
+
     when(folderListViewModel.persistModel()).thenAnswer((_) async {
       verify(() => dataAccessLayer
               .persistFolder([folderViewModels.values.first.first.folderModel]))
@@ -59,7 +65,10 @@ void main() {
   test('getFolderById', () {
     FolderListViewModel folderListViewModel = FolderListViewModel();
     folderListViewModel.dataAccessLayer = dataAccessLayer;
-    folderListViewModel.folderViewModels = folderViewModels;
+    folderListViewModel.folderViewModels =
+        folderListViewModel.folderViewModels =
+            Map<String, List<FolderViewModel>>.from(folderViewModels);
+
     FolderViewModel localFolder = folderViewModels.values.first.first;
     FolderViewModel folder = folderListViewModel.getFolderById(localFolder.id);
     expect(folder, localFolder);
@@ -68,7 +77,10 @@ void main() {
   test('getFavoriteFolder', () {
     FolderListViewModel folderListViewModel = FolderListViewModel();
     folderListViewModel.dataAccessLayer = dataAccessLayer;
-    folderListViewModel.folderViewModels = folderViewModels;
+    folderListViewModel.folderViewModels =
+        folderListViewModel.folderViewModels =
+            Map<String, List<FolderViewModel>>.from(folderViewModels);
+
     List<FolderViewModel> favorites = [];
     for (List<FolderViewModel> folderViewModels in folderViewModels.values) {
       for (FolderViewModel folderViewModel in folderViewModels) {
@@ -89,7 +101,10 @@ void main() {
   test('getParentFolder', () {
     FolderListViewModel folderListViewModel = FolderListViewModel();
     folderListViewModel.dataAccessLayer = dataAccessLayer;
-    folderListViewModel.folderViewModels = folderViewModels;
+    folderListViewModel.folderViewModels =
+        folderListViewModel.folderViewModels =
+            Map<String, List<FolderViewModel>>.from(folderViewModels);
+
     List<String> parents = [];
     List<String> parentsFromListViewModel = [];
     for (List<FolderViewModel> folderViewModels in folderViewModels.values) {
@@ -111,14 +126,20 @@ void main() {
   test('logout', () {
     FolderListViewModel folderListViewModel = FolderListViewModel();
     folderListViewModel.dataAccessLayer = dataAccessLayer;
-    folderListViewModel.folderViewModels = folderViewModels;
+    folderListViewModel.folderViewModels =
+        folderListViewModel.folderViewModels =
+            Map<String, List<FolderViewModel>>.from(folderViewModels);
+
     folderListViewModel.handleLogout();
     expect(folderListViewModel.folderViewModels.isEmpty, true);
   });
   test('refreshDataModel', () {
     FolderListViewModel folderListViewModel = FolderListViewModel();
     folderListViewModel.dataAccessLayer = dataAccessLayer;
-    folderListViewModel.folderViewModels = folderViewModels;
+    folderListViewModel.folderViewModels =
+        folderListViewModel.folderViewModels =
+            Map<String, List<FolderViewModel>>.from(folderViewModels);
+
     List<FolderModel> localModels = [];
     List<FolderModel> listModels = [];
 
@@ -143,7 +164,7 @@ void main() {
 
     localModels.sort((a, b) => a.id.compareTo(b.id));
     listModels.sort((a, b) => a.id.compareTo(b.id));
-    // expect(listEquals(localModels, listModels), false);
+    expect(listEquals(localModels, listModels), false);
     folderListViewModel.refreshDataModel();
     listModels.clear();
     for (List<FolderViewModel> folderViewModels
@@ -159,7 +180,8 @@ void main() {
   test('refreshViewModel', () {
     FolderListViewModel folderListViewModel = FolderListViewModel();
     folderListViewModel.dataAccessLayer = dataAccessLayer;
-    folderListViewModel.folderViewModels = folderViewModels;
+    folderListViewModel.folderViewModels =
+        Map<String, List<FolderViewModel>>.from(folderViewModels);
     List<FolderViewModel> localModels = [];
     List<FolderViewModel> listModels = [];
 
@@ -184,7 +206,7 @@ void main() {
 
     localModels.sort((a, b) => a.id.compareTo(b.id));
     listModels.sort((a, b) => a.id.compareTo(b.id));
-    // expect(listEquals(localModels, listModels), false);
+    //expect(listEquals(localModels, listModels), false);
 
     folderListViewModel.refreshViewModel();
     listModels.clear();
