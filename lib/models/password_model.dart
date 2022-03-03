@@ -80,24 +80,24 @@ class PasswordModel extends BaseModel {
   String favIconString = '';
 
   @override
-  List<Object?> get props => [
-        super.props,
-        username,
-        password,
-        url,
-        notes,
-        customFields,
-        status,
-        statusCode,
-        hash,
-        folder,
-        share,
-        shared,
-        editable,
-        revision,
-        tags,
-        shares,
-        favIconString
-      ];
+  List<Object?> get props => super.props
+    ..addAll([
+      username,
+      password,
+      url,
+      notes,
+      customFields,
+      status,
+      statusCode,
+      hash,
+      folder,
+      share,
+      shared,
+      editable,
+      revision,
+      tags,
+      shares,
+      favIconString
+    ]);
   PasswordModel();
 }

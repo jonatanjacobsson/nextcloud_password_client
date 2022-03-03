@@ -10,8 +10,9 @@
 [![Discord](https://img.shields.io/discord/924751179991363694)](https://discord.gg/C6PbpjPYB7)
 
 Currently I am not developing the app.  
-At the moment I try to build a CD / CI job to automatically compile the app for windows.  
-After finishing that I am going to create test methods.  
+At the moment I am creating tests.  
+For release on flathub, I wait on a plugin developer to release a newer version.  
+For automatic windows builds, I wait for gitlab to fix missing dependencies on there windows runner.  
 You can find my plans in the [roadmap](https://gitlab.com/j0chn/nextcloud_password_client/-/wikis/Roadmap)
 
 ## About the app
@@ -32,7 +33,10 @@ The focus  is set to desktop clients, especially linux.<p/>
 <img src= "assets/Screenshot_nextcloud_password_client_6.png" height="200" width="200"/>   
 
 ## Get it from  
-<a href="https://www.microsoft.com/store/productId/9NXVZ0ZP6D5Z" target="_blank"><img src="https://static.wikia.nocookie.net/logopedia/images/4/48/Badge_windowsstore.png/revision/latest/scale-to-width-down/202?cb=20160422152629" alt="Download from Microsoft store" height="70" width="174"></a>
+<a href="https://www.microsoft.com/store/productId/9NXVZ0ZP6D5Z" target="_blank"><img src="https://static.wikia.nocookie.net/logopedia/images/4/48/Badge_windowsstore.png/revision/latest/scale-to-width-down/202?cb=20160422152629" alt="Download from Microsoft store" height="70" width="174"></a>  
+Additionally you need to:  
+1. Download and install [Microsoft Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe).
+2. Download [Libsodium 1.0.18](https://download.libsodium.org/libsodium/releases/libsodium-1.0.18-stable-msvc.zip) and place the `x64/Release/v143/dynamic/libsodium.dll` in your `C:\\Windows\System32` folder.
 
 ## Attention
 If you are coming from a version before December 24th you need to delete the configmodel.hive and configmodel.lock

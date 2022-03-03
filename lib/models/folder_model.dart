@@ -17,6 +17,6 @@ class FolderModel extends BaseModel {
   List<FolderModel> revisions = [];
 
   @override
-  List<Object?> get props => [super.props, parent, revision];
+  List<Object?> get props => super.props..addAll([parent, revision]);
   FolderModel();
 }

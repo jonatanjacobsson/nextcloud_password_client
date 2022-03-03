@@ -206,7 +206,7 @@ void main() {
 
     localModels.sort((a, b) => a.id.compareTo(b.id));
     listModels.sort((a, b) => a.id.compareTo(b.id));
-    //expect(listEquals(localModels, listModels), false);
+    expect(localModels == listModels, false);
 
     folderListViewModel.refreshViewModel();
     listModels.clear();

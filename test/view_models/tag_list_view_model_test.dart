@@ -212,21 +212,21 @@ void main() {
   tag.refreshModel(fromModel: tag, toModel: tag.tagModel);
   tagViewModels.add(tag);
 
-  test('initialize', () {
-    TagListViewModel tagListViewModel = TagListViewModel();
-    clearInteractions(dataAccessLayer);
-    tagListViewModel.dataAccessLayer = dataAccessLayer;
-    when(tagListViewModel.initialize()).thenAnswer((_) async {
-      expect(tagViewModels == tagListViewModel.tagViewModels, true);
-      verify(() => dataAccessLayer.loadTags()).called(1);
-    });
-  });
   test('loadModel', () {
     List<TagModel> tagModels = [];
     for (TagViewModel tagView in tagViewModels) {
       tagModels.add(tagView.tagModel);
     }
-    //expect(tagModels, dataAccessLayer.loadTags());
+    expect(listEquals(tagModels, dataAccessLayer.loadTags()), true);
+  });
+  test('initialize', () {
+    clearInteractions(dataAccessLayer);
+    TagListViewModel tagListViewModel = TagListViewModel();
+    tagListViewModel.dataAccessLayer = dataAccessLayer;
+    when(tagListViewModel.initialize()).thenAnswer((_) async {
+      expect(tagViewModels == tagListViewModel.tagViewModels, true);
+      verify(() => dataAccessLayer.loadTags()).called(1);
+    });
   });
 
   test('persistModel', () {
@@ -331,7 +331,7 @@ void main() {
 
     localModels.sort((a, b) => a.id.compareTo(b.id));
     listModels.sort((a, b) => a.id.compareTo(b.id));
-    //expect(listEquals(localModels, listModels), false);
+    expect(listEquals(localModels, listModels), false);
     tagListViewModel.refreshDataModel();
     listModels.clear();
 
@@ -339,7 +339,7 @@ void main() {
       listModels.add(tagView.tagModel);
     }
     listModels.sort((a, b) => a.id.compareTo(b.id));
-    //expect(listEquals(localModels, listModels), true);
+    expect(listEquals(localModels, listModels), true);
   });
   test('refreshViewModel', () {
     TagListViewModel tagListViewModel = TagListViewModel();
@@ -350,19 +350,19 @@ void main() {
 
     for (TagViewModel tagView in tagViewModels) {
       TagViewModel newModel = TagViewModel.fromModel(tagView);
-      newModel.hidden = newModel.tagModel.hidden = true;
-      newModel.client = newModel.tagModel.client = 'test';
+      newModel.favorite = newModel.tagModel.favorite = true;
+      newModel.cseType = newModel.tagModel.cseType = 'test';
       localModels.add(newModel);
     }
     for (TagViewModel tagView in tagListViewModel.tagViewModels) {
-      tagView.tagModel.client = 'test';
-      tagView.tagModel.hidden = true;
+      tagView.tagModel.favorite = true;
+      tagView.tagModel.cseType = 'test';
       listModels.add(tagView);
     }
 
     localModels.sort((a, b) => a.id.compareTo(b.id));
     listModels.sort((a, b) => a.id.compareTo(b.id));
-    //expect(listEquals(localModels, listModels), false);
+    expect(listEquals(localModels, listModels), false);
 
     tagListViewModel.refreshViewModel();
     listModels.clear();

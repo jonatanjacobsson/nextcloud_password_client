@@ -9,8 +9,8 @@ import 'package:nextcloud_password_client/widgets/single_elements/general_text_i
 
 Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
   String owner = '';
-  if (password.passwordShare.owner.toString().isNotEmpty) {
-    owner = password.passwordShare.owner['name'];
+  if (password.passwordShareView.owner.toString().isNotEmpty) {
+    owner = password.passwordShareView.owner['name'];
   }
   return //Expanded(    child:
       Column(
@@ -23,7 +23,7 @@ Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
         children: [
           owner.toString().isNotEmpty
               ? SizedBox(
-                  child: Text(password.passwordShare.owner['name'] +
+                  child: Text(password.passwordShareView.owner['name'] +
                       ' shared this password with you'),
                   width: 400,
                   height: 30,

@@ -32,9 +32,10 @@ class PasswordViewModel extends PasswordModel
   List<PasswordShareViewModel> shareViewModels = [];
   PasswordModel _passwordModel = PasswordModel();
   PasswordShareViewModel passwordShareView = PasswordShareViewModel();
-  PasswordModel get passwordModel => _passwordModel;
-  PasswordShareViewModel get passwordShare => passwordShareView;
+
   PasswordViewModel();
+
+  PasswordModel get passwordModel => _passwordModel;
 
   PasswordViewModel.fromModel(PasswordModel model) {
     _passwordModel = PasswordModel();
@@ -74,7 +75,6 @@ class PasswordViewModel extends PasswordModel
     _passwordModel.created = created = password['created'] ?? created;
     _passwordModel.updated = updated = password['updated'] ?? updated;
     if (password['revisions'] != null) {
-      //var revisions = json.decode(password['revisions']);
       revisionViewModels =
           getRevisionsFromAPI(List.castFrom(password['revisions']));
       _passwordModel.revisions = getRevisionModelFromViewModels();
@@ -181,11 +181,11 @@ class PasswordViewModel extends PasswordModel
   }
 
   List<String> getTagIdsFromAPI(tags) {
-    List<String> tagLIST = [];
+    List<String> tagList = [];
     for (String tag in tags) {
-      tagLIST.add(tag);
+      tagList.add(tag);
     }
-    return tagLIST;
+    return tagList;
   }
 
   List<PasswordShareViewModel> getSharesFromAPI(shares) {

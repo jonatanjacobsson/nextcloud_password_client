@@ -15,5 +15,5 @@ class TagModel extends BaseModel {
   TagModel();
 
   @override
-  List<Object?> get props => [super.props, color];
+  List<Object?> get props => super.props..addAll([color]);
 }

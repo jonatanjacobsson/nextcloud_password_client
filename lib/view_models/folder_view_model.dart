@@ -6,7 +6,7 @@ class FolderViewModel extends FolderModel {
   FolderModel get folderModel => _folderModel;
   FolderViewModel();
   @override
-  // List<dynamic> get props => [super.props];
+  List<dynamic> get props => super.props;
 
   FolderViewModel.fromModel(FolderModel model) {
     _folderModel = FolderModel();

@@ -6,8 +6,10 @@ class TagViewModel extends TagModel {
   TagModel get tagModel => _tagModel;
   TagViewModel();
 
+  @override
+  List<dynamic> get props => super.props;
   TagViewModel.fromModel(TagModel model) {
-    _tagModel = TagViewModel();
+    _tagModel = TagModel();
     refreshModel(fromModel: model, toModel: this);
     refreshModel(fromModel: model, toModel: _tagModel);
   }

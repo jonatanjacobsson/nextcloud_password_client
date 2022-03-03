@@ -28,15 +28,14 @@ void main() {
     TagViewModel tagViewModel = TagViewModel.fromModel(tagViewModelLocal);
     expect(tagViewModelLocal, tagViewModel);
   });
-  test('refreshModel', () {
-    //refresh TagModel
+  test('refreshTagModel', () {
     tagViewModelLocal.client = 'test';
     expect(tagViewModelLocal == tagViewModelLocal.tagModel, false);
     tagViewModelLocal.refreshModel(
         fromModel: tagViewModelLocal, toModel: tagViewModelLocal.tagModel);
     expect(tagViewModelLocal.props, tagViewModelLocal.tagModel.props);
-
-    //refresh TagViewModel
+  });
+  test('refreshTagViewModel', () {
     tagViewModelLocal.tagModel.hidden = true;
     expect(tagViewModelLocal == tagViewModelLocal.tagModel, false);
     tagViewModelLocal.refreshModel(
