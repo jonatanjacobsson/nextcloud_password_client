@@ -164,6 +164,58 @@
           "tags":[
              "bec53e51-e556-4593-9445-2dd15908ba11",
              "b71c274e-7076-4610-b261-6de6b32d426e"
+          ],
+          "shares" : [
+            {
+               "id":"fb8ab5f8-52ba-2321-90a0-276a672e012d",
+               "expires":20220222102354,
+               "editable":true,
+               "password":"verySecurePassword",
+               "shareable":true,
+               "updatePending":false,
+               "owner":"testuser",
+               "receiver":"anotherTestUser",
+               "created":20220212102354,
+               "updated":20220122102354
+            },
+            {
+               "id":"fb8ab5f8-1231-4c44-90a0-276a672e012d",
+               "expires":20230323102354,
+               "editable":false,
+               "password":"unsecurePassword",
+               "shareable":false,
+               "updatePending":true,
+               "owner":"ich",
+               "receiver":"du",
+               "created":20211207052123,
+               "updated":20220214151515
+            }
+          ],
+          "revisions":[
+             {
+               "id":"b92dfd4f-e9cd-479a-9dd8-a01b0cec2a76",
+               "revision":"28f6ccc9-5443-40a9-9da2-bdad1ed60d55",
+               "label":"Amazon",
+               "username":"bezos",
+               "password":"\"Mom€ntousB@llyhoo",
+               "notes":"One of the largest online shopping websites in the world. The site is widely known for its wide selection of books, although the site has expanded to sell electronics, music, furniture, and apparel. Similar to eBay, users can also purchase and sell items using Amazon's online marketplace system. Amazon was founded in 1995 by Jeff Bezos and is based out of Seattle, Washington.",
+               "url":"https://www.amazon.com",
+               "folder":"fb8ab5f8-52ba-4c44-90a0-276a672e012d",
+               "edited":1555169699,
+               "favorite":true,
+               "share" : {
+                  "created":20220215050423,
+                  "editable":false,
+                  "expires":20230123043123,
+                  "id":"fae0bb8b-1234-ertf-45df-64ded6771525",
+                  "owner":"you",
+                  "receiver":"me"
+               },
+               "tags":[
+                  "bec53e51-e556-4593-9445-2dd15908ba11",
+                  "b71c274e-7076-4610-b261-6de6b32d426e"
+               ] 
+             }
           ]
        },
        {

@@ -1,3 +1,6 @@
+// Flutter imports:
+import 'package:flutter/foundation.dart';
+
 // Package imports:
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/annotations.dart';
@@ -14,6 +17,10 @@ import '../shared.mocks.dart';
 void main() {
   MockDataAccessLayer dataAccessLayer = MockDataAccessLayer();
   List<PasswordViewModel> passwordViewModels = [];
+  List<PasswordViewModel> listViewModels = [];
+  Map<String, List<PasswordViewModel>> viewModelsMap = {};
+  Map<String, List<PasswordViewModel>> listViewModelsMap = {};
+
   passwordViewModels.add(PasswordViewModel.fromMap({
     "id": "c20d541a-ee06-4269-a434-a12e378b5d58",
     "revision": "90e5be00-5c3c-4e71-8487-a137b499bba0",
@@ -430,6 +437,7 @@ void main() {
   newModel.id = '038cb1e8-f588-44bf-b40f-bc5c53b5978c';
   newModel.revision = 'c182d121-21f7-4447-8a42-433f57512a68';
   newModel.label = 'Amazon AWS';
+  newModel.customFields = '[]';
   newModel.username = 'hosting';
   newModel.password = 'EndlessWiredAloofTrammels';
   newModel.url = 'https://aws.amazon.com/de/';
@@ -481,21 +489,51 @@ void main() {
   ]);
   newModel.refreshDataModel(newModel);
   passwordViewModels.add(newModel);
+  for (PasswordViewModel password in passwordViewModels) {
+    if (!viewModelsMap.containsKey(password.folder)) {
+      viewModelsMap[password.folder] = [];
+    }
+    viewModelsMap[password.folder]!.add(PasswordViewModel.fromModel(password));
+  }
+
+  for (PasswordModel passwordModel in dataAccessLayer.loadPasswords()) {
+    newModel = PasswordViewModel.fromModel(passwordModel);
+    if (passwordViewModels.contains(newModel)) {
+      if (!listViewModelsMap.containsKey(newModel.folder)) {
+        listViewModelsMap[newModel.folder] = [];
+      }
+      listViewModelsMap[newModel.folder]!.add(newModel);
+    }
+  }
 
   test('initialization', () {
     PasswordListViewModel passwordListViewModel = PasswordListViewModel();
+    passwordListViewModel.passwordViewModels = listViewModelsMap;
     clearInteractions(dataAccessLayer);
     passwordListViewModel.dataAccessLayer = dataAccessLayer;
-    List<PasswordViewModel> listViewModels = [];
-    for (PasswordModel passwordModel in dataAccessLayer.loadPasswords()) {
-      PasswordViewModel viewModel = PasswordViewModel.fromModel(passwordModel);
-      if (passwordViewModels.contains(viewModel)) {
-        listViewModels.add(viewModel);
-      }
-    }
     when(passwordListViewModel.initialize()).thenAnswer((_) async {
-      expect(passwordViewModels == listViewModels, true);
+      expect(mapEquals(viewModelsMap, listViewModelsMap), true);
       verify(() => dataAccessLayer.loadPasswords()).called(1);
     });
+  });
+
+  test('persistModel', () {
+    PasswordListViewModel passwordListViewModel = PasswordListViewModel();
+    passwordListViewModel.passwordViewModels = listViewModelsMap;
+    clearInteractions(dataAccessLayer);
+    passwordListViewModel.dataAccessLayer = dataAccessLayer;
+    when(passwordListViewModel.persistModel()).thenAnswer((_) async {
+      verify(() => dataAccessLayer.persistPasswords(passwordViewModels))
+          .called(1);
+    });
+  });
+
+  test('getPasswordById', () {
+    PasswordListViewModel passwordListViewModel = PasswordListViewModel();
+    passwordListViewModel.passwordViewModels = listViewModelsMap;
+    expect(
+        passwordListViewModel
+            .getPasswordById('038cb1e8-f588-44bf-b40f-bc5c53b5978c'),
+        passwordViewModels[23]);
   });
 }

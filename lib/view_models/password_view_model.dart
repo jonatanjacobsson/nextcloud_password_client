@@ -50,8 +50,10 @@ class PasswordViewModel extends PasswordModel
     _passwordModel.password = this.password = password['password'] ?? password;
     _passwordModel.url = url = password['url'] ?? url;
     _passwordModel.notes = notes = password['notes'] ?? notes;
-    _passwordModel.customFields =
-        customFields = password['customFields'].toString();
+    if (password['customFields'] != null) {
+      _passwordModel.customFields =
+          customFields = password['customFields'].toString();
+    }
     _passwordModel.status = status = password['status'] ?? status;
     _passwordModel.statusCode =
         statusCode = password['statusCode'] ?? statusCode;
