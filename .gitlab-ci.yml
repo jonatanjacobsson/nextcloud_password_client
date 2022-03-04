@@ -45,7 +45,7 @@ code_analyze:
   script: 
     - flutter pub get
     - flutter pub upgrade --null-safety
-    - flutter format lib/ test/ --set-exit-if-changed
+    - flutter format ./lib/ ./test/ --set-exit-if-changed
     - flutter pub run import_sorter:main --exit-if-changed
     - flutter analyze
     - flutter pub run dart_code_metrics:metrics lib -r gitlab > code-quality-report.json || true
@@ -59,7 +59,7 @@ test:
   script: 
     - flutter test --null-assertions --coverage ./lib 
     - flutter pub global activate remove_from_coverage
-    - flutter pub global run remove_from_coverage:remove_from_coverage -f coverage/lcov.info -r '\.g\.dart$'
+    - flutter pub global run remove_from_coverage:remove_from_coverage -f coverage/lcov.info -r '\.g\.dart$' './lib/interfaces/*'
     - lcov --list coverage/lcov.info
     - genhtml coverage/lcov.info --output=coverage
   artifacts:

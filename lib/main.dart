@@ -148,7 +148,7 @@ Future<StatelessWidget> myApp() async {
     ],
     builder: (context, _) => MaterialApp.router(
       theme: ThemeUtils.getTheme(context.watch<ConfigViewModel>().selectedTheme,
-          context.watch<ServerConfigViewModel>()),
+          serverConfigModel: context.watch<ServerConfigViewModel>()),
       title: appTitle,
       debugShowCheckedModeBanner: false,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
