@@ -1,3 +1,7 @@
+// Dart imports:
+import 'dart:convert';
+import 'dart:math';
+
 // Flutter imports:
 import 'package:flutter/foundation.dart';
 
@@ -17,7 +21,6 @@ import '../shared.mocks.dart';
 void main() {
   MockDataAccessLayer dataAccessLayer = MockDataAccessLayer();
   List<PasswordViewModel> passwordViewModels = [];
-  List<PasswordViewModel> listViewModels = [];
   Map<String, List<PasswordViewModel>> viewModelsMap = {};
   Map<String, List<PasswordViewModel>> listViewModelsMap = {};
 
@@ -535,5 +538,102 @@ void main() {
         passwordListViewModel
             .getPasswordById('038cb1e8-f588-44bf-b40f-bc5c53b5978c'),
         passwordViewModels[23]);
+  });
+
+  test("refreshViewModel", () {
+    PasswordListViewModel passwordListViewModel = PasswordListViewModel();
+    passwordListViewModel.dataAccessLayer = dataAccessLayer;
+    passwordListViewModel.passwordViewModels =
+        Map<String, List<PasswordViewModel>>.from(listViewModelsMap);
+    List<PasswordViewModel> localModels = [];
+    List<PasswordViewModel> listModels = [];
+
+    for (List<PasswordViewModel> passwordViewList in listViewModelsMap.values) {
+      for (PasswordViewModel passwordView in passwordViewList) {
+        PasswordViewModel newModel = PasswordViewModel.fromModel(passwordView);
+        newModel.notes = newModel.passwordModel.notes = 'here is a note';
+        newModel.password =
+            newModel.passwordModel.password = 'extremeSecurePassword';
+        localModels.add(newModel);
+      }
+    }
+
+    for (List<PasswordViewModel> passwordViewList
+        in passwordListViewModel.passwordViewModels.values) {
+      for (PasswordViewModel passwordView in passwordViewList) {
+        passwordView.passwordModel.notes = 'here is a note';
+        passwordView.passwordModel.password = 'extremeSecurePassword';
+        listModels.add(passwordView);
+      }
+    }
+    localModels.sort((a, b) => a.id.compareTo(b.id));
+    listModels.sort((a, b) => a.id.compareTo(b.id));
+    expect(listEquals(localModels, listModels), false);
+
+    passwordListViewModel.refreshViewModel();
+    listModels.clear();
+
+    for (List<PasswordViewModel> passwordViewList
+        in passwordListViewModel.passwordViewModels.values) {
+      for (PasswordViewModel passwordView in passwordViewList) {
+        listModels.add(passwordView);
+      }
+    }
+    listModels.sort((a, b) => a.id.compareTo(b.id));
+    expect(listEquals(localModels, listModels), true);
+  });
+  test("refreshDataModel", () {
+    PasswordListViewModel passwordListViewModel = PasswordListViewModel();
+    passwordListViewModel.dataAccessLayer = dataAccessLayer;
+    passwordListViewModel.passwordViewModels =
+        Map<String, List<PasswordViewModel>>.from(listViewModelsMap);
+    List<PasswordModel> localModels = [];
+    List<PasswordModel> listModels = [];
+
+    for (List<PasswordViewModel> passwordViewList in listViewModelsMap.values) {
+      for (PasswordViewModel passwordView in passwordViewList) {
+        PasswordViewModel newModel = PasswordViewModel.fromModel(passwordView);
+        newModel.editable = newModel.passwordModel.editable = true;
+        newModel.label = newModel.passwordModel.label = 'testLabel';
+        localModels.add(newModel.passwordModel);
+      }
+    }
+
+    for (List<PasswordViewModel> passwordViewList
+        in passwordListViewModel.passwordViewModels.values) {
+      for (PasswordViewModel passwordView in passwordViewList) {
+        passwordView.editable = true;
+        passwordView.label = 'testLabel';
+        listModels.add(passwordView.passwordModel);
+      }
+    }
+
+    localModels.sort((a, b) => a.id.compareTo(b.id));
+    listModels.sort((a, b) => a.id.compareTo(b.id));
+    expect(listEquals(localModels, listModels), false);
+    passwordListViewModel.refreshDataModel();
+    listModels.clear();
+
+    for (List<PasswordViewModel> passwordViewList
+        in passwordListViewModel.passwordViewModels.values) {
+      for (PasswordViewModel passwordView in passwordViewList) {
+        listModels.add(passwordView.passwordModel);
+      }
+    }
+
+    listModels.sort((a, b) => a.id.compareTo(b.id));
+    expect(listEquals(localModels, listModels), true);
+  });
+
+  test('handleLogout', () {
+    PasswordListViewModel passwordListViewModel = PasswordListViewModel();
+    passwordListViewModel.dataAccessLayer = dataAccessLayer;
+    passwordListViewModel.passwordViewModels =
+        Map<String, List<PasswordViewModel>>.from(listViewModelsMap);
+    expect(
+        mapEquals(listViewModelsMap, passwordListViewModel.passwordViewModels),
+        true);
+    passwordListViewModel.handleLogout();
+    expect(passwordListViewModel.passwordViewModels.isEmpty, true);
   });
 }
