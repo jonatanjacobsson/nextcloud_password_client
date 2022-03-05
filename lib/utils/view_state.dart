@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 // Package imports:
+import 'package:equatable/equatable.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:pluto_grid/pluto_grid.dart';
 import 'package:provider/provider.dart';
@@ -24,7 +25,7 @@ import 'http_utils.dart';
 part 'view_state.g.dart';
 
 @HiveType(typeId: 6)
-class ViewState extends ChangeNotifier {
+class ViewState extends ChangeNotifier with EquatableMixin {
   bool isURLReachable = false;
   OKCode _masterPasswordInputAnswer = OKCode.cancel;
   bool _isLoading = false;
@@ -271,4 +272,33 @@ class ViewState extends ChangeNotifier {
     passwordSplitWeights = [0.7, 0.3];
     isLoggedIn = false;
   }
+
+  @override
+  List<Object?> get props => [
+        isURLReachable,
+        _masterPasswordInputAnswer,
+        _isLoading,
+        _isLoggedIn,
+        _clientAuthenticated,
+        _currentAction,
+        _masterPasswordInputError,
+        _selectedSettingsItem,
+        _clientPasswordInputError,
+        _credentialInputError,
+        _selectedNode,
+        _selectedFolder,
+        _selectedTag,
+        _sharedByYou,
+        _selectedSecurity,
+        _selectedFavorite,
+        _selectedPassword,
+        _ignoreMissingCredentials,
+        _relogin,
+        _obscurePassword,
+        folderSplitWeights,
+        passwordSplitWeights,
+        sortedColumn,
+        columnSort,
+        inEditMode
+      ];
 }

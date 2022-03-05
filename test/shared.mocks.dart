@@ -109,6 +109,12 @@ class MockDataAccessLayer extends _i1.Mock implements _i5.DataAccessLayer {
           returnValueForMissingStub: _i7.ConfigModel()));
 
   @override
+  _i9.ViewState? loadViewState() =>
+      (super.noSuchMethod(Invocation.method(#loadViewState, []),
+          returnValue: _i9.ViewState(),
+          returnValueForMissingStub: _i9.ViewState()));
+
+  @override
   _i8.ServerConfigModel? loadServerConfig() =>
       (super.noSuchMethod(Invocation.method(#loadServerConfig, []),
           returnValue: _i8.ServerConfigModel(),

@@ -3,7 +3,7 @@ import 'package:flutter/cupertino.dart';
 
 // Package imports:
 import 'package:equatable/equatable.dart';
-import 'package:hive/hive.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
 part 'base_model.g.dart';
 
