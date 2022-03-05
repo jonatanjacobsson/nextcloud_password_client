@@ -1,3 +1,6 @@
+// Dart imports:
+import 'dart:convert';
+
 // Flutter imports:
 import 'package:flutter/cupertino.dart';
 
@@ -79,5 +82,31 @@ void main() {
 
     passwordViewModel.refreshViewModel(passwordViewModel.passwordModel);
     expect(passwordViewModel.passwordModel.props, passwordViewModel.props);
+  });
+
+  test("getBodyForFavoriteUpdate", () {
+    String body = jsonEncode({
+      'id': passwordViewModel.id,
+      'password': passwordViewModel.password,
+      'label': passwordViewModel.label,
+      'hash': passwordViewModel.hash,
+      'cseType': passwordViewModel.cseType,
+      'cseKey': passwordViewModel.cseKey,
+      'favorite': passwordViewModel.favorite
+    });
+    expect(body, passwordViewModel.getBodyForFavoriteUpdate());
+  });
+
+  test("getBodyForTagUpdate", () {
+    String body = jsonEncode({
+      'id': passwordViewModel.id,
+      'password': passwordViewModel.password,
+      'label': passwordViewModel.label,
+      'hash': passwordViewModel.hash,
+      'cseType': passwordViewModel.cseType,
+      'cseKey': passwordViewModel.cseKey,
+      'tags': passwordViewModel.tags
+    });
+    expect(body, passwordViewModel.getBodyForTagUpdate());
   });
 }
