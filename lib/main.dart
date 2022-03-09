@@ -114,7 +114,7 @@ Future<StatelessWidget> myApp() async {
       viewState.isURLReachable = configViewModel.loginSucceeded;
   final parser = PasswordRouteParser();
   final delegate = PasswordRouterDelegate(viewState);
-  HttpUtils.setLoginData(
+  HttpUtils().setLoginData(
       configViewModel.serverURL,
       credentialsViewModel.userName,
       credentialsViewModel.password,

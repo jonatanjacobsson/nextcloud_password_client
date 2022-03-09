@@ -15,14 +15,14 @@ void handleMenuItemSelection(BuildContext context, String value) {
       context.read<ViewState>().showSettings();
       break;
     case onlineHelp:
-      HttpUtils.openUrl(
+      HttpUtils().openUrl(
           'https://gitlab.com/j0chn/nextcloud-password-client/-/wikis/home');
       break;
     case donate:
-      HttpUtils.openUrl('https://www.ko-fi.com/j0chn');
+      HttpUtils().openUrl('https://www.ko-fi.com/j0chn');
       break;
     case reportBug:
-      HttpUtils.openUrl(
+      HttpUtils().openUrl(
           'https://gitlab.com/j0chn/nextcloud-password-client/-/issues');
       break;
     case about:

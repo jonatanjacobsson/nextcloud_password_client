@@ -14,7 +14,7 @@ import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 class NextcloudPasswordProvider {
   static Future<Map<String, List<PasswordViewModel>>>
       retrievePasswords() async {
-    http.Response _passwordSessionResponse = await HttpUtils.httpPost(
+    http.Response _passwordSessionResponse = await HttpUtils().httpPost(
         apiGetPasswordList,
         body: jsonEncode({'details': apiPasswordDetail}));
     var body = json.decode(_passwordSessionResponse.body);

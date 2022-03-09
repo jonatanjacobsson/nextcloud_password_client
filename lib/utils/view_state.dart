@@ -170,7 +170,7 @@ class ViewState extends ChangeNotifier with EquatableMixin {
   }
 
   Future<bool> checkURLreachability(String host) async {
-    isURLReachable = (await HttpUtils.checkConn(host))!;
+    isURLReachable = (await HttpUtils().checkConn(host))!;
     notifyListeners();
     return isURLReachable;
   }

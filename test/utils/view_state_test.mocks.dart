@@ -3,24 +3,29 @@
 // Do not manually edit this file.
 
 // Dart imports:
-import 'dart:async' as _i4;
+import 'dart:async' as _i6;
+
+// Flutter imports:
+import 'package:flutter/foundation.dart' as _i4;
+import 'package:flutter/src/widgets/framework.dart' as _i3;
 
 // Package imports:
+import 'package:http/http.dart' as _i2;
 import 'package:mockito/mockito.dart' as _i1;
 
 // Project imports:
-import 'package:nextcloud_password_client/models/config_model.dart' as _i5;
-import 'package:nextcloud_password_client/models/folder_model.dart' as _i8;
-import 'package:nextcloud_password_client/models/password_model.dart' as _i9;
-import 'package:nextcloud_password_client/models/tag_model.dart' as _i11;
-import 'package:nextcloud_password_client/utils/data_access_layer.dart' as _i3;
-import 'package:nextcloud_password_client/utils/http_utils.dart' as _i2;
-import 'package:nextcloud_password_client/utils/view_state.dart' as _i7;
+import 'package:nextcloud_password_client/models/config_model.dart' as _i8;
+import 'package:nextcloud_password_client/models/folder_model.dart' as _i11;
+import 'package:nextcloud_password_client/models/password_model.dart' as _i12;
+import 'package:nextcloud_password_client/models/tag_model.dart' as _i14;
+import 'package:nextcloud_password_client/utils/data_access_layer.dart' as _i7;
+import 'package:nextcloud_password_client/utils/http_utils.dart' as _i5;
+import 'package:nextcloud_password_client/utils/view_state.dart' as _i10;
 
 import 'package:nextcloud_password_client/models/credentials_model.dart'
-    as _i10;
+    as _i13;
 import 'package:nextcloud_password_client/models/server_config_model.dart'
-    as _i6;
+    as _i9;
 
 // ignore_for_file: type=lint
 // ignore_for_file: avoid_redundant_argument_values
@@ -32,73 +37,124 @@ import 'package:nextcloud_password_client/models/server_config_model.dart'
 // ignore_for_file: unnecessary_parenthesis
 // ignore_for_file: camel_case_types
 
+class _FakeResponse_0 extends _i1.Fake implements _i2.Response {}
+
+class _FakeWidget_1 extends _i1.Fake implements _i3.Widget {
+  @override
+  String toString({_i4.DiagnosticLevel? minLevel = _i4.DiagnosticLevel.info}) =>
+      super.toString();
+}
+
+class _FakeInheritedWidget_2 extends _i1.Fake implements _i3.InheritedWidget {
+  @override
+  String toString({_i4.DiagnosticLevel? minLevel = _i4.DiagnosticLevel.info}) =>
+      super.toString();
+}
+
+class _FakeDiagnosticsNode_3 extends _i1.Fake implements _i4.DiagnosticsNode {
+  @override
+  String toString(
+          {_i4.TextTreeConfiguration? parentConfiguration,
+          _i4.DiagnosticLevel? minLevel = _i4.DiagnosticLevel.info}) =>
+      super.toString();
+}
+
 /// A class which mocks [HttpUtils].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockHttpUtils extends _i1.Mock implements _i2.HttpUtils {
+class MockHttpUtils extends _i1.Mock implements _i5.HttpUtils {
   MockHttpUtils() {
     _i1.throwOnMissingStub(this);
   }
+
+  @override
+  dynamic setLoginData(
+          String? url, String? username, String? password, String? session) =>
+      super.noSuchMethod(
+          Invocation.method(#setLoginData, [url, username, password, session]));
+  @override
+  _i6.Future<bool?> checkConn(String? url) =>
+      (super.noSuchMethod(Invocation.method(#checkConn, [url]),
+          returnValue: Future<bool?>.value()) as _i6.Future<bool?>);
+  @override
+  _i6.Future<_i2.Response> httpGet(String? _uri) =>
+      (super.noSuchMethod(Invocation.method(#httpGet, [_uri]),
+              returnValue: Future<_i2.Response>.value(_FakeResponse_0()))
+          as _i6.Future<_i2.Response>);
+  @override
+  _i6.Future<_i2.Response> httpPost(String? _uri, {String? body}) =>
+      (super.noSuchMethod(Invocation.method(#httpPost, [_uri], {#body: body}),
+              returnValue: Future<_i2.Response>.value(_FakeResponse_0()))
+          as _i6.Future<_i2.Response>);
+  @override
+  _i6.Future<_i2.Response> httpUpdate(String? _uri, {String? body}) =>
+      (super.noSuchMethod(Invocation.method(#httpUpdate, [_uri], {#body: body}),
+              returnValue: Future<_i2.Response>.value(_FakeResponse_0()))
+          as _i6.Future<_i2.Response>);
+  @override
+  void openUrl(String? _url) =>
+      super.noSuchMethod(Invocation.method(#openUrl, [_url]),
+          returnValueForMissingStub: null);
 }
 
 /// A class which mocks [DataAccessLayer].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockDataAccessLayer extends _i1.Mock implements _i3.DataAccessLayer {
+class MockDataAccessLayer extends _i1.Mock implements _i7.DataAccessLayer {
   MockDataAccessLayer() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i4.Future<void> openBoxes() =>
+  _i6.Future<void> openBoxes() =>
       (super.noSuchMethod(Invocation.method(#openBoxes, []),
           returnValue: Future<void>.value(),
-          returnValueForMissingStub: Future<void>.value()) as _i4.Future<void>);
+          returnValueForMissingStub: Future<void>.value()) as _i6.Future<void>);
   @override
-  void persistConfig(_i5.ConfigModel? configModel) =>
+  void persistConfig(_i8.ConfigModel? configModel) =>
       super.noSuchMethod(Invocation.method(#persistConfig, [configModel]),
           returnValueForMissingStub: null);
   @override
-  void persistServerConfig(_i6.ServerConfigModel? serverConfigModel) =>
+  void persistServerConfig(_i9.ServerConfigModel? serverConfigModel) =>
       super.noSuchMethod(
           Invocation.method(#persistServerConfig, [serverConfigModel]),
           returnValueForMissingStub: null);
   @override
-  void persistViewState(_i7.ViewState? viewState) =>
+  void persistViewState(_i10.ViewState? viewState) =>
       super.noSuchMethod(Invocation.method(#persistViewState, [viewState]),
           returnValueForMissingStub: null);
   @override
-  void persistFolder(List<_i8.FolderModel>? folderModels) =>
+  void persistFolder(List<_i11.FolderModel>? folderModels) =>
       super.noSuchMethod(Invocation.method(#persistFolder, [folderModels]),
           returnValueForMissingStub: null);
   @override
-  List<_i8.FolderModel> loadFolder() =>
+  List<_i11.FolderModel> loadFolder() =>
       (super.noSuchMethod(Invocation.method(#loadFolder, []),
-          returnValue: <_i8.FolderModel>[]) as List<_i8.FolderModel>);
+          returnValue: <_i11.FolderModel>[]) as List<_i11.FolderModel>);
   @override
-  void persistPasswords(List<_i9.PasswordModel>? passwordModels) =>
+  void persistPasswords(List<_i12.PasswordModel>? passwordModels) =>
       super.noSuchMethod(Invocation.method(#persistPasswords, [passwordModels]),
           returnValueForMissingStub: null);
   @override
-  void savePassword(_i9.PasswordModel? password) =>
+  void savePassword(_i12.PasswordModel? password) =>
       super.noSuchMethod(Invocation.method(#savePassword, [password]),
           returnValueForMissingStub: null);
   @override
-  List<_i9.PasswordModel> loadPasswords() =>
+  List<_i12.PasswordModel> loadPasswords() =>
       (super.noSuchMethod(Invocation.method(#loadPasswords, []),
-          returnValue: <_i9.PasswordModel>[]) as List<_i9.PasswordModel>);
+          returnValue: <_i12.PasswordModel>[]) as List<_i12.PasswordModel>);
   @override
-  void persistCredentials(_i10.CredentialsModel? credentialsModel) => super
+  void persistCredentials(_i13.CredentialsModel? credentialsModel) => super
       .noSuchMethod(Invocation.method(#persistCredentials, [credentialsModel]),
           returnValueForMissingStub: null);
   @override
-  void persistTags(List<_i11.TagModel>? tagModels) =>
+  void persistTags(List<_i14.TagModel>? tagModels) =>
       super.noSuchMethod(Invocation.method(#persistTags, [tagModels]),
           returnValueForMissingStub: null);
   @override
-  List<_i11.TagModel> loadTags() =>
+  List<_i14.TagModel> loadTags() =>
       (super.noSuchMethod(Invocation.method(#loadTags, []),
-          returnValue: <_i11.TagModel>[]) as List<_i11.TagModel>);
+          returnValue: <_i14.TagModel>[]) as List<_i14.TagModel>);
   @override
   void closeBoxes() => super.noSuchMethod(Invocation.method(#closeBoxes, []),
       returnValueForMissingStub: null);
@@ -123,11 +179,68 @@ class MockDataAccessLayer extends _i1.Mock implements _i3.DataAccessLayer {
       super.noSuchMethod(Invocation.method(#deleteFolder, []),
           returnValueForMissingStub: null);
   @override
-  _i4.Future<void> handleLogout() =>
+  _i6.Future<void> handleLogout() =>
       (super.noSuchMethod(Invocation.method(#handleLogout, []),
           returnValue: Future<void>.value(),
-          returnValueForMissingStub: Future<void>.value()) as _i4.Future<void>);
+          returnValueForMissingStub: Future<void>.value()) as _i6.Future<void>);
   @override
   void deleteBoxes() => super.noSuchMethod(Invocation.method(#deleteBoxes, []),
       returnValueForMissingStub: null);
+}
+
+/// A class which mocks [BuildContext].
+///
+/// See the documentation for Mockito's code generation for more information.
+class MockBuildContext extends _i1.Mock implements _i3.BuildContext {
+  MockBuildContext() {
+    _i1.throwOnMissingStub(this);
+  }
+
+  @override
+  _i3.Widget get widget => (super.noSuchMethod(Invocation.getter(#widget),
+      returnValue: _FakeWidget_1()) as _i3.Widget);
+  @override
+  bool get debugDoingBuild => (super
+          .noSuchMethod(Invocation.getter(#debugDoingBuild), returnValue: false)
+      as bool);
+  @override
+  _i3.InheritedWidget dependOnInheritedElement(_i3.InheritedElement? ancestor,
+          {Object? aspect}) =>
+      (super.noSuchMethod(
+          Invocation.method(
+              #dependOnInheritedElement, [ancestor], {#aspect: aspect}),
+          returnValue: _FakeInheritedWidget_2()) as _i3.InheritedWidget);
+  @override
+  void visitAncestorElements(bool Function(_i3.Element)? visitor) =>
+      super.noSuchMethod(Invocation.method(#visitAncestorElements, [visitor]),
+          returnValueForMissingStub: null);
+  @override
+  void visitChildElements(_i3.ElementVisitor? visitor) =>
+      super.noSuchMethod(Invocation.method(#visitChildElements, [visitor]),
+          returnValueForMissingStub: null);
+  @override
+  _i4.DiagnosticsNode describeElement(String? name,
+          {_i4.DiagnosticsTreeStyle? style =
+              _i4.DiagnosticsTreeStyle.errorProperty}) =>
+      (super.noSuchMethod(
+          Invocation.method(#describeElement, [name], {#style: style}),
+          returnValue: _FakeDiagnosticsNode_3()) as _i4.DiagnosticsNode);
+  @override
+  _i4.DiagnosticsNode describeWidget(String? name,
+          {_i4.DiagnosticsTreeStyle? style =
+              _i4.DiagnosticsTreeStyle.errorProperty}) =>
+      (super.noSuchMethod(
+          Invocation.method(#describeWidget, [name], {#style: style}),
+          returnValue: _FakeDiagnosticsNode_3()) as _i4.DiagnosticsNode);
+  @override
+  List<_i4.DiagnosticsNode> describeMissingAncestor(
+          {Type? expectedAncestorType}) =>
+      (super.noSuchMethod(
+          Invocation.method(#describeMissingAncestor, [],
+              {#expectedAncestorType: expectedAncestorType}),
+          returnValue: <_i4.DiagnosticsNode>[]) as List<_i4.DiagnosticsNode>);
+  @override
+  _i4.DiagnosticsNode describeOwnershipChain(String? name) =>
+      (super.noSuchMethod(Invocation.method(#describeOwnershipChain, [name]),
+          returnValue: _FakeDiagnosticsNode_3()) as _i4.DiagnosticsNode);
 }

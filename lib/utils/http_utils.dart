@@ -11,16 +11,20 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:nextcloud_password_client/constants/http_constants.dart';
 
 class HttpUtils {
-  static int? _status = 0;
-  static bool? _result = false;
-  static bool? _isUrlValid = false;
-  static String _url = '';
-  static String _userName = '';
-  static String _password = '';
-  static String _session = '';
+  static final HttpUtils _httpUtils = HttpUtils._internal();
+  int? _status = 0;
+  bool? _result = false;
+  bool? _isUrlValid = false;
+  String _url = '';
+  String _userName = '';
+  String _password = '';
+  String _session = '';
 
-  static setLoginData(
-      String url, String username, String password, String session) {
+  factory HttpUtils() => _httpUtils;
+
+  HttpUtils._internal();
+
+  setLoginData(String url, String username, String password, String session) {
     _url = url;
     _userName = username;
     _password = password;
@@ -29,11 +33,11 @@ class HttpUtils {
 
   static bool _certificateCheck(X509Certificate cert, String host, int port) =>
       true;
-  static final IOClient _client = IOClient(HttpClient()
+  final IOClient _client = IOClient(HttpClient()
     ..badCertificateCallback = _certificateCheck
     ..maxConnectionsPerHost = 1);
 
-  static Future<bool?> checkConn(String url) async {
+  Future<bool?> checkConn(String url) async {
     if (url.isNotEmpty) {
       await _client.get(Uri.parse(url)).then((response) {
         _status = response.statusCode;
@@ -62,25 +66,23 @@ class HttpUtils {
     }
   }
 
-  static Future<http.Response> httpGet(String _uri) async {
-    return _client.get(Uri.parse(_url + _uri),
-        headers: HttpUtils._getHeaders());
+  Future<http.Response> httpGet(String _uri) async {
+    return _client.get(Uri.parse(_url + _uri), headers: _getHeaders());
   }
 
-  static Future<http.Response> httpPost(String _uri, {String? body}) async {
+  Future<http.Response> httpPost(String _uri, {String? body}) async {
     return _client.post(Uri.parse(_url + _uri),
-        headers: HttpUtils._getHeaders(), body: body);
+        headers: _getHeaders(), body: body);
   }
 
-  static Future<http.Response> httpUpdate(String _uri, {String? body}) async {
+  Future<http.Response> httpUpdate(String _uri, {String? body}) async {
     return _client.patch(Uri.parse(_url + _uri),
-        headers: HttpUtils._getHeaders(), body: body);
+        headers: _getHeaders(), body: body);
   }
 
-  static Map<String, String> _getHeaders({bool contentType = true}) {
-    final _basicAuth = 'Basic ' +
-        base64Encode(
-            utf8.encode(HttpUtils._userName + ':' + HttpUtils._password));
+  Map<String, String> _getHeaders({bool contentType = true}) {
+    final _basicAuth =
+        'Basic ' + base64Encode(utf8.encode(_userName + ':' + _password));
     Map<String, String> _headers = {
       basicAuth: 'true',
       authorization: _basicAuth,
@@ -91,7 +93,7 @@ class HttpUtils {
     return _headers;
   }
 
-  static void openUrl(String _url) async {
+  void openUrl(String _url) async {
     await canLaunch(_url) ? await launch(_url) : throw 'Could not launch $_url';
   }
 }

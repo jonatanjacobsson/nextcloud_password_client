@@ -14,7 +14,7 @@ import 'package:nextcloud_password_client/view_models/server_config_view_model.d
 class NextcloudServerConfigProvider {
   static Future<ServerConfigModel> retrieveServerConfig() async {
     http.Response _requestSessionResponse =
-        await HttpUtils.httpGet(apiGetServerSettingsList);
+        await HttpUtils().httpGet(apiGetServerSettingsList);
     var body = json.decode(_requestSessionResponse.body);
     return ServerConfigViewModel.fromMap(body).serverConfigModel;
   }
