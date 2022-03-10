@@ -94,6 +94,11 @@ class MockDataAccessLayer extends _i1.Mock implements _i2.DataAccessLayer {
       super.noSuchMethod(Invocation.method(#deleteConfig, []),
           returnValueForMissingStub: null);
   @override
+  _i4.ConfigModel? loadConfig() =>
+      (super.noSuchMethod(Invocation.method(#loadConfig, []),
+          returnValue: _i4.ConfigModel(),
+          returnValueForMissingStub: _i4.ConfigModel()));
+  @override
   void deleteCredentials() =>
       super.noSuchMethod(Invocation.method(#deleteCredentials, []),
           returnValueForMissingStub: null);
