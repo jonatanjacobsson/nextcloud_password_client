@@ -5,7 +5,7 @@ import 'package:mockito/annotations.dart';
 // Project imports:
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/view_models/password_share_view_model.dart';
-import '../shared.mocks.dart';
+import 'password_share_view_model_test.mocks.dart';
 
 @GenerateMocks([DataAccessLayer])
 void main() {

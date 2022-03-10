@@ -4,6 +4,8 @@
 
 // Dart imports:
 import 'dart:async' as _i3;
+import 'dart:convert';
+import 'dart:io';
 
 // Package imports:
 import 'package:mockito/mockito.dart' as _i1;
@@ -34,8 +36,10 @@ import 'package:nextcloud_password_client/models/server_config_model.dart'
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockDataAccessLayer extends _i1.Mock implements _i2.DataAccessLayer {
+  Map<String, dynamic> samples = {};
   MockDataAccessLayer() {
-    _i1.throwOnMissingStub(this);
+    final file = File('test/assets/SampleData.json').readAsStringSync();
+    samples = jsonDecode(file);
   }
 
   @override
@@ -52,6 +56,13 @@ class MockDataAccessLayer extends _i1.Mock implements _i2.DataAccessLayer {
       super.noSuchMethod(
           Invocation.method(#persistServerConfig, [serverConfigModel]),
           returnValueForMissingStub: null);
+
+  @override
+  _i5.ServerConfigModel? loadServerConfig() =>
+      (super.noSuchMethod(Invocation.method(#loadServerConfig, []),
+          returnValue: _i5.ServerConfigModel(),
+          returnValueForMissingStub: _i5.ServerConfigModel()));
+
   @override
   void persistViewState(_i6.ViewState? viewState) =>
       super.noSuchMethod(Invocation.method(#persistViewState, [viewState]),

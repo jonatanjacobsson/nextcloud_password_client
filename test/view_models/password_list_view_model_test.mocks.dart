@@ -4,6 +4,8 @@
 
 // Dart imports:
 import 'dart:async' as _i3;
+import 'dart:convert';
+import 'dart:io';
 
 // Package imports:
 import 'package:mockito/mockito.dart' as _i1;
@@ -16,6 +18,7 @@ import 'package:nextcloud_password_client/models/password_model.dart' as _i8;
 import 'package:nextcloud_password_client/models/tag_model.dart' as _i10;
 import 'package:nextcloud_password_client/utils/data_access_layer.dart' as _i2;
 import 'package:nextcloud_password_client/utils/view_state.dart' as _i6;
+import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 
 import 'package:nextcloud_password_client/models/server_config_model.dart'
     as _i5;
@@ -34,8 +37,16 @@ import 'package:nextcloud_password_client/models/server_config_model.dart'
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockDataAccessLayer extends _i1.Mock implements _i2.DataAccessLayer {
+  List<_i8.PasswordModel> passwords = [];
   MockDataAccessLayer() {
-    _i1.throwOnMissingStub(this);
+    Map<String, dynamic> samples = {};
+    final file = File('test/assets/SampleData.json').readAsStringSync();
+    samples = jsonDecode(file);
+
+    for (Map<String, dynamic> password in samples['passwords']) {
+      PasswordViewModel passwordViewModel = PasswordViewModel.fromMap(password);
+      passwords.add(passwordViewModel.passwordModel);
+    }
   }
 
   @override
@@ -75,7 +86,7 @@ class MockDataAccessLayer extends _i1.Mock implements _i2.DataAccessLayer {
   @override
   List<_i8.PasswordModel> loadPasswords() =>
       (super.noSuchMethod(Invocation.method(#loadPasswords, []),
-          returnValue: <_i8.PasswordModel>[]) as List<_i8.PasswordModel>);
+          returnValue: passwords, returnValueForMissingStub: passwords));
   @override
   void persistCredentials(_i9.CredentialsModel? credentialsModel) => super
       .noSuchMethod(Invocation.method(#persistCredentials, [credentialsModel]),

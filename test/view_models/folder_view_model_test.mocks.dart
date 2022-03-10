@@ -4,6 +4,8 @@
 
 // Dart imports:
 import 'dart:async' as _i3;
+import 'dart:convert';
+import 'dart:io';
 
 // Package imports:
 import 'package:mockito/mockito.dart' as _i1;
@@ -16,6 +18,7 @@ import 'package:nextcloud_password_client/models/password_model.dart' as _i8;
 import 'package:nextcloud_password_client/models/tag_model.dart' as _i10;
 import 'package:nextcloud_password_client/utils/data_access_layer.dart' as _i2;
 import 'package:nextcloud_password_client/utils/view_state.dart' as _i6;
+import 'package:nextcloud_password_client/view_models/folder_view_model.dart';
 
 import 'package:nextcloud_password_client/models/server_config_model.dart'
     as _i5;
@@ -34,8 +37,15 @@ import 'package:nextcloud_password_client/models/server_config_model.dart'
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockDataAccessLayer extends _i1.Mock implements _i2.DataAccessLayer {
+  List<_i7.FolderModel> folders = [];
+  Map<String, dynamic> samples = {};
   MockDataAccessLayer() {
-    _i1.throwOnMissingStub(this);
+    final file = File('test/assets/SampleData.json').readAsStringSync();
+    samples = jsonDecode(file);
+    for (Map<String, dynamic> folder in samples['folders']) {
+      FolderViewModel folderViewModel = FolderViewModel.fromMap(folder);
+      folders.add(folderViewModel.folderModel);
+    }
   }
 
   @override
@@ -63,7 +73,7 @@ class MockDataAccessLayer extends _i1.Mock implements _i2.DataAccessLayer {
   @override
   List<_i7.FolderModel> loadFolder() =>
       (super.noSuchMethod(Invocation.method(#loadFolder, []),
-          returnValue: <_i7.FolderModel>[]) as List<_i7.FolderModel>);
+          returnValue: folders, returnValueForMissingStub: folders));
   @override
   void persistPasswords(List<_i8.PasswordModel>? passwordModels) =>
       super.noSuchMethod(Invocation.method(#persistPasswords, [passwordModels]),

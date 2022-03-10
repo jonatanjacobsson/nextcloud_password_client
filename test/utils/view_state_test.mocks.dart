@@ -127,6 +127,12 @@ class MockDataAccessLayer extends _i1.Mock implements _i7.DataAccessLayer {
   void persistFolder(List<_i11.FolderModel>? folderModels) =>
       super.noSuchMethod(Invocation.method(#persistFolder, [folderModels]),
           returnValueForMissingStub: null);
+
+  @override
+  _i10.ViewState? loadViewState() =>
+      (super.noSuchMethod(Invocation.method(#loadViewState, []),
+          returnValue: _i10.ViewState(),
+          returnValueForMissingStub: _i10.ViewState()));
   @override
   List<_i11.FolderModel> loadFolder() =>
       (super.noSuchMethod(Invocation.method(#loadFolder, []),

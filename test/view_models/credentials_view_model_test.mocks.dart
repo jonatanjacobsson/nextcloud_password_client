@@ -81,6 +81,12 @@ class MockDataAccessLayer extends _i1.Mock implements _i2.DataAccessLayer {
       .noSuchMethod(Invocation.method(#persistCredentials, [credentialsModel]),
           returnValueForMissingStub: null);
   @override
+  _i9.CredentialsModel? loadCredentials() =>
+      (super.noSuchMethod(Invocation.method(#loadCredentials, []),
+          returnValue: _i9.CredentialsModel(),
+          returnValueForMissingStub: _i9.CredentialsModel()));
+
+  @override
   void persistTags(List<_i10.TagModel>? tagModels) =>
       super.noSuchMethod(Invocation.method(#persistTags, [tagModels]),
           returnValueForMissingStub: null);

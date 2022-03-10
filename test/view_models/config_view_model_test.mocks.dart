@@ -34,9 +34,7 @@ import 'package:nextcloud_password_client/models/server_config_model.dart'
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockDataAccessLayer extends _i1.Mock implements _i2.DataAccessLayer {
-  MockDataAccessLayer() {
-    _i1.throwOnMissingStub(this);
-  }
+  MockDataAccessLayer() {}
 
   @override
   _i3.Future<void> openBoxes() =>

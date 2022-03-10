@@ -12,7 +12,7 @@ import 'package:nextcloud_password_client/enums/ok_code.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
-import '../shared.mocks.dart';
+import 'view_state_test.mocks.dart';
 
 @GenerateMocks([HttpUtils, DataAccessLayer, BuildContext])
 void main() {
