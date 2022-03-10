@@ -7,7 +7,8 @@ import 'package:mockito/mockito.dart';
 import 'package:nextcloud_password_client/enums/themes.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
-import '../shared.mocks.dart';
+
+import 'config_view_model_test.mocks.dart';
 
 @GenerateMocks([DataAccessLayer])
 void main() {
