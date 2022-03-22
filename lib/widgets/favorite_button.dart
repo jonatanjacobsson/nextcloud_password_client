@@ -2,7 +2,6 @@
 import 'package:flutter/material.dart';
 
 // Project imports:
-import 'package:nextcloud_password_client/interfaces/password_objects_interface.dart';
 import 'package:nextcloud_password_client/models/base_model.dart';
 
 class FavoriteIcon extends StatefulWidget {
@@ -21,8 +20,7 @@ class _FavoriteIconState extends State<FavoriteIcon> {
       splashRadius: 20,
       onPressed: () {
         widget.baseModel.favorite = !widget.baseModel.favorite;
-        (widget.baseModel as PasswordObjectsInterface)
-            .setFavorite(context, widget.baseModel.favorite);
+        widget.baseModel.setFavorite(context, widget.baseModel.favorite);
         setState(() {});
       },
       icon: widget.baseModel.favorite
