@@ -2,15 +2,14 @@
 ## Status
 [![pipeline status](https://gitlab.com/j0chn/nextcloud_password_client/badges/main/pipeline.svg)](https://gitlab.com/j0chn/nextcloud_password_client/-/commits/main)
 [![coverage report](https://gitlab.com/j0chn/nextcloud_password_client/badges/main/coverage.svg)](https://gitlab.com/j0chn/nextcloud_password_client/-/commits/main) 
-![Lines of code](https://img.shields.io/tokei/lines/gitlab.com/j0chn/nextcloud_password_client)  
+[![Lines of code](https://img.shields.io/tokei/lines/gitlab.com/j0chn/nextcloud_password_client)]()  
 
 
 [![Weblate project translated](https://img.shields.io/weblate/progress/nextcloud_password_client)](https://hosted.weblate.org/projects/nextcloud_password_client/translations/)
 
 [![Discord](https://img.shields.io/discord/924751179991363694)](https://discord.gg/C6PbpjPYB7)
 
-Currently I am not developing the app.  
-At the moment I am creating tests.  
+I am again developing the app, I will do the tests little by little.
 For release on flathub, I wait on a plugin developer to release a newer version.  
 For automatic windows builds, I wait for gitlab to fix missing dependencies on there windows runner.  
 You can find my plans in the [roadmap](https://gitlab.com/j0chn/nextcloud_password_client/-/wikis/Roadmap)
