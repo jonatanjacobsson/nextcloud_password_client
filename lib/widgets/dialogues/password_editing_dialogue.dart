@@ -3,9 +3,8 @@ import 'package:flutter/material.dart';
 
 // Package imports:
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:nextcloud_password_client/view_models/folder_list_view_model.dart';
-import 'package:nextcloud_password_client/view_models/folder_view_model.dart';
 import 'package:provider/provider.dart';
+import 'package:simple_markdown_editor/simple_markdown_editor.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
@@ -13,12 +12,13 @@ import 'package:nextcloud_password_client/enums/ok_code.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
+import 'package:nextcloud_password_client/view_models/folder_list_view_model.dart';
+import 'package:nextcloud_password_client/view_models/folder_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/general_text_input.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/password_input.dart';
-import 'package:simple_markdown_editor/simple_markdown_editor.dart';
 
 class PasswordEditingDialogue {
   static Future<void> showPasswordEditDialogue(BuildContext context) async {
