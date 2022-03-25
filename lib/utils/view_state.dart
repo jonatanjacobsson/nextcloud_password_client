@@ -62,9 +62,11 @@ class ViewState extends ChangeNotifier with EquatableMixin {
   @HiveField(10)
   PlutoColumnSort? columnSort;
   bool inEditMode = false;
-  late DataAccessLayer dataAccessLayer;
+  DataAccessLayer dataAccessLayer;
 
-  ViewState();
+  ViewState({DataAccessLayer? dataAccessLayer})
+      : dataAccessLayer = dataAccessLayer ?? DataAccessLayer();
+
   settingsItems get selectedSettingsItem => _selectedSettingsItem;
   bool get obscurePassword => _obscurePassword;
   PageAction get currentAction => _currentAction;
@@ -213,7 +215,7 @@ class ViewState extends ChangeNotifier with EquatableMixin {
   }
 
   void persistViewState() {
-    DataAccessLayer().persistViewState(this);
+    dataAccessLayer.persistViewState(this);
   }
 
   void showSettings() {

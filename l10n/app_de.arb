@@ -22,7 +22,7 @@
   "clientPasswordException": "Das Client-Passwort ist ungültig",
   "ignoreMissingCredentials": "Diese Meldung nicht mehr anzeigen?",
   "enterCredentials": "Bitte Anmeldedaten eingeben",
-  "labelColumn": "Name",
+  "nameColumn": "Name",
   "usernameColumn": "Benutzer",
   "passwordColumn": "Passwort",
   "urlColumn": "URL",

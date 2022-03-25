@@ -88,7 +88,7 @@
   "@enterCredentials": {
     "description": "title for popup to enter the credentials"
   },
-  "labelColumn": "Name",
+  "nameColumn": "Name",
   "@labelColumn": {
     "description": "Name for the password"
   },

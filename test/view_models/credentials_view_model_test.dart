@@ -13,16 +13,16 @@ void main() {
   MockDataAccessLayer dataAccessLayer = MockDataAccessLayer();
 
   test('initialize', () {
-    CredentialsViewModel credentialsViewModel = CredentialsViewModel();
-    credentialsViewModel.dataAccessLayer = dataAccessLayer;
+    CredentialsViewModel credentialsViewModel =
+        CredentialsViewModel(dataAccessLayer: dataAccessLayer);
     when(credentialsViewModel.initialize()).thenAnswer((_) async {
       verify(() => dataAccessLayer.loadConfig()).called(1);
     });
   });
 
   test('refresh data model', () {
-    CredentialsViewModel credentialsViewModel = CredentialsViewModel();
-    credentialsViewModel.dataAccessLayer = dataAccessLayer;
+    CredentialsViewModel credentialsViewModel =
+        CredentialsViewModel(dataAccessLayer: dataAccessLayer);
     credentialsViewModel.userName = 'testUser';
     expect(
         credentialsViewModel.props ==
@@ -34,8 +34,8 @@ void main() {
   });
 
   test('refresh view model', () {
-    CredentialsViewModel credentialsViewModel = CredentialsViewModel();
-    credentialsViewModel.dataAccessLayer = dataAccessLayer;
+    CredentialsViewModel credentialsViewModel =
+        CredentialsViewModel(dataAccessLayer: dataAccessLayer);
     expect(credentialsViewModel.clientPassword,
         credentialsViewModel.credentialsModel.clientPassword);
     credentialsViewModel.credentialsModel.clientPassword = 'antotherPassword';
@@ -49,8 +49,8 @@ void main() {
   });
 
   test('persist credentials', () {
-    CredentialsViewModel credentialsViewModel = CredentialsViewModel();
-    credentialsViewModel.dataAccessLayer = dataAccessLayer;
+    CredentialsViewModel credentialsViewModel =
+        CredentialsViewModel(dataAccessLayer: dataAccessLayer);
     credentialsViewModel.password = 'TestPassword';
     credentialsViewModel.masterPassword = 'TestMaster';
     expect(
@@ -95,17 +95,17 @@ void main() {
   });
 
   test('load credentials', () {
-    CredentialsViewModel credentialsViewModel = CredentialsViewModel();
     clearInteractions(dataAccessLayer);
-    credentialsViewModel.dataAccessLayer = dataAccessLayer;
+    CredentialsViewModel credentialsViewModel =
+        CredentialsViewModel(dataAccessLayer: dataAccessLayer);
     when(credentialsViewModel.loadModel()).thenAnswer((_) async {
       verify(() => dataAccessLayer.loadConfig()).called(1);
     });
   });
 
   test('handle logout', () {
-    CredentialsViewModel credentialsViewModel = CredentialsViewModel();
-    credentialsViewModel.dataAccessLayer = dataAccessLayer;
+    CredentialsViewModel credentialsViewModel =
+        CredentialsViewModel(dataAccessLayer: dataAccessLayer);
     credentialsViewModel.masterPassword = 'testValue';
     expect(
         credentialsViewModel.masterPassword ==

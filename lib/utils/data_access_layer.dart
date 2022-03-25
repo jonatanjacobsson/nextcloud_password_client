@@ -24,8 +24,8 @@ class DataAccessLayer {
   late Box<ViewState> _viewStateBox;
   late Box<TagModel> _tagBox;
 
-  static final DataAccessLayer _instance = DataAccessLayer._internal();
-  factory DataAccessLayer() => _instance;
+  static final DataAccessLayer _dataAccessLayer = DataAccessLayer._internal();
+  factory DataAccessLayer() => _dataAccessLayer;
 
   DataAccessLayer._internal();
 
@@ -79,7 +79,6 @@ class DataAccessLayer {
     viewState = _viewStateBox.containsKey(persistenceViewStateKey)
         ? _viewStateBox.get(persistenceViewStateKey)
         : ViewState();
-    viewState?.dataAccessLayer = this;
     return viewState;
   }
 

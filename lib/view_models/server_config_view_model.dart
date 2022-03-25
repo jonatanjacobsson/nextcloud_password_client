@@ -4,7 +4,7 @@ import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 
 class ServerConfigViewModel extends ServerConfigModel {
   ServerConfigModel _serverConfigModel = ServerConfigModel();
-  late DataAccessLayer dataAccessLayer;
+  DataAccessLayer dataAccessLayer;
   ServerConfigModel get serverConfigModel => _serverConfigModel;
   set serverConfigModel(ServerConfigModel serverConfigModel) {
     _serverConfigModel = serverConfigModel;
@@ -17,7 +17,8 @@ class ServerConfigViewModel extends ServerConfigModel {
     refreshModel(fromModel: _serverConfigModel, toModel: this);
   }
 
-  ServerConfigViewModel();
+  ServerConfigViewModel({DataAccessLayer? dataAccessLayer})
+      : dataAccessLayer = dataAccessLayer ?? DataAccessLayer();
 
   void refreshModel(
       {required ServerConfigModel fromModel,
@@ -77,7 +78,9 @@ class ServerConfigViewModel extends ServerConfigModel {
     refreshModel(fromModel: _serverConfigModel, toModel: this);
   }
 
-  ServerConfigViewModel.fromMap(Map<String, dynamic> serverConfig) {
+  ServerConfigViewModel.fromMap(Map<String, dynamic> serverConfig,
+      {DataAccessLayer? dataAccessLayer})
+      : dataAccessLayer = dataAccessLayer ?? DataAccessLayer() {
     _serverConfigModel = ServerConfigModel();
     _serverConfigModel.userPasswordGeneratorStrength =
         userPasswordGeneratorStrength =

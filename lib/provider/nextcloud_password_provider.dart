@@ -21,7 +21,6 @@ class NextcloudPasswordProvider {
     Map<String, List<PasswordViewModel>> models = {};
     for (Map<String, dynamic> password in body) {
       PasswordViewModel pvm = PasswordViewModel.fromMap(password);
-      pvm.dataAccessLayer = DataAccessLayer();
       /*  String favIconUrl =
             url + apiGetFavIcon.replaceAll('{domain}', Uri.parse(pwUrl).host);
         http.Response favIconResponse =

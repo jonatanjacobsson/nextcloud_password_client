@@ -20,8 +20,9 @@ import 'config_view_model.dart';
 
 class TagListViewModel extends ChangeNotifier implements ViewModelInterface {
   List<TagViewModel> _tagViewModels = [];
-  late DataAccessLayer dataAccessLayer;
-  TagListViewModel();
+  DataAccessLayer dataAccessLayer;
+  TagListViewModel({DataAccessLayer? dataAccessLayer})
+      : dataAccessLayer = dataAccessLayer ?? DataAccessLayer();
 
   List<TagViewModel> get tagViewModels => _tagViewModels;
 

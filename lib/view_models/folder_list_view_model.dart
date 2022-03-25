@@ -9,9 +9,10 @@ import 'package:nextcloud_password_client/view_models/folder_view_model.dart';
 
 class FolderListViewModel extends ChangeNotifier implements ViewModelInterface {
   Map<String, List<FolderViewModel>> _folderViewModels = {};
-  late DataAccessLayer dataAccessLayer;
+  DataAccessLayer dataAccessLayer;
 
-  FolderListViewModel();
+  FolderListViewModel({DataAccessLayer? dataAccessLayer})
+      : dataAccessLayer = dataAccessLayer ?? DataAccessLayer();
 
   Map<String, List<FolderViewModel>> get folderViewModels => _folderViewModels;
 

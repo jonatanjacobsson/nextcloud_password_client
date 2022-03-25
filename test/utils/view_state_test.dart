@@ -16,11 +16,10 @@ import 'view_state_test.mocks.dart';
 
 @GenerateMocks([HttpUtils, DataAccessLayer, BuildContext])
 void main() {
-  ViewState viewState = ViewState();
   MockDataAccessLayer dataAccessLayer = MockDataAccessLayer();
+  ViewState viewState = ViewState(dataAccessLayer: dataAccessLayer);
 
   test("initialize", () {
-    viewState.dataAccessLayer = dataAccessLayer;
     clearInteractions(dataAccessLayer);
     when(viewState.initialize()).thenAnswer((_) async {
       verify(() => dataAccessLayer.loadViewState()).called(1);

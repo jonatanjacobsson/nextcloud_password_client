@@ -14,7 +14,7 @@ import 'package:nextcloud_password_client/utils/view_state.dart';
 List<PlutoColumn> getPasswordHeader(BuildContext context) {
   return [
     PlutoColumn(
-      title: AppLocalizations.of(context)!.labelColumn,
+      title: AppLocalizations.of(context)!.nameColumn,
       field: label,
       type: PlutoColumnType.text(),
       renderer: (rendererContext) {

@@ -6,8 +6,9 @@ import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 class CredentialsViewModel extends CredentialsModel
     implements ViewModelInterface {
   CredentialsModel _credentialsModel = CredentialsModel();
-  late DataAccessLayer dataAccessLayer;
-  CredentialsViewModel();
+  DataAccessLayer dataAccessLayer;
+  CredentialsViewModel({DataAccessLayer? dataAccessLayer})
+      : dataAccessLayer = dataAccessLayer ?? DataAccessLayer();
   @override
   Future<void> initialize() async {
     loadModel();

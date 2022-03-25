@@ -231,17 +231,17 @@ void main() {
   });
 
   test('initialize', () {
-    FolderListViewModel folderListViewModel = FolderListViewModel();
     clearInteractions(dataAccessLayer);
-    folderListViewModel.dataAccessLayer = dataAccessLayer;
+    FolderListViewModel folderListViewModel =
+        FolderListViewModel(dataAccessLayer: dataAccessLayer);
     when(folderListViewModel.initialize()).thenAnswer((_) async {
       expect(folderViewModels == folderListViewModel.folderViewModels, true);
       verify(() => dataAccessLayer.loadFolder()).called(1);
     });
   });
   test('setFolderViewModels', () {
-    FolderListViewModel folderListViewModel = FolderListViewModel();
-    folderListViewModel.dataAccessLayer = dataAccessLayer;
+    FolderListViewModel folderListViewModel =
+        FolderListViewModel(dataAccessLayer: dataAccessLayer);
     folderListViewModel.folderViewModels =
         folderListViewModel.folderViewModels =
             Map<String, List<FolderViewModel>>.from(folderViewModels);
@@ -250,8 +250,8 @@ void main() {
   });
 
   test('persistModel', () {
-    FolderListViewModel folderListViewModel = FolderListViewModel();
-    folderListViewModel.dataAccessLayer = dataAccessLayer;
+    FolderListViewModel folderListViewModel =
+        FolderListViewModel(dataAccessLayer: dataAccessLayer);
     folderListViewModel.folderViewModels =
         folderListViewModel.folderViewModels =
             Map<String, List<FolderViewModel>>.from(folderViewModels);
@@ -264,8 +264,8 @@ void main() {
   });
 
   test('getFolderById', () {
-    FolderListViewModel folderListViewModel = FolderListViewModel();
-    folderListViewModel.dataAccessLayer = dataAccessLayer;
+    FolderListViewModel folderListViewModel =
+        FolderListViewModel(dataAccessLayer: dataAccessLayer);
     folderListViewModel.folderViewModels =
         folderListViewModel.folderViewModels =
             Map<String, List<FolderViewModel>>.from(folderViewModels);
@@ -276,8 +276,9 @@ void main() {
   });
 
   test('getFavoriteFolder', () {
-    FolderListViewModel folderListViewModel = FolderListViewModel();
-    folderListViewModel.dataAccessLayer = dataAccessLayer;
+    FolderListViewModel folderListViewModel =
+        FolderListViewModel(dataAccessLayer: dataAccessLayer);
+
     folderListViewModel.folderViewModels =
         folderListViewModel.folderViewModels =
             Map<String, List<FolderViewModel>>.from(folderViewModels);
@@ -300,8 +301,9 @@ void main() {
   });
 
   test('getParentFolder', () {
-    FolderListViewModel folderListViewModel = FolderListViewModel();
-    folderListViewModel.dataAccessLayer = dataAccessLayer;
+    FolderListViewModel folderListViewModel =
+        FolderListViewModel(dataAccessLayer: dataAccessLayer);
+
     folderListViewModel.folderViewModels =
         folderListViewModel.folderViewModels =
             Map<String, List<FolderViewModel>>.from(folderViewModels);
@@ -325,8 +327,9 @@ void main() {
   });
 
   test('logout', () {
-    FolderListViewModel folderListViewModel = FolderListViewModel();
-    folderListViewModel.dataAccessLayer = dataAccessLayer;
+    FolderListViewModel folderListViewModel =
+        FolderListViewModel(dataAccessLayer: dataAccessLayer);
+
     folderListViewModel.folderViewModels =
         folderListViewModel.folderViewModels =
             Map<String, List<FolderViewModel>>.from(folderViewModels);
@@ -335,8 +338,9 @@ void main() {
     expect(folderListViewModel.folderViewModels.isEmpty, true);
   });
   test('refreshDataModel', () {
-    FolderListViewModel folderListViewModel = FolderListViewModel();
-    folderListViewModel.dataAccessLayer = dataAccessLayer;
+    FolderListViewModel folderListViewModel =
+        FolderListViewModel(dataAccessLayer: dataAccessLayer);
+
     folderListViewModel.folderViewModels =
         folderListViewModel.folderViewModels =
             Map<String, List<FolderViewModel>>.from(folderViewModels);
@@ -379,8 +383,9 @@ void main() {
   });
 
   test('refreshViewModel', () {
-    FolderListViewModel folderListViewModel = FolderListViewModel();
-    folderListViewModel.dataAccessLayer = dataAccessLayer;
+    FolderListViewModel folderListViewModel =
+        FolderListViewModel(dataAccessLayer: dataAccessLayer);
+
     folderListViewModel.folderViewModels =
         Map<String, List<FolderViewModel>>.from(folderViewModels);
     List<FolderViewModel> localModels = [];

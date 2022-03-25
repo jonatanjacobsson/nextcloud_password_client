@@ -13,52 +13,52 @@ import 'config_view_model_test.mocks.dart';
 void main() {
   MockDataAccessLayer dataAccessLayer = MockDataAccessLayer();
   test('temporary Id should be incremented', () {
-    ConfigViewModel configViewModel = ConfigViewModel();
-    configViewModel.dataAccessLayer = dataAccessLayer;
+    ConfigViewModel configViewModel =
+        ConfigViewModel(dataAccessLayer: dataAccessLayer);
     expect(configViewModel.geTemporaryID(), 1);
     expect(configViewModel.geTemporaryID(), 2);
   });
 
   test('refresh rate attribute should be changed', () {
-    ConfigViewModel configViewModel = ConfigViewModel();
-    configViewModel.dataAccessLayer = dataAccessLayer;
+    ConfigViewModel configViewModel =
+        ConfigViewModel(dataAccessLayer: dataAccessLayer);
     expect(configViewModel.$refreshRateInSeconds, 10);
     configViewModel.refreshRateInSeconds = 20;
     expect(configViewModel.$refreshRateInSeconds, 20);
   });
 
   test('save master password attribute should be changed', () {
-    ConfigViewModel configViewModel = ConfigViewModel();
-    configViewModel.dataAccessLayer = dataAccessLayer;
+    ConfigViewModel configViewModel =
+        ConfigViewModel(dataAccessLayer: dataAccessLayer);
     expect(configViewModel.saveMasterPassword, false);
     configViewModel.saveMasterPassword = true;
     expect(configViewModel.saveMasterPassword, true);
   });
   test('use local copy attribute should be changed', () {
-    ConfigViewModel configViewModel = ConfigViewModel();
-    configViewModel.dataAccessLayer = dataAccessLayer;
+    ConfigViewModel configViewModel =
+        ConfigViewModel(dataAccessLayer: dataAccessLayer);
     expect(configViewModel.useLocalCopy, false);
     configViewModel.useLocalCopy = true;
     expect(configViewModel.useLocalCopy, true);
   });
   test('save credentials attribute should be changed', () {
-    ConfigViewModel configViewModel = ConfigViewModel();
-    configViewModel.dataAccessLayer = dataAccessLayer;
+    ConfigViewModel configViewModel =
+        ConfigViewModel(dataAccessLayer: dataAccessLayer);
     expect(configViewModel.saveCredentials, false);
     configViewModel.saveCredentials = true;
     expect(configViewModel.saveCredentials, true);
   });
 
   test('theme attribute should be changed', () {
-    ConfigViewModel configViewModel = ConfigViewModel();
-    configViewModel.dataAccessLayer = dataAccessLayer;
+    ConfigViewModel configViewModel =
+        ConfigViewModel(dataAccessLayer: dataAccessLayer);
     expect(configViewModel.selectedTheme, Themes.nextcloud);
     configViewModel.selectedTheme = Themes.dark;
     expect(configViewModel.selectedTheme, Themes.dark);
   });
   test('refresh data model', () {
-    ConfigViewModel configViewModel = ConfigViewModel();
-    configViewModel.dataAccessLayer = dataAccessLayer;
+    ConfigViewModel configViewModel =
+        ConfigViewModel(dataAccessLayer: dataAccessLayer);
     configViewModel.refreshRateInSeconds = 30;
     expect(configViewModel.props == configViewModel.configModel.props, false);
     configViewModel.refreshDataModel();
@@ -66,8 +66,8 @@ void main() {
   });
 
   test('refresh view model', () {
-    ConfigViewModel configViewModel = ConfigViewModel();
-    configViewModel.dataAccessLayer = dataAccessLayer;
+    ConfigViewModel configViewModel =
+        ConfigViewModel(dataAccessLayer: dataAccessLayer);
     expect(configViewModel.props, configViewModel.configModel.props);
     configViewModel.configModel.loginSucceeded = true;
     expect(configViewModel.props == configViewModel.configModel.props, false);
@@ -75,16 +75,16 @@ void main() {
     expect(configViewModel.props, configViewModel.configModel.props);
   });
   test('handle logout', () {
-    ConfigViewModel configViewModel = ConfigViewModel();
-    configViewModel.dataAccessLayer = dataAccessLayer;
+    ConfigViewModel configViewModel =
+        ConfigViewModel(dataAccessLayer: dataAccessLayer);
     configViewModel.loginSucceeded = true;
     expect(configViewModel.props == configViewModel.configModel.props, false);
     configViewModel.handleLogout();
     expect(configViewModel.props, configViewModel.configModel.props);
   });
   test('persist config', () {
-    ConfigViewModel configViewModel = ConfigViewModel();
-    configViewModel.dataAccessLayer = dataAccessLayer;
+    ConfigViewModel configViewModel =
+        ConfigViewModel(dataAccessLayer: dataAccessLayer);
     configViewModel.configModel.$refreshRateInSeconds = 30;
     expect(configViewModel.props == configViewModel.configModel.props, false);
 
@@ -95,18 +95,18 @@ void main() {
     });
   });
   test('load config', () {
-    ConfigViewModel configViewModel = ConfigViewModel();
     clearInteractions(dataAccessLayer);
-    configViewModel.dataAccessLayer = dataAccessLayer;
+    ConfigViewModel configViewModel =
+        ConfigViewModel(dataAccessLayer: dataAccessLayer);
     when(configViewModel.loadModel()).thenAnswer((_) {
       verify(() => dataAccessLayer.loadConfig()).called(1);
     });
   });
 
   test('initialize', () {
-    ConfigViewModel configViewModel = ConfigViewModel();
     clearInteractions(dataAccessLayer);
-    configViewModel.dataAccessLayer = dataAccessLayer;
+    ConfigViewModel configViewModel =
+        ConfigViewModel(dataAccessLayer: dataAccessLayer);
     when(configViewModel.initialize()).thenAnswer((_) async {
       verify(() => dataAccessLayer.loadConfig()).called(1);
     });

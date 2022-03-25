@@ -86,21 +86,13 @@ Future<void> initializeApp() async {
 }
 
 Future<StatelessWidget> myApp() async {
-  DataAccessLayer dataAccessLayer = DataAccessLayer();
   ConfigViewModel configViewModel = ConfigViewModel();
-  configViewModel.dataAccessLayer = dataAccessLayer;
   ServerConfigViewModel serverConfigViewModel = ServerConfigViewModel();
-  serverConfigViewModel.dataAccessLayer = dataAccessLayer;
   ViewState viewState = ViewState();
-  viewState.dataAccessLayer = dataAccessLayer;
   FolderListViewModel folderListViewModel = FolderListViewModel();
-  folderListViewModel.dataAccessLayer = dataAccessLayer;
   TagListViewModel tagListViewModel = TagListViewModel();
-  tagListViewModel.dataAccessLayer = dataAccessLayer;
   PasswordListViewModel passwordListViewModel = PasswordListViewModel();
-  passwordListViewModel.dataAccessLayer = dataAccessLayer;
   CredentialsViewModel credentialsViewModel = CredentialsViewModel();
-  credentialsViewModel.dataAccessLayer = dataAccessLayer;
   await Future.wait([
     configViewModel.initialize(),
     serverConfigViewModel.initialize(),

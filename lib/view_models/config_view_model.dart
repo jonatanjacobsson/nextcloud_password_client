@@ -8,7 +8,7 @@ import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 
 class ConfigViewModel extends ConfigModel implements ViewModelInterface {
   ConfigModel _configModel = ConfigModel();
-  late DataAccessLayer dataAccessLayer;
+  DataAccessLayer dataAccessLayer;
 
   @override
   Future<void> initialize() async {
@@ -16,7 +16,8 @@ class ConfigViewModel extends ConfigModel implements ViewModelInterface {
     refreshViewModel();
   }
 
-  ConfigViewModel();
+  ConfigViewModel({DataAccessLayer? dataAccessLayer})
+      : dataAccessLayer = dataAccessLayer ?? DataAccessLayer();
 
   int geTemporaryID() {
     $temporaryID += 1;

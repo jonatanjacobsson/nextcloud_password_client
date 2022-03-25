@@ -20,14 +20,15 @@ import 'package:nextcloud_password_client/widgets/password_grid/password_row.dar
 
 class PasswordListViewModel extends ChangeNotifier
     implements ViewModelInterface {
-  late DataAccessLayer dataAccessLayer;
+  DataAccessLayer dataAccessLayer;
   late PlutoGridStateManager plutoStateManager;
 
   Map<String, List<PasswordViewModel>> _passwordViewModels = {};
   List<PasswordViewModel> _filteredPasswordViewModels = [];
   List<PlutoRow> _passwordRows = [];
 
-  PasswordListViewModel();
+  PasswordListViewModel({DataAccessLayer? dataAccessLayer})
+      : dataAccessLayer = dataAccessLayer ?? DataAccessLayer();
 
   List<PasswordViewModel> get filteredPasswordViewModels =>
       _filteredPasswordViewModels;

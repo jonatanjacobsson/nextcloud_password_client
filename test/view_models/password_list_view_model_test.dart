@@ -506,10 +506,10 @@ void main() {
   }
 
   test('initialization', () {
-    PasswordListViewModel passwordListViewModel = PasswordListViewModel();
-    passwordListViewModel.passwordViewModels = listViewModelsMap;
     clearInteractions(dataAccessLayer);
-    passwordListViewModel.dataAccessLayer = dataAccessLayer;
+    PasswordListViewModel passwordListViewModel =
+        PasswordListViewModel(dataAccessLayer: dataAccessLayer);
+    passwordListViewModel.passwordViewModels = listViewModelsMap;
     when(passwordListViewModel.initialize()).thenAnswer((_) async {
       expect(mapEquals(viewModelsMap, listViewModelsMap), true);
       verify(() => dataAccessLayer.loadPasswords()).called(1);
@@ -517,10 +517,10 @@ void main() {
   });
 
   test('persistModel', () {
-    PasswordListViewModel passwordListViewModel = PasswordListViewModel();
-    passwordListViewModel.passwordViewModels = listViewModelsMap;
     clearInteractions(dataAccessLayer);
-    passwordListViewModel.dataAccessLayer = dataAccessLayer;
+    PasswordListViewModel passwordListViewModel =
+        PasswordListViewModel(dataAccessLayer: dataAccessLayer);
+    passwordListViewModel.passwordViewModels = listViewModelsMap;
     when(passwordListViewModel.persistModel()).thenAnswer((_) async {
       verify(() => dataAccessLayer.persistPasswords(passwordViewModels))
           .called(1);
@@ -528,7 +528,8 @@ void main() {
   });
 
   test('getPasswordById', () {
-    PasswordListViewModel passwordListViewModel = PasswordListViewModel();
+    PasswordListViewModel passwordListViewModel =
+        PasswordListViewModel(dataAccessLayer: dataAccessLayer);
     passwordListViewModel.passwordViewModels = listViewModelsMap;
     expect(
         passwordListViewModel
@@ -537,8 +538,8 @@ void main() {
   });
 
   test("refreshViewModel", () {
-    PasswordListViewModel passwordListViewModel = PasswordListViewModel();
-    passwordListViewModel.dataAccessLayer = dataAccessLayer;
+    PasswordListViewModel passwordListViewModel =
+        PasswordListViewModel(dataAccessLayer: dataAccessLayer);
     passwordListViewModel.passwordViewModels =
         Map<String, List<PasswordViewModel>>.from(listViewModelsMap);
     List<PasswordViewModel> localModels = [];
@@ -579,8 +580,8 @@ void main() {
     expect(listEquals(localModels, listModels), true);
   });
   test("refreshDataModel", () {
-    PasswordListViewModel passwordListViewModel = PasswordListViewModel();
-    passwordListViewModel.dataAccessLayer = dataAccessLayer;
+    PasswordListViewModel passwordListViewModel =
+        PasswordListViewModel(dataAccessLayer: dataAccessLayer);
     passwordListViewModel.passwordViewModels =
         Map<String, List<PasswordViewModel>>.from(listViewModelsMap);
     List<PasswordModel> localModels = [];
@@ -622,8 +623,8 @@ void main() {
   });
 
   test('handleLogout', () {
-    PasswordListViewModel passwordListViewModel = PasswordListViewModel();
-    passwordListViewModel.dataAccessLayer = dataAccessLayer;
+    PasswordListViewModel passwordListViewModel =
+        PasswordListViewModel(dataAccessLayer: dataAccessLayer);
     passwordListViewModel.passwordViewModels =
         Map<String, List<PasswordViewModel>>.from(listViewModelsMap);
     expect(

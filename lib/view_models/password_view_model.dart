@@ -27,23 +27,27 @@ import 'package:nextcloud_password_client/view_models/tag_view_model.dart';
 
 class PasswordViewModel extends PasswordModel
     implements Comparable<PasswordViewModel>, PasswordObjectsInterface {
-  late DataAccessLayer dataAccessLayer;
+  DataAccessLayer dataAccessLayer;
   List<PasswordViewModel> revisionViewModels = [];
   List<PasswordShareViewModel> shareViewModels = [];
   PasswordModel _passwordModel = PasswordModel();
   PasswordShareViewModel passwordShareView = PasswordShareViewModel();
 
-  PasswordViewModel();
-
+  PasswordViewModel({DataAccessLayer? dataAccessLayer})
+      : dataAccessLayer = dataAccessLayer ?? DataAccessLayer();
   PasswordModel get passwordModel => _passwordModel;
 
-  PasswordViewModel.fromModel(PasswordModel model) {
+  PasswordViewModel.fromModel(PasswordModel model,
+      {DataAccessLayer? dataAccessLayer})
+      : dataAccessLayer = dataAccessLayer ?? DataAccessLayer() {
     _passwordModel = PasswordModel();
     refreshViewModel(model);
     refreshDataModel(this);
   }
 
-  PasswordViewModel.fromMap(Map<String, dynamic> password) {
+  PasswordViewModel.fromMap(Map<String, dynamic> password,
+      {DataAccessLayer? dataAccessLayer})
+      : dataAccessLayer = dataAccessLayer ?? DataAccessLayer() {
     _passwordModel.id = id = password['id'] ?? id;
     _passwordModel.label = label = password['label'] ?? label;
     _passwordModel.username = username = password['username'] ?? username;

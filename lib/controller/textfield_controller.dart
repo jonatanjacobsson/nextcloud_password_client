@@ -5,6 +5,9 @@ class TextFieldController {
   static TextEditingController urlTextFieldController = TextEditingController();
   static TextEditingController userNameFieldController =
       TextEditingController();
+  static TextEditingController notesFieldController = TextEditingController();
+  static TextEditingController passwordNameFieldController =
+      TextEditingController();
   static TextEditingController passwordFieldController =
       TextEditingController();
   static TextEditingController masterPasswordFieldController =
