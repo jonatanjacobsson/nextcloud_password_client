@@ -8,7 +8,6 @@ import 'package:provider/provider.dart';
 // Project imports:
 import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
-import 'package:nextcloud_password_client/view_models/password_revision_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/widgets/formatted_date.dart';
 
@@ -18,7 +17,7 @@ Widget getPasswordRevisionTab(
   return ListView.builder(
     itemCount: password.revisionViewModels.length,
     itemBuilder: (BuildContext context, int index) {
-      PasswordRevisionViewModel passwordRevisionMViewModel =
+      PasswordViewModel passwordRevisionMViewModel =
           password.revisionViewModels.elementAt(index);
       String date = formattedDate(
           passwordRevisionMViewModel.created.toString().toString());

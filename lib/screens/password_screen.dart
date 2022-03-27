@@ -46,7 +46,7 @@ class _PasswordScreenState extends State<PasswordScreen> {
         await relogin(context);
       }
       NextcloudProvider.retrieveObjects(
-          context, context.read<ConfigViewModel>().refreshRateInSeconds);
+          context, context.read<ConfigViewModel>().$refreshRateInSeconds);
     });
   }
 

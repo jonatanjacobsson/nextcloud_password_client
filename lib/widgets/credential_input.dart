@@ -49,7 +49,7 @@ Widget _passwordRow(BuildContext context) {
       labelText: AppLocalizations.of(context)!.password,
       errorText: context.read<ViewState>().credentialInputError
           ? AppLocalizations.of(context)!.credentialInputException
-          : '');
+          : null);
 }
 
 Widget _saveCredentialsRow(BuildContext context) {

@@ -1,3 +1,10 @@
+2022-03-23
+first steps for password editing dialogue
+until 2022-03-22
+lot of unit tests
+2022-01-21
+Navigation tree is displayed after passwords are loaded
+Password field at login screen is not underlined red if everything is fine.
 2021-12-26
 copying password (ctrl + c)/ username (ctrl + b) and minor code improvements
 2021-12-24

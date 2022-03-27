@@ -12,152 +12,145 @@ import 'package:provider/provider.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/constants/api_constants.dart';
+import 'package:nextcloud_password_client/interfaces/password_objects_interface.dart';
 import 'package:nextcloud_password_client/models/password_model.dart';
-import 'package:nextcloud_password_client/models/password_revision_model.dart';
 import 'package:nextcloud_password_client/models/password_share_model.dart';
-import 'package:nextcloud_password_client/models/view_model_interface.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
-import 'package:nextcloud_password_client/view_models/password_revision_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_share_view_model.dart';
 import 'package:nextcloud_password_client/view_models/tag_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/tag_view_model.dart';
 
 class PasswordViewModel extends PasswordModel
-    implements Comparable<PasswordViewModel>, ViewModelInterface {
-  List<PasswordRevisionViewModel> revisionViewModels = [];
+    implements Comparable<PasswordViewModel>, PasswordObjectsInterface {
+  DataAccessLayer dataAccessLayer;
+  List<PasswordViewModel> revisionViewModels = [];
   List<PasswordShareViewModel> shareViewModels = [];
-  PasswordModel passwordModel = PasswordModel();
-  PasswordShareViewModel passwordShare = PasswordShareViewModel();
-  List<dynamic> customFieldMap = [];
+  PasswordModel _passwordModel = PasswordModel();
+  PasswordShareViewModel passwordShareView = PasswordShareViewModel();
 
-  PasswordViewModel();
+  PasswordViewModel({DataAccessLayer? dataAccessLayer})
+      : dataAccessLayer = dataAccessLayer ?? DataAccessLayer();
+  PasswordModel get passwordModel => _passwordModel;
 
-  PasswordViewModel.fromModel(PasswordModel model) {
-    passwordModel = model;
-    refreshViewModel();
+  PasswordViewModel.fromModel(PasswordModel model,
+      {DataAccessLayer? dataAccessLayer})
+      : dataAccessLayer = dataAccessLayer ?? DataAccessLayer() {
+    _passwordModel = PasswordModel();
+    refreshViewModel(model);
+    refreshDataModel(this);
   }
 
-  PasswordViewModel.fromMap(Map<String, dynamic> password) {
-    passwordModel.id = id = password['id'];
-    passwordModel.label = label = password['label'];
-    passwordModel.username = username = password['username'];
-    passwordModel.password = this.password = password['password'];
-    passwordModel.url = url = password['url'];
-    passwordModel.notes = notes = password['notes'];
-    passwordModel.customFields = customFields = password['customFields'];
-    passwordModel.status = status = password['status'];
-    passwordModel.statusCode = statusCode = password['statusCode'];
-    passwordModel.hash = hash = password['hash'];
-    passwordModel.folder = folder = password['folder'];
-    passwordModel.revision = revision = password['revision'];
-    if (password['share'] != null) {
-      passwordShare = PasswordShareViewModel.fromMap(password['share']);
-      passwordModel.share = passwordShare.passwordShareModel;
+  PasswordViewModel.fromMap(Map<String, dynamic> password,
+      {DataAccessLayer? dataAccessLayer})
+      : dataAccessLayer = dataAccessLayer ?? DataAccessLayer() {
+    _passwordModel.id = id = password['id'] ?? id;
+    _passwordModel.label = label = password['label'] ?? label;
+    _passwordModel.username = username = password['username'] ?? username;
+    _passwordModel.password = this.password = password['password'] ?? password;
+    _passwordModel.url = url = password['url'] ?? url;
+    _passwordModel.notes = notes = password['notes'] ?? notes;
+    if (password['customFields'] != null) {
+      _passwordModel.customFields =
+          customFields = password['customFields'].toString();
     }
-
-    passwordModel.shared = shared = password['shared'];
-    passwordModel.cseType = cseType = password['cseType'];
-    passwordModel.cseKey = cseKey = password['cseKey'];
-    passwordModel.sseType = sseType = password['sseType'];
-    passwordModel.client = client = password['client'];
-    passwordModel.hidden = hidden = password['hidden'];
-    passwordModel.trashed = trashed = password['trashed'];
-    passwordModel.favorite = favorite = password['favorite'];
-    passwordModel.editable = editable = password['editable'];
-    passwordModel.edited = edited = password['edited'];
-    passwordModel.created = created = password['created'];
-    passwordModel.updated = updated = password['updated'];
-    revisionViewModels = getRevisionsFromAPI(password['revisions']);
-    passwordModel.revisions = getRevisionModelFromViewModels();
-    passwordModel.tags = tags = getTagIdsFromAPI(password['tags']);
-    shareViewModels = getSharesFromAPI(password['shares']);
-    passwordModel.shares = getShareModelFromViewModels();
+    _passwordModel.status = status = password['status'] ?? status;
+    _passwordModel.statusCode =
+        statusCode = password['statusCode'] ?? statusCode;
+    _passwordModel.hash = hash = password['hash'] ?? hash;
+    _passwordModel.folder = folder = password['folder'] ?? folder;
+    _passwordModel.revision = revision = password['revision'] ?? revision;
+    if (password['share'] != null) {
+      passwordShareView = PasswordShareViewModel.fromMap(password['share']);
+      _passwordModel.share = passwordShareView.passwordShareModel;
+    }
+    _passwordModel.shared = shared = password['shared'] ?? shared;
+    _passwordModel.cseType = cseType = password['cseType'] ?? cseType;
+    _passwordModel.cseKey = cseKey = password['cseKey'] ?? cseKey;
+    _passwordModel.sseType = sseType = password['sseType'] ?? sseType;
+    _passwordModel.client = client = password['client'] ?? client;
+    _passwordModel.hidden = hidden = password['hidden'] ?? hidden;
+    _passwordModel.trashed = trashed = password['trashed'] ?? trashed;
+    _passwordModel.favorite = favorite = password['favorite'] ?? favorite;
+    _passwordModel.editable = editable = password['editable'] ?? editable;
+    _passwordModel.edited = edited = password['edited'] ?? edited;
+    _passwordModel.created = created = password['created'] ?? created;
+    _passwordModel.updated = updated = password['updated'] ?? updated;
+    if (password['revisions'] != null) {
+      revisionViewModels =
+          getRevisionsFromAPI(List.castFrom(password['revisions']));
+      _passwordModel.revisions = getRevisionModelFromViewModels();
+    }
+    if (password['tags'] != null) {
+      _passwordModel.tags = tags = getTagIdsFromAPI(password['tags']);
+    }
+    if (password['shares'] != null) {
+      shareViewModels = getSharesFromAPI(password['shares']);
+      _passwordModel.shares = getShareModelsFromViewModels();
+    }
+  }
+  void refreshModel(
+      {required PasswordModel fromModel, required PasswordModel toModel}) {
+    toModel.id = fromModel.id;
+    toModel.label = fromModel.label;
+    toModel.username = fromModel.username;
+    toModel.password = fromModel.password;
+    toModel.url = fromModel.url;
+    toModel.notes = fromModel.notes;
+    toModel.customFields = fromModel.customFields;
+    toModel.status = fromModel.status;
+    toModel.statusCode = fromModel.statusCode;
+    toModel.hash = fromModel.hash;
+    toModel.folder = fromModel.folder;
+    toModel.revision = fromModel.revision;
+    toModel.share = fromModel.share;
+    toModel.shared = fromModel.shared;
+    toModel.cseType = fromModel.cseType;
+    toModel.cseKey = fromModel.cseKey;
+    toModel.sseType = fromModel.sseType;
+    toModel.client = fromModel.client;
+    toModel.hidden = fromModel.hidden;
+    toModel.trashed = fromModel.trashed;
+    toModel.favorite = fromModel.favorite;
+    toModel.editable = fromModel.editable;
+    toModel.edited = fromModel.edited;
+    toModel.created = fromModel.created;
+    toModel.updated = fromModel.updated;
+    toModel.tags = fromModel.tags;
   }
 
-  void refreshViewModel() {
-    id = passwordModel.id;
-    label = passwordModel.label;
-    username = passwordModel.username;
-    password = passwordModel.password;
-    url = passwordModel.url;
-    notes = passwordModel.notes;
-    customFields = passwordModel.customFields;
-    status = passwordModel.status;
-    statusCode = passwordModel.statusCode;
-    hash = passwordModel.hash;
-    folder = passwordModel.folder;
-    revision = passwordModel.revision;
-    share = PasswordShareViewModel.fromModel(passwordModel.share);
-    shared = passwordModel.shared;
-    cseType = passwordModel.cseType;
-    cseKey = passwordModel.cseKey;
-    sseType = passwordModel.sseType;
-    client = passwordModel.client;
-    hidden = passwordModel.hidden;
-    trashed = passwordModel.trashed;
-    favorite = passwordModel.favorite;
-    editable = passwordModel.editable;
-    edited = passwordModel.edited;
-    created = passwordModel.created;
-    updated = passwordModel.updated;
-    revisionViewModels = getRevisionViewModelFromModel(passwordModel);
-    tags = passwordModel.tags;
-    shareViewModels = getShareViewModelFromModel(passwordModel);
+  void refreshViewModel(PasswordModel passwordModel) {
+    refreshModel(fromModel: passwordModel, toModel: this);
+    revisionViewModels = getRevisionViewModelsFromModels(_passwordModel);
+    shareViewModels = getShareViewModelFromModels(_passwordModel);
+    passwordShareView = PasswordShareViewModel.fromModel(_passwordModel.share);
   }
 
-  refreshModel() {
-    passwordModel.id = id;
-    passwordModel.label = label;
-    passwordModel.username = username;
-    passwordModel.password = password;
-    passwordModel.url = url;
-    passwordModel.notes = notes;
-    passwordModel.customFields = customFields;
-    passwordModel.status = status;
-    passwordModel.statusCode = statusCode;
-    passwordModel.hash = hash;
-    passwordModel.folder = folder;
-    passwordModel.revision = revision;
-    passwordModel.share = passwordShare.passwordShareModel;
-    passwordModel.shared = shared;
-    passwordModel.cseType = cseType;
-    passwordModel.cseKey = cseKey;
-    passwordModel.sseType = sseType;
-    passwordModel.client = client;
-    passwordModel.hidden = hidden;
-    passwordModel.trashed = trashed;
-    passwordModel.favorite = favorite;
-    passwordModel.editable = editable;
-    passwordModel.edited = edited;
-    passwordModel.created = created;
-    passwordModel.updated = updated;
-    passwordModel.revisions = getRevisionModelFromViewModels();
-    passwordModel.tags = tags;
-    passwordModel.shares = getShareModelFromViewModels();
+  void refreshDataModel(PasswordViewModel passwordViewModel) {
+    refreshModel(fromModel: passwordViewModel, toModel: _passwordModel);
+    _passwordModel.revisions = getRevisionModelFromViewModels();
+    _passwordModel.shares = getShareModelsFromViewModels();
   }
 
   @override
   Future<void> setFavorite(BuildContext context, bool newFavorite) async {
     favorite = newFavorite;
-    passwordModel.favorite = favorite;
-    DataAccessLayer.savePassword(passwordModel);
+    _passwordModel.favorite = favorite;
+    dataAccessLayer.savePassword(_passwordModel);
     notifyListeners();
-    http.Response _passwordUpdateResponse = await HttpUtils.httpUpdate(
-        apiPasswordUpdate,
-        body: getBodyForFavoriteUpdate());
+    http.Response _passwordUpdateResponse = await HttpUtils()
+        .httpUpdate(apiPasswordUpdate, body: getBodyForFavoriteUpdate());
     if (_passwordUpdateResponse.statusCode == 200) {
       var body = json.decode(_passwordUpdateResponse.body);
-      PasswordRevisionViewModel revision =
-          PasswordRevisionViewModel.fromPasswordModel(this);
+      PasswordViewModel revision = PasswordViewModel.fromModel(this);
       revision.id = body['revision'];
       revision.favorite = !revision.favorite;
       revisionViewModels.add(revision);
-      revisions.add(revision.passwordRevisionModel);
+      revisions.add(revision._passwordModel);
     } else {
       showToast(AppLocalizations.of(context)!.passwordRemoteUpdateError,
           duration: const Duration(seconds: 5), context: context);
@@ -166,37 +159,38 @@ class PasswordViewModel extends PasswordModel
     notifyListeners();
   }
 
-  List<PasswordRevisionViewModel> getRevisionsFromAPI(revisions) {
-    List<PasswordRevisionViewModel> models = [];
+  List<PasswordViewModel> getRevisionsFromAPI(
+      List<Map<String, dynamic>> revisions) {
+    List<PasswordViewModel> models = [];
     for (Map<String, dynamic> revision in revisions) {
-      models.add(PasswordRevisionViewModel.fromMap(revision));
+      models.add(PasswordViewModel.fromMap(revision));
     }
     return models;
   }
 
-  List<PasswordRevisionModel> getRevisionModelFromViewModels() {
-    List<PasswordRevisionModel> models = [];
-    for (PasswordRevisionViewModel revision in revisionViewModels) {
-      models.add(revision.passwordRevisionModel);
+  List<PasswordModel> getRevisionModelFromViewModels() {
+    List<PasswordModel> models = [];
+    for (PasswordViewModel revision in revisionViewModels) {
+      models.add(revision._passwordModel);
     }
     return models;
   }
 
-  List<PasswordRevisionViewModel> getRevisionViewModelFromModel(
+  List<PasswordViewModel> getRevisionViewModelsFromModels(
       PasswordModel passwordModel) {
-    List<PasswordRevisionViewModel> models = [];
-    for (PasswordRevisionModel revision in passwordModel.revisions) {
-      models.add(PasswordRevisionViewModel.fromModel(revision));
+    List<PasswordViewModel> models = [];
+    for (PasswordModel revision in passwordModel.revisions) {
+      models.add(PasswordViewModel.fromModel(revision));
     }
     return models;
   }
 
   List<String> getTagIdsFromAPI(tags) {
-    List<String> tagLIST = [];
+    List<String> tagList = [];
     for (String tag in tags) {
-      tagLIST.add(tag);
+      tagList.add(tag);
     }
-    return tagLIST;
+    return tagList;
   }
 
   List<PasswordShareViewModel> getSharesFromAPI(shares) {
@@ -207,7 +201,7 @@ class PasswordViewModel extends PasswordModel
     return models;
   }
 
-  List<PasswordShareModel> getShareModelFromViewModels() {
+  List<PasswordShareModel> getShareModelsFromViewModels() {
     List<PasswordShareModel> models = [];
     for (PasswordShareViewModel share in shareViewModels) {
       models.add(share.passwordShareModel);
@@ -215,7 +209,7 @@ class PasswordViewModel extends PasswordModel
     return models;
   }
 
-  List<PasswordShareViewModel> getShareViewModelFromModel(
+  List<PasswordShareViewModel> getShareViewModelFromModels(
       PasswordModel passwordModel) {
     List<PasswordShareViewModel> models = [];
     for (PasswordShareModel share in passwordModel.shares) {
@@ -250,20 +244,18 @@ class PasswordViewModel extends PasswordModel
   Future<void> deleteTag(
       BuildContext context, TagViewModel tagViewModel) async {
     tags.remove(tagViewModel.id);
-    passwordModel.tags = tags;
-    DataAccessLayer.savePassword(passwordModel);
+    _passwordModel.tags = tags;
+    dataAccessLayer.savePassword(_passwordModel);
     notifyListeners();
     context.read<PasswordListViewModel>().notifyListeners();
-    http.Response _passwordUpdateResponse = await HttpUtils.httpUpdate(
-        apiPasswordUpdate,
-        body: getBodyForTagUpdate());
+    http.Response _passwordUpdateResponse = await HttpUtils()
+        .httpUpdate(apiPasswordUpdate, body: getBodyForTagUpdate());
     if (_passwordUpdateResponse.statusCode == 200) {
       var body = json.decode(_passwordUpdateResponse.body);
-      PasswordRevisionViewModel revision =
-          PasswordRevisionViewModel.fromPasswordModel(this);
+      PasswordViewModel revision = PasswordViewModel.fromModel(this);
       revision.id = body['revision'];
       revisionViewModels.add(revision);
-      revisions.add(revision.passwordRevisionModel);
+      revisions.add(revision._passwordModel);
     } else {
       showToast(AppLocalizations.of(context)!.passwordRemoteUpdateError,
           duration: const Duration(seconds: 5), context: context);
@@ -301,12 +293,12 @@ class PasswordViewModel extends PasswordModel
       TagViewModel tagTemp = TagViewModel();
       tagTemp.label = encryptedTag;
       tagTemp.id = context.read<ConfigViewModel>().geTemporaryID().toString();
-      tagTemp.refreshModel();
+      tagTemp.refreshModel(fromModel: tagTemp, toModel: tagTemp.tagModel);
       tagListViewModel.addTag(tagTemp);
       tags.add(tagTemp.id);
       passwordList.notifyListeners();
       notifyListeners();
-      DataAccessLayer.savePassword(passwordModel);
+      dataAccessLayer.savePassword(_passwordModel);
       tagListViewModel.createTag(context, tagTemp).then((newTag) {
         tags.remove(tagTemp.id);
         tags.add(newTag.id);
@@ -317,21 +309,20 @@ class PasswordViewModel extends PasswordModel
   }
 
   Future<void> updatePassword(BuildContext context) async {
-    http.Response response = await HttpUtils.httpUpdate(apiPasswordUpdate,
-        body: getBodyForTagUpdate());
+    http.Response response = await HttpUtils()
+        .httpUpdate(apiPasswordUpdate, body: getBodyForTagUpdate());
     if (response.statusCode == 200) {
       var body = json.decode(response.body);
-      PasswordRevisionViewModel revision =
-          PasswordRevisionViewModel.fromPasswordModel(this);
+      PasswordViewModel revision = PasswordViewModel.fromModel(this);
       revision.id = body['revision'];
       revisionViewModels.add(revision);
-      revisions.add(revision.passwordRevisionModel);
+      revisions.add(revision._passwordModel);
       notifyListeners();
     } else {
       showToast(AppLocalizations.of(context)!.passwordRemoteUpdateError,
           duration: const Duration(seconds: 5), context: context);
     }
     context.read<ViewState>().inEditMode = false;
-    DataAccessLayer.savePassword(passwordModel);
+    dataAccessLayer.savePassword(_passwordModel);
   }
 }

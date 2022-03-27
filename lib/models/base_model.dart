@@ -1,13 +1,14 @@
-// Flutter imports:
-import 'package:flutter/cupertino.dart';
-
 // Package imports:
-import 'package:hive/hive.dart';
+import 'package:equatable/equatable.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+
+// Project imports:
+import 'package:nextcloud_password_client/interfaces/password_objects_interface.dart';
 
 part 'base_model.g.dart';
 
 @HiveType(typeId: 13)
-class BaseModel extends ChangeNotifier {
+class BaseModel extends PasswordObjectsInterface with EquatableMixin {
   @HiveField(0)
 
   /// The UUID of the folder
@@ -60,4 +61,20 @@ class BaseModel extends ChangeNotifier {
 
   /// Unix timestamp when the user last changed the folder name
   int edited = 0;
+
+  @override
+  List<Object?> get props => [
+        id,
+        label,
+        revision,
+        cseType,
+        cseKey,
+        sseType,
+        client,
+        hidden,
+        trashed,
+        favorite,
+        created,
+        updated
+      ];
 }

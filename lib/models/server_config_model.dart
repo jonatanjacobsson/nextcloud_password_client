@@ -2,12 +2,13 @@
 import 'package:flutter/material.dart';
 
 // Package imports:
+import 'package:equatable/equatable.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 part 'server_config_model.g.dart';
 
 @HiveType(typeId: 7)
-class ServerConfigModel extends ChangeNotifier {
+class ServerConfigModel extends ChangeNotifier with EquatableMixin {
   @HiveField(0)
 
   ///  The strength of generated passwords, a value between 0 (weak) and 4 (strong)
@@ -149,48 +150,43 @@ class ServerConfigModel extends ChangeNotifier {
   ///An integer value indicating the server performance preference. 0 is a slow server where requests should be avoided (max 1 simultaneous request), 5 is a fast server which can handle many requests (x * 3 simultaneous requests), 6 is for unlimited requests.
   int serverPerformance = 2;
   ServerConfigModel();
-  ServerConfigModel.fromMap(Map<String, dynamic> serverConfig) {
-    userPasswordGeneratorStrength =
-        serverConfig['user.password.generator.strength'];
-    userPasswordGeneratorNumbers =
-        serverConfig['user.password.generator.numbers'];
-    userPasswordGeneratorSpecial =
-        serverConfig['user.password.generator.special'];
-    usePasswordSecurityDuplicates =
-        serverConfig['user.password.security.duplicates'];
-    usePasswordSecurityAge = serverConfig['user.password.security.age'];
-    usePasswordSecurityAge = serverConfig['user.password.security.age'];
-    userPasswordSecurityHash = serverConfig['user.password.security.hash'];
-    useMailSecurity = serverConfig['user.mail.security'];
-    userMailShares = serverConfig['user.mail.shares'];
-    userNotificationSecurity = serverConfig['user.notification.security'];
-    userNotificationShares = serverConfig['user.notification.shares'];
-    userNotificationErrors = serverConfig['user.notification.errors'];
-    userNotificationAdmin = serverConfig['user.notification.admin'];
-    userEncryptionSse = serverConfig['user.encryption.sse'];
-    userEncryptionCse = serverConfig['user.encryption.cse'];
-    userSharingEditable = serverConfig['user.sharing.editable'];
-    userSharingResharing = serverConfig['user.sharing.resharing'];
-    userSessionLifetime = serverConfig['user.session.lifetime'];
-    serverVersion = serverConfig['server.version'];
-    serverAppVersion = serverConfig['server.app.version'];
-    serverBaseUrl = serverConfig['server.baseUrl'];
-    serverBaseUrlWebdav = serverConfig['server.baseUrl.webdav'];
-    serverSharingEnabled = serverConfig['server.sharing.enabled'];
-    serverSharingResharing = serverConfig['server.sharing.resharing'];
-    serverSharingAutocomplete = serverConfig['server.sharing.autocomplete'];
-    for (dynamic item in serverConfig['server.sharing.types']) {
-      serverSharingTypes.add(item);
-    }
-    serverThemeColorPrimary = serverConfig['server.theme.color.primary'];
-    serverThemeColorText = serverConfig['server.theme.color.text'];
-    serverThemeColorBackground = serverConfig['server.theme.color.background'];
-    serverThemeBackground = serverConfig['server.theme.background'];
-    serverThemeLogo = serverConfig['server.theme.logo'];
-    serverThemeLabel = serverConfig['server.theme.label'];
-    serverThemeAppIcon = serverConfig['server.theme.app.icon'];
-    serverThemeFolderIcon = serverConfig['server.theme.folder.icon'];
-    serverHandbookUrl = serverConfig['server.handbook.url'];
-    serverPerformance = serverConfig['server.performance'];
-  }
+
+  @override
+  List<Object?> get props => [
+        userPasswordGeneratorStrength,
+        userPasswordGeneratorNumbers,
+        userPasswordGeneratorSpecial,
+        usePasswordSecurityDuplicates,
+        usePasswordSecurityAge,
+        userPasswordSecurityHash,
+        useMailSecurity,
+        userMailShares,
+        userNotificationSecurity,
+        userNotificationShares,
+        userNotificationErrors,
+        userNotificationAdmin,
+        userEncryptionSse,
+        userEncryptionCse,
+        userSharingEditable,
+        userSharingResharing,
+        userSessionLifetime,
+        serverVersion,
+        serverAppVersion,
+        serverBaseUrl,
+        serverBaseUrlWebdav,
+        serverSharingEnabled,
+        serverSharingResharing,
+        serverSharingAutocomplete,
+        serverSharingTypes,
+        serverThemeColorPrimary,
+        serverThemeColorText,
+        serverThemeColorBackground,
+        serverThemeBackground,
+        serverThemeLogo,
+        serverThemeLabel,
+        serverThemeAppIcon,
+        serverThemeFolderIcon,
+        serverHandbookUrl,
+        serverPerformance
+      ];
 }

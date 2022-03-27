@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 // Package imports:
+import 'package:equatable/equatable.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:pluto_grid/pluto_grid.dart';
 import 'package:provider/provider.dart';
@@ -24,7 +25,7 @@ import 'http_utils.dart';
 part 'view_state.g.dart';
 
 @HiveType(typeId: 6)
-class ViewState extends ChangeNotifier {
+class ViewState extends ChangeNotifier with EquatableMixin {
   bool isURLReachable = false;
   OKCode _masterPasswordInputAnswer = OKCode.cancel;
   bool _isLoading = false;
@@ -61,8 +62,11 @@ class ViewState extends ChangeNotifier {
   @HiveField(10)
   PlutoColumnSort? columnSort;
   bool inEditMode = false;
+  DataAccessLayer dataAccessLayer;
 
-  ViewState();
+  ViewState({DataAccessLayer? dataAccessLayer})
+      : dataAccessLayer = dataAccessLayer ?? DataAccessLayer();
+
   settingsItems get selectedSettingsItem => _selectedSettingsItem;
   bool get obscurePassword => _obscurePassword;
   PageAction get currentAction => _currentAction;
@@ -168,7 +172,7 @@ class ViewState extends ChangeNotifier {
   }
 
   Future<bool> checkURLreachability(String host) async {
-    isURLReachable = (await HttpUtils.checkConn(host))!;
+    isURLReachable = (await HttpUtils().checkConn(host))!;
     notifyListeners();
     return isURLReachable;
   }
@@ -211,7 +215,7 @@ class ViewState extends ChangeNotifier {
   }
 
   void persistViewState() {
-    DataAccessLayer.persistViewState(this);
+    dataAccessLayer.persistViewState(this);
   }
 
   void showSettings() {
@@ -225,11 +229,11 @@ class ViewState extends ChangeNotifier {
 
   Future<void> handleAppClosing() async {
     persistViewState();
-    DataAccessLayer.closeBoxes();
+    dataAccessLayer.closeBoxes();
   }
 
   Future<void> initialize() async {
-    ViewState viewState = DataAccessLayer.loadViewState()!;
+    ViewState viewState = dataAccessLayer.loadViewState()!;
     _selectedNode = viewState.selectedNode;
     _selectedFolder = viewState.selectedFolder;
     _selectedTag = viewState.selectedTag;
@@ -248,7 +252,7 @@ class ViewState extends ChangeNotifier {
     context.read<CredentialsViewModel>().handleLogout();
     context.read<FolderListViewModel>().handleLogout();
     context.read<PasswordListViewModel>().handleLogout();
-    DataAccessLayer.handleLogout();
+    dataAccessLayer.handleLogout();
     resetViewState();
   }
 
@@ -270,4 +274,33 @@ class ViewState extends ChangeNotifier {
     passwordSplitWeights = [0.7, 0.3];
     isLoggedIn = false;
   }
+
+  @override
+  List<Object?> get props => [
+        isURLReachable,
+        _masterPasswordInputAnswer,
+        _isLoading,
+        _isLoggedIn,
+        _clientAuthenticated,
+        _currentAction,
+        _masterPasswordInputError,
+        _selectedSettingsItem,
+        _clientPasswordInputError,
+        _credentialInputError,
+        _selectedNode,
+        _selectedFolder,
+        _selectedTag,
+        _sharedByYou,
+        _selectedSecurity,
+        _selectedFavorite,
+        _selectedPassword,
+        _ignoreMissingCredentials,
+        _relogin,
+        _obscurePassword,
+        folderSplitWeights,
+        passwordSplitWeights,
+        sortedColumn,
+        columnSort,
+        inEditMode
+      ];
 }

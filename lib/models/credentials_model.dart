@@ -2,12 +2,13 @@
 import 'package:flutter/material.dart';
 
 // Package imports:
+import 'package:equatable/equatable.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 part 'credentials_model.g.dart';
 
 @HiveType(typeId: 5)
-class CredentialsModel extends ChangeNotifier {
+class CredentialsModel extends ChangeNotifier with EquatableMixin {
   @HiveField(0)
   String userName = '';
   @HiveField(1)
@@ -18,4 +19,8 @@ class CredentialsModel extends ChangeNotifier {
   String clientPassword = '';
 
   CredentialsModel();
+
+  @override
+  List<Object?> get props =>
+      [userName, password, masterPassword, clientPassword];
 }

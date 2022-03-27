@@ -1,51 +1,61 @@
 // Project imports:
+import 'package:nextcloud_password_client/interfaces/view_model_interface.dart';
 import 'package:nextcloud_password_client/models/credentials_model.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 
-class CredentialsViewModel extends CredentialsModel {
-  CredentialsModel credentialsModel = CredentialsModel();
-
-  CredentialsViewModel();
-
+class CredentialsViewModel extends CredentialsModel
+    implements ViewModelInterface {
+  CredentialsModel _credentialsModel = CredentialsModel();
+  DataAccessLayer dataAccessLayer;
+  CredentialsViewModel({DataAccessLayer? dataAccessLayer})
+      : dataAccessLayer = dataAccessLayer ?? DataAccessLayer();
+  @override
   Future<void> initialize() async {
-    loadCredentials();
+    loadModel();
     refreshViewModel();
   }
 
-  CredentialsModel get configModel => credentialsModel;
-
+  CredentialsModel get credentialsModel => _credentialsModel;
+  @override
   void refreshDataModel() {
-    credentialsModel.userName = userName;
-    credentialsModel.password = password;
-    credentialsModel.masterPassword = masterPassword;
-    credentialsModel.clientPassword = clientPassword;
+    refreshModel(fromModel: this, toModel: _credentialsModel);
   }
 
+  @override
   void refreshViewModel() {
-    userName = credentialsModel.userName;
-    password = credentialsModel.password;
-    masterPassword = credentialsModel.masterPassword;
-    clientPassword = credentialsModel.clientPassword;
+    refreshModel(fromModel: _credentialsModel, toModel: this);
   }
 
-  void persistCredentials(bool saveCredentials, bool saveMasterPassword) {
+  refreshModel(
+      {required CredentialsModel fromModel,
+      required CredentialsModel toModel}) {
+    toModel.userName = fromModel.userName;
+    toModel.password = fromModel.password;
+    toModel.masterPassword = fromModel.masterPassword;
+    toModel.clientPassword = fromModel.clientPassword;
+  }
+
+  @override
+  void persistModel([bool firstBool = false, bool secondBool = false]) {
     refreshDataModel();
-    if (!saveCredentials) {
-      credentialsModel.userName = '';
-      credentialsModel.password = '';
+    if (!firstBool) {
+      _credentialsModel.userName = '';
+      _credentialsModel.password = '';
     }
-    if (!saveMasterPassword) {
-      credentialsModel.masterPassword = '';
+    if (!secondBool) {
+      _credentialsModel.masterPassword = '';
     }
-    DataAccessLayer.persistCredentials(credentialsModel);
+    dataAccessLayer.persistCredentials(_credentialsModel);
   }
 
-  void loadCredentials() {
-    credentialsModel = DataAccessLayer.loadCredentials()!;
+  @override
+  void loadModel() {
+    _credentialsModel = dataAccessLayer.loadCredentials()!;
   }
 
+  @override
   void handleLogout() {
-    credentialsModel = CredentialsModel();
+    _credentialsModel = CredentialsModel();
     refreshViewModel();
   }
 }

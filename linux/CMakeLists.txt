@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.10)
 project(runner LANGUAGES CXX)
 
-set(BINARY_NAME "nextcloud_passwords_client")
-set(APPLICATION_ID "com.example.nextcloud_passwords_client")
+set(BINARY_NAME "nextcloud_password_client")
+set(APPLICATION_ID "com.example.nextcloud_password_client")
 
 cmake_policy(SET CMP0063 NEW)
 

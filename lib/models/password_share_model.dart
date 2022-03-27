@@ -2,12 +2,13 @@
 import 'package:flutter/cupertino.dart';
 
 // Package imports:
+import 'package:equatable/equatable.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 part 'password_share_model.g.dart';
 
 @HiveType(typeId: 8)
-class PasswordShareModel extends ChangeNotifier {
+class PasswordShareModel extends ChangeNotifier with EquatableMixin {
   /// The UUID of the share
   @HiveField(0)
   String id = '';
@@ -49,4 +50,18 @@ class PasswordShareModel extends ChangeNotifier {
   dynamic receiver = '';
 
   PasswordShareModel();
+
+  @override
+  List<Object?> get props => [
+        id,
+        created,
+        updated,
+        expires,
+        editable,
+        shareable,
+        updatePending,
+        password,
+        owner,
+        receiver
+      ];
 }

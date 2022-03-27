@@ -13,6 +13,7 @@ import 'package:nextcloud_password_client/controller/textfield_controller.dart';
 import 'package:nextcloud_password_client/keyboard_shortcuts/add_new_tag.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
+import 'package:nextcloud_password_client/widgets/dialogues/password_editing_dialogue.dart';
 import 'package:nextcloud_password_client/widgets/favorite_button.dart';
 import 'package:nextcloud_password_client/widgets/formatted_date.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/general_text_input.dart';
@@ -27,6 +28,11 @@ Widget generalPasswordInformationRow(
       Row(
         mainAxisSize: MainAxisSize.min,
         children: [
+          IconButton(
+              onPressed: () async {
+                await PasswordEditingDialogue.showPasswordEditDialogue(context);
+              },
+              icon: const Icon(Icons.edit)),
           password.favIconString.isNotEmpty
               ? Image.memory(
                   (base64.decode(password.favIconString)),

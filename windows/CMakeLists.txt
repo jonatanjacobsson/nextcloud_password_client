@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.15)
-project(nextcloud_passwords_client LANGUAGES CXX)
+project(nextcloud_password_client LANGUAGES CXX)
 
 set(BINARY_NAME "nextcloud_password_client")
 

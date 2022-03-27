@@ -18,7 +18,7 @@ class FolderModelAdapter extends TypeAdapter<FolderModel> {
     };
     return FolderModel()
       ..parent = fields[13] as String
-      ..revisions = (fields[14] as List).cast<FolderRevisionModel>()
+      ..revisions = (fields[14] as List).cast<FolderModel>()
       ..id = fields[0] as String
       ..label = fields[1] as String
       ..revision = fields[2] as String

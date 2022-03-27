@@ -15,7 +15,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # In iOS, build-name is used as CFBundleShortVersionString while build-number used as CFBundleVersion.
 # Read more about iOS versioning at
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
-version: 0.0.20211226
+version: 0.0.20220323
 
 environment:
   sdk: ">=2.12.0 <3.0.0"
@@ -40,18 +40,24 @@ dependencies:
   url_launcher: ^6.0.12
   bitsdojo_window: ^0.1.1+1
   flutter_markdown: ^0.6.8
+  markdown_editable_textinput: ^2.0.2
+  simple_markdown_editor: ^0.2.0
   material_design_icons_flutter: ^5.0.6295
   flutter_styled_toast: ^2.0.0
+  equatable: ^2.0.3
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  mockito: ^5.0.17
   build_runner: ^2.0.3
   dart_code_metrics: ^4.8.1
   hive_generator: ^1.1.1
   lints: ^1.0.1
   flutter_lints: ^1.0.4
   import_sorter: ^4.6.0
+  msix: ^2.8.1
+  remove_from_coverage: ^2.0.0
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
@@ -70,8 +76,8 @@ flutter:
   uses-material-design: true
   generate: true 
   # To add assets to your application, add an assets section, like this:
-  # assets:
-  #   - images/a_dot_burr.jpeg
+  #assets:
+   # - test-assets/SamplePasswords.json
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see
@@ -99,3 +105,14 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/custom-fonts/#from-packages
+
+msix_config:
+  store: true
+  dont_install_cert: true
+  display_name: Nextcloud Password Client
+  publisher_display_name: j0chn
+  identity_name: 29167j0chn.NextcloudPasswordClient
+  publisher: CN=D03256FB-147F-47A1-AE1F-9BB84B511E87
+  msix_version: 1.0.0.0
+  logo_path: C:\Users\Administrator\IdeaProjects\flutter\nextcloud_password_client\desktop_files\npc_logo.png
+  capabilities: "documentsLibrary,internetClient,privateNetworkClientServer"

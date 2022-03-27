@@ -63,7 +63,7 @@ Widget generalPasswordDetails(
                 configViewModel.keyChain.decrypt(password.cseKey, password.url),
                 style: const TextStyle(color: Colors.blueAccent),
               ),
-              onTap: () => HttpUtils.openUrl(configViewModel.keyChain
+              onTap: () => HttpUtils().openUrl(configViewModel.keyChain
                   .decrypt(password.cseKey, password.url))),
         ],
       ),
@@ -99,7 +99,7 @@ List<Widget> _getCustomFields(
                       value,
                       style: const TextStyle(color: Colors.blueAccent),
                     ),
-                    onTap: () => HttpUtils.openUrl('mailto:' + value))
+                    onTap: () => HttpUtils().openUrl('mailto:' + value))
               ],
             ),
           );
@@ -114,7 +114,7 @@ List<Widget> _getCustomFields(
                       field['value'],
                       style: const TextStyle(color: Colors.blueAccent),
                     ),
-                    onTap: () => HttpUtils.openUrl(value))
+                    onTap: () => HttpUtils().openUrl(value))
               ],
             ),
           );
@@ -129,7 +129,7 @@ List<Widget> _getCustomFields(
                       field['value'],
                       style: const TextStyle(color: Colors.blueAccent),
                     ),
-                    onTap: () => HttpUtils.openUrl(webdavUrl + value))
+                    onTap: () => HttpUtils().openUrl(webdavUrl + value))
               ],
             ),
           );

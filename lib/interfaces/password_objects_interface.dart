@@ -1,6 +1,6 @@
 // Flutter imports:
 import 'package:flutter/material.dart';
 
-class ViewModelInterface {
+abstract class PasswordObjectsInterface extends ChangeNotifier {
   void setFavorite(BuildContext context, bool newFavorite) {}
 }

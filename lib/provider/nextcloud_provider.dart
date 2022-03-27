@@ -66,9 +66,9 @@ class NextcloudProvider {
           passwordListViewModel.setPasswordsInitially(context);
           if (context.read<ConfigViewModel>().useLocalCopy) {
             serverConfigViewModel.persistConfig();
-            folderListViewModel.persistFolder();
-            passwordListViewModel.persistPasswords();
-            tagListViewModel.persistTags();
+            folderListViewModel.persistModel();
+            passwordListViewModel.persistModel();
+            tagListViewModel.persistModel();
           }
         } catch (e) {
           ConfigViewModel configViewModel = context.read<ConfigViewModel>();
@@ -181,8 +181,8 @@ class NextcloudProvider {
     viewState.credentialInputError = false;
     viewState.masterPasswordInputError = false;
     viewState.clientPasswordInputError = false;
-    configViewModel.persistConfig();
-    context.read<CredentialsViewModel>().persistCredentials(
+    configViewModel.persistModel();
+    context.read<CredentialsViewModel>().persistModel(
         configViewModel.saveCredentials, configViewModel.saveMasterPassword);
     viewState.isLoggedIn = true;
     viewState.clientAuthenticated = true;

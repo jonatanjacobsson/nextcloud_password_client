@@ -1,21 +1,27 @@
+// Package imports:
+
 // Project imports:
 import 'package:nextcloud_password_client/enums/themes.dart';
+import 'package:nextcloud_password_client/interfaces/view_model_interface.dart';
 import 'package:nextcloud_password_client/models/config_model.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 
-class ConfigViewModel extends ConfigModel {
+class ConfigViewModel extends ConfigModel implements ViewModelInterface {
   ConfigModel _configModel = ConfigModel();
+  DataAccessLayer dataAccessLayer;
 
+  @override
   Future<void> initialize() async {
-    loadConfig();
+    loadModel();
     refreshViewModel();
   }
 
-  ConfigViewModel();
+  ConfigViewModel({DataAccessLayer? dataAccessLayer})
+      : dataAccessLayer = dataAccessLayer ?? DataAccessLayer();
 
   int geTemporaryID() {
     $temporaryID += 1;
-    persistConfig();
+    persistModel();
     return $temporaryID;
   }
 
@@ -32,9 +38,6 @@ class ConfigViewModel extends ConfigModel {
   bool get useLocalCopy => $useLocalCopy;
 
   ConfigModel get configModel => _configModel;
-
-  @override
-  int get refreshRateInSeconds => $refreshRateInSeconds;
 
   set selectedTheme(Themes theme) {
     $selectedTheme = theme;
@@ -61,41 +64,41 @@ class ConfigViewModel extends ConfigModel {
     notifyListeners();
   }
 
+  @override
   void refreshDataModel() {
-    _configModel.serverURL = serverURL;
-    _configModel.$useLocalCopy = $useLocalCopy;
-    _configModel.masterPasswordRequired = masterPasswordRequired;
-    _configModel.$saveCredentials = $saveCredentials;
-    _configModel.$saveMasterPassword = $saveMasterPassword;
-    _configModel.loginSucceeded = loginSucceeded;
-    _configModel.session = session;
-    _configModel.keyChain = keyChain;
-    _configModel.$selectedTheme = $selectedTheme;
-    _configModel.$refreshRateInSeconds = $refreshRateInSeconds;
+    refreshModel(fromModel: this, toModel: _configModel);
   }
 
+  @override
   void refreshViewModel() {
-    serverURL = _configModel.serverURL;
-    $useLocalCopy = _configModel.$useLocalCopy;
-    masterPasswordRequired = _configModel.masterPasswordRequired;
-    $saveCredentials = _configModel.saveCredentials;
-    $saveMasterPassword = _configModel.$saveMasterPassword;
-    loginSucceeded = _configModel.loginSucceeded;
-    session = _configModel.session;
-    keyChain = _configModel.keyChain;
-    $selectedTheme = _configModel.$selectedTheme;
-    $refreshRateInSeconds = _configModel.$refreshRateInSeconds;
+    refreshModel(fromModel: _configModel, toModel: this);
   }
 
-  void persistConfig() async {
+  refreshModel({required ConfigModel fromModel, required ConfigModel toModel}) {
+    toModel.serverURL = fromModel.serverURL;
+    toModel.$useLocalCopy = fromModel.$useLocalCopy;
+    toModel.masterPasswordRequired = fromModel.masterPasswordRequired;
+    toModel.$saveCredentials = fromModel.saveCredentials;
+    toModel.$saveMasterPassword = fromModel.$saveMasterPassword;
+    toModel.loginSucceeded = fromModel.loginSucceeded;
+    toModel.session = fromModel.session;
+    toModel.keyChain = fromModel.keyChain;
+    toModel.$selectedTheme = fromModel.$selectedTheme;
+    toModel.$refreshRateInSeconds = fromModel.$refreshRateInSeconds;
+  }
+
+  @override
+  void persistModel([bool firstBool = false, bool secondBool = false]) async {
     refreshDataModel();
-    DataAccessLayer.persistConfig(_configModel);
+    dataAccessLayer.persistConfig(_configModel);
   }
 
-  void loadConfig() {
-    _configModel = DataAccessLayer.loadConfig()!;
+  @override
+  void loadModel() {
+    _configModel = dataAccessLayer.loadConfig()!;
   }
 
+  @override
   void handleLogout() {
     _configModel = ConfigModel();
     refreshViewModel();

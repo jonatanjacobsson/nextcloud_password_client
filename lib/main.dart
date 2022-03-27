@@ -24,7 +24,6 @@ import 'package:nextcloud_password_client/models/config_model.dart';
 import 'package:nextcloud_password_client/models/credentials_model.dart';
 import 'package:nextcloud_password_client/models/folder_model.dart';
 import 'package:nextcloud_password_client/models/password_model.dart';
-import 'package:nextcloud_password_client/models/password_revision_model.dart';
 import 'package:nextcloud_password_client/models/password_share_model.dart';
 import 'package:nextcloud_password_client/models/server_config_model.dart';
 import 'package:nextcloud_password_client/models/tag_model.dart';
@@ -79,12 +78,11 @@ Future<void> initializeApp() async {
   Hive.registerAdapter(ThemesAdapter());
   Hive.registerAdapter(ViewStateAdapter());
   Hive.registerAdapter(ServerConfigModelAdapter());
-  Hive.registerAdapter(PasswordRevisionModelAdapter());
   Hive.registerAdapter(PasswordShareModelAdapter());
   Hive.registerAdapter(TagModelAdapter());
   Hive.registerAdapter(SecurityAdapter());
   Hive.registerAdapter(NodesAdapter());
-  await DataAccessLayer.openBoxes();
+  await DataAccessLayer().openBoxes();
 }
 
 Future<StatelessWidget> myApp() async {
@@ -108,7 +106,7 @@ Future<StatelessWidget> myApp() async {
       viewState.isURLReachable = configViewModel.loginSucceeded;
   final parser = PasswordRouteParser();
   final delegate = PasswordRouterDelegate(viewState);
-  HttpUtils.setLoginData(
+  HttpUtils().setLoginData(
       configViewModel.serverURL,
       credentialsViewModel.userName,
       credentialsViewModel.password,
@@ -142,7 +140,7 @@ Future<StatelessWidget> myApp() async {
     ],
     builder: (context, _) => MaterialApp.router(
       theme: ThemeUtils.getTheme(context.watch<ConfigViewModel>().selectedTheme,
-          context.watch<ServerConfigViewModel>()),
+          serverConfigModel: context.watch<ServerConfigViewModel>()),
       title: appTitle,
       debugShowCheckedModeBanner: false,
       localizationsDelegates: AppLocalizations.localizationsDelegates,

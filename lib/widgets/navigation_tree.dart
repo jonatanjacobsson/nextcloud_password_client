@@ -496,9 +496,7 @@ List<TreeNode> _createFolders(Map<String, List<FolderViewModel>> folderMap,
                 .keyChain
                 .decrypt(folder.cseKey, folder.label),
             context,
-            favIcon: folder.id != apiRootFolder
-                ? FavoriteIcon(folder)
-                : null),
+            favIcon: folder.id != apiRootFolder ? FavoriteIcon(folder) : null),
       ),
       key: favorite ? ValueKey(folder.id + 'favorite') : ValueKey(folder.id),
     )

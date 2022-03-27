@@ -2,14 +2,17 @@
 import 'package:flutter/material.dart';
 
 // Project imports:
+import 'package:nextcloud_password_client/interfaces/view_model_interface.dart';
 import 'package:nextcloud_password_client/models/folder_model.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/view_models/folder_view_model.dart';
 
-class FolderListViewModel extends ChangeNotifier {
+class FolderListViewModel extends ChangeNotifier implements ViewModelInterface {
   Map<String, List<FolderViewModel>> _folderViewModels = {};
+  DataAccessLayer dataAccessLayer;
 
-  FolderListViewModel();
+  FolderListViewModel({DataAccessLayer? dataAccessLayer})
+      : dataAccessLayer = dataAccessLayer ?? DataAccessLayer();
 
   Map<String, List<FolderViewModel>> get folderViewModels => _folderViewModels;
 
@@ -18,12 +21,14 @@ class FolderListViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  @override
   Future<void> initialize() async {
-    loadFolder();
+    loadModel();
   }
 
-  void loadFolder() {
-    List<FolderModel> models = DataAccessLayer.loadFolder();
+  @override
+  void loadModel() {
+    List<FolderModel> models = dataAccessLayer.loadFolder();
     for (FolderModel folder in models) {
       if (!_folderViewModels.containsKey(folder.parent)) {
         _folderViewModels[folder.parent] = [];
@@ -33,26 +38,29 @@ class FolderListViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> persistFolder() async {
+  @override
+  Future<void> persistModel(
+      [bool firstBool = false, bool secondBool = false]) async {
     List<FolderModel> models = [];
     for (List<FolderModel> folder in _folderViewModels.values) {
       models.addAll(folder);
     }
-    DataAccessLayer.persistFolder(models);
+    dataAccessLayer.persistFolder(models);
   }
 
   FolderViewModel getFolderById(String folderID) {
     FolderViewModel model = FolderViewModel();
     _folderViewModels.forEach((key, value) {
-      for (var element in value) {
-        if (element.id == folderID) {
-          model = element;
+      for (var folderViewModel in value) {
+        if (folderViewModel.id == folderID) {
+          model = folderViewModel;
         }
       }
     });
     return model;
   }
 
+  @override
   void handleLogout() {
     _folderViewModels.clear();
   }
@@ -80,5 +88,25 @@ class FolderListViewModel extends ChangeNotifier {
       }
     }
     return parents;
+  }
+
+  @override
+  void refreshDataModel() {
+    for (List<FolderViewModel> folderViewModels in _folderViewModels.values) {
+      for (FolderViewModel folderViewModel in folderViewModels) {
+        folderViewModel.refreshModel(
+            fromModel: folderViewModel, toModel: folderViewModel.folderModel);
+      }
+    }
+  }
+
+  @override
+  void refreshViewModel() {
+    for (List<FolderViewModel> folderViewModels in _folderViewModels.values) {
+      for (FolderViewModel folderViewModel in folderViewModels) {
+        folderViewModel.refreshModel(
+            fromModel: folderViewModel.folderModel, toModel: folderViewModel);
+      }
+    }
   }
 }

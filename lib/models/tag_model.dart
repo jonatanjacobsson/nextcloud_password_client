@@ -13,4 +13,7 @@ class TagModel extends BaseModel {
   String color = '#ffffff';
 
   TagModel();
+
+  @override
+  List<Object?> get props => super.props..addAll([color]);
 }

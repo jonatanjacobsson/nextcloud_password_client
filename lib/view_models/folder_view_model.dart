@@ -2,64 +2,51 @@
 import 'package:nextcloud_password_client/models/folder_model.dart';
 
 class FolderViewModel extends FolderModel {
-  FolderModel folderModel = FolderModel();
-
+  FolderModel _folderModel = FolderModel();
+  FolderModel get folderModel => _folderModel;
   FolderViewModel();
+  @override
+  List<dynamic> get props => super.props;
 
   FolderViewModel.fromModel(FolderModel model) {
-    folderModel = model;
-    refreshViewModel();
+    _folderModel = FolderModel();
+    refreshModel(fromModel: model, toModel: this);
+    refreshModel(fromModel: this, toModel: _folderModel);
   }
 
   FolderViewModel.fromMap(Map<String, dynamic> folder) {
-    folderModel = FolderModel();
-    folderModel.id = id = folder['id'];
-    folderModel.label = label = folder['label'];
-    folderModel.parent = parent = folder['parent'];
-    folderModel.revision = revision = folder['revision'];
-    folderModel.cseType = cseType = folder['cseType'];
-    folderModel.cseKey = cseKey = folder['cseKey'];
-    folderModel.sseType = sseType = folder['sseType'];
-    folderModel.client = client = folder['client'];
-    folderModel.hidden = hidden = folder['hidden'];
-    folderModel.trashed = trashed = folder['trashed'];
-    folderModel.favorite = favorite = folder['favorite'];
-    folderModel.created = created = folder['created'];
-    folderModel.updated = updated = folder['updated'];
-    folderModel.edited = edited = folder['edited'];
+    _folderModel = FolderModel();
+    _folderModel.id = id = folder['id'] ?? id;
+    _folderModel.label = label = folder['label'] ?? label;
+    _folderModel.parent = parent = folder['parent'] ?? parent;
+    _folderModel.revision = revision = folder['revision'] ?? revision;
+    _folderModel.cseType = cseType = folder['cseType'] ?? cseType;
+    _folderModel.cseKey = cseKey = folder['cseKey'] ?? cseKey;
+    _folderModel.sseType = sseType = folder['sseType'] ?? sseType;
+    _folderModel.client = client = folder['client'] ?? client;
+    _folderModel.hidden = hidden = folder['hidden'] ?? hidden;
+    _folderModel.trashed = trashed = folder['trashed'] ?? trashed;
+    _folderModel.favorite = favorite = folder['favorite'] ?? favorite;
+    _folderModel.created = created = folder['created'] ?? created;
+    _folderModel.updated = updated = folder['updated'] ?? updated;
+    _folderModel.edited = edited = folder['edited'] ?? edited;
   }
 
-  void refreshViewModel() {
-    id = folderModel.id;
-    label = folderModel.label;
-    parent = folderModel.parent;
-    revision = folderModel.revision;
-    cseType = folderModel.cseType;
-    cseKey = folderModel.cseKey;
-    sseType = folderModel.sseType;
-    client = folderModel.client;
-    hidden = folderModel.hidden;
-    trashed = folderModel.trashed;
-    favorite = folderModel.favorite;
-    created = folderModel.created;
-    updated = folderModel.updated;
-    edited = folderModel.edited;
-  }
-
-  void refreshModel() {
-    folderModel.id = id;
-    folderModel.label = label;
-    folderModel.parent = parent;
-    folderModel.revision = revision;
-    folderModel.cseType = cseType;
-    folderModel.cseKey = cseKey;
-    folderModel.sseType = sseType;
-    folderModel.client = client;
-    folderModel.hidden = hidden;
-    folderModel.trashed = trashed;
-    folderModel.favorite = favorite;
-    folderModel.created = created;
-    folderModel.updated = updated;
-    folderModel.edited = edited;
+  void refreshModel(
+      {required FolderModel fromModel, required FolderModel toModel}) {
+    toModel.id = fromModel.id;
+    toModel.label = fromModel.label;
+    toModel.parent = fromModel.parent;
+    toModel.revision = fromModel.revision;
+    toModel.cseType = fromModel.cseType;
+    toModel.cseKey = fromModel.cseKey;
+    toModel.sseType = fromModel.sseType;
+    toModel.client = fromModel.client;
+    toModel.hidden = fromModel.hidden;
+    toModel.trashed = fromModel.trashed;
+    toModel.favorite = fromModel.favorite;
+    toModel.created = fromModel.created;
+    toModel.updated = fromModel.updated;
+    toModel.edited = fromModel.edited;
   }
 }

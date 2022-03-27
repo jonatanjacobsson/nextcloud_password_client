@@ -66,8 +66,15 @@ class GeneralTextInputState extends State<GeneralTextInput> {
 }
 
 class GeneralInputDeco extends InputDecoration {
-  const GeneralInputDeco({labelText = '', prefixText = '', errorText = ''})
+  const GeneralInputDeco(
+      {isDense = false,
+      suffixIcon,
+      labelText = '',
+      prefixText = '',
+      String? errorText})
       : super(
+          isDense: isDense,
+          suffixIcon: suffixIcon,
           labelText: labelText,
           prefixText: prefixText,
           errorText: errorText,
@@ -78,8 +85,10 @@ class GeneralInputDeco extends InputDecoration {
 class GeneralTextField extends TextField {
   const GeneralTextField(
       TextEditingController controller, InputDecoration decoration,
-      {VoidCallback? onEditingComplete, Key? key})
+      {obscureText = false, VoidCallback? onEditingComplete, Key? key})
       : super(
+            obscuringCharacter: '*',
+            obscureText: obscureText,
             showCursor: true,
             maxLength: 50,
             onEditingComplete: onEditingComplete,
