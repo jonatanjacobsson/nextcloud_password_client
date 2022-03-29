@@ -1,1 +1,318 @@
-{}
+{
+  "checkURLReachability": "sjekk om tjeneren er tilgjengelig",
+  "@checkURLReachability": {
+    "description": "check wether the server can be reached or not."
+  },
+  "enterURL": "skriv inn tjeneradresse.",
+  "@enterURL": {
+    "description": "prompt that the user hast to enter the server URL."
+  },
+  "userName": "brukernavn",
+  "@userName": {
+    "description": "name of the login user"
+  },
+  "password": "passord",
+  "@password": {
+    "description": "password"
+  },
+  "enterPassword": "skriv inn passordet ditt",
+  "@enterPassword": {
+    "description": "prompt to enter the password"
+  },
+  "checkLogin": "sjekk om identitetsdetaljene er gyldige",
+  "@checkLogin": {
+    "description": "check wether the given credentials are valid or not"
+  },
+  "filepath": "filsti",
+  "@filepath": {
+    "description": "filepath of local copy"
+  },
+  "continueText": "fortsett",
+  "@continueText": {},
+  "enterMasterPassword": "Skriv inn hovedpassordet ditt",
+  "@enterMasterPassword": {
+    "description": "title for popup to enter the masterpassword"
+  },
+  "masterPasswordException": "Hovedpassordet er feil",
+  "@masterPasswordException": {
+    "description": "the entered masterpassword is not valid"
+  },
+  "clientPassword": "klientpassord",
+  "@clientPassword": {
+    "description": "password to secure the client itseld"
+  },
+  "enterClientPassword": "Skriv inn klientpassordet ditt",
+  "@enterClientPassword": {
+    "description": "title for popup to enter the client password"
+  },
+  "ignoreMissingCredentials": "Ikke vis denne meldingen igjen?",
+  "@ignoreMissingCredentials": {
+    "description": "ignore missing credentials and work with local data if available"
+  },
+  "enterCredentials": "Skriv inn identitetsdetaljene dine",
+  "@enterCredentials": {
+    "description": "title for popup to enter the credentials"
+  },
+  "usernameColumn": "Bruker",
+  "@usernameColumn": {
+    "description": "User for the password"
+  },
+  "passwordColumn": "Passord",
+  "@passwordColumn": {
+    "description": "the password itself"
+  },
+  "urlColumn": "Nettadresse",
+  "@urlColumn": {
+    "description": "Url to the website of the password"
+  },
+  "detailsColumn": "Detaljer",
+  "@detailsColumn": {
+    "description": "Details to the password"
+  },
+  "notesColumn": "Notiser",
+  "@notesColumn": {
+    "description": "Notes to the password"
+  },
+  "revisionColumn": "Revisjoner",
+  "@revisionColumn": {
+    "description": "Revisions to the password"
+  },
+  "statusColumn": "Status",
+  "@statusColumn": {
+    "description": "The passwords security status (secure, unsecure...)"
+  },
+  "systemMenuTooltip": "Meny for systemrelaterte emner",
+  "@systemMenuTooltip": {
+    "description": "Tooltip for menuButton for system related topics"
+  },
+  "helpMenu": "Hjelp",
+  "@helpMenu": {},
+  "helpMenuTooltip": "Få hjelp og ytterligere info",
+  "@helpMenuTooltip": {
+    "description": "Tooltip for menuButton for help and further information"
+  },
+  "onlineHelpMenuItem": "Nettbasert hjelp",
+  "@onlineHelpMenuItem": {
+    "description": "String for the menu item to display Online-Help"
+  },
+  "donationMenuItem": "Doner",
+  "@donationMenuItem": {
+    "description": "String for the menu item to display Donate"
+  },
+  "reportIssueMenuItem": "Innrapporter en feil",
+  "@reportIssueMenuItem": {
+    "description": "String for the menu item to display Report an issue"
+  },
+  "aboutMenuItem": "Om",
+  "@aboutMenuItem": {
+    "description": "String for the menu item to display About"
+  },
+  "accept": "godta",
+  "@accept": {
+    "description": "accept"
+  },
+  "save": "lagre",
+  "@save": {
+    "description": "save"
+  },
+  "about": "om",
+  "@about": {
+    "description": "about the app"
+  },
+  "tags": "etiketter",
+  "@tags": {
+    "description": "tags of passwords"
+  },
+  "security": "sikkerhet",
+  "@security": {
+    "description": "security level of passwords"
+  },
+  "sharedWithYou": "delt med deg",
+  "@sharedWithYou": {
+    "description": "passwords someone shared with you"
+  },
+  "sharedByYou": "delt av deg",
+  "@sharedByYou": {
+    "description": "passwords you shared with someone"
+  },
+  "passwords": "passord",
+  "@passwords": {
+    "description": "passwords"
+  },
+  "duplicate": "usikkert (duplikat)",
+  "@duplicate": {
+    "description": "the password is unsecure because it already use elsewhere"
+  },
+  "noEncryption": "Ingen kryptering",
+  "@noEncryption": {},
+  "serverEncryption": "tjenerkryptering",
+  "@serverEncryption": {
+    "description": "server encryption"
+  },
+  "sse1r1": "SSEv1r1 enkel kryptering (Gen. 1)",
+  "@sse1r1": {
+    "description": "SSEv1r1 Simple encryption (Gen. 1)"
+  },
+  "ssev1r2": "SSEv1r2 enkel kryptering (Gen. 2)",
+  "@ssev1r2": {
+    "description": "SSEv1r2 Simple encryption (Gen. 2)"
+  },
+  "lastEdited": "sist endret",
+  "@lastEdited": {
+    "description": "last edited"
+  },
+  "created": "opprettet",
+  "@created": {
+    "description": "created"
+  },
+  "statistics": "statistikk",
+  "@statistics": {
+    "description": "statistical password details"
+  },
+  "themes": "Drakter",
+  "@themes": {
+    "description": "themes"
+  },
+  "nameColumn": "Navn",
+  "@nameColumn": {},
+  "share": "Del",
+  "@share": {
+    "description": "manage password shares"
+  },
+  "custom": "Egendefinert",
+  "@custom": {
+    "description": "custom theme"
+  },
+  "createLocalCopy": "lagre passord lokalt?",
+  "@createLocalCopy": {
+    "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
+  },
+  "filePickerTitle": "velg fil(sti)",
+  "@filePickerTitle": {
+    "description": "title for the file picker dialog"
+  },
+  "enterUserName": "skriv inn ditt brukernavn",
+  "@enterUserName": {
+    "description": "prompt to enter the username"
+  },
+  "credentialInputException": "Hovedpassordet er feil",
+  "@credentialInputException": {
+    "description": "the entered masterpassword is not valid"
+  },
+  "decline": "avslå",
+  "@decline": {
+    "description": "decline"
+  },
+  "weak": "usikkert",
+  "@weak": {
+    "description": "security level 'weak' of passwords"
+  },
+  "breached": "kompromittert",
+  "@breached": {
+    "description": "security level 'breached' of passwords"
+  },
+  "serverReached": "fikk ikke kontakt med tjeneren.",
+  "@serverReached": {
+    "description": "status message when the given URL could be reached."
+  },
+  "serverNotReached": "fikk ikke kontakt med tjeneren.",
+  "@serverNotReached": {
+    "description": "status message when the given URL could not be reached."
+  },
+  "saveCredentials": "lagre identitetsdetaljer lokalt?",
+  "@saveCredentials": {
+    "description": "checkbox if the user wants to save the credentials on local hard drive"
+  },
+  "saveMasterPassword": "lagre hovedpassord?",
+  "@saveMasterPassword": {
+    "description": "label for the checkbox if the master password shall be saved"
+  },
+  "clientPasswordException": "Klientpassordet er galt",
+  "@clientPasswordException": {
+    "description": "the entered client password is not valid"
+  },
+  "logout": "logg ut",
+  "@logout": {
+    "description": "logout from server"
+  },
+  "all": "alle",
+  "@all": {
+    "description": "all passwords"
+  },
+  "favorites": "favoritter",
+  "@favorites": {
+    "description": "favorites passwords"
+  },
+  "shared": "delt",
+  "@shared": {
+    "description": "shared passwords"
+  },
+  "secure": "sikkert",
+  "@secure": {
+    "description": "security level 'secure' of passwords"
+  },
+  "sharedColumn": "Delt",
+  "@sharedColumn": {
+    "description": "Is the password shared with other users"
+  },
+  "systemMenu": "System",
+  "@systemMenu": {
+    "description": "String for the menu bar to display system"
+  },
+  "settingsMenuItem": "Innstillinger",
+  "@settingsMenuItem": {
+    "description": "String for the menu item to display settings"
+  },
+  "syncRate": "synkroniseringsintervall",
+  "@syncRate": {
+    "description": "time between object retrieval from server"
+  },
+  "recent": "nylig brukt",
+  "@recent": {
+    "description": "recently used passwords"
+  },
+  "expired": "usikkert (utløpt)",
+  "@expired": {
+    "description": "the password is unsecure because it has not been changed in a long time"
+  },
+  "general": "Generelt",
+  "@general": {
+    "description": "general password details"
+  },
+  "folder": "mappe",
+  "@folder": {
+    "description": "folder"
+  },
+  "addTag": "legg til etikett",
+  "@addTag": {
+    "description": "add tag to password"
+  },
+  "clientEncryption": "klientkryptering",
+  "@clientEncryption": {
+    "description": "client encryption"
+  },
+  "dark": "Mørk",
+  "@dark": {
+    "description": "dark theme"
+  },
+  "login": "Logg inn",
+  "@login": {
+    "description": "login"
+  },
+  "light": "Lys",
+  "@light": {
+    "description": "light theme"
+  },
+  "id": "ID",
+  "@id": {
+    "description": "ID"
+  },
+  "ssev2": "SSEv2 avansert kryptering (SSE V2)",
+  "@ssev2": {
+    "description": "SSEv2 Advanced encryption (SSE V2)"
+  },
+  "passwordRemoteUpdateError": "Passordet kunne ikke oppdateres annensteds fra. Endringene blir lagret lokalt og blir kanskje overskrevet fra tjeneren igjen en eller annen gang",
+  "@passwordRemoteUpdateError": {
+    "description": "the password could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+  }
+}
