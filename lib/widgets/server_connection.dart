@@ -62,6 +62,26 @@ class _ConnectionCheckButtonState extends State<ConnectionCheckButton> {
   }
 
   _checkConnection() async {
+/*    final directory = await getApplicationDocumentsDirectory();
+    final path = directory.path + '/' + npcFolder + '/webview';
+
+    final webview = await WebviewWindow.create(
+      configuration: CreateConfiguration(
+        windowHeight: 880,
+        userDataFolderWindows: path,
+        windowWidth: 720,
+        title: "Nextcloud Login",
+      ),
+    );
+    webview
+      ..setApplicationNameForUserAgent(" Nextcloud_Password_Client")
+      ..launch(apiProtocol +
+          TextFieldController.urlTextFieldController.text +
+          '/index.php/login/v2/flow?OCS-APIREQUEST=true')
+      ..addOnUrlRequestCallback((url) {
+        print(url);
+      });
+*/
     ConnectionCheckButton._loading = true;
     ConfigViewModel configViewModel = context.read<ConfigViewModel>();
     setState(() {});

@@ -87,6 +87,7 @@
   },
   "helpMenu": "Hjelp",
   "@helpMenu": {},
+
   "helpMenuTooltip": "Få hjelp og ytterligere info",
   "@helpMenuTooltip": {
     "description": "Tooltip for menuButton for help and further information"
@@ -145,6 +146,7 @@
   },
   "noEncryption": "Ingen kryptering",
   "@noEncryption": {},
+  
   "serverEncryption": "tjenerkryptering",
   "@serverEncryption": {
     "description": "server encryption"

@@ -7,8 +7,8 @@ import 'package:flutter/material.dart';
 
 // Package imports:
 import 'package:bitsdojo_window/bitsdojo_window.dart';
+import 'package:desktop_webview_window/desktop_webview_window.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:flutter_sodium/flutter_sodium.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
@@ -27,6 +27,7 @@ import 'package:nextcloud_password_client/models/password_model.dart';
 import 'package:nextcloud_password_client/models/password_share_model.dart';
 import 'package:nextcloud_password_client/models/server_config_model.dart';
 import 'package:nextcloud_password_client/models/tag_model.dart';
+import 'package:nextcloud_password_client/plugins/flutter_sodium/sodium.dart';
 import 'package:nextcloud_password_client/router/password_router_parser.dart';
 import 'package:nextcloud_password_client/router/router_delegate.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
@@ -41,9 +42,17 @@ import 'package:nextcloud_password_client/view_models/password_list_view_model.d
 import 'package:nextcloud_password_client/view_models/server_config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/tag_list_view_model.dart';
 
-void main() async {
+//import 'package:flutter_sodium/flutter_sodium.dart';
+
+
+void main(List<String> args) async {
+  if (runWebViewTitleBarWidget(args)) {
+    return;
+  }
+  WidgetsFlutterBinding.ensureInitialized();
   runZonedGuarded(() async {
     await initializeApp();
+
     runApp(await myApp()); // starting point of app
     doWhenWindowReady(() {
       appWindow.minSize = const Size(500, 500);
@@ -54,7 +63,7 @@ void main() async {
   }, (error, stackTrace) async {
     final directory = await getApplicationDocumentsDirectory();
 
-    final path = directory.path + '/' + hiveFolder;
+    final path = directory.path + '/' + npcFolder;
 
     final file = await File('$path/error.log').create(recursive: true);
     var sink = file.openWrite(mode: FileMode.append);
@@ -69,7 +78,7 @@ void main() async {
 
 Future<void> initializeApp() async {
   Sodium.init();
-  await Hive.initFlutter(hiveFolder);
+  await Hive.initFlutter(npcFolder);
   Hive.registerAdapter(ConfigModelAdapter());
   Hive.registerAdapter(FolderModelAdapter());
   Hive.registerAdapter(PasswordModelAdapter());

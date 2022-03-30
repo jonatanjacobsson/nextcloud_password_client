@@ -12,4 +12,4 @@ const persistenceCredentialBox = 'credentialModel';
 const persistencePasswordsBox = 'passwordsModel';
 const persistenceTagsBox = 'tagsModel';
 const persistenceFolderBox = 'folderModel';
-const hiveFolder = 'nextcloud_password_client';
+const npcFolder = 'nextcloud_password_client';

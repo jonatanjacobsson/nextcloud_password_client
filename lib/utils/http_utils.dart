@@ -39,7 +39,7 @@ class HttpUtils {
 
   Future<bool?> checkConn(String url) async {
     if (url.isNotEmpty) {
-      await _client.get(Uri.parse(url)).then((response) {
+      await _client.get(Uri.parse(url)).then((response) async {
         _status = response.statusCode;
         if (_status == null) {
           _result = false;
