@@ -7,7 +7,6 @@ import 'package:flutter/material.dart';
 
 // Package imports:
 import 'package:bitsdojo_window/bitsdojo_window.dart';
-import 'package:desktop_webview_window/desktop_webview_window.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:path_provider/path_provider.dart';
@@ -44,12 +43,11 @@ import 'package:nextcloud_password_client/view_models/tag_list_view_model.dart';
 
 //import 'package:flutter_sodium/flutter_sodium.dart';
 
-
 void main(List<String> args) async {
-  if (runWebViewTitleBarWidget(args)) {
+  /*if (runWebViewTitleBarWidget(args)) {
     return;
   }
-  WidgetsFlutterBinding.ensureInitialized();
+  WidgetsFlutterBinding.ensureInitialized();*/
   runZonedGuarded(() async {
     await initializeApp();
 

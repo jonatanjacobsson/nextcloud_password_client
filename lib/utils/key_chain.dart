@@ -13,7 +13,6 @@ import 'package:nextcloud_password_client/plugins/flutter_sodium/sodium.dart';
 // Package imports:
 //import 'package:flutter_sodium/flutter_sodium.dart';
 
-
 part 'key_chain.g.dart';
 
 @HiveType(typeId: 1)
