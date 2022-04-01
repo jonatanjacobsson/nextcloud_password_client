@@ -137,6 +137,8 @@ build_linux_arm64:
     - flutter clean
     - flutter pub get
     - flutter build linux --release -v
+    - pwd
+    - ls -la
    only:
       - main
       - tags
