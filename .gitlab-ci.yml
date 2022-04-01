@@ -30,9 +30,10 @@ stages:
 .release:
   stage: release
   image: curlimages/curl:latest
-  rules:
-    - if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/'
-    - if: '$CI_COMMIT_TAG =~ /^rc\d+\.\d+\.\d+-\d+$/'
+  #extends: .linux_x64_runner
+  #rules:
+    #- if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/'
+   # - if: '$CI_COMMIT_TAG =~ /^rc\d+\.\d+\.\d+-\d+$/'
   before_script:
     - export RELEASE_TYPE=$(echo $CI_COMMIT_TAG | grep -oE "[a-z]+")
     - export RELEASE_VERSION=$(echo $CI_COMMIT_TAG | grep -oE "\d+\.\d+\.\d+")
@@ -110,7 +111,7 @@ build_windows:
 build_linux_x86:
   stage: build
   extends: .linux_x64_runner
-  needs: [test]
+ # needs: [test]
   script: 
     - flutter config --enable-linux-desktop
     - flutter clean
@@ -125,7 +126,7 @@ build_linux_x86:
 
 build_linux_arm64:
    stage: build
-   needs: [test]
+ #  needs: [test]
    tags: 
      - j0chn
      - arm64
@@ -149,7 +150,7 @@ upload-linux-x86:
   extends: .release
   needs: [build_linux_x86]
   script:
-    - tar czf package.tar.gz -C desktop_files . -C build/linux/x64/release/bundle/ .
+    - tar czf package.tar.gz desktop_files -C build/linux/x64/release/bundle/ .
     - |
       curl --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file package.tar.gz ${PACKAGE_REGISTRY_URL}/nextcloud_password_client-linux-x86.tar.gz
 
@@ -157,7 +158,7 @@ upload-linux-arm64:
   extends: .release
   needs: [build_linux_arm64]
   script:
-    - tar czf package.tar.gz -C desktop_files . -C build/linux/arm64/release/bundle/ .
+    - tar czf package.tar.gz -C ./ desktop_files -C build/linux/arm64/release/bundle/ .
     - |
       curl --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file package.tar.gz ${PACKAGE_REGISTRY_URL}/nextcloud_password_client-linux-arm64.tar.gz
 
