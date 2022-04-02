@@ -117,7 +117,7 @@ build_linux_x86:
     - flutter pub get
     - flutter pub upgrade --null-safety
     - flutter build linux --release -v
-
+    - cp dektop_files /build/linux/x64/release/bundle/
   artifacts:
     when: on_success
     paths: 
@@ -136,6 +136,7 @@ build_linux_arm64:
     - flutter clean
     - flutter pub get
     - flutter build linux --release -v
+    - cp dektop_files /build/linux/arm64/release/bundle/
    only:
       - main
       - tags
