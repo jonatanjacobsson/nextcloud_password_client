@@ -107,7 +107,7 @@ build_windows:
    #    - build/macos/runner/Release
  #  allow_failure: true
 
-build_linux_x86:
+build_linux_x64:
   stage: build
   extends: .linux_x64_runner
  # needs: [test]
@@ -117,7 +117,6 @@ build_linux_x86:
     - flutter pub get
     - flutter pub upgrade --null-safety
     - flutter build linux --release -v
-    - cp dektop_files /build/linux/x64/release/bundle/
   artifacts:
     when: on_success
     paths: 
@@ -136,7 +135,6 @@ build_linux_arm64:
     - flutter clean
     - flutter pub get
     - flutter build linux --release -v
-    - cp dektop_files /build/linux/arm64/release/bundle/
    only:
       - main
       - tags
@@ -146,12 +144,10 @@ build_linux_arm64:
      paths:
        - build/linux/arm64/release/bundle/
 
-upload-linux-x86:
+upload-linux-x64:
   extends: .release
-  needs: [build_linux_x86]
+  needs: [build_linux_x64]
   script:
-    - pwd
-    - ls -la
     - tar czf package.tar.gz -C build/linux/x64/release/bundle/ .
     - |
       curl --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file package.tar.gz ${PACKAGE_REGISTRY_URL}/nextcloud_password_client-linux-x86.tar.gz
@@ -160,15 +156,13 @@ upload-linux-arm64:
   extends: .release
   needs: [build_linux_arm64]
   script:
-    - pwd
-    - ls -la
     - tar czf package.tar.gz -C build/linux/arm64/release/bundle/ .
     - |
       curl --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file package.tar.gz ${PACKAGE_REGISTRY_URL}/nextcloud_password_client-linux-arm64.tar.gz
 
 release:
   needs: 
-    - upload-linux-x86
+    - upload-linux-x64
     - upload-linux-arm64
   extends: .release
   image: registry.gitlab.com/gitlab-org/release-cli:latest
