@@ -1,15 +1,8 @@
 image:
-  name: cirrusci/flutter
-
+   name: cirrusci/flutter
+   
 variables:
   GIT_SUBMODULE_STRATEGY: recursive
-
-.linux_x64_runner:
-  tags:
-    - flutter 
-    - j0chn 
-    - linux
-    - x64 
 
 .macos_saas_runners:
   tags:
@@ -39,7 +32,6 @@ stages:
     - export PACKAGE_REGISTRY_URL="${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/nextcloud_password_client/${RELEASE_VERSION}"
 
 code_analyze:
-  extends: .linux_x64_runner
   stage: test
   script: 
     - flutter pub get
@@ -54,7 +46,6 @@ code_analyze:
 
 test:
   stage: test
-  extends: .linux_x64_runner
   script: 
     - flutter test --null-assertions --coverage ./lib 
     - flutter pub global activate remove_from_coverage
@@ -109,7 +100,6 @@ build_windows:
 
 build_linux_x64:
   stage: build
-  extends: .linux_x64_runner
  # needs: [test]
   script: 
     - flutter config --enable-linux-desktop
