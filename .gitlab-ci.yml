@@ -1,5 +1,5 @@
 image:
-   name: cirrusci/flutter
+   name: cirrusci/flutter:2.10.1
    
 variables:
   GIT_SUBMODULE_STRATEGY: recursive
@@ -46,6 +46,11 @@ code_analyze:
 
 test:
   stage: test
+  tags: 
+     - j0chn
+     - arm64
+     - flutter
+     - raspberrypi
   script: 
     - flutter test --null-assertions --coverage ./lib 
     - flutter pub global activate remove_from_coverage
@@ -100,7 +105,7 @@ build_windows:
 
 build_linux_x64:
   stage: build
- # needs: [test]
+  needs: [test]
   script: 
     - sudo apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install keyboard-configuration -y
     - sudo apt-get install curl clang cmake ninja-build pkg-config libgtk-3-dev libblkid-dev liblzma-dev libjsoncpp-dev cmake-data libjsoncpp1 libsecret-1-dev libsecret-1-0 librhash0 -y
@@ -116,7 +121,7 @@ build_linux_x64:
 
 build_linux_arm64:
    stage: build
- #  needs: [test]
+   needs: [test]
    tags: 
      - j0chn
      - arm64
