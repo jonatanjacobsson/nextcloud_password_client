@@ -1,5 +1,6 @@
 image:
-   name: cirrusci/flutter:2.10.1
+   #name: cirrusci/flutter:2.10.1
+   name: fischerscode/flutter-sudo:2.10.1
    
 variables:
   GIT_SUBMODULE_STRATEGY: recursive
