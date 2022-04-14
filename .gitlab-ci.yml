@@ -111,7 +111,7 @@ build_linux_x64:
   stage: build
  # needs: [test]
   before_script:
-    - SET ENV TZ=Europe/Berlin
+    - export TZ='Europe/Berlin'
     - sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install keyboard-configuration -y
     - sudo apt-get install curl clang cmake ninja-build pkg-config libgtk-3-dev libblkid-dev liblzma-dev libjsoncpp-dev cmake-data libjsoncpp1 libsecret-1-dev libsecret-1-0 librhash0 -y
   script: 
