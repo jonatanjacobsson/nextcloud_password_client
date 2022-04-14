@@ -13,19 +13,22 @@ import 'package:nextcloud_password_client/view_models/credentials_view_model.dar
 
 Widget continueButton(BuildContext context) {
   ViewState viewState = context.watch<ViewState>();
-  bool _isURLReachable = viewState.isURLReachable;
+  CredentialsViewModel credentialsViewModel =
+      context.watch<CredentialsViewModel>();
+  bool _enableContinueButoon =
+      viewState.isURLReachable && viewState.credentialsProvided;
   return viewState.isLoading
       ? const CircularProgressIndicator()
       : TextButton(
           style: ButtonStyle(
-            foregroundColor: _isURLReachable
+            foregroundColor: _enableContinueButoon
                 ? MaterialStateProperty.all(Colors.white)
                 : MaterialStateProperty.all(Colors.black),
-            backgroundColor: _isURLReachable
+            backgroundColor: _enableContinueButoon
                 ? MaterialStateProperty.all(Colors.blue)
                 : MaterialStateProperty.all(Colors.grey),
           ),
-          onPressed: _isURLReachable ? () => _continue(context) : null,
+          onPressed: _enableContinueButoon ? () => _continue(context) : null,
           child: Text(AppLocalizations.of(context)!.continueText),
         );
 }

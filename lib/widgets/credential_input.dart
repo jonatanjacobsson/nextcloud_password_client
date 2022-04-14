@@ -33,20 +33,22 @@ Widget credentialInput(BuildContext context) {
 }
 
 Widget _userNameRow(BuildContext context) {
-  TextFieldController.userNameFieldController.text =
-      context.read<CredentialsViewModel>().userName;
   return getGeneralTextInput(TextFieldController.userNameFieldController,
-      label: AppLocalizations.of(context)!.userName,
+      label: AppLocalizations.of(context)!.userName, onChanged: (value) {
+    context.read<ViewState>().credentialsProvided = value.isNotEmpty &&
+        TextFieldController.passwordFieldController.text.isNotEmpty;
+  },
       error: context.watch<ViewState>().credentialInputError
           ? AppLocalizations.of(context)!.credentialInputException
           : null);
 }
 
 Widget _passwordRow(BuildContext context) {
-  TextFieldController.passwordFieldController.text =
-      context.read<CredentialsViewModel>().password;
   return PasswordText(TextFieldController.passwordFieldController,
-      labelText: AppLocalizations.of(context)!.password,
+      labelText: AppLocalizations.of(context)!.password, onChanged: (value) {
+    context.read<ViewState>().credentialsProvided = value.isNotEmpty &&
+        TextFieldController.userNameFieldController.text.isNotEmpty;
+  },
       errorText: context.read<ViewState>().credentialInputError
           ? AppLocalizations.of(context)!.credentialInputException
           : null);

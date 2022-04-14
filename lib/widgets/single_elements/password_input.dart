@@ -5,9 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/general_text_input.dart';
 
 class PasswordText extends GeneralTextInput {
-  const PasswordText(textEditingController, {key, labelText, errorText})
+  const PasswordText(textEditingController,
+      {key, labelText, errorText, onChanged})
       : super(textEditingController,
-            key: key, labelText: labelText, errorText: errorText);
+            key: key,
+            labelText: labelText,
+            errorText: errorText,
+            onChanged: onChanged);
 
   @override
   _PasswordTextFieldState createState() => _PasswordTextFieldState();
@@ -22,18 +26,20 @@ class _PasswordTextFieldState extends GeneralTextInputState {
       widget.textEditingController,
       _obscureText,
       PasswordInputDeco(
-          IconButton(
-            onPressed: () {
-              _obscureText = !_obscureText;
-              setState(
-                () {},
-              );
-            },
-            icon: Icon(_obscureText ? Icons.visibility : Icons.visibility_off),
-          ),
-          true,
-          widget.errorText,
-          widget.labelText),
+        IconButton(
+          onPressed: () {
+            _obscureText = !_obscureText;
+            setState(
+              () {},
+            );
+          },
+          icon: Icon(_obscureText ? Icons.visibility : Icons.visibility_off),
+        ),
+        true,
+        widget.errorText,
+        widget.labelText,
+      ),
+      onChanged: widget.onChanged,
     );
   }
 }
@@ -48,6 +54,8 @@ class PasswordInputDeco extends GeneralInputDeco {
 }
 
 class PasswordTextField extends GeneralTextField {
-  const PasswordTextField(controller, obscureText, decoration, {Key? key})
-      : super(controller, decoration, key: key, obscureText: obscureText);
+  const PasswordTextField(controller, obscureText, decoration,
+      {Key? key, ValueChanged<String>? onChanged})
+      : super(controller, decoration,
+            key: key, obscureText: obscureText, onChanged: onChanged);
 }
