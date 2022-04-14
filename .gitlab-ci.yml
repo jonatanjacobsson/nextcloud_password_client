@@ -52,6 +52,8 @@ test:
 #     - arm64
 #     - flutter
 #     - raspberrypi
+  before_script:
+    - sudo apt-get install -y lcov
   script: 
     - flutter test --null-assertions --coverage ./lib 
     - flutter pub global activate remove_from_coverage
