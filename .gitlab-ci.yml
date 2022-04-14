@@ -53,6 +53,7 @@ test:
 #     - flutter
 #     - raspberrypi
   before_script:
+    - sudo apt-get update -y
     - sudo apt-get install -y lcov
   script: 
     - flutter test --null-assertions --coverage ./lib 
