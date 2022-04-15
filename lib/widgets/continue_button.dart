@@ -13,8 +13,6 @@ import 'package:nextcloud_password_client/view_models/credentials_view_model.dar
 
 Widget continueButton(BuildContext context) {
   ViewState viewState = context.watch<ViewState>();
-  CredentialsViewModel credentialsViewModel =
-      context.watch<CredentialsViewModel>();
   bool _enableContinueButoon =
       viewState.isURLReachable && viewState.credentialsProvided;
   return viewState.isLoading
