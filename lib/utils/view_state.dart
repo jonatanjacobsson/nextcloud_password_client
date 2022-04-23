@@ -52,6 +52,7 @@ class ViewState extends ChangeNotifier with EquatableMixin {
   bool _ignoreMissingCredentials = false;
   bool _relogin = true;
   bool _obscurePassword = true;
+  bool _credentialsProvided = false;
   @HiveField(7)
   List<double> folderSplitWeights = [0.3, 0.7];
   @HiveField(8)
@@ -62,7 +63,6 @@ class ViewState extends ChangeNotifier with EquatableMixin {
   String columnSort = '';
   bool inEditMode = false;
   DataAccessLayer dataAccessLayer;
-  bool _credentialsProvided = false;
 
   ViewState({DataAccessLayer? dataAccessLayer})
       : dataAccessLayer = dataAccessLayer ?? DataAccessLayer();
@@ -89,6 +89,11 @@ class ViewState extends ChangeNotifier with EquatableMixin {
   bool get credentialsProvided => _credentialsProvided;
   bool get isURLReachable => _isURLReachable;
 
+  set selectedSettingsItem(settingsItems selectedSettingsItem) {
+    _selectedSettingsItem = selectedSettingsItem;
+    notifyListeners();
+  }
+
   set isURLReachable(bool isUrlReachableNew) {
     _isURLReachable = isUrlReachableNew;
     notifyListeners();
@@ -96,11 +101,6 @@ class ViewState extends ChangeNotifier with EquatableMixin {
 
   set credentialsProvided(bool credentialsProvided) {
     _credentialsProvided = credentialsProvided;
-    notifyListeners();
-  }
-
-  set selectedSettingsItem(settingsItems selectedSettingsItem) {
-    _selectedSettingsItem = selectedSettingsItem;
     notifyListeners();
   }
 

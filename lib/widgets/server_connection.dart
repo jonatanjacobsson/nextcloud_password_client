@@ -14,7 +14,6 @@ import 'package:nextcloud_password_client/widgets/single_elements/general_text_i
 
 Widget serverConnection(BuildContext context) {
   ConnectionCheckButton checkButton = const ConnectionCheckButton();
-
   return Row(
     mainAxisAlignment: MainAxisAlignment.start,
     crossAxisAlignment: CrossAxisAlignment.center,
@@ -95,13 +94,11 @@ class _ConnectionCheckButtonState extends State<ConnectionCheckButton> {
     ConnectionCheckButton._loading = true;
     ConfigViewModel configViewModel = context.read<ConfigViewModel>();
     ViewState viewState = context.read<ViewState>();
-
     setState(() {});
     configViewModel.serverURL =
         apiProtocol + TextFieldController.urlTextFieldController.text;
     bool result =
         await viewState.checkURLreachability(configViewModel.serverURL);
-
     ConnectionCheckButton._loading = false;
     if (result) {
       _toolTip = AppLocalizations.of(context)!.serverReached;

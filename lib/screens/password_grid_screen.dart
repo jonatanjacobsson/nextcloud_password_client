@@ -53,7 +53,6 @@ Widget passwordGridScreen(BuildContext context) {
                 }
               }
             }
-
             event.stateManager.setSelectingMode(PlutoGridSelectingMode.none);
             PasswordListViewModel passwordListViewModel =
                 context.read<PasswordListViewModel>();
@@ -65,7 +64,6 @@ Widget passwordGridScreen(BuildContext context) {
               event.stateManager.setCurrentCell(
                   plutoRow.cells.values.first, plutoRow.state.index);
             }
-
             event.stateManager.addListener(() {
               /*
               TODO: change logic so passwords are returned and the grid is reseted here not in passwordlistviewmodel.
