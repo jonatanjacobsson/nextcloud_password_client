@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 // Package imports:
 import 'package:equatable/equatable.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:pluto_grid/pluto_grid.dart';
 import 'package:provider/provider.dart';
 
 // Project imports:
@@ -59,9 +58,9 @@ class ViewState extends ChangeNotifier with EquatableMixin {
   @HiveField(8)
   List<double> passwordSplitWeights = [0.7, 0.3];
   @HiveField(9)
-  PlutoColumn? sortedColumn;
+  String sortedColumn = '';
   @HiveField(10)
-  PlutoColumnSort? columnSort;
+  String columnSort = '';
   bool inEditMode = false;
   DataAccessLayer dataAccessLayer;
 
