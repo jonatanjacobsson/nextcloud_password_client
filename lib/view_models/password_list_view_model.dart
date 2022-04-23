@@ -220,9 +220,7 @@ class PasswordListViewModel extends ChangeNotifier
       }
     }
     _passwordRows.addAll(getPasswordRows(context, _filteredPasswordViewModels));
-    if ((initRun != true)) {
-      resetPlutoGrid(context);
-    }
+    resetPlutoGrid(context);
   }
 
   void resetPlutoGrid(BuildContext context) {
