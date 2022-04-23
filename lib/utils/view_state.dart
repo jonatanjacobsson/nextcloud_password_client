@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 // Package imports:
 import 'package:equatable/equatable.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:pluto_grid/pluto_grid.dart';
 import 'package:provider/provider.dart';
 
 // Project imports:
@@ -26,7 +25,7 @@ part 'view_state.g.dart';
 
 @HiveType(typeId: 6)
 class ViewState extends ChangeNotifier with EquatableMixin {
-  bool isURLReachable = false;
+  bool _isURLReachable = false;
   OKCode _masterPasswordInputAnswer = OKCode.cancel;
   bool _isLoading = false;
   bool _isLoggedIn = false;
@@ -58,11 +57,12 @@ class ViewState extends ChangeNotifier with EquatableMixin {
   @HiveField(8)
   List<double> passwordSplitWeights = [0.7, 0.3];
   @HiveField(9)
-  PlutoColumn? sortedColumn;
+  String sortedColumn = '';
   @HiveField(10)
-  PlutoColumnSort? columnSort;
+  String columnSort = '';
   bool inEditMode = false;
   DataAccessLayer dataAccessLayer;
+  bool _credentialsProvided = false;
 
   ViewState({DataAccessLayer? dataAccessLayer})
       : dataAccessLayer = dataAccessLayer ?? DataAccessLayer();
@@ -86,6 +86,18 @@ class ViewState extends ChangeNotifier with EquatableMixin {
   String get selectedTag => _selectedTag;
   Security get selectedSecurity => _selectedSecurity;
   String get selectedFavorite => _selectedFavorite;
+  bool get credentialsProvided => _credentialsProvided;
+  bool get isURLReachable => _isURLReachable;
+
+  set isURLReachable(bool isUrlReachableNew) {
+    _isURLReachable = isUrlReachableNew;
+    notifyListeners();
+  }
+
+  set credentialsProvided(bool credentialsProvided) {
+    _credentialsProvided = credentialsProvided;
+    notifyListeners();
+  }
 
   set selectedSettingsItem(settingsItems selectedSettingsItem) {
     _selectedSettingsItem = selectedSettingsItem;
@@ -172,9 +184,9 @@ class ViewState extends ChangeNotifier with EquatableMixin {
   }
 
   Future<bool> checkURLreachability(String host) async {
-    isURLReachable = (await HttpUtils().checkConn(host))!;
+    _isURLReachable = (await HttpUtils().checkConn(host))!;
     notifyListeners();
-    return isURLReachable;
+    return _isURLReachable;
   }
 
   set isLoading(bool isLoading) {

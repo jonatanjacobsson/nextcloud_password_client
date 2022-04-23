@@ -5,7 +5,7 @@ import 'dart:io';
 // Package imports:
 import 'package:http/http.dart' as http;
 import 'package:http/io_client.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/constants/http_constants.dart';
@@ -94,6 +94,8 @@ class HttpUtils {
   }
 
   void openUrl(String _url) async {
-    await canLaunch(_url) ? await launch(_url) : throw 'Could not launch $_url';
+    await canLaunchUrlString(_url)
+        ? await launchUrlString(_url)
+        : throw 'Could not launch $_url';
   }
 }

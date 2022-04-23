@@ -76,9 +76,7 @@ class PasswordListViewModel extends ChangeNotifier
             .addAll(getPasswordRows(context, _passwordViewModels[folderID]!));
       }
     }
-    if ((initRun != true)) {
-      resetPlutoGrid(context);
-    }
+    resetPlutoGrid(context);
   }
 
   @override
@@ -149,9 +147,7 @@ class PasswordListViewModel extends ChangeNotifier
       }
     }
     _passwordRows.addAll(getPasswordRows(context, _filteredPasswordViewModels));
-    if ((initRun != true)) {
-      resetPlutoGrid(context);
-    }
+    resetPlutoGrid(context);
   }
 
   void setPasswordsByShare(BuildContext context, bool sharedByYou,
@@ -184,9 +180,7 @@ class PasswordListViewModel extends ChangeNotifier
       }
     }
     _passwordRows.addAll(getPasswordRows(context, _filteredPasswordViewModels));
-    if ((initRun != true)) {
-      resetPlutoGrid(context);
-    }
+    resetPlutoGrid(context);
   }
 
   void setSecurePasswords(BuildContext context, Security security,
@@ -220,9 +214,7 @@ class PasswordListViewModel extends ChangeNotifier
       }
     }
     _passwordRows.addAll(getPasswordRows(context, _filteredPasswordViewModels));
-    if ((initRun != true)) {
-      resetPlutoGrid(context);
-    }
+    resetPlutoGrid(context);
   }
 
   void resetPlutoGrid(BuildContext context) {
@@ -257,9 +249,7 @@ class PasswordListViewModel extends ChangeNotifier
       _filteredPasswordViewModels.add(sortedPasswordViewModels[i]);
     }
     _passwordRows.addAll(getPasswordRows(context, _filteredPasswordViewModels));
-    if ((initRun != true)) {
-      resetPlutoGrid(context);
-    }
+    resetPlutoGrid(context);
   }
 
   void setPasswordsInitially(BuildContext context) {
