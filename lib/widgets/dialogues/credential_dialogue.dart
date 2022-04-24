@@ -88,23 +88,12 @@ class _IgnoreMissingCredentialsCheckBoxState
     extends State<_IgnoreMissingCredentialsCheckBox> {
   @override
   Widget build(BuildContext context) {
-    CredentialsViewModel credentialsViewModel =
-        context.read<CredentialsViewModel>();
-
-    TextFieldController.userNameFieldController.text =
-        credentialsViewModel.userName;
-    TextFieldController.passwordFieldController.text =
-        credentialsViewModel.password;
-    ViewState viewState = context.watch<ViewState>();
+    ViewState viewState = context.read<ViewState>();
     bool _ignoreMissingCredentials = viewState.ignoreMissingCredentials;
     return Checkbox(
       checkColor: Colors.white,
       value: _ignoreMissingCredentials,
       onChanged: (value) {
-        credentialsViewModel.userName =
-            TextFieldController.userNameFieldController.text;
-        credentialsViewModel.password =
-            TextFieldController.passwordFieldController.text;
         viewState.ignoreMissingCredentials = !_ignoreMissingCredentials;
       },
     );
