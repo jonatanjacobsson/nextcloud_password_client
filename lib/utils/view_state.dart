@@ -63,6 +63,7 @@ class ViewState extends ChangeNotifier with EquatableMixin {
   String columnSort = '';
   bool inEditMode = false;
   DataAccessLayer dataAccessLayer;
+  bool _hideData = false;
 
   ViewState({DataAccessLayer? dataAccessLayer})
       : dataAccessLayer = dataAccessLayer ?? DataAccessLayer();
@@ -88,6 +89,12 @@ class ViewState extends ChangeNotifier with EquatableMixin {
   String get selectedFavorite => _selectedFavorite;
   bool get credentialsProvided => _credentialsProvided;
   bool get isURLReachable => _isURLReachable;
+  bool get hideData => _hideData;
+
+  set hideData(bool hideData) {
+    _hideData = hideData;
+    notifyListeners();
+  }
 
   set selectedSettingsItem(settingsItems selectedSettingsItem) {
     _selectedSettingsItem = selectedSettingsItem;
