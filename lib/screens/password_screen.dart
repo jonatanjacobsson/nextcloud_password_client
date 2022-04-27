@@ -62,8 +62,8 @@ class _PasswordScreenState extends State<PasswordScreen> {
     MultiSplitView passwordSplitView = MultiSplitView(
       onSizeChange: (int childIndex1, int childIndex2) =>
           _savePasswordSplitWeights(childIndex1, childIndex2, context),
-      minimalWeight: 0.1,
-      minimalSize: 10,
+      globalMinimalWeight: 0.1,
+      globalMinimalSize: 10,
       axis: Axis.vertical,
       controller: passwordSplitController,
       children: [
@@ -78,8 +78,8 @@ class _PasswordScreenState extends State<PasswordScreen> {
 
     MultiSplitView folderSplit = MultiSplitView(
       controller: folderSplitController,
-      minimalWeight: 0.1,
-      minimalSize: 10,
+      globalMinimalWeight: 0.1,
+      globalMinimalSize: 10,
       onSizeChange: (int childIndex1, int childIndex2) =>
           _saveFolderSplitWeights(childIndex1, childIndex2, context),
       children: [passwordFolderScreen(context), passwordSplitView],
