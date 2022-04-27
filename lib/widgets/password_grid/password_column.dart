@@ -3,7 +3,10 @@ import 'package:flutter/material.dart';
 
 // Package imports:
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_styled_toast/flutter_styled_toast.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
+import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:pluto_grid/pluto_grid.dart';
 import 'package:provider/provider.dart';
 
@@ -77,5 +80,35 @@ List<PlutoColumn> getPasswordHeader(BuildContext context) {
               return const Icon(MdiIcons.shieldHalfFull);
           }
         }),
+    PlutoColumn(
+      title: AppLocalizations.of(context)!.passwordMenu,
+      field: options,
+      type: PlutoColumnType.text(),
+      renderer: (rendererContext) {
+        return PopupMenuButton<String>(
+          onSelected: (value) {
+            switch (value) {
+              case 'delete':
+                PasswordViewModel passwordViewModel = context
+                    .read<PasswordListViewModel>()
+                    .getPasswordById(
+                        context.read<ViewState>().selectedPassword);
+                passwordViewModel.delete(context);
+                break;
+              default:
+            }
+            ;
+          },
+          itemBuilder: (context) => <PopupMenuEntry<String>>[
+            const PopupMenuItem<String>(
+              value: 'delete',
+              child: ListTile(
+                title: Text('delete'),
+              ),
+            ),
+          ],
+        );
+      },
+    ),
   ];
 }

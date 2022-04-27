@@ -42,7 +42,7 @@ class PasswordListViewModel extends ChangeNotifier
     notifyListeners();
   }
 
-  void setFavoritePasswords(BuildContext context, {bool initRun = false}) {
+  void setFavoritePasswords(BuildContext context) {
     plutoStateManager.removeRows(_passwordRows);
     _passwordRows = [];
     _filteredPasswordViewModels = [];
@@ -57,11 +57,8 @@ class PasswordListViewModel extends ChangeNotifier
     resetPlutoGrid(context);
   }
 
-  void setPasswordsByFolder(BuildContext context, String folderID,
-      {bool initRun = false}) {
-    if ((initRun != true)) {
-      plutoStateManager.removeRows(_passwordRows);
-    }
+  void setPasswordsByFolder(BuildContext context, String folderID) {
+    plutoStateManager.removeRows(_passwordRows);
     _filteredPasswordViewModels = [];
     _passwordRows = [];
     if (folderID.isEmpty || folderID == apiRootFolder) {
@@ -132,11 +129,8 @@ class PasswordListViewModel extends ChangeNotifier
     _passwordViewModels.clear();
   }
 
-  void setPasswordsByTag(BuildContext context, String id,
-      {bool initRun = false}) {
-    if ((initRun != true)) {
-      plutoStateManager.removeRows(_passwordRows);
-    }
+  void setPasswordsByTag(BuildContext context, String id) {
+    plutoStateManager.removeRows(_passwordRows);
     _filteredPasswordViewModels = [];
     _passwordRows = [];
     for (var passwordViewModels in passwordViewModels.values) {
@@ -150,11 +144,8 @@ class PasswordListViewModel extends ChangeNotifier
     resetPlutoGrid(context);
   }
 
-  void setPasswordsByShare(BuildContext context, bool sharedByYou,
-      {bool initRun = false}) {
-    if ((initRun != true)) {
-      plutoStateManager.removeRows(_passwordRows);
-    }
+  void setPasswordsByShare(BuildContext context, bool sharedByYou) {
+    plutoStateManager.removeRows(_passwordRows);
     _filteredPasswordViewModels = [];
     _passwordRows = [];
     for (var passwordViewModels in passwordViewModels.values) {
@@ -183,11 +174,8 @@ class PasswordListViewModel extends ChangeNotifier
     resetPlutoGrid(context);
   }
 
-  void setSecurePasswords(BuildContext context, Security security,
-      {bool initRun = false}) {
-    if ((initRun != true)) {
-      plutoStateManager.removeRows(_passwordRows);
-    }
+  void setSecurePasswords(BuildContext context, Security security) {
+    plutoStateManager.removeRows(_passwordRows);
     _filteredPasswordViewModels = [];
     _passwordRows = [];
     for (var passwordViewModels in passwordViewModels.values) {
@@ -234,10 +222,8 @@ class PasswordListViewModel extends ChangeNotifier
     plutoStateManager.notifyListeners();
   }
 
-  void setRecentPasswords(BuildContext context, {bool initRun = false}) {
-    if ((initRun != true)) {
-      plutoStateManager.removeRows(_passwordRows);
-    }
+  void setRecentPasswords(BuildContext context) {
+    plutoStateManager.removeRows(_passwordRows);
     _filteredPasswordViewModels = [];
     _passwordRows = [];
     List<PasswordViewModel> sortedPasswordViewModels = [];
@@ -256,32 +242,31 @@ class PasswordListViewModel extends ChangeNotifier
     ViewState viewState = context.read<ViewState>();
     switch (viewState.selectedNode) {
       case Nodes.all:
-        setPasswordsByFolder(context, apiRootFolder, initRun: true);
+        setPasswordsByFolder(context, apiRootFolder);
         break;
       case Nodes.folder:
-        setPasswordsByFolder(context, viewState.selectedFolder, initRun: true);
+        setPasswordsByFolder(context, viewState.selectedFolder);
         break;
       case Nodes.recent:
-        setRecentPasswords(context, initRun: true);
+        setRecentPasswords(context);
         break;
       case Nodes.favorite:
         if (viewState.selectedFolder.isNotEmpty) {
-          setPasswordsByFolder(context, viewState.selectedFolder,
-              initRun: true);
+          setPasswordsByFolder(context, viewState.selectedFolder);
         } else if (viewState.selectedTag.isNotEmpty) {
-          setPasswordsByTag(context, viewState.selectedTag, initRun: true);
+          setPasswordsByTag(context, viewState.selectedTag);
         } else {
-          setFavoritePasswords(context, initRun: true);
+          setFavoritePasswords(context);
         }
         break;
       case Nodes.shared:
-        setPasswordsByShare(context, viewState.sharedByYou, initRun: true);
+        setPasswordsByShare(context, viewState.sharedByYou);
         break;
       case Nodes.tag:
-        setPasswordsByTag(context, viewState.selectedTag, initRun: true);
+        setPasswordsByTag(context, viewState.selectedTag);
         break;
       case Nodes.security:
-        setSecurePasswords(context, viewState.selectedSecurity, initRun: true);
+        setSecurePasswords(context, viewState.selectedSecurity);
         break;
     }
   }
