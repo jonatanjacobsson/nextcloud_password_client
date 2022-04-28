@@ -75,6 +75,11 @@ class HttpUtils {
         headers: _getHeaders(), body: body);
   }
 
+  Future<http.Response> httpDelete(String _uri, {String? body}) async {
+    return _client.delete(Uri.parse(_url + _uri),
+        headers: _getHeaders(), body: body);
+  }
+
   Future<http.Response> httpUpdate(String _uri, {String? body}) async {
     return _client.patch(Uri.parse(_url + _uri),
         headers: _getHeaders(), body: body);

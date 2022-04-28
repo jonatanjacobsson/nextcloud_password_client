@@ -11,7 +11,6 @@ import 'package:provider/provider.dart';
 import 'package:nextcloud_password_client/constants/password_grid_header_constants.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
-import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 
 List<PlutoColumn> getPasswordHeader(BuildContext context) {
   return [
@@ -88,11 +87,8 @@ List<PlutoColumn> getPasswordHeader(BuildContext context) {
           onSelected: (value) {
             switch (value) {
               case 'delete':
-                PasswordViewModel passwordViewModel = context
-                    .read<PasswordListViewModel>()
-                    .getPasswordById(
-                        context.read<ViewState>().selectedPassword);
-                passwordViewModel.delete(context);
+                context.read<PasswordListViewModel>().delete(
+                    context.read<ViewState>().selectedPassword, context);
                 break;
               default:
             }

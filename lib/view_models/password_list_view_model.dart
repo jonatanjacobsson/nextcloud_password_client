@@ -1,3 +1,6 @@
+// Dart imports:
+import 'dart:convert';
+
 // Flutter imports:
 import 'package:flutter/material.dart';
 
@@ -12,6 +15,7 @@ import 'package:nextcloud_password_client/enums/security.dart';
 import 'package:nextcloud_password_client/interfaces/view_model_interface.dart';
 import 'package:nextcloud_password_client/models/password_model.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
+import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/credentials_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_share_view_model.dart';
@@ -297,5 +301,20 @@ class PasswordListViewModel extends ChangeNotifier
         passwordViewModel.refreshViewModel(passwordViewModel.passwordModel);
       }
     }
+  }
+
+  void delete(String passwordId, BuildContext context) async {
+    PasswordViewModel passwordViewModel = getPasswordById(passwordId);
+    HttpUtils()
+        .httpDelete(apiGetPasswordDelete, body: jsonEncode({'id': passwordId}));
+
+    for (List<PasswordViewModel> pws in passwordViewModels.values) {
+      pws.remove(passwordViewModel);
+    }
+    _filteredPasswordViewModels.remove(passwordViewModel);
+    plutoStateManager.removeRows(_passwordRows);
+    _passwordRows.clear();
+    _passwordRows.addAll(getPasswordRows(context, _filteredPasswordViewModels));
+    resetPlutoGrid(context);
   }
 }

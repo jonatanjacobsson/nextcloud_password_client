@@ -325,8 +325,4 @@ class PasswordViewModel extends PasswordModel
     context.read<ViewState>().inEditMode = false;
     dataAccessLayer.savePassword(_passwordModel);
   }
-
-  void delete(BuildContext context) {
-    showToast('Deletion test works for $id', context: context);
-  }
 }
