@@ -1,5 +1,8 @@
-import 'dart:typed_data';
+// Dart imports:
 import 'dart:convert';
+import 'dart:typed_data';
+
+// Project imports:
 import 'sodium.dart';
 
 /// Computes an authentication tag for a message and a secret key, and provides a way to verify that a given tag is valid for a given message and a key.

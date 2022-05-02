@@ -1,4 +1,7 @@
+// Dart imports:
 import 'dart:typed_data';
+
+// Project imports:
 import 'sodium.dart';
 
 /// Performs scalar multiplication of elliptic curve points

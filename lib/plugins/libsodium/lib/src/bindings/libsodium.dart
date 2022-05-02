@@ -1,6 +1,11 @@
+// Dart imports:
+// ignore_for_file: unnecessary_this
+
+// Dart imports:
 import 'dart:ffi';
 import 'dart:io';
 
+// Package imports:
 import 'package:libsodium/libsodium.dart';
 
 final libsodium = _load();

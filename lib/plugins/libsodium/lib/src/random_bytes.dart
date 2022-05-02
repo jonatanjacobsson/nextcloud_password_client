@@ -1,4 +1,7 @@
+// Dart imports:
 import 'dart:typed_data';
+
+// Project imports:
 import 'sodium.dart';
 
 /// Provides a set of functions to generate unpredictable data, suitable for creating secret keys

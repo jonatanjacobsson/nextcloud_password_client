@@ -1,5 +1,10 @@
+// Dart imports:
 import 'dart:ffi';
+
+// Package imports:
 import 'package:ffi/ffi.dart';
+
+// Project imports:
 import 'libsodium.dart';
 
 // ignore_for_file: non_constant_identifier_names

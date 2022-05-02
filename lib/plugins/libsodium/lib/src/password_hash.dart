@@ -1,5 +1,11 @@
-import 'dart:typed_data';
+// Dart imports:
+// ignore_for_file: constant_identifier_names
+
+// Dart imports:
 import 'dart:convert';
+import 'dart:typed_data';
+
+// Project imports:
 import 'sodium.dart';
 
 /// Defines the supported password hashing algorithms.

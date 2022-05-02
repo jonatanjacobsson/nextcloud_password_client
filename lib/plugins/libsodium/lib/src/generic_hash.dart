@@ -1,6 +1,11 @@
-import 'dart:typed_data';
+// Dart imports:
 import 'dart:convert';
+import 'dart:typed_data';
+
+// Package imports:
 import 'package:ffi/ffi.dart';
+
+// Project imports:
 import 'sodium.dart';
 
 /// Computes a fixed-length fingerprint for an arbitrary long message using the BLAKE2b algorithm.

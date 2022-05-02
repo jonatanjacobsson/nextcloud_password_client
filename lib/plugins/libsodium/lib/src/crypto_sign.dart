@@ -1,6 +1,11 @@
-import 'dart:typed_data';
+// Dart imports:
 import 'dart:convert';
+import 'dart:typed_data';
+
+// Package imports:
 import 'package:ffi/ffi.dart';
+
+// Project imports:
 import 'key_pair.dart';
 import 'sodium.dart';
 

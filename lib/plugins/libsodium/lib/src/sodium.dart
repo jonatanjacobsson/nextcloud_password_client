@@ -1,6 +1,11 @@
+// Dart imports:
 import 'dart:ffi';
 import 'dart:typed_data';
+
+// Package imports:
 import 'package:ffi/ffi.dart';
+
+// Project imports:
 import 'bindings/crypto_aead_bindings.dart';
 import 'bindings/crypto_auth_bindings.dart';
 import 'bindings/crypto_box_bindings.dart';
@@ -19,13 +24,13 @@ import 'bindings/crypto_sign_bindings.dart';
 import 'bindings/crypto_stream_bindings.dart';
 import 'bindings/randombytes_bindings.dart';
 import 'bindings/sodium_bindings.dart';
-import 'sodium_exception.dart';
-import 'extensions.dart';
 import 'detached_cipher.dart';
+import 'extensions.dart';
 import 'init_push_result.dart';
 import 'key_pair.dart';
 import 'pull_result.dart';
 import 'session_keys.dart';
+import 'sodium_exception.dart';
 
 /// The core flutter_sodium API mapping libsodium function to Dart equivalents.
 class Sodium {

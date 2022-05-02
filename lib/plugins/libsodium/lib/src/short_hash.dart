@@ -1,5 +1,8 @@
-import 'dart:typed_data';
+// Dart imports:
 import 'dart:convert';
+import 'dart:typed_data';
+
+// Project imports:
 import 'sodium.dart';
 
 /// Computes short hashes using the SipHash-2-4 algorithm.

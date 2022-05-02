@@ -1,6 +1,11 @@
+// Dart imports:
 import 'dart:convert';
 import 'dart:typed_data';
+
+// Package imports:
 import 'package:ffi/ffi.dart';
+
+// Project imports:
 import 'sodium.dart';
 
 /// Secret-key single-message authentication using Poly1305.

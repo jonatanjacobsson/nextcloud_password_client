@@ -1,5 +1,8 @@
-import 'dart:typed_data';
+// Dart imports:
 import 'dart:convert';
+import 'dart:typed_data';
+
+// Project imports:
 import 'detached_cipher.dart';
 import 'key_pair.dart';
 import 'sodium.dart';
