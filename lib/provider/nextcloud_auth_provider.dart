@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 
 // Package imports:
 import 'package:http/http.dart' as http;
-import 'package:libsodium/libsodium.dart';
+import 'package:nextcloud_password_client/plugins/libsodium/lib/libsodium.dart';
 import 'package:provider/provider.dart';
 
 // Project imports:
@@ -38,7 +38,6 @@ class NextcloudAuthProvider {
   late KeyChain _keyChain;
   late String _session;
   late BuildContext _context;
-
   get keyChain => _keyChain;
 
   Future<void> handleLogin(BuildContext context) async {
