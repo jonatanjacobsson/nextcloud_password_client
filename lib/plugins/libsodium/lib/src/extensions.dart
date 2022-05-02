@@ -1,7 +1,13 @@
+// Dart imports:
+// ignore_for_file: unnecessary_this
+
 import 'dart:ffi';
-import 'dart:io';
 import 'dart:typed_data';
+
+// Package imports:
 import 'package:ffi/ffi.dart';
+
+// Project imports:
 import 'sodium_exception.dart';
 
 extension Uint8Pointer on Pointer<Uint8> {
@@ -34,7 +40,7 @@ extension Uint8ListExtensions on Uint8List {
 
   Uint8List toNullTerminatedList({int? maxLength}) {
     if ((maxLength == null || this.length < maxLength) && this.last != 0) {
-      return new Uint8List(this.length + 1)..setAll(0, this);
+      return Uint8List(this.length + 1)..setAll(0, this);
     }
 
     // return unchanged
