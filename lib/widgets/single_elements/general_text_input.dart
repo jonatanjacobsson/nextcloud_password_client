@@ -6,13 +6,13 @@ Widget getGeneralTextInput(TextEditingController textController,
     String? prefix,
     String? error,
     bool? obscure,
-    VoidCallback? onEditingCompleted}) {
+    ValueChanged<String>? onChanged}) {
   return TextField(
     controller: textController,
     showCursor: true,
     maxLength: 50,
     decoration: getInputDecoration(label: label, prefix: prefix, error: error),
-    onEditingComplete: onEditingCompleted,
+    onChanged: onChanged,
   );
 }
 
@@ -38,13 +38,13 @@ class GeneralTextInput extends StatefulWidget {
   final String? labelText;
   final String? prefixText;
   final String? errorText;
-  final VoidCallback? onEditingCompleted;
+  final ValueChanged<String>? onChanged;
   const GeneralTextInput(this.textEditingController,
       {Key? key,
       this.labelText,
       this.prefixText,
       this.errorText,
-      this.onEditingCompleted})
+      this.onChanged})
       : super(key: key);
 
   @override
@@ -60,7 +60,7 @@ class GeneralTextInputState extends State<GeneralTextInput> {
           labelText: widget.labelText,
           prefixText: widget.prefixText,
           errorText: widget.errorText),
-      onEditingComplete: widget.onEditingCompleted,
+      onChanged: widget.onChanged,
     );
   }
 }
@@ -85,13 +85,13 @@ class GeneralInputDeco extends InputDecoration {
 class GeneralTextField extends TextField {
   const GeneralTextField(
       TextEditingController controller, InputDecoration decoration,
-      {obscureText = false, VoidCallback? onEditingComplete, Key? key})
+      {obscureText = false, ValueChanged<String>? onChanged, Key? key})
       : super(
             obscuringCharacter: '*',
             obscureText: obscureText,
             showCursor: true,
             maxLength: 50,
-            onEditingComplete: onEditingComplete,
+            onChanged: onChanged,
             decoration: decoration,
             controller: controller,
             key: key);

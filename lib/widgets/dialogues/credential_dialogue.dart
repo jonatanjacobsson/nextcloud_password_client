@@ -16,6 +16,7 @@ import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 
 class CredentialDialogue {
   static Future<void> showCredentialsDialogue(BuildContext context) async {
+    context.read<ViewState>().hideData = true;
     return showDialog<void>(
       context: context,
       barrierDismissible: false, // user must tap button!
@@ -75,6 +76,7 @@ void _handleDialogButtonPress(BuildContext context) async {
   }
   credentialsViewModel.persistModel(
       configViewModel.saveCredentials, configViewModel.saveMasterPassword);
+  context.read<ViewState>().hideData = false;
   Navigator.of(context).pop();
 }
 
@@ -88,23 +90,12 @@ class _IgnoreMissingCredentialsCheckBoxState
     extends State<_IgnoreMissingCredentialsCheckBox> {
   @override
   Widget build(BuildContext context) {
-    CredentialsViewModel credentialsViewModel =
-        context.read<CredentialsViewModel>();
-
-    TextFieldController.userNameFieldController.text =
-        credentialsViewModel.userName;
-    TextFieldController.passwordFieldController.text =
-        credentialsViewModel.password;
-    ViewState viewState = context.watch<ViewState>();
+    ViewState viewState = context.read<ViewState>();
     bool _ignoreMissingCredentials = viewState.ignoreMissingCredentials;
     return Checkbox(
       checkColor: Colors.white,
       value: _ignoreMissingCredentials,
       onChanged: (value) {
-        credentialsViewModel.userName =
-            TextFieldController.userNameFieldController.text;
-        credentialsViewModel.password =
-            TextFieldController.passwordFieldController.text;
         viewState.ignoreMissingCredentials = !_ignoreMissingCredentials;
       },
     );

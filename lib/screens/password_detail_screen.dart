@@ -19,49 +19,53 @@ Widget passwordDetailScreen(BuildContext context) {
   PasswordViewModel password = context
       .watch<PasswordListViewModel>()
       .getPasswordById(context.watch<ViewState>().selectedPassword);
-  return DefaultTabController(
-    length: 4, // length of tabs
-    initialIndex: 0,
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.max,
-      children: <Widget>[
-        generalPasswordInformationRow(context, password),
-        SizedBox(
-          height: 30,
-          child: TabBar(
-            labelColor: Colors.green,
-            unselectedLabelColor: Colors.black,
-            tabs: [
-              Tab(text: AppLocalizations.of(context)!.detailsColumn),
-              Tab(text: AppLocalizations.of(context)!.notesColumn),
-              Tab(text: AppLocalizations.of(context)!.share),
-              Tab(text: AppLocalizations.of(context)!.revisionColumn),
+
+  return context.watch<PasswordListViewModel>().passwordViewModels.isEmpty ||
+          context.watch<ViewState>().hideData
+      ? const CircularProgressIndicator()
+      : DefaultTabController(
+          length: 4, // length of tabs
+          initialIndex: 0,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.max,
+            children: <Widget>[
+              generalPasswordInformationRow(context, password),
+              SizedBox(
+                height: 30,
+                child: TabBar(
+                  labelColor: Colors.green,
+                  unselectedLabelColor: Colors.black,
+                  tabs: [
+                    Tab(text: AppLocalizations.of(context)!.detailsColumn),
+                    Tab(text: AppLocalizations.of(context)!.notesColumn),
+                    Tab(text: AppLocalizations.of(context)!.share),
+                    Tab(text: AppLocalizations.of(context)!.revisionColumn),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: Container(
+                  decoration: const BoxDecoration(
+                      border: Border(
+                          top: BorderSide(color: Colors.grey, width: 0.5))),
+                  child: TabBarView(
+                    children: <Widget>[
+                      Container(child: getPasswordDetailTab(context, password)),
+                      Container(
+                        child: getPasswordNotesTab(context, password),
+                      ),
+                      Container(
+                        child: getPasswordShareTab(context, password),
+                      ),
+                      Container(
+                        child: getPasswordRevisionTab(context, password),
+                      ),
+                    ],
+                  ),
+                ),
+              )
             ],
           ),
-        ),
-        Expanded(
-          child: Container(
-            decoration: const BoxDecoration(
-                border:
-                    Border(top: BorderSide(color: Colors.grey, width: 0.5))),
-            child: TabBarView(
-              children: <Widget>[
-                Container(child: getPasswordDetailTab(context, password)),
-                Container(
-                  child: getPasswordNotesTab(context, password),
-                ),
-                Container(
-                  child: getPasswordShareTab(context, password),
-                ),
-                Container(
-                  child: getPasswordRevisionTab(context, password),
-                ),
-              ],
-            ),
-          ),
-        )
-      ],
-    ),
-  );
+        );
 }

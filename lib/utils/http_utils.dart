@@ -5,7 +5,7 @@ import 'dart:io';
 // Package imports:
 import 'package:http/http.dart' as http;
 import 'package:http/io_client.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/constants/http_constants.dart';
@@ -39,7 +39,7 @@ class HttpUtils {
 
   Future<bool?> checkConn(String url) async {
     if (url.isNotEmpty) {
-      await _client.get(Uri.parse(url)).then((response) {
+      await _client.get(Uri.parse(url)).then((response) async {
         _status = response.statusCode;
         if (_status == null) {
           _result = false;
@@ -75,6 +75,11 @@ class HttpUtils {
         headers: _getHeaders(), body: body);
   }
 
+  Future<http.Response> httpDelete(String _uri, {String? body}) async {
+    return _client.delete(Uri.parse(_url + _uri),
+        headers: _getHeaders(), body: body);
+  }
+
   Future<http.Response> httpUpdate(String _uri, {String? body}) async {
     return _client.patch(Uri.parse(_url + _uri),
         headers: _getHeaders(), body: body);
@@ -94,6 +99,8 @@ class HttpUtils {
   }
 
   void openUrl(String _url) async {
-    await canLaunch(_url) ? await launch(_url) : throw 'Could not launch $_url';
+    await canLaunchUrlString(_url)
+        ? await launchUrlString(_url)
+        : throw 'Could not launch $_url';
   }
 }

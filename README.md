@@ -32,8 +32,9 @@ The focus  is set to desktop clients, especially linux.<p/>
 <img src= "assets/Screenshot_nextcloud_password_client_6.png" height="200" width="200"/>   
 
 ## Get it from  
-<a href="https://www.microsoft.com/store/productId/9NXVZ0ZP6D5Z" target="_blank"><img src="https://static.wikia.nocookie.net/logopedia/images/4/48/Badge_windowsstore.png/revision/latest/scale-to-width-down/202?cb=20160422152629" alt="Download from Microsoft store" height="70" width="174"></a>  
-Additionally you need to:  
+<a href="https://www.microsoft.com/store/productId/9NXVZ0ZP6D5Z" target="_blank"><img src="https://static.wikia.nocookie.net/logopedia/images/4/48/Badge_windowsstore.png/revision/latest/scale-to-width-down/202?cb=20160422152629" alt="Download from Microsoft store" height="77" width="190"></a> <a href='https://flathub.org/apps/details/com.gitlab.j0chn.nextcloud_password_client'><img height='65' width='180' alt='Download on Flathub' src='https://flathub.org/assets/badges/flathub-badge-en.png'/></a>
+
+For windows you additionally need to:  
 1. Download and install [Microsoft Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe).
 2. Download [Libsodium 1.0.18](https://download.libsodium.org/libsodium/releases/libsodium-1.0.18-stable-msvc.zip) and place the `x64/Release/v143/dynamic/libsodium.dll` in your `C:\\Windows\System32` folder.
 
@@ -69,3 +70,4 @@ Thank you.
   - especially Ismail with his helpful attitude and endless patience ;-)
 - Marius David Wieschollek helping me with API problems  
 - My colleague providing the logo
+- Flathub team fixing my config!

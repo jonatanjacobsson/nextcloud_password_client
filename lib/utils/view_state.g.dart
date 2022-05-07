@@ -26,8 +26,8 @@ class ViewStateAdapter extends TypeAdapter<ViewState> {
       .._selectedPassword = fields[6] as String
       ..folderSplitWeights = (fields[7] as List).cast<double>()
       ..passwordSplitWeights = (fields[8] as List).cast<double>()
-      ..sortedColumn = fields[9] as PlutoColumn?
-      ..columnSort = fields[10] as PlutoColumnSort?;
+      ..sortedColumn = fields[9] as String
+      ..columnSort = fields[10] as String;
   }
 
   @override

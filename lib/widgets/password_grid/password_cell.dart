@@ -29,5 +29,6 @@ Map<String, PlutoCell> getPasswordCells(
       value: keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.url));
   cells[shared] = PlutoCell(value: passwordViewModel.shared);
   cells[status] = PlutoCell(value: passwordViewModel.status);
+  cells[options] = PlutoCell(value: '');
   return cells;
 }

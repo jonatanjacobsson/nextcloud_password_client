@@ -13,20 +13,20 @@ import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/general_text_input.dart';
 
 Widget serverConnection(BuildContext context) {
-  if (context.read<ConfigViewModel>().serverURL.isNotEmpty) {
-    TextFieldController.urlTextFieldController.text =
-        context.read<ConfigViewModel>().serverURL.substring(8);
-  }
+  ConnectionCheckButton checkButton = const ConnectionCheckButton();
   return Row(
     mainAxisAlignment: MainAxisAlignment.start,
     crossAxisAlignment: CrossAxisAlignment.center,
     children: [
       Expanded(
         child: getGeneralTextInput(TextFieldController.urlTextFieldController,
-            label: AppLocalizations.of(context)!.enterURL, prefix: apiProtocol),
+            onChanged: ((value) {
+          context.read<ViewState>().isURLReachable = false;
+          checkButton.resetState();
+        }), label: AppLocalizations.of(context)!.enterURL, prefix: apiProtocol),
       ),
       Container(
-        child: const ConnectionCheckButton(),
+        child: checkButton,
         height: 50,
         width: 50,
         margin: const EdgeInsets.only(left: 10),
@@ -37,11 +37,13 @@ Widget serverConnection(BuildContext context) {
 
 class ConnectionCheckButton extends StatefulWidget {
   static bool _loading = false;
-
+  static _ConnectionCheckButtonState state = _ConnectionCheckButtonState();
   const ConnectionCheckButton({Key? key}) : super(key: key);
 
   @override
-  _ConnectionCheckButtonState createState() => _ConnectionCheckButtonState();
+  // ignore: no_logic_in_create_state
+  _ConnectionCheckButtonState createState() => state;
+  resetState() => state.resetState();
 }
 
 class _ConnectionCheckButtonState extends State<ConnectionCheckButton> {
@@ -61,15 +63,42 @@ class _ConnectionCheckButtonState extends State<ConnectionCheckButton> {
           );
   }
 
+  resetState() {
+    _toolTip = '';
+    _icon = const Icon(Icons.offline_bolt);
+    setState(() {});
+  }
+
   _checkConnection() async {
+/*    final directory = await getApplicationDocumentsDirectory();
+    final path = directory.path + '/' + npcFolder + '/webview';
+
+    final webview = await WebviewWindow.create(
+      configuration: CreateConfiguration(
+        windowHeight: 880,
+        userDataFolderWindows: path,
+        windowWidth: 720,
+        title: "Nextcloud Login",
+      ),
+    );
+    webview
+      ..setApplicationNameForUserAgent(" Nextcloud_Password_Client")
+      ..launch(apiProtocol +
+          TextFieldController.urlTextFieldController.text +
+          '/index.php/login/v2/flow?OCS-APIREQUEST=true')
+      ..addOnUrlRequestCallback((url) {
+        print(url);
+      });
+*/
+
     ConnectionCheckButton._loading = true;
     ConfigViewModel configViewModel = context.read<ConfigViewModel>();
+    ViewState viewState = context.read<ViewState>();
     setState(() {});
     configViewModel.serverURL =
         apiProtocol + TextFieldController.urlTextFieldController.text;
-    bool result = await context
-        .read<ViewState>()
-        .checkURLreachability(configViewModel.serverURL);
+    bool result =
+        await viewState.checkURLreachability(configViewModel.serverURL);
     ConnectionCheckButton._loading = false;
     if (result) {
       _toolTip = AppLocalizations.of(context)!.serverReached;

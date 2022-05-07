@@ -14,7 +14,8 @@ import 'package:nextcloud_password_client/widgets/password_grid/password_column.
 import 'package:nextcloud_password_client/widgets/password_grid/password_row.dart';
 
 Widget passwordGridScreen(BuildContext context) {
-  return context.watch<PasswordListViewModel>().passwordViewModels.isEmpty
+  return context.watch<PasswordListViewModel>().passwordViewModels.isEmpty ||
+          context.watch<ViewState>().hideData
       ? const CircularProgressIndicator()
       : PlutoGrid(
           onRowChecked: (event) => context.read<ViewState>().selectedPassword =
@@ -24,6 +25,29 @@ Widget passwordGridScreen(BuildContext context) {
             context.read<ViewState>().selectedPassword = key.value;
           },
           onLoaded: (PlutoGridOnLoadedEvent event) {
+            ViewState viewState = context.read<ViewState>();
+            //Nodes lastSelectedNode = viewState.selectedNode;
+            if (viewState.sortedColumn.isNotEmpty) {
+              PlutoColumn? sortColumn;
+              for (PlutoColumn column in event.stateManager.columns) {
+                if (column.title == viewState.sortedColumn) {
+                  sortColumn = column;
+                }
+              }
+              if (sortColumn != null) {
+                switch (viewState.columnSort) {
+                  case 'none':
+                  case '':
+                    break;
+                  case 'ascending':
+                    event.stateManager.sortAscending(sortColumn);
+                    break;
+                  case 'descending':
+                    event.stateManager.sortDescending(sortColumn);
+                    break;
+                }
+              }
+            }
             event.stateManager.setSelectingMode(PlutoGridSelectingMode.none);
             PasswordListViewModel passwordListViewModel =
                 context.read<PasswordListViewModel>();
@@ -35,6 +59,29 @@ Widget passwordGridScreen(BuildContext context) {
               event.stateManager.setCurrentCell(
                   plutoRow.cells.values.first, plutoRow.state.index);
             }
+            event.stateManager.addListener(() {
+              /*
+              TODO: change logic so passwords are returned and the grid is reseted here not in passwordlistviewmodel.
+              if (lastSelectedNode != context.read<ViewState>().selectedNode) {
+                event.stateManager.appendRows(passwordListViewModel.get);
+              }*/
+              if (event.stateManager.getSortedColumn != null) {
+                viewState.sortedColumn =
+                    event.stateManager.getSortedColumn!.title;
+                switch (event.stateManager.getSortedColumn?.sort) {
+                  case PlutoColumnSort.none:
+                  case null:
+                    viewState.columnSort = 'none';
+                    break;
+                  case PlutoColumnSort.ascending:
+                    viewState.columnSort = 'ascending';
+                    break;
+                  case PlutoColumnSort.descending:
+                    viewState.columnSort = 'descending';
+                    break;
+                }
+              }
+            });
           },
           columns: getPasswordHeader(context),
           rows: getPasswordRows(context),
