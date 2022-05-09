@@ -15,10 +15,9 @@ Widget getSettings(BuildContext context) {
   settingsItems selectedSetting =
       context.watch<ViewState>().selectedSettingsItem;
   MultiSplitViewController settingsSplitController =
-      MultiSplitViewController(weights: [0.3]);
+      MultiSplitViewController(areas: [Area(weight: 0.3), Area(weight: 0.3)]);
   MultiSplitView settingsSplitView = MultiSplitView(
-    globalMinimalWeight: 0.1,
-    globalMinimalSize: 10,
+    initialAreas: [Area(minimalWeight: 0.1, minimalSize: 10)],
     axis: Axis.horizontal,
     controller: settingsSplitController,
     children: [
