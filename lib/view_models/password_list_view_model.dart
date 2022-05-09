@@ -303,8 +303,16 @@ class PasswordListViewModel extends ChangeNotifier
     }
   }
 
-  void delete(String passwordId, BuildContext context) async {
-    PasswordViewModel passwordViewModel = getPasswordById(passwordId);
+  void delete(BuildContext context,
+      {String? passwordId, PasswordViewModel? password}) async {
+    late PasswordViewModel passwordViewModel;
+    if (passwordId != null) {
+      passwordViewModel = getPasswordById(passwordId);
+    } else if (password != null) {
+      passwordViewModel = password;
+    } else {
+      return;
+    }
     HttpUtils()
         .httpDelete(apiGetPasswordDelete, body: jsonEncode({'id': passwordId}));
 

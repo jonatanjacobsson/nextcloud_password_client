@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 // Package imports:
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:provider/provider.dart';
 
 // Project imports:
@@ -28,11 +29,6 @@ Widget generalPasswordInformationRow(
       Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          IconButton(
-              onPressed: () async {
-                await PasswordEditingDialogue.showPasswordEditDialogue(context);
-              },
-              icon: const Icon(Icons.edit)),
           password.favIconString.isNotEmpty
               ? Image.memory(
                   (base64.decode(password.favIconString)),
@@ -44,6 +40,20 @@ Widget generalPasswordInformationRow(
                 .read<ConfigViewModel>()
                 .keyChain
                 .decrypt(password.cseKey, password.label),
+          ),
+          IconButton(
+            onPressed: () async {
+              await PasswordEditingDialogue.showPasswordEditDialogue(context);
+            },
+            icon: const Icon(Icons.edit),
+          ),
+          IconButton(
+            onPressed: () async {
+              PasswordListViewModel passwordListViewModel =
+                  context.read<PasswordListViewModel>();
+              passwordListViewModel.delete(context, password: password);
+            },
+            icon: const Icon(Icons.delete),
           ),
         ],
       ),

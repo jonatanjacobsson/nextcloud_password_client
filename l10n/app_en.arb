@@ -322,5 +322,33 @@
   
   "passwordMenu": "Password options",
   "@passwordMenu": {
-    "description": "menu for passwor doptions"}
+    "description": "menu for password options"},
+      
+  "folderMenu": "Folder options",
+  "@folderMenu": {
+    "description": "menu for folder options"},
+
+  "addPassword": "add password",
+  "@addPassword": {
+    "description": "menu entry for adding a password"},
+  
+  "editPassword": "edit password",
+  "@editPassword": {
+    "description": "menu entry for editing a password"},
+  
+  "deletePassword": "delete password",
+  "@deletePassword": {
+    "description": "menu entry for deleting a password"},
+  
+  "addFolder": "add folder",
+  "@addFolder": {
+    "description": "menu entry for adding a folder"},
+  
+  "editFolder": "edit folder",
+  "@editFolder": {
+    "description": "menu entry for editing a folder"},
+  
+  "deleteFolder": "delete folder",
+  "@deleteFolder": {
+    "description": "menu entry for deleting a folder"}
 }

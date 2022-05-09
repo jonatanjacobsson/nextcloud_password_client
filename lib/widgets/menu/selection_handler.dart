@@ -1,5 +1,6 @@
 // Flutter imports:
 import 'package:flutter/material.dart';
+import 'package:flutter_styled_toast/flutter_styled_toast.dart';
 
 // Package imports:
 import 'package:provider/provider.dart';
@@ -25,6 +26,7 @@ void handleMenuItemSelection(BuildContext context, String value) {
       HttpUtils().openUrl(
           'https://gitlab.com/j0chn/nextcloud-password-client/-/issues');
       break;
-    case about:
+    default:
+      showToast("not yet implemented", context: context);
   }
 }
