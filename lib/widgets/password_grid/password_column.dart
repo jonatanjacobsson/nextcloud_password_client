@@ -87,8 +87,8 @@ List<PlutoColumn> getPasswordHeader(BuildContext context) {
           onSelected: (value) {
             switch (value) {
               case 'delete':
-                context.read<PasswordListViewModel>().delete(
-                    context.read<ViewState>().selectedPassword, context);
+                context.read<PasswordListViewModel>().delete(context,
+                    passwordId: context.read<ViewState>().selectedPassword);
                 break;
               default:
             }

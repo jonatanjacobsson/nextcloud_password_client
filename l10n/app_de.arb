@@ -161,6 +161,20 @@
   "@share": {},
   "passwordRemoteUpdateError": "Das Password konnte auf dem Server nicht aktualisiert werden. Die Änderungen wurden lokal gespeichert und könnten später vom Server wieder überschrieben werden.",
   "@passwordRemoteUpdateError": {},
-  "passwordMenu": "Password optionen",
-  "@passwordMenu": {}
+  "passwordMenu": "Passwordoptionen",
+  "@passwordMenu": {},
+  "folderMenu": "Ordneroptionen",
+  "@folderMenu": {},
+  "addPassword": "Passwort hinzufügen",
+  "@addPassword": {},
+  "editPassword": "Passwort bearbeiten",
+  "@editPassword": {},
+  "deletePassword": "Passwort löschen",
+  "@deletePassword": {},
+  "addFolder": "Ordner hinzufügen",
+  "@addFolder": {},
+  "editFolder": "Ordner bearbeiten",
+  "@editFolder": {},
+  "deleteFolder": "Ordner löschen",
+  "@deleteFolder": {}
 }
