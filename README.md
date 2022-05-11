@@ -4,8 +4,9 @@
 [![coverage report](https://gitlab.com/j0chn/nextcloud_password_client/badges/main/coverage.svg)](https://gitlab.com/j0chn/nextcloud_password_client/-/commits/main) 
 [![Lines of code](https://img.shields.io/tokei/lines/gitlab.com/j0chn/nextcloud_password_client)]()  
 
-
-[![Weblate project translated](https://img.shields.io/weblate/progress/nextcloud_password_client)](https://hosted.weblate.org/projects/nextcloud_password_client/translations/)
+<a href="https://hosted.weblate.org/engage/nextcloud_password_client/">
+<img src="https://hosted.weblate.org/widgets/nextcloud_password_client/-/287x66-grey.png" alt="Translation status" />
+</a>
 
 [![Discord](https://img.shields.io/discord/924751179991363694)](https://discord.gg/C6PbpjPYB7)
 
