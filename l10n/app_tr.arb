@@ -295,7 +295,7 @@
   "@share": {
     "description": "manage password shares"
   },
-  "passwordRemoteUpdateError": "Parola uzaktan güncellenemedi. Değişiklikler yerel olarak kaydedildi ve bir süre sonra sunucudan yeniden üzerine yazılabilir",
+  "passwordRemoteUpdateError": "Parola uzaktan güncellenemedi. Değişiklikler yerel olarak kaydedildi ve bir süre sonra sunucudan yeniden üzerine yazılabilir!",
   "@passwordRemoteUpdateError": {
     "description": "the password could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
   },
