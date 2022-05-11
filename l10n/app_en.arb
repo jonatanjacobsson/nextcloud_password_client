@@ -19,7 +19,7 @@
   "@enterURL": {
     "description": "prompt that the user hast to enter the server URL."
   },
-  "filepath": "fielpah",
+  "filepath": "filepath",
   "@filepath": {
     "description": "filepath of local copy"
   },
