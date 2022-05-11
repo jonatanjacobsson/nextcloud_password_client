@@ -318,5 +318,33 @@
   "passwordMenu": "Parola seçenekleri",
   "@passwordMenu": {
     "description": "menu for passwor doptions"
+  },
+  "folderMenu": "Klasör seçenekleri",
+  "@folderMenu": {
+    "description": "menu for folder options"
+  },
+  "addPassword": "parola ekle",
+  "@addPassword": {
+    "description": "menu entry for adding a password"
+  },
+  "editPassword": "parolayı düzenle",
+  "@editPassword": {
+    "description": "menu entry for editing a password"
+  },
+  "deletePassword": "parolayı sil",
+  "@deletePassword": {
+    "description": "menu entry for deleting a password"
+  },
+  "addFolder": "klasör ekle",
+  "@addFolder": {
+    "description": "menu entry for adding a folder"
+  },
+  "editFolder": "klasörü düzenle",
+  "@editFolder": {
+    "description": "menu entry for editing a folder"
+  },
+  "deleteFolder": "klasörü sil",
+  "@deleteFolder": {
+    "description": "menu entry for deleting a folder"
   }
 }
