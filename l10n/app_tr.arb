@@ -11,11 +11,11 @@
   "@serverNotReached": {
     "description": "status message when the given URL could not be reached."
   },
-  "checkURLReachability": "sunucuya ulaşılıp ulaşılamadığını denetle",
+  "checkURLReachability": "Sunucuya ulaşılıp ulaşılamadığını denetle.",
   "@checkURLReachability": {
     "description": "check wether the server can be reached or not."
   },
-  "enterURL": "sunucu adresini girin!",
+  "enterURL": "Sunucu adresini girin!",
   "@enterURL": {
     "description": "prompt that the user hast to enter the server URL."
   },
