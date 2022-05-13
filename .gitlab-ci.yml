@@ -43,6 +43,7 @@ code_analyze:
   artifacts:
     reports:
       codequality: code-quality-report.json
+  allow_failure: true
 
 test:
   stage: test
