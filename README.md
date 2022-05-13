@@ -3,16 +3,16 @@
 [![pipeline status](https://gitlab.com/j0chn/nextcloud_password_client/badges/main/pipeline.svg)](https://gitlab.com/j0chn/nextcloud_password_client/-/commits/main)
 [![coverage report](https://gitlab.com/j0chn/nextcloud_password_client/badges/main/coverage.svg)](https://gitlab.com/j0chn/nextcloud_password_client/-/commits/main) 
 [![Lines of code](https://img.shields.io/tokei/lines/gitlab.com/j0chn/nextcloud_password_client)]()  
+[![Discord](https://img.shields.io/discord/924751179991363694)](https://discord.gg/C6PbpjPYB7)  
 
 <a href="https://hosted.weblate.org/engage/nextcloud_password_client/">
 <img src="https://hosted.weblate.org/widgets/nextcloud_password_client/-/287x66-grey.png" alt="Translation status" />
 </a>
 
-[![Discord](https://img.shields.io/discord/924751179991363694)](https://discord.gg/C6PbpjPYB7)
-
 I am again developing the app, I will do the tests little by little.
-For release on flathub, I wait on a plugin developer to release a newer version.  
+For release on flathub, I need to find out how to properly use linux keyring.
 For automatic windows builds, I wait for gitlab to fix missing dependencies on there windows runner.  
+Additionally I need to find out how to add dependencies to a msix package.
 You can find my plans in the [roadmap](https://gitlab.com/j0chn/nextcloud_password_client/-/wikis/Roadmap)
 
 ## About the app
