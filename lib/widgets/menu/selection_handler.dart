@@ -9,6 +9,8 @@ import 'package:provider/provider.dart';
 import 'package:nextcloud_password_client/constants/menu_constants.dart';
 import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
+import 'package:nextcloud_password_client/view_models/folder_list_view_model.dart';
+import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 
 void handleMenuItemSelection(BuildContext context, String value) {
   switch (value) {
@@ -25,6 +27,18 @@ void handleMenuItemSelection(BuildContext context, String value) {
     case reportBug:
       HttpUtils().openUrl(
           'https://gitlab.com/j0chn/nextcloud-password-client/-/issues');
+      break;
+    case deletePassword:
+      PasswordListViewModel passwordListViewModel =
+          context.read<PasswordListViewModel>();
+      passwordListViewModel.delete(context,
+          passwordId: context.read<ViewState>().selectedPassword);
+      break;
+    case deleteFolder:
+      FolderListViewModel folderListViewModel =
+          context.read<FolderListViewModel>();
+      folderListViewModel.delete(context,
+          folderId: context.read<ViewState>().selectedFolder);
       break;
     default:
       showToast("not yet implemented", context: context);

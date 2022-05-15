@@ -313,8 +313,8 @@ class PasswordListViewModel extends ChangeNotifier
     } else {
       return;
     }
-    HttpUtils()
-        .httpDelete(apiGetPasswordDelete, body: jsonEncode({'id': passwordId}));
+    HttpUtils().httpDelete(apiPostPasswordDelete,
+        body: jsonEncode({'id': passwordViewModel.id}));
 
     for (List<PasswordViewModel> pws in passwordViewModels.values) {
       pws.remove(passwordViewModel);
@@ -324,5 +324,6 @@ class PasswordListViewModel extends ChangeNotifier
     _passwordRows.clear();
     _passwordRows.addAll(getPasswordRows(context, _filteredPasswordViewModels));
     resetPlutoGrid(context);
+    notifyListeners();
   }
 }
