@@ -11,15 +11,15 @@
   "@serverNotReached": {
     "description": "status message when the given URL could not be reached."
   },
-  "checkURLReachability": "check if the server is reachable",
+  "checkURLReachability": "Check if the server is reachable.",
   "@checkURLReachability": {
     "description": "check wether the server can be reached or not."
   },
-  "enterURL": "enter server address!",
+  "enterURL": "Enter server address!",
   "@enterURL": {
     "description": "prompt that the user hast to enter the server URL."
   },
-  "filepath": "fielpah",
+  "filepath": "filepath",
   "@filepath": {
     "description": "filepath of local copy"
   },
@@ -52,6 +52,7 @@
     "description": "checkbox if the user wants to save the credentials on local hard drive"
   },
   "continueText": "continue",
+  "@continueText": {},
   "enterMasterPassword": "Please enter your masterpassword",
   "@enterMasterPassword": {
     "description": "title for popup to enter the masterpassword"
@@ -89,9 +90,7 @@
     "description": "title for popup to enter the credentials"
   },
   "nameColumn": "Name",
-  "@labelColumn": {
-    "description": "Name for the password"
-  },
+  "@nameColumn": {},
   "usernameColumn": "User",
   "@usernameColumn": {
     "description": "User for the password"
@@ -137,9 +136,7 @@
     "description": "String for the menu item to display settings"
   },
   "helpMenu": "Help",
-  "@HelpMenu": {
-    "description": "String for the menu bar to display help"
-  },
+  "@helpMenu": {},
   "helpMenuTooltip": "Get help and further information",
   "@helpMenuTooltip": {
     "description": "Tooltip for menuButton for help and further information"
@@ -273,16 +270,15 @@
     "description": "SSEv2 Advanced encryption (SSE V2)"
   },
   "noEncryption": "No encryption",
-  "@noneEncryption": {
-    "description": "No encryption"
-  },
+  "@noEncryption": {},
   "serverEncryption": "server encryption",
   "@serverEncryption": {
     "description": "server encryption"
   },
   "clientEncryption": "client encryption",
   "@clientEncryption": {
-    "description": "client encryption"},
+    "description": "client encryption"
+  },
   "id": "ID",
   "@id": {
     "description": "ID"
@@ -295,10 +291,9 @@
   "@created": {
     "description": "created"
   },
-
-    "statistics": "statistics",
-    "@statistics": {
-      "description": "statistical password details"
+  "statistics": "statistics",
+  "@statistics": {
+    "description": "statistical password details"
   },
   "themes": "Themes",
   "@themes": {
@@ -308,47 +303,48 @@
   "@login": {
     "description": "login"
   },
-    "general": "General",
-    "@general": {
-      "description": "general password details"
+  "general": "General",
+  "@general": {
+    "description": "general password details"
   },
   "share": "Share",
   "@share": {
-    "description": "manage password shares"},
-
-  "passwordRemoteUpdateError": "The password could not be updated remotely. The changes are saved locally and might be overwritten from server again at some time",
+    "description": "manage password shares"
+  },
+  "passwordRemoteUpdateError": "The password could not be updated remotely. The changes are saved locally and might be overwritten from server again at some time!",
   "@passwordRemoteUpdateError": {
-    "description": "the password could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"},
-  
+    "description": "the password could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+  },
   "passwordMenu": "Password options",
   "@passwordMenu": {
-    "description": "menu for password options"},
-      
+    "description": "menu for password options"
+  },
   "folderMenu": "Folder options",
   "@folderMenu": {
-    "description": "menu for folder options"},
-
+    "description": "menu for folder options"
+  },
   "addPassword": "add password",
   "@addPassword": {
-    "description": "menu entry for adding a password"},
-  
+    "description": "menu entry for adding a password"
+  },
   "editPassword": "edit password",
   "@editPassword": {
-    "description": "menu entry for editing a password"},
-  
+    "description": "menu entry for editing a password"
+  },
   "deletePassword": "delete password",
   "@deletePassword": {
-    "description": "menu entry for deleting a password"},
-  
+    "description": "menu entry for deleting a password"
+  },
   "addFolder": "add folder",
   "@addFolder": {
-    "description": "menu entry for adding a folder"},
-  
+    "description": "menu entry for adding a folder"
+  },
   "editFolder": "edit folder",
   "@editFolder": {
-    "description": "menu entry for editing a folder"},
-  
+    "description": "menu entry for editing a folder"
+  },
   "deleteFolder": "delete folder",
   "@deleteFolder": {
-    "description": "menu entry for deleting a folder"}
+    "description": "menu entry for deleting a folder"
+  }
 }

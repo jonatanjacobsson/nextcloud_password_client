@@ -1,1 +1,350 @@
-{}
+{
+  "masterPasswordException": "Le mot de passe maître est incorrect",
+  "@masterPasswordException": {
+    "description": "the entered masterpassword is not valid"
+  },
+  "clientPassword": "Mot de passe du client",
+  "@clientPassword": {
+    "description": "password to secure the client itseld"
+  },
+  "enterClientPassword": "Veuillez saisir le mot de passe de votre client",
+  "@enterClientPassword": {
+    "description": "title for popup to enter the client password"
+  },
+  "ignoreMissingCredentials": "Ne plus afficher ce message ?",
+  "@ignoreMissingCredentials": {
+    "description": "ignore missing credentials and work with local data if available"
+  },
+  "enterCredentials": "Veuillez saisir vos identifiants",
+  "@enterCredentials": {
+    "description": "title for popup to enter the credentials"
+  },
+  "nameColumn": "Nom",
+  "@nameColumn": {},
+  "urlColumn": "URL",
+  "@urlColumn": {
+    "description": "Url to the website of the password"
+  },
+  "detailsColumn": "Informations",
+  "@detailsColumn": {
+    "description": "Details to the password"
+  },
+  "revisionColumn": "Révisions",
+  "@revisionColumn": {
+    "description": "Revisions to the password"
+  },
+  "sharedColumn": "Partagé",
+  "@sharedColumn": {
+    "description": "Is the password shared with other users"
+  },
+  "systemMenu": "Système",
+  "@systemMenu": {
+    "description": "String for the menu bar to display system"
+  },
+  "settingsMenuItem": "Paramètres",
+  "@settingsMenuItem": {
+    "description": "String for the menu item to display settings"
+  },
+  "helpMenu": "Aide",
+  "@helpMenu": {},
+  "createLocalCopy": "Sauvegarder le mot de passe localement ?",
+  "@createLocalCopy": {
+    "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
+  },
+  "serverReached": "Le serveur est joignable.",
+  "@serverReached": {
+    "description": "status message when the given URL could be reached."
+  },
+  "serverNotReached": "Le serveur est injoignable.",
+  "@serverNotReached": {
+    "description": "status message when the given URL could not be reached."
+  },
+  "checkURLReachability": "Vérifier si le serveur est joignable",
+  "@checkURLReachability": {
+    "description": "check wether the server can be reached or not."
+  },
+  "enterURL": "Saisissez l'adresse du serveur !",
+  "@enterURL": {
+    "description": "prompt that the user hast to enter the server URL."
+  },
+  "filePickerTitle": "Sélectionner un fichier (chemin)",
+  "@filePickerTitle": {
+    "description": "title for the file picker dialog"
+  },
+  "userName": "Nom d'utilisateur",
+  "@userName": {
+    "description": "name of the login user"
+  },
+  "enterUserName": "Saisissez votre nom d'utilisateur",
+  "@enterUserName": {
+    "description": "prompt to enter the username"
+  },
+  "password": "Mot de passe",
+  "@password": {
+    "description": "password"
+  },
+  "enterPassword": "Saisissez votre mot de passe",
+  "@enterPassword": {
+    "description": "prompt to enter the password"
+  },
+  "checkLogin": "Vérifier si les identifiants sont valides",
+  "@checkLogin": {
+    "description": "check wether the given credentials are valid or not"
+  },
+  "saveCredentials": "Sauvegarder les identifiants localement ?",
+  "@saveCredentials": {
+    "description": "checkbox if the user wants to save the credentials on local hard drive"
+  },
+  "continueText": "Continuer",
+  "@continueText": {},
+  "systemMenuTooltip": "Menu des éléments relatifs au système",
+  "@systemMenuTooltip": {
+    "description": "Tooltip for menuButton for system related topics"
+  },
+  "helpMenuTooltip": "Obtenir de l'aide et d'autres informations",
+  "@helpMenuTooltip": {
+    "description": "Tooltip for menuButton for help and further information"
+  },
+  "onlineHelpMenuItem": "Aide en ligne",
+  "@onlineHelpMenuItem": {
+    "description": "String for the menu item to display Online-Help"
+  },
+  "donationMenuItem": "Faire un don",
+  "@donationMenuItem": {
+    "description": "String for the menu item to display Donate"
+  },
+  "aboutMenuItem": "À propos",
+  "@aboutMenuItem": {
+    "description": "String for the menu item to display About"
+  },
+  "accept": "Accepter",
+  "@accept": {
+    "description": "accept"
+  },
+  "decline": "Refuser",
+  "@decline": {
+    "description": "decline"
+  },
+  "filepath": "Chemin du fichier",
+  "@filepath": {
+    "description": "filepath of local copy"
+  },
+  "logout": "Se déconnecter",
+  "@logout": {
+    "description": "logout from server"
+  },
+  "about": "À propos",
+  "@about": {
+    "description": "about the app"
+  },
+  "tags": "Étiquettes",
+  "@tags": {
+    "description": "tags of passwords"
+  },
+  "security": "Sécurité",
+  "@security": {
+    "description": "security level of passwords"
+  },
+  "secure": "Sécurisé",
+  "@secure": {
+    "description": "security level 'secure' of passwords"
+  },
+  "weak": "Faible",
+  "@weak": {
+    "description": "security level 'weak' of passwords"
+  },
+  "breached": "Faillible",
+  "@breached": {
+    "description": "security level 'breached' of passwords"
+  },
+  "sharedWithYou": "Partagé avec vous",
+  "@sharedWithYou": {
+    "description": "passwords someone shared with you"
+  },
+  "sharedByYou": "Partagé par vous",
+  "@sharedByYou": {
+    "description": "passwords you shared with someone"
+  },
+  "passwords": "Mots de passe",
+  "@passwords": {
+    "description": "passwords"
+  },
+  "folder": "Dossier",
+  "@folder": {
+    "description": "folder"
+  },
+  "dark": "Sombre",
+  "@dark": {
+    "description": "dark theme"
+  },
+  "light": "Clair",
+  "@light": {
+    "description": "light theme"
+  },
+  "expired": "Non sécurisé (expiré)",
+  "@expired": {
+    "description": "the password is unsecure because it has not been changed in a long time"
+  },
+  "duplicate": "Non sécurisé (doublon)",
+  "@duplicate": {
+    "description": "the password is unsecure because it already use elsewhere"
+  },
+  "sse1r1": "Chiffrement standard SSEv1r1 (1ère génération)",
+  "@sse1r1": {
+    "description": "SSEv1r1 Simple encryption (Gen. 1)"
+  },
+  "ssev1r2": "Chiffrement standard SSEv1r2 (2e génération)",
+  "@ssev1r2": {
+    "description": "SSEv1r2 Simple encryption (Gen. 2)"
+  },
+  "ssev2": "Chiffrement avancé SSEv2 (SSE V2)",
+  "@ssev2": {
+    "description": "SSEv2 Advanced encryption (SSE V2)"
+  },
+  "noEncryption": "Pas de chiffrement",
+  "@noEncryption": {},
+  "serverEncryption": "Chiffrement du serveur",
+  "@serverEncryption": {
+    "description": "server encryption"
+  },
+  "clientEncryption": "Chiffrement du client",
+  "@clientEncryption": {
+    "description": "client encryption"
+  },
+  "id": "ID",
+  "@id": {
+    "description": "ID"
+  },
+  "lastEdited": "Dernière modification",
+  "@lastEdited": {
+    "description": "last edited"
+  },
+  "created": "Créé",
+  "@created": {
+    "description": "created"
+  },
+  "statistics": "Statistiques",
+  "@statistics": {
+    "description": "statistical password details"
+  },
+  "themes": "Thèmes",
+  "@themes": {
+    "description": "themes"
+  },
+  "login": "Se connecter",
+  "@login": {
+    "description": "login"
+  },
+  "share": "Partager",
+  "@share": {
+    "description": "manage password shares"
+  },
+  "passwordMenu": "Options du mot de passe",
+  "@passwordMenu": {
+    "description": "menu for password options"
+  },
+  "folderMenu": "Options du dossier",
+  "@folderMenu": {
+    "description": "menu for folder options"
+  },
+  "addPassword": "Ajouter un mot de passe",
+  "@addPassword": {
+    "description": "menu entry for adding a password"
+  },
+  "editPassword": "Modifier le mot de passe",
+  "@editPassword": {
+    "description": "menu entry for editing a password"
+  },
+  "deletePassword": "Supprimer le mot de passe",
+  "@deletePassword": {
+    "description": "menu entry for deleting a password"
+  },
+  "addFolder": "Ajouter un dossier",
+  "@addFolder": {
+    "description": "menu entry for adding a folder"
+  },
+  "editFolder": "Modifier le dossier",
+  "@editFolder": {
+    "description": "menu entry for editing a folder"
+  },
+  "deleteFolder": "Supprimer le dossier",
+  "@deleteFolder": {
+    "description": "menu entry for deleting a folder"
+  },
+  "passwordColumn": "Mot de passe",
+  "@passwordColumn": {
+    "description": "the password itself"
+  },
+  "saveMasterPassword": "Sauvegarder le mot de passe maître ?",
+  "@saveMasterPassword": {
+    "description": "label for the checkbox if the master password shall be saved"
+  },
+  "enterMasterPassword": "Veuillez saisir votre mot de passe maître",
+  "@enterMasterPassword": {
+    "description": "title for popup to enter the masterpassword"
+  },
+  "credentialInputException": "Le mot de passe maître est incorrect",
+  "@credentialInputException": {
+    "description": "the entered masterpassword is not valid"
+  },
+  "clientPasswordException": "Le mot de passe du client est incorrect",
+  "@clientPasswordException": {
+    "description": "the entered client password is not valid"
+  },
+  "usernameColumn": "Utilisateur",
+  "@usernameColumn": {
+    "description": "User for the password"
+  },
+  "notesColumn": "Notes",
+  "@notesColumn": {
+    "description": "Notes to the password"
+  },
+  "statusColumn": "Statut",
+  "@statusColumn": {
+    "description": "The passwords security status (secure, unsecure...)"
+  },
+  "general": "Général",
+  "@general": {
+    "description": "general password details"
+  },
+  "reportIssueMenuItem": "Signaler un problème",
+  "@reportIssueMenuItem": {
+    "description": "String for the menu item to display Report an issue"
+  },
+  "syncRate": "Intervalle de synchronisation",
+  "@syncRate": {
+    "description": "time between object retrieval from server"
+  },
+  "favorites": "Favoris",
+  "@favorites": {
+    "description": "favorites passwords"
+  },
+  "passwordRemoteUpdateError": "Le mot de passe n'a pas pu être mis à jour sur le serveur distant. Les modifications sont sauvegardées localement et peuvent être écrasées par le serveur ultérieurement!",
+  "@passwordRemoteUpdateError": {
+    "description": "the password could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+  },
+  "save": "Sauvegarder",
+  "@save": {
+    "description": "save"
+  },
+  "recent": "Récemment utilisé",
+  "@recent": {
+    "description": "recently used passwords"
+  },
+  "all": "Tout",
+  "@all": {
+    "description": "all passwords"
+  },
+  "custom": "Personnalisé",
+  "@custom": {
+    "description": "custom theme"
+  },
+  "addTag": "Ajouter une étiquette",
+  "@addTag": {
+    "description": "add tag to password"
+  },
+  "shared": "Partagé",
+  "@shared": {
+    "description": "shared passwords"
+  }
+}
