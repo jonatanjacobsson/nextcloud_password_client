@@ -15,21 +15,21 @@ Widget getFolderMenu(BuildContext context) {
     onSelected: (value) => handleMenuItemSelection(context, value),
     itemBuilder: (context) => <PopupMenuEntry<String>>[
       PopupMenuItem<String>(
-        value: onlineHelp,
+        value: addFolder,
         child: ListTile(
           leading: const Icon(Icons.add),
           title: Text(AppLocalizations.of(context)!.addFolder),
         ),
       ),
       PopupMenuItem<String>(
-        value: donate,
+        value: editFolder,
         child: ListTile(
           leading: const Icon(Icons.edit),
           title: Text(AppLocalizations.of(context)!.editFolder),
         ),
       ),
       PopupMenuItem<String>(
-        value: reportBug,
+        value: deleteFolder,
         child: ListTile(
           leading: const Icon(Icons.delete),
           title: Text(AppLocalizations.of(context)!.deleteFolder),

@@ -1,10 +1,15 @@
+// Dart imports:
+import 'dart:convert';
+
 // Flutter imports:
 import 'package:flutter/material.dart';
 
 // Project imports:
+import 'package:nextcloud_password_client/constants/api_constants.dart';
 import 'package:nextcloud_password_client/interfaces/view_model_interface.dart';
 import 'package:nextcloud_password_client/models/folder_model.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
+import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:nextcloud_password_client/view_models/folder_view_model.dart';
 
 class FolderListViewModel extends ChangeNotifier implements ViewModelInterface {
@@ -106,6 +111,39 @@ class FolderListViewModel extends ChangeNotifier implements ViewModelInterface {
       for (FolderViewModel folderViewModel in folderViewModels) {
         folderViewModel.refreshModel(
             fromModel: folderViewModel.folderModel, toModel: folderViewModel);
+      }
+    }
+  }
+
+  void delete(BuildContext context,
+      {String? folderId, FolderViewModel? folder}) async {
+    late FolderViewModel folderViewModel;
+
+    if (folderId != null) {
+      folderViewModel = getFolderById(folderId);
+    } else if (folder != null) {
+      folderViewModel = folder;
+    } else {
+      return;
+    }
+    if (folderViewModel.id == apiRootFolder) {
+      return;
+    }
+    HttpUtils().httpDelete(apiPostFolderDelete,
+        body: jsonEncode({'id': folderViewModel.id}));
+
+    removeFolder(folderViewModel);
+    notifyListeners();
+  }
+
+  void removeFolder(FolderViewModel folderViewModel) {
+    if (_folderViewModels.containsValue(folderViewModel)) {
+      _folderViewModels.remove(folderViewModel.id);
+    } else {
+      for (List<FolderViewModel> folders in _folderViewModels.values) {
+        if (folders.contains(folderViewModel)) {
+          folders.remove(folderViewModel);
+        }
       }
     }
   }
