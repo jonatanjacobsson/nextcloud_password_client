@@ -59,7 +59,7 @@
   "@serverNotReached": {
     "description": "status message when the given URL could not be reached."
   },
-  "checkURLReachability": "Vérifier si le serveur est joignable",
+  "checkURLReachability": "Vérifier si le serveur est joignable.",
   "@checkURLReachability": {
     "description": "check wether the server can be reached or not."
   },
