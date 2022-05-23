@@ -12,7 +12,7 @@ import 'package:nextcloud_password_client/screens/settings_topic_list.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 
 Widget getSettings(BuildContext context) {
-  settingsItems selectedSetting =
+  SettingsItems selectedSetting =
       context.watch<ViewState>().selectedSettingsItem;
   MultiSplitViewController settingsSplitController =
       MultiSplitViewController(areas: [Area(weight: 0.3), Area(weight: 0.3)]);
@@ -27,10 +27,10 @@ Widget getSettings(BuildContext context) {
   );
 
   MultiSplitViewTheme settingsSplitTheme = MultiSplitViewTheme(
-      child: settingsSplitView,
       data: MultiSplitViewThemeData(
           dividerThickness: 1,
-          dividerPainter: DividerPainters.background(color: Colors.white)));
+          dividerPainter: DividerPainters.background(color: Colors.white)),
+      child: settingsSplitView);
 
   return Column(
     children: [

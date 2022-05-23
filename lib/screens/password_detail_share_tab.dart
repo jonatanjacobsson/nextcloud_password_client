@@ -23,18 +23,18 @@ Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
         children: [
           owner.toString().isNotEmpty
               ? SizedBox(
-                  child: Text(password.passwordShareView.owner['name'] +
-                      ' shared this password with you'),
                   width: 400,
                   height: 30,
+                  child: Text(password.passwordShareView.owner['name'] +
+                      ' shared this password with you'),
                 )
               : const SizedBox.shrink(),
         ],
       ),
       SizedBox(
+        width: 400,
         child: getGeneralTextInput(TextFieldController.userNameFieldController,
             label: 'Benutzer suchen'),
-        width: 400,
       ),
       Expanded(
         child: ListView.builder(

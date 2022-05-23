@@ -10,7 +10,6 @@ import 'package:nextcloud_password_client/widgets/menu/selection_handler.dart';
 
 Widget getPasswordMenu(BuildContext context) {
   return PopupMenuButton<String>(
-    child: Text(AppLocalizations.of(context)!.password),
     tooltip: AppLocalizations.of(context)!.passwordMenu,
     onSelected: (value) => handleMenuItemSelection(context, value),
     itemBuilder: (context) => <PopupMenuEntry<String>>[
@@ -36,5 +35,6 @@ Widget getPasswordMenu(BuildContext context) {
         ),
       ),
     ],
+    child: Text(AppLocalizations.of(context)!.password),
   );
 }

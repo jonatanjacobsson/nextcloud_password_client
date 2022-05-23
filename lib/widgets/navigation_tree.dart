@@ -24,19 +24,18 @@ import 'package:nextcloud_password_client/view_models/tag_view_model.dart';
 import 'package:nextcloud_password_client/widgets/favorite_button.dart';
 
 Widget createTree(BuildContext context) {
-  final TreeController _treeController =
-      TreeController(allNodesExpanded: false);
-  final ScrollController _detailScrollController = ScrollController();
-  final ScrollController _detailScrollController2 = ScrollController();
+  final TreeController treeController = TreeController(allNodesExpanded: false);
+  final ScrollController detailScrollController = ScrollController();
+  final ScrollController detailScrollController2 = ScrollController();
   SingleChildScrollView singleChildScrollView = SingleChildScrollView(
-    controller: _detailScrollController,
+    controller: detailScrollController,
     scrollDirection: Axis.vertical,
     child: SingleChildScrollView(
-      controller: _detailScrollController2,
+      controller: detailScrollController2,
       scrollDirection: Axis.horizontal,
       child: TreeView(
         iconSize: 20,
-        treeController: _treeController,
+        treeController: treeController,
         nodes: _createAllNodes(
           context.read<FolderListViewModel>().folderViewModels,
           apiRootFolder,
@@ -52,31 +51,30 @@ Widget createTree(BuildContext context) {
     case Nodes.folder:
       parentFolders =
           folderListViewModel.getParentFolder(viewState.selectedFolder);
-      _treeController.expandNode(const ValueKey(apiRootFolder));
+      treeController.expandNode(const ValueKey(apiRootFolder));
       for (String folder in parentFolders) {
-        _treeController.expandNode(ValueKey(folder));
+        treeController.expandNode(ValueKey(folder));
       }
       break;
     case Nodes.favorite:
-      _treeController.expandNode(const ValueKey('favorite'));
+      treeController.expandNode(const ValueKey('favorite'));
       if (viewState.selectedFolder.isNotEmpty) {
         parentFolders =
             folderListViewModel.getParentFolder(viewState.selectedFolder);
-        _treeController
-            .expandNode(ValueKey(viewState.selectedFolder + 'favorite'));
+        treeController
+            .expandNode(ValueKey('${viewState.selectedFolder}favorite'));
       } else if (viewState.selectedTag.isNotEmpty) {
-        _treeController
-            .expandNode(ValueKey(viewState.selectedTag + 'favorite'));
+        treeController.expandNode(ValueKey('${viewState.selectedTag}favorite'));
       }
       break;
     case Nodes.shared:
-      _treeController.expandNode(const ValueKey("shares"));
+      treeController.expandNode(const ValueKey("shares"));
       break;
     case Nodes.tag:
-      _treeController.expandNode(const ValueKey('tags'));
+      treeController.expandNode(const ValueKey('tags'));
       break;
     case Nodes.security:
-      _treeController.expandNode(const ValueKey('security'));
+      treeController.expandNode(const ValueKey('security'));
       break;
     case Nodes.all:
       break;
@@ -89,13 +87,13 @@ Widget createTree(BuildContext context) {
 Widget _nodeRow(
     Icon icon, String id, String text, BuildContext context, String type,
     {FavoriteIcon? favIcon}) {
-  return Row(children: [
+  return Row(mainAxisSize: MainAxisSize.min, children: [
     favIcon ?? const SizedBox.shrink(),
     icon,
     const SizedBox(width: 5),
     Text(text),
     _nodeMenubutton(context, id, type),
-  ], mainAxisSize: MainAxisSize.min);
+  ]);
 }
 
 _nodeMenubutton(BuildContext context, String id, String type) {
@@ -542,7 +540,7 @@ List<TreeNode> _createFolders(Map<String, List<FolderViewModel>> folderMap,
                 : null),
       ),
       key: favorite
-          ? ValueKey(folderViewModel.id + 'favorite')
+          ? ValueKey('${folderViewModel.id}favorite')
           : ValueKey(folderViewModel.id),
     )
   ];

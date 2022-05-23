@@ -1,4 +1,7 @@
 // Flutter imports:
+// ignore_for_file: library_private_types_in_public_api
+
+// Flutter imports:
 import 'package:flutter/material.dart';
 
 // Package imports:
@@ -25,24 +28,24 @@ class _ThemesDropDownState extends State<ThemesDropDown> {
         value: selectedTheme,
         items: [
           DropdownMenuItem(
-            child: Text(AppLocalizations.of(context)!.dark),
             value: Themes.dark,
+            child: Text(AppLocalizations.of(context)!.dark),
           ),
           DropdownMenuItem(
-            child: Text(AppLocalizations.of(context)!.light),
             value: Themes.light,
+            child: Text(AppLocalizations.of(context)!.light),
           ),
           const DropdownMenuItem(
-            child: Text("Nextcloud"),
             value: Themes.nextcloud,
+            child: Text("Nextcloud"),
           ),
           /*DropdownMenuItem(
             child: Text("System"),
             value: Themes.system,
           ),*/
           DropdownMenuItem(
-            child: Text(AppLocalizations.of(context)!.custom),
             value: Themes.custom,
+            child: Text(AppLocalizations.of(context)!.custom),
           ),
         ],
         onChanged: (value) {

@@ -1,4 +1,7 @@
 // Dart imports:
+// ignore_for_file: use_build_context_synchronously
+
+// Dart imports:
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -56,64 +59,64 @@ class NextcloudAuthProvider {
 
   Future<void> _requestSession(String serverUrl) async {
     HttpUtils().setLoginData(_serverUrl, _username, _password, _session);
-    http.Response _requestSessionResponse =
+    http.Response requestSessionResponse =
         await HttpUtils().httpGet(apiSessionRequest);
-    final _apiResponse =
-        json.decode(_requestSessionResponse.body) as Map<String, dynamic>;
-    if (_requestSessionResponse.statusCode == successStatus) {
-      await _handleSessionRequestResponse(_apiResponse);
+    final apiResponse =
+        json.decode(requestSessionResponse.body) as Map<String, dynamic>;
+    if (requestSessionResponse.statusCode == successStatus) {
+      await _handleSessionRequestResponse(apiResponse);
     } else {
       throw CredentialsException(credentialsdError, credentialErrorCode);
     }
   }
 
   Future<void> _handleSessionRequestResponse(
-      Map<String, dynamic> _apiResponse) async {
-    if (_apiResponse.isEmpty) {
-    } else if (_apiResponse.containsKey(apiChallenge)) {
-      await _handleChallenge(_apiResponse[apiChallenge]);
-    } else if (_apiResponse.containsKey(apiToken)) {
+      Map<String, dynamic> apiResponse) async {
+    if (apiResponse.isEmpty) {
+    } else if (apiResponse.containsKey(apiChallenge)) {
+      await _handleChallenge(apiResponse[apiChallenge]);
+    } else if (apiResponse.containsKey(apiToken)) {
       //TODO:handle token here
     }
   }
 
-  Future<void> _handleChallenge(dynamic _challengeValues) async {
-    if (_challengeValues[apiType] == apiPWDv1r1) {
-      await _handlePWDV1(_challengeValues[apiSalts]);
+  Future<void> _handleChallenge(dynamic challengeValues) async {
+    if (challengeValues[apiType] == apiPWDv1r1) {
+      await _handlePWDV1(challengeValues[apiSalts]);
     }
   }
 
-  Future<void> _handlePWDV1(dynamic _salts) async {
+  Future<void> _handlePWDV1(dynamic salts) async {
     if (_masterPassword.isEmpty) {
       throw MasterPasswordException(
           masterPassworMissingdError, masterpasswordMissingErrorCode);
     } else {
-      final _p = utf8.encode(_masterPassword);
-      final _salt0 = Sodium.hex2bin(_salts[0]);
-      final _salt1 = Sodium.hex2bin(_salts[1]);
-      final _salt2 = Sodium.hex2bin(_salts[2]);
-      final x = Uint8List.fromList(_p + _salt0);
-      final _geneticHash =
-          Sodium.cryptoGenerichash(Sodium.cryptoGenerichashBytesMax, x, _salt1);
-      final _passwordHash = Sodium.cryptoPwhash(
+      final p = utf8.encode(_masterPassword);
+      final salt0 = Sodium.hex2bin(salts[0]);
+      final salt1 = Sodium.hex2bin(salts[1]);
+      final salt2 = Sodium.hex2bin(salts[2]);
+      final x = Uint8List.fromList(p + salt0);
+      final geneticHash =
+          Sodium.cryptoGenerichash(Sodium.cryptoGenerichashBytesMax, x, salt1);
+      final passwordHash = Sodium.cryptoPwhash(
         Sodium.cryptoBoxSeedbytes,
-        _geneticHash,
-        _salt2,
+        geneticHash,
+        salt2,
         Sodium.cryptoPwhashOpslimitInteractive,
         Sodium.cryptoPwhashMemlimitInteractive,
         Sodium.cryptoPwhashAlgDefault,
       );
-      final _secret = Sodium.bin2hex(_passwordHash);
-      http.Response _challengeResponse = await HttpUtils().httpPost(
+      final secret = Sodium.bin2hex(passwordHash);
+      http.Response challengeResponse = await HttpUtils().httpPost(
         apiSessionOpen,
-        body: jsonEncode({apiChallenge: _secret}),
+        body: jsonEncode({apiChallenge: secret}),
       );
-      if (_challengeResponse.statusCode == 200 &&
-          json.decode(_challengeResponse.body)[apiSuccess]) {
+      if (challengeResponse.statusCode == 200 &&
+          json.decode(challengeResponse.body)[apiSuccess]) {
         _session = _context.read<ConfigViewModel>().session =
-            _challengeResponse.headers['x-api-session'] as String;
+            challengeResponse.headers['x-api-session'] as String;
         HttpUtils().setLoginData(_serverUrl, _username, _password, _session);
-        _handleCSEv1r1(json.decode(_challengeResponse.body)['keys']['CSEv1r1']);
+        _handleCSEv1r1(json.decode(challengeResponse.body)['keys']['CSEv1r1']);
         _keepSessionAlive();
       } else {
         throw MasterPasswordException(
@@ -122,27 +125,27 @@ class NextcloudAuthProvider {
     }
   }
 
-  void _handleCSEv1r1(String _csev1r1) {
-    final _p = utf8.encode(_masterPassword) as Uint8List;
-    final _key = _csev1r1;
-    final _keyE = Sodium.hex2bin(_key);
-    final _keySalt = _keyE.sublist(0, Sodium.cryptoPwhashSaltbytes);
-    final _keyPayload = _keyE.sublist(Sodium.cryptoPwhashSaltbytes);
-    final _decryptionKey = Sodium.cryptoPwhash(
+  void _handleCSEv1r1(String csev1r1) {
+    final p = utf8.encode(_masterPassword) as Uint8List;
+    final key = csev1r1;
+    final keyE = Sodium.hex2bin(key);
+    final keySalt = keyE.sublist(0, Sodium.cryptoPwhashSaltbytes);
+    final keyPayload = keyE.sublist(Sodium.cryptoPwhashSaltbytes);
+    final decryptionKey = Sodium.cryptoPwhash(
       Sodium.cryptoBoxSeedbytes,
-      _p,
-      _keySalt,
+      p,
+      keySalt,
       Sodium.cryptoPwhashOpslimitInteractive,
       Sodium.cryptoPwhashMemlimitInteractive,
       Sodium.cryptoPwhashAlgDefault,
     );
-    final _nonce = _keyPayload.sublist(0, Sodium.cryptoSecretboxNoncebytes);
-    final _cipher = _keyPayload.sublist(Sodium.cryptoSecretboxNoncebytes);
-    final _keychainObject =
-        Sodium.cryptoSecretboxOpenEasy(_cipher, _nonce, _decryptionKey);
-    final _keyChainJsonString = utf8.decode(_keychainObject);
+    final nonce = keyPayload.sublist(0, Sodium.cryptoSecretboxNoncebytes);
+    final cipher = keyPayload.sublist(Sodium.cryptoSecretboxNoncebytes);
+    final keychainObject =
+        Sodium.cryptoSecretboxOpenEasy(cipher, nonce, decryptionKey);
+    final keyChainJsonString = utf8.decode(keychainObject);
     _keyChain = _context.read<ConfigViewModel>().keyChain =
-        KeyChain.fromMap(json.decode(_keyChainJsonString));
+        KeyChain.fromMap(json.decode(keyChainJsonString));
   }
 
   void _keepSessionAlive() {

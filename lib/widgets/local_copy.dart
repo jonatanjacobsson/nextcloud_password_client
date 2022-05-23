@@ -27,12 +27,12 @@ Widget _localCopyText(BuildContext context) {
 }
 
 Widget _localCopyCheckBox(BuildContext context) {
-  bool _useLocalCopy = context.watch<ConfigViewModel>().useLocalCopy;
+  bool useLocalCopy = context.watch<ConfigViewModel>().useLocalCopy;
   return Checkbox(
     checkColor: Colors.white,
-    value: _useLocalCopy,
+    value: useLocalCopy,
     onChanged: (value) {
-      context.read<ConfigViewModel>().useLocalCopy = !_useLocalCopy;
+      context.read<ConfigViewModel>().useLocalCopy = !useLocalCopy;
     },
   );
 }

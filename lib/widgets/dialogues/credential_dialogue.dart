@@ -1,4 +1,7 @@
 // Flutter imports:
+// ignore_for_file: use_build_context_synchronously
+
+// Flutter imports:
 import 'package:flutter/material.dart';
 
 // Package imports:
@@ -91,12 +94,12 @@ class _IgnoreMissingCredentialsCheckBoxState
   @override
   Widget build(BuildContext context) {
     ViewState viewState = context.read<ViewState>();
-    bool _ignoreMissingCredentials = viewState.ignoreMissingCredentials;
+    bool ignoreMissingCredentials = viewState.ignoreMissingCredentials;
     return Checkbox(
       checkColor: Colors.white,
-      value: _ignoreMissingCredentials,
+      value: ignoreMissingCredentials,
       onChanged: (value) {
-        viewState.ignoreMissingCredentials = !_ignoreMissingCredentials;
+        viewState.ignoreMissingCredentials = !ignoreMissingCredentials;
       },
     );
   }

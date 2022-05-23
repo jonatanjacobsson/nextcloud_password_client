@@ -54,13 +54,13 @@ Widget passwordStatisticsDetails(
       Row(
         children: [
           Text(AppLocalizations.of(context)!.revisionColumn),
-          Text(password.revisions.length.toString() + ' revisions'),
+          Text('${password.revisions.length} revisions'),
         ],
       ),
       Row(
         children: [
           Text(AppLocalizations.of(context)!.sharedColumn),
-          Text(password.shareViewModels.length.toString() + ' shares'),
+          Text('${password.shareViewModels.length} shares'),
         ],
       ),
     ],

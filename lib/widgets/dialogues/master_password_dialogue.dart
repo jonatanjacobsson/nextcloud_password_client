@@ -84,14 +84,14 @@ class _SaveCredentialCheckBox extends StatefulWidget {
 class _SaveCredentialCheckBoxState extends State<_SaveCredentialCheckBox> {
   @override
   Widget build(BuildContext context) {
-    bool _saveMasterPassword =
+    bool saveMasterPassword =
         context.watch<ConfigViewModel>().saveMasterPassword;
     return Checkbox(
       checkColor: Colors.white,
-      value: _saveMasterPassword,
+      value: saveMasterPassword,
       onChanged: (value) {
         context.read<ConfigViewModel>().saveMasterPassword =
-            !_saveMasterPassword;
+            !saveMasterPassword;
       },
     );
   }

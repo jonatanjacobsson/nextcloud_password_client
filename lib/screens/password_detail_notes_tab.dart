@@ -17,13 +17,13 @@ Widget getPasswordNotesTab(BuildContext context, PasswordViewModel password) {
       TextFieldController.passwordController;
   passwordController.text =
       configViewModel.keyChain.decrypt(password.cseKey, password.password);
-  final ScrollController _detailScrollController = ScrollController();
-  final ScrollController _detailScrollController2 = ScrollController();
+  final ScrollController detailScrollController = ScrollController();
+  final ScrollController detailScrollController2 = ScrollController();
   return SingleChildScrollView(
-    controller: _detailScrollController,
+    controller: detailScrollController,
     scrollDirection: Axis.vertical,
     child: SingleChildScrollView(
-      controller: _detailScrollController2,
+      controller: detailScrollController2,
       scrollDirection: Axis.horizontal,
       child: SingleChildScrollView(
         child: MarkdownBody(

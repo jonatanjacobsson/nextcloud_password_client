@@ -89,9 +89,9 @@ class PasswordRouterDelegate extends RouterDelegate<PageConfiguration>
   }
 
   MaterialPage _createPage(Widget child, PageConfiguration pageConfig) {
-    final LocalKey? _key = Key(pageConfig.key) as LocalKey;
+    final LocalKey key = Key(pageConfig.key) as LocalKey;
     return MaterialPage(
-        child: child, key: _key, name: pageConfig.path, arguments: pageConfig);
+        child: child, key: key, name: pageConfig.path, arguments: pageConfig);
   }
 
   void _addPageData(Widget child, PageConfiguration pageConfig) {
@@ -101,11 +101,11 @@ class PasswordRouterDelegate extends RouterDelegate<PageConfiguration>
   }
 
   void _addPage(PageConfiguration? pageConfig) {
-    final _shouldAddPage = _pages.isEmpty ||
+    final shouldAddPage = _pages.isEmpty ||
         (_pages.last.arguments as PageConfiguration).uiPage !=
             pageConfig!.uiPage;
 
-    if (_shouldAddPage) {
+    if (shouldAddPage) {
       switch (pageConfig!.uiPage) {
         case RoutingPath.login:
           _addPageData(const LoginScreen(), loginPageConfig);
@@ -157,10 +157,10 @@ class PasswordRouterDelegate extends RouterDelegate<PageConfiguration>
 
   @override
   Future<void> setNewRoutePath(PageConfiguration? configuration) {
-    final _shouldAddPage = _pages.isEmpty ||
+    final shouldAddPage = _pages.isEmpty ||
         (_pages.last.arguments as PageConfiguration).uiPage !=
             configuration!.uiPage;
-    if (_shouldAddPage) {
+    if (shouldAddPage) {
       _pages.clear();
       _addPage(configuration);
     }

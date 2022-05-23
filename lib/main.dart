@@ -61,11 +61,11 @@ void main(List<String> args) async {
   }, (error, stackTrace) async {
     final directory = await getApplicationDocumentsDirectory();
 
-    final path = directory.path + '/' + npcFolder;
+    final path = '${directory.path}/$npcFolder';
 
     final file = await File('$path/error.log').create(recursive: true);
     var sink = file.openWrite(mode: FileMode.append);
-    sink.writeln('Unhandled Exception at ' + DateTime.now().toString());
+    sink.writeln('Unhandled Exception at ${DateTime.now().toString()}');
     sink.writeln('-----------------------------------------------------');
     sink.writeln(error.toString());
     sink.writeln(stackTrace.toString());

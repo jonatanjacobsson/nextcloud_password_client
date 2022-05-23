@@ -1,4 +1,7 @@
 // Flutter imports:
+// ignore_for_file: library_private_types_in_public_api, use_build_context_synchronously
+
+// Flutter imports:
 import 'package:flutter/material.dart';
 
 // Package imports:
@@ -26,10 +29,10 @@ Widget serverConnection(BuildContext context) {
         }), label: AppLocalizations.of(context)!.enterURL, prefix: apiProtocol),
       ),
       Container(
-        child: checkButton,
         height: 50,
         width: 50,
         margin: const EdgeInsets.only(left: 10),
+        child: checkButton,
       ),
     ],
   );

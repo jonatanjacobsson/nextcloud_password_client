@@ -12,7 +12,7 @@ class LoadingOverlay {
     showDialog(
       context: _context,
       barrierDismissible: false,
-      builder: (BuildContext _context) {
+      builder: (BuildContext context) {
         return _FullScreenLoader();
       },
     );

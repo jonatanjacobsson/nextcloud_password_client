@@ -11,6 +11,9 @@ import 'package:ffi/ffi.dart';
 // Project imports:
 import 'sodium_exception.dart';
 
+// Package imports:
+// ignore_for_file: depend_on_referenced_packages
+
 extension Uint8Pointer on Pointer<Uint8> {
   Uint8List toList(int length) {
     final builder = BytesBuilder();
