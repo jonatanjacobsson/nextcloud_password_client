@@ -44,14 +44,10 @@ import 'package:nextcloud_password_client/view_models/tag_list_view_model.dart';
 //import 'package:flutter_sodium/flutter_sodium.dart';
 
 void main(List<String> args) async {
-  /*if (runWebViewTitleBarWidget(args)) {
-    return;
-  }
-  WidgetsFlutterBinding.ensureInitialized();*/
   runZonedGuarded(() async {
-    await initializeApp();
+    bool initError = await initializeApp();
 
-    runApp(await myApp()); // starting point of app
+    runApp(await myApp(initError)); // starting point of app
     doWhenWindowReady(() {
       appWindow.minSize = const Size(500, 500);
       appWindow.size = const Size(1500, 1000);
@@ -74,9 +70,13 @@ void main(List<String> args) async {
   });
 }
 
-Future<void> initializeApp() async {
-  Sodium.init();
-  await Hive.initFlutter(npcFolder);
+Future<bool> initializeApp() async {
+  try {
+    Sodium.init();
+    await Hive.initFlutter(npcFolder);
+  } catch (e) {
+    return true;
+  }
   Hive.registerAdapter(ConfigModelAdapter());
   Hive.registerAdapter(FolderModelAdapter());
   Hive.registerAdapter(PasswordModelAdapter());
@@ -90,70 +90,94 @@ Future<void> initializeApp() async {
   Hive.registerAdapter(SecurityAdapter());
   Hive.registerAdapter(NodesAdapter());
   await DataAccessLayer().openBoxes();
+  return false;
 }
 
-Future<StatelessWidget> myApp() async {
-  ConfigViewModel configViewModel = ConfigViewModel();
-  ServerConfigViewModel serverConfigViewModel = ServerConfigViewModel();
+Future<StatelessWidget> myApp(bool initError) async {
   ViewState viewState = ViewState();
-  FolderListViewModel folderListViewModel = FolderListViewModel();
-  TagListViewModel tagListViewModel = TagListViewModel();
-  PasswordListViewModel passwordListViewModel = PasswordListViewModel();
-  CredentialsViewModel credentialsViewModel = CredentialsViewModel();
-  await Future.wait([
-    configViewModel.initialize(),
-    serverConfigViewModel.initialize(),
-    viewState.initialize(),
-    folderListViewModel.initialize(),
-    passwordListViewModel.initialize(),
-    credentialsViewModel.initialize(),
-    tagListViewModel.initialize()
-  ]);
-  viewState.isLoggedIn =
-      viewState.isURLReachable = configViewModel.loginSucceeded;
   final parser = PasswordRouteParser();
-  final delegate = PasswordRouterDelegate(viewState);
-  HttpUtils().setLoginData(
-      configViewModel.serverURL,
-      credentialsViewModel.userName,
-      credentialsViewModel.password,
-      configViewModel.session);
-  configViewModel.loginSucceeded
-      ? delegate.setInitialRoutePath(passwordScreenPageConfig)
-      : delegate.setInitialRoutePath(loginPageConfig);
-  return MultiProvider(
-    providers: [
-      ChangeNotifierProvider.value(
-        value: configViewModel,
+
+  if (!initError) {
+    ConfigViewModel configViewModel = ConfigViewModel();
+    ServerConfigViewModel serverConfigViewModel = ServerConfigViewModel();
+    FolderListViewModel folderListViewModel = FolderListViewModel();
+    TagListViewModel tagListViewModel = TagListViewModel();
+    PasswordListViewModel passwordListViewModel = PasswordListViewModel();
+    CredentialsViewModel credentialsViewModel = CredentialsViewModel();
+    await Future.wait([
+      configViewModel.initialize(),
+      serverConfigViewModel.initialize(),
+      viewState.initialize(),
+      folderListViewModel.initialize(),
+      passwordListViewModel.initialize(),
+      credentialsViewModel.initialize(),
+      tagListViewModel.initialize()
+    ]);
+    viewState.isLoggedIn =
+        viewState.isURLReachable = configViewModel.loginSucceeded;
+    final delegate = PasswordRouterDelegate(viewState);
+    HttpUtils().setLoginData(
+        configViewModel.serverURL,
+        credentialsViewModel.userName,
+        credentialsViewModel.password,
+        configViewModel.session);
+    configViewModel.loginSucceeded
+        ? delegate.setInitialRoutePath(passwordScreenPageConfig)
+        : delegate.setInitialRoutePath(loginPageConfig);
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(
+          value: configViewModel,
+        ),
+        ChangeNotifierProvider.value(
+          value: serverConfigViewModel,
+        ),
+        ChangeNotifierProvider.value(
+          value: viewState,
+        ),
+        ChangeNotifierProvider.value(
+          value: folderListViewModel,
+        ),
+        ChangeNotifierProvider.value(
+          value: passwordListViewModel,
+        ),
+        ChangeNotifierProvider.value(
+          value: credentialsViewModel,
+        ),
+        ChangeNotifierProvider.value(
+          value: tagListViewModel,
+        ),
+      ],
+      builder: (context, _) => MaterialApp.router(
+        theme: ThemeUtils.getTheme(
+            context.watch<ConfigViewModel>().selectedTheme,
+            serverConfigModel: context.watch<ServerConfigViewModel>()),
+        title: appTitle,
+        debugShowCheckedModeBanner: false,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        routerDelegate: delegate,
+        routeInformationParser: parser,
       ),
-      ChangeNotifierProvider.value(
-        value: serverConfigViewModel,
+    );
+  } else {
+    viewState.initError = initError;
+    final delegate = PasswordRouterDelegate(viewState);
+    delegate.setInitialRoutePath(missingDependenciesPageConfig);
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(
+          value: viewState,
+        ),
+      ],
+      builder: (context, _) => MaterialApp.router(
+        title: appTitle,
+        debugShowCheckedModeBanner: false,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        routerDelegate: delegate,
+        routeInformationParser: parser,
       ),
-      ChangeNotifierProvider.value(
-        value: viewState,
-      ),
-      ChangeNotifierProvider.value(
-        value: folderListViewModel,
-      ),
-      ChangeNotifierProvider.value(
-        value: passwordListViewModel,
-      ),
-      ChangeNotifierProvider.value(
-        value: credentialsViewModel,
-      ),
-      ChangeNotifierProvider.value(
-        value: tagListViewModel,
-      ),
-    ],
-    builder: (context, _) => MaterialApp.router(
-      theme: ThemeUtils.getTheme(context.watch<ConfigViewModel>().selectedTheme,
-          serverConfigModel: context.watch<ServerConfigViewModel>()),
-      title: appTitle,
-      debugShowCheckedModeBanner: false,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      routerDelegate: delegate,
-      routeInformationParser: parser,
-    ),
-  );
+    );
+  }
 }

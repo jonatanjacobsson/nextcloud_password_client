@@ -23,6 +23,8 @@ class PasswordRouteParser extends RouteInformationParser<PageConfiguration> {
         return settingsPageConfig;
       case routingPathPasswordScreen:
         return passwordScreenPageConfig;
+      case routingPathMissingDependenciesScreen:
+        return missingDependenciesPageConfig;
       default:
         return loginPageConfig;
     }

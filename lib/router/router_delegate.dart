@@ -8,6 +8,7 @@ import 'package:nextcloud_password_client/enums/page_state.dart';
 import 'package:nextcloud_password_client/enums/routing_path.dart';
 import 'package:nextcloud_password_client/router/page_configuration.dart';
 import 'package:nextcloud_password_client/screens/login_screen.dart';
+import 'package:nextcloud_password_client/screens/missing_dependencies_screen.dart';
 import 'package:nextcloud_password_client/screens/password_screen.dart';
 import 'package:nextcloud_password_client/screens/settings_screen.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
@@ -38,9 +39,15 @@ class PasswordRouterDelegate extends RouterDelegate<PageConfiguration>
 
   @override
   Future<void> setInitialRoutePath(configuration) {
-    return viewState.isLoggedIn
-        ? setNewRoutePath(passwordScreenPageConfig)
-        : setNewRoutePath(loginPageConfig);
+    if (viewState.isLoggedIn) {
+      return setNewRoutePath(passwordScreenPageConfig);
+    } else {
+      if (viewState.initError) {
+        return setNewRoutePath(missingDependenciesPageConfig);
+      } else {
+        return setNewRoutePath(loginPageConfig);
+      }
+    }
   }
 
   @override
@@ -116,6 +123,10 @@ class PasswordRouterDelegate extends RouterDelegate<PageConfiguration>
         case RoutingPath.passwordScreen:
           _addPageData(const PasswordScreen(), passwordScreenPageConfig);
           break;
+        case RoutingPath.missingDependenciesScreen:
+          _addPageData(
+              const MissingDependenciesScreen(), missingDependenciesPageConfig);
+          break;
         default:
           break;
       }
@@ -178,6 +189,9 @@ class PasswordRouterDelegate extends RouterDelegate<PageConfiguration>
       case RoutingPath.passwordScreen:
         passwordScreenPageConfig.currentPageAction = action;
         break;
+      case RoutingPath.missingDependenciesScreen:
+        missingDependenciesPageConfig.currentPageAction = action;
+        break;
       default:
         break;
     }
@@ -185,7 +199,11 @@ class PasswordRouterDelegate extends RouterDelegate<PageConfiguration>
 
   List<Page> _buildPages() {
     if (!viewState.isLoggedIn) {
-      replaceAll(loginPageConfig);
+      if (viewState.initError) {
+        replaceAll(missingDependenciesPageConfig);
+      } else {
+        replaceAll(loginPageConfig);
+      }
     } else {
       switch (viewState.currentAction.state) {
         case PageState.none:

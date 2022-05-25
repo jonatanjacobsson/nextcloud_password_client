@@ -64,6 +64,7 @@ class ViewState extends ChangeNotifier with EquatableMixin {
   bool inEditMode = false;
   DataAccessLayer dataAccessLayer;
   bool _hideData = false;
+  bool _initError = false;
 
   ViewState({DataAccessLayer? dataAccessLayer})
       : dataAccessLayer = dataAccessLayer ?? DataAccessLayer();
@@ -90,6 +91,7 @@ class ViewState extends ChangeNotifier with EquatableMixin {
   bool get credentialsProvided => _credentialsProvided;
   bool get isURLReachable => _isURLReachable;
   bool get hideData => _hideData;
+  bool get initError => _initError;
 
   set hideData(bool hideData) {
     _hideData = hideData;
@@ -206,6 +208,11 @@ class ViewState extends ChangeNotifier with EquatableMixin {
     notifyListeners();
   }
 
+  set initError(bool initError) {
+    _initError = initError;
+    showErrorScreen();
+  }
+
   set isLoggedIn(bool loggedIn) {
     _isLoggedIn = loggedIn;
     if (loggedIn) {
@@ -219,6 +226,15 @@ class ViewState extends ChangeNotifier with EquatableMixin {
     _currentAction = PageAction(
       state: PageState.replaceAll,
       page: loginPageConfig,
+      widget: const SizedBox(),
+    );
+    notifyListeners();
+  }
+
+  void showErrorScreen() {
+    _currentAction = PageAction(
+      state: PageState.replaceAll,
+      page: missingDependenciesPageConfig,
       widget: const SizedBox(),
     );
     notifyListeners();
