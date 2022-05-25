@@ -15,7 +15,6 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 // Project imports:
 import 'package:nextcloud_password_client/screens/window_border.dart';
 import 'package:nextcloud_password_client/utils/http_utils.dart';
-import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 
 // Package imports:
 
@@ -41,9 +40,9 @@ class _MissingDependenciesScreenState extends State<MissingDependenciesScreen> {
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Label(AppLocalizations.of(context)!.initError),
+              Text(AppLocalizations.of(context)!.initError),
               InkWell(
-                child: Label(
+                child: Text(
                   AppLocalizations.of(context)!.installationInstructionGeneral,
                   style: const TextStyle(color: Colors.blueAccent),
                 ),
@@ -51,13 +50,13 @@ class _MissingDependenciesScreenState extends State<MissingDependenciesScreen> {
                     'https://gitlab.com/j0chn/nextcloud_password_client/-/wikis/Installation-Guide'),
               ),
               if (Platform.isWindows)
-                Label(AppLocalizations.of(context)!
+                Text(AppLocalizations.of(context)!
                     .installationInstructionWindows),
               if (Platform.isLinux)
-                Label(
+                Text(
                     AppLocalizations.of(context)!.installationInstructionLinux),
               if (Platform.isMacOS)
-                Label(
+                Text(
                     AppLocalizations.of(context)!.installationInstructionMacOS),
             ],
           ),
