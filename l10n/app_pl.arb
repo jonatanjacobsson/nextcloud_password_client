@@ -1,1 +1,42 @@
-{}
+{
+  "createLocalCopy": "zapisywać hasła lokalnie?",
+  "@createLocalCopy": {
+    "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
+  },
+  "serverReached": "serwer jest osiągalny.",
+  "@serverReached": {
+    "description": "status message when the given URL could be reached."
+  },
+  "serverNotReached": "serwer nie jest osiągalny.",
+  "@serverNotReached": {
+    "description": "status message when the given URL could not be reached."
+  },
+  "checkURLReachability": "Sprawdź, czy serwer jest osiągalny.",
+  "@checkURLReachability": {
+    "description": "check wether the server can be reached or not."
+  },
+  "enterURL": "Podaj adres serwera!",
+  "@enterURL": {
+    "description": "prompt that the user hast to enter the server URL."
+  },
+  "userName": "nazwa użytkownika",
+  "@userName": {
+    "description": "name of the login user"
+  },
+  "enterUserName": "wpisz swoją nazwę użytkownika",
+  "@enterUserName": {
+    "description": "prompt to enter the username"
+  },
+  "checkLogin": "sprawdź, czy podane dane są poprawne",
+  "@checkLogin": {
+    "description": "check wether the given credentials are valid or not"
+  },
+  "password": "hasło",
+  "@password": {
+    "description": "password"
+  },
+  "enterPassword": "wpisz swoje hasło",
+  "@enterPassword": {
+    "description": "prompt to enter the password"
+  }
+}
