@@ -7,7 +7,7 @@
   "@serverReached": {
     "description": "status message when the given URL could be reached."
   },
-  "serverNotReached": "serwer nie jest osiągalny.",
+  "serverNotReached": "serwer jest nieosiągalny.",
   "@serverNotReached": {
     "description": "status message when the given URL could not be reached."
   },
@@ -229,7 +229,7 @@
   "@sse1r1": {
     "description": "SSEv1r1 Simple encryption (Gen. 1)"
   },
-  "ssev1r2": "SSEv1r1 Proste szyfrowanie (Gen. 1)",
+  "ssev1r2": "SSEv1r2 Proste szyfrowanie (Gen. 2)",
   "@ssev1r2": {
     "description": "SSEv1r2 Simple encryption (Gen. 2)"
   },
