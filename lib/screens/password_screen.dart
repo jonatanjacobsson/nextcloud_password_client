@@ -1,4 +1,7 @@
 // Flutter imports:
+// ignore_for_file: use_build_context_synchronously
+
+// Flutter imports:
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -36,7 +39,7 @@ class _PasswordScreenState extends State<PasswordScreen> {
     RawKeyboard.instance.addListener(_handleKeyDown);
     ViewState viewState = context.read<ViewState>();
     super.initState();
-    WidgetsBinding.instance!.addPostFrameCallback((_) async {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (context.read<CredentialsViewModel>().clientPassword.isNotEmpty) {
         if (!viewState.clientAuthenticated) {
           await showClientPasswordDialog(context);
@@ -88,10 +91,10 @@ class _PasswordScreenState extends State<PasswordScreen> {
     );
 
     MultiSplitViewTheme theme = MultiSplitViewTheme(
-        child: folderSplit,
         data: MultiSplitViewThemeData(
             dividerThickness: 1,
-            dividerPainter: DividerPainters.background(color: Colors.white)));
+            dividerPainter: DividerPainters.background(color: Colors.white)),
+        child: folderSplit);
 
     return context.watch<ViewState>().clientAuthenticated ||
             context.read<CredentialsViewModel>().clientPassword.isEmpty

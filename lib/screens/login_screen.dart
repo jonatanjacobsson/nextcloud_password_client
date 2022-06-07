@@ -28,8 +28,8 @@ class LoginScreen extends StatelessWidget {
           alignment: Alignment.bottomRight,
           child: BottomAppBar(
             color: Colors.transparent,
-            child: continueButton(context),
             elevation: 0,
+            child: continueButton(context),
           ),
         ),
       ),

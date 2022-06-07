@@ -32,7 +32,7 @@ class ViewState extends ChangeNotifier with EquatableMixin {
   bool _clientAuthenticated = false;
   PageAction _currentAction = PageAction(widget: null);
   bool _masterPasswordInputError = false;
-  settingsItems _selectedSettingsItem = settingsItems.login;
+  SettingsItems _selectedSettingsItem = SettingsItems.login;
   bool _clientPasswordInputError = false;
   bool _credentialInputError = false;
   @HiveField(0)
@@ -64,11 +64,12 @@ class ViewState extends ChangeNotifier with EquatableMixin {
   bool inEditMode = false;
   DataAccessLayer dataAccessLayer;
   bool _hideData = false;
+  bool _initError = false;
 
   ViewState({DataAccessLayer? dataAccessLayer})
       : dataAccessLayer = dataAccessLayer ?? DataAccessLayer();
 
-  settingsItems get selectedSettingsItem => _selectedSettingsItem;
+  SettingsItems get selectedSettingsItem => _selectedSettingsItem;
   bool get obscurePassword => _obscurePassword;
   PageAction get currentAction => _currentAction;
   bool get relogin => _relogin;
@@ -90,13 +91,14 @@ class ViewState extends ChangeNotifier with EquatableMixin {
   bool get credentialsProvided => _credentialsProvided;
   bool get isURLReachable => _isURLReachable;
   bool get hideData => _hideData;
+  bool get initError => _initError;
 
   set hideData(bool hideData) {
     _hideData = hideData;
     notifyListeners();
   }
 
-  set selectedSettingsItem(settingsItems selectedSettingsItem) {
+  set selectedSettingsItem(SettingsItems selectedSettingsItem) {
     _selectedSettingsItem = selectedSettingsItem;
     notifyListeners();
   }
@@ -206,6 +208,11 @@ class ViewState extends ChangeNotifier with EquatableMixin {
     notifyListeners();
   }
 
+  set initError(bool initError) {
+    _initError = initError;
+    showErrorScreen();
+  }
+
   set isLoggedIn(bool loggedIn) {
     _isLoggedIn = loggedIn;
     if (loggedIn) {
@@ -219,6 +226,15 @@ class ViewState extends ChangeNotifier with EquatableMixin {
     _currentAction = PageAction(
       state: PageState.replaceAll,
       page: loginPageConfig,
+      widget: const SizedBox(),
+    );
+    notifyListeners();
+  }
+
+  void showErrorScreen() {
+    _currentAction = PageAction(
+      state: PageState.replaceAll,
+      page: missingDependenciesPageConfig,
       widget: const SizedBox(),
     );
     notifyListeners();
@@ -281,7 +297,7 @@ class ViewState extends ChangeNotifier with EquatableMixin {
     _isLoading = false;
     _clientAuthenticated = false;
     _masterPasswordInputError = false;
-    _selectedSettingsItem = settingsItems.login;
+    _selectedSettingsItem = SettingsItems.login;
     _clientPasswordInputError = false;
     _credentialInputError = false;
     _selectedFolder = '';

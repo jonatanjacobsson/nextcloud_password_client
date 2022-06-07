@@ -8,6 +8,7 @@ import 'package:nextcloud_password_client/enums/page_state.dart';
 import 'package:nextcloud_password_client/enums/routing_path.dart';
 import 'package:nextcloud_password_client/router/page_configuration.dart';
 import 'package:nextcloud_password_client/screens/login_screen.dart';
+import 'package:nextcloud_password_client/screens/missing_dependencies_screen.dart';
 import 'package:nextcloud_password_client/screens/password_screen.dart';
 import 'package:nextcloud_password_client/screens/settings_screen.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
@@ -38,9 +39,15 @@ class PasswordRouterDelegate extends RouterDelegate<PageConfiguration>
 
   @override
   Future<void> setInitialRoutePath(configuration) {
-    return viewState.isLoggedIn
-        ? setNewRoutePath(passwordScreenPageConfig)
-        : setNewRoutePath(loginPageConfig);
+    if (viewState.isLoggedIn) {
+      return setNewRoutePath(passwordScreenPageConfig);
+    } else {
+      if (viewState.initError) {
+        return setNewRoutePath(missingDependenciesPageConfig);
+      } else {
+        return setNewRoutePath(loginPageConfig);
+      }
+    }
   }
 
   @override
@@ -89,9 +96,9 @@ class PasswordRouterDelegate extends RouterDelegate<PageConfiguration>
   }
 
   MaterialPage _createPage(Widget child, PageConfiguration pageConfig) {
-    final LocalKey? _key = Key(pageConfig.key) as LocalKey;
+    final LocalKey key = Key(pageConfig.key) as LocalKey;
     return MaterialPage(
-        child: child, key: _key, name: pageConfig.path, arguments: pageConfig);
+        child: child, key: key, name: pageConfig.path, arguments: pageConfig);
   }
 
   void _addPageData(Widget child, PageConfiguration pageConfig) {
@@ -101,11 +108,11 @@ class PasswordRouterDelegate extends RouterDelegate<PageConfiguration>
   }
 
   void _addPage(PageConfiguration? pageConfig) {
-    final _shouldAddPage = _pages.isEmpty ||
+    final shouldAddPage = _pages.isEmpty ||
         (_pages.last.arguments as PageConfiguration).uiPage !=
             pageConfig!.uiPage;
 
-    if (_shouldAddPage) {
+    if (shouldAddPage) {
       switch (pageConfig!.uiPage) {
         case RoutingPath.login:
           _addPageData(const LoginScreen(), loginPageConfig);
@@ -115,6 +122,10 @@ class PasswordRouterDelegate extends RouterDelegate<PageConfiguration>
           break;
         case RoutingPath.passwordScreen:
           _addPageData(const PasswordScreen(), passwordScreenPageConfig);
+          break;
+        case RoutingPath.missingDependenciesScreen:
+          _addPageData(
+              const MissingDependenciesScreen(), missingDependenciesPageConfig);
           break;
         default:
           break;
@@ -157,10 +168,10 @@ class PasswordRouterDelegate extends RouterDelegate<PageConfiguration>
 
   @override
   Future<void> setNewRoutePath(PageConfiguration? configuration) {
-    final _shouldAddPage = _pages.isEmpty ||
+    final shouldAddPage = _pages.isEmpty ||
         (_pages.last.arguments as PageConfiguration).uiPage !=
             configuration!.uiPage;
-    if (_shouldAddPage) {
+    if (shouldAddPage) {
       _pages.clear();
       _addPage(configuration);
     }
@@ -178,6 +189,9 @@ class PasswordRouterDelegate extends RouterDelegate<PageConfiguration>
       case RoutingPath.passwordScreen:
         passwordScreenPageConfig.currentPageAction = action;
         break;
+      case RoutingPath.missingDependenciesScreen:
+        missingDependenciesPageConfig.currentPageAction = action;
+        break;
       default:
         break;
     }
@@ -185,7 +199,11 @@ class PasswordRouterDelegate extends RouterDelegate<PageConfiguration>
 
   List<Page> _buildPages() {
     if (!viewState.isLoggedIn) {
-      replaceAll(loginPageConfig);
+      if (viewState.initError) {
+        replaceAll(missingDependenciesPageConfig);
+      } else {
+        replaceAll(loginPageConfig);
+      }
     } else {
       switch (viewState.currentAction.state) {
         case PageState.none:

@@ -19,14 +19,6 @@
   "@enterURL": {
     "description": "prompt that the user hast to enter the server URL."
   },
-  "filepath": "filepath",
-  "@filepath": {
-    "description": "filepath of local copy"
-  },
-  "filePickerTitle": "choose file(path)",
-  "@filePickerTitle": {
-    "description": "title for the file picker dialog"
-  },
   "userName": "username",
   "@userName": {
     "description": "name of the login user"
@@ -57,7 +49,7 @@
   "@enterMasterPassword": {
     "description": "title for popup to enter the masterpassword"
   },
-  "saveMasterPassword": "save master password ?",
+  "saveMasterPassword": "save master password?",
   "@saveMasterPassword": {
     "description": "label for the checkbox if the master password shall be saved"
   },
@@ -65,13 +57,13 @@
   "@masterPasswordException": {
     "description": "the entered masterpassword is not valid"
   },
-  "credentialInputException": "The masterpassword is wrong",
+  "credentialInputException": "Entered credentials are wrong",
   "@credentialInputException": {
-    "description": "the entered masterpassword is not valid"
+    "description": "the entered credentials are not valid"
   },
   "clientPassword": "client password",
   "@clientPassword": {
-    "description": "password to secure the client itseld"
+    "description": "password to secure the client itself"
   },
   "enterClientPassword": "Please enter your client password",
   "@enterClientPassword": {
@@ -346,5 +338,26 @@
   "deleteFolder": "delete folder",
   "@deleteFolder": {
     "description": "menu entry for deleting a folder"
+  },
+  "initError": "There was an error initializing the app!",
+  "@initError": {
+    "description": "There was an error initializing the app. Mostly because of missing dependencies."
+  },
+  "installationInstructionGeneral": "Please follow the installation instruction!",
+  "@installationInstructionGeneral": {
+    "description": "Follow installation instruction to get the app running"
+  },
+  "installationInstructionWindows": "Install libsodium in C:\\Windows\\System32",
+  "@installationInstructionWindows": {
+    "description": "Install libsodium in C:\\Windows\\System32"
+  },
+  "installationInstructionLinux": "Install libsodium, libsecret, libjsoncpp and asecret-service!",
+  "@installationInstructionLinux": {
+    "description": "Install libsodium, libsecret, libjsoncpp and a secret-service"
+  },
+  "installationInstructionMacOS": "Install libsodium!",
+  "@installationInstructionMacOS": {
+    "description": "Install libsodium"
   }
+  
 }

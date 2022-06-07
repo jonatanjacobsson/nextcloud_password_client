@@ -1,4 +1,7 @@
 // Dart imports:
+// ignore_for_file: use_build_context_synchronously
+
+// Dart imports:
 import 'dart:convert';
 
 // Flutter imports:
@@ -94,11 +97,10 @@ class TagListViewModel extends ChangeNotifier implements ViewModelInterface {
 
   Future<TagViewModel> createTag(BuildContext context, TagViewModel tag) async {
     TagViewModel newTag = TagViewModel();
-    http.Response _tagCreationResponse = await HttpUtils().httpPost(
-        apiTagCreate,
+    http.Response tagCreationResponse = await HttpUtils().httpPost(apiTagCreate,
         body: getBodyForTagCreation(context, tag.label));
-    if (_tagCreationResponse.statusCode == 201) {
-      var body = jsonDecode(_tagCreationResponse.body);
+    if (tagCreationResponse.statusCode == 201) {
+      var body = jsonDecode(tagCreationResponse.body);
       newTag = await showTag(context, body['id']);
       if (newTag.id == body['id']) {
         _tagViewModels.add(newTag);
@@ -122,10 +124,10 @@ class TagListViewModel extends ChangeNotifier implements ViewModelInterface {
 
   Future<TagViewModel> showTag(BuildContext context, String tagId) async {
     TagViewModel newTag = TagViewModel();
-    http.Response _tagShowResponse =
+    http.Response tagShowResponse =
         await HttpUtils().httpPost(apiTagShow, body: jsonEncode({"id": tagId}));
-    if (_tagShowResponse.statusCode == 200) {
-      newTag = TagViewModel.fromMap(jsonDecode(_tagShowResponse.body));
+    if (tagShowResponse.statusCode == 200) {
+      newTag = TagViewModel.fromMap(jsonDecode(tagShowResponse.body));
     }
     return newTag;
   }

@@ -19,3 +19,8 @@ PageConfiguration passwordScreenPageConfig = PageConfiguration(
     path: routingPathPasswordScreen,
     uiPage: RoutingPath.passwordScreen,
     currentPageAction: null);
+PageConfiguration missingDependenciesPageConfig = PageConfiguration(
+    key: pageKeymissingDependenciesScreen,
+    path: routingPathMissingDependenciesScreen,
+    uiPage: RoutingPath.missingDependenciesScreen,
+    currentPageAction: null);

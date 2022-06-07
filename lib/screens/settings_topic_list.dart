@@ -21,7 +21,7 @@ Widget settingsTopicList(BuildContext context) {
     itemBuilder: (BuildContext context, int index) {
       return ListTile(
         onTap: () => context.read<ViewState>().selectedSettingsItem =
-            settingsItems.values[index],
+            SettingsItems.values[index],
         title: Text(
           settingsItemsList[index],
         ),

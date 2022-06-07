@@ -1,4 +1,7 @@
 // Dart imports:
+// ignore_for_file: use_build_context_synchronously
+
+// Dart imports:
 import 'dart:convert';
 
 // Flutter imports:
@@ -142,10 +145,10 @@ class PasswordViewModel extends PasswordModel
     _passwordModel.favorite = favorite;
     dataAccessLayer.savePassword(_passwordModel);
     notifyListeners();
-    http.Response _passwordUpdateResponse = await HttpUtils()
+    http.Response passwordUpdateResponse = await HttpUtils()
         .httpUpdate(apiPasswordUpdate, body: getBodyForFavoriteUpdate());
-    if (_passwordUpdateResponse.statusCode == 200) {
-      var body = json.decode(_passwordUpdateResponse.body);
+    if (passwordUpdateResponse.statusCode == 200) {
+      var body = json.decode(passwordUpdateResponse.body);
       PasswordViewModel revision = PasswordViewModel.fromModel(this);
       revision.id = body['revision'];
       revision.favorite = !revision.favorite;
@@ -248,10 +251,10 @@ class PasswordViewModel extends PasswordModel
     dataAccessLayer.savePassword(_passwordModel);
     notifyListeners();
     context.read<PasswordListViewModel>().notifyListeners();
-    http.Response _passwordUpdateResponse = await HttpUtils()
+    http.Response passwordUpdateResponse = await HttpUtils()
         .httpUpdate(apiPasswordUpdate, body: getBodyForTagUpdate());
-    if (_passwordUpdateResponse.statusCode == 200) {
-      var body = json.decode(_passwordUpdateResponse.body);
+    if (passwordUpdateResponse.statusCode == 200) {
+      var body = json.decode(passwordUpdateResponse.body);
       PasswordViewModel revision = PasswordViewModel.fromModel(this);
       revision.id = body['revision'];
       revisionViewModels.add(revision);

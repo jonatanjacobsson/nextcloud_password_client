@@ -12,9 +12,9 @@ import 'package:nextcloud_password_client/view_models/tag_view_model.dart';
 
 class NextcloudTagProvider {
   static Future<List<TagViewModel>> retrieveTags() async {
-    http.Response _requestSessionResponse =
+    http.Response requestSessionResponse =
         await HttpUtils().httpGet(apiGetTagList);
-    var body = json.decode(_requestSessionResponse.body);
+    var body = json.decode(requestSessionResponse.body);
     List<TagViewModel> models = [];
     for (Map<String, dynamic> tag in body) {
       TagViewModel tvm = TagViewModel.fromMap(tag);

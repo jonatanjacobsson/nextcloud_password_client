@@ -66,16 +66,16 @@ Widget _saveCredentialsRow(BuildContext context) {
 Widget _saveCredentialCheckBox(BuildContext context) {
   CredentialsViewModel credentialsViewModel =
       context.read<CredentialsViewModel>();
-  bool _saveCredentials = context.watch<ConfigViewModel>().saveCredentials;
+  bool saveCredentials = context.watch<ConfigViewModel>().saveCredentials;
   return Checkbox(
     checkColor: Colors.white,
-    value: _saveCredentials,
+    value: saveCredentials,
     onChanged: (value) {
       credentialsViewModel.userName =
           TextFieldController.userNameFieldController.text;
       credentialsViewModel.password =
           TextFieldController.passwordFieldController.text;
-      context.read<ConfigViewModel>().saveCredentials = !_saveCredentials;
+      context.read<ConfigViewModel>().saveCredentials = !saveCredentials;
     },
   );
 }

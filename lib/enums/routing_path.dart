@@ -1,5 +1,1 @@
-enum RoutingPath {
-  login,
-  settings,
-  passwordScreen,
-}
+enum RoutingPath { login, settings, passwordScreen, missingDependenciesScreen }

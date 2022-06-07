@@ -13,10 +13,10 @@ import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 class NextcloudPasswordProvider {
   static Future<Map<String, List<PasswordViewModel>>>
       retrievePasswords() async {
-    http.Response _passwordSessionResponse = await HttpUtils().httpPost(
+    http.Response passwordSessionResponse = await HttpUtils().httpPost(
         apiGetPasswordList,
         body: jsonEncode({'details': apiPasswordDetail}));
-    var body = json.decode(_passwordSessionResponse.body);
+    var body = json.decode(passwordSessionResponse.body);
     Map<String, List<PasswordViewModel>> models = {};
     for (Map<String, dynamic> password in body) {
       PasswordViewModel pvm = PasswordViewModel.fromMap(password);

@@ -33,7 +33,7 @@ void main() {
     viewState.isLoading = true;
     viewState.isLoggedIn = true;
     viewState.masterPasswordInputError = true;
-    viewState.selectedSettingsItem = settingsItems.about;
+    viewState.selectedSettingsItem = SettingsItems.about;
     viewState.clientPasswordInputError = true;
     viewState.credentialInputError = true;
     viewState.selectedFolder = 'testFolder';

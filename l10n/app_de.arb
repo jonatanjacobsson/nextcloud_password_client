@@ -1,180 +1,364 @@
 {
   "createLocalCopy": "Passwörter lokal abspeichern?",
-  "@createLocalCopy": {},
-  "serverReached": "Server konnte erreicht werden.",
-  "@serverReached": {},
-  "serverNotReached": "Server konnte nicht erreicht werden.",
-  "@serverNotReached": {},
+  "@createLocalCopy": {
+    "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
+  },
+  "serverReached": "Der Server konnte erreicht werden.",
+  "@serverReached": {
+    "description": "status message when the given URL could be reached."
+  },
+  "serverNotReached": "Der Server konnte nicht erreicht werden.",
+  "@serverNotReached": {
+    "description": "status message when the given URL could not be reached."
+  },
   "checkURLReachability": "Prüfe, ob der Server erreichbar ist.",
-  "@checkURLReachability": {},
+  "@checkURLReachability": {
+    "description": "check wether the server can be reached or not."
+  },
   "enterURL": "Serveradresse eingeben!",
-  "@enterURL": {},
-  "filepath": "Dateipfad",
-  "@filepath": {},
-  "filePickerTitle": "Datei(pfad) auswählen",
-  "@filePickerTitle": {},
+  "@enterURL": {
+    "description": "prompt that the user hast to enter the server URL."
+  },
+  "userName": "Benutzername",
+  "@userName": {
+    "description": "name of the login user"
+  },
+  "enterUserName": "Benutzernamen eingeben",
+  "@enterUserName": {
+    "description": "prompt to enter the username"
+  },
+  "password": "Passwort",
+  "@password": {
+    "description": "password"
+  },
+  "enterPassword": "Passwort eingeben",
+  "@enterPassword": {
+    "description": "prompt to enter the password"
+  },
+  "checkLogin": "Prüfe, ob die Anmeldedaten korrekt sind",
+  "@checkLogin": {
+    "description": "check wether the given credentials are valid or not"
+  },
+  "saveCredentials": "Anmeldedaten lokal abspeichern?",
+  "@saveCredentials": {
+    "description": "checkbox if the user wants to save the credentials on local hard drive"
+  },
   "continueText": "weiter",
   "@continueText": {},
-  "userName": "Benutzername",
-  "@userName": {},
-  "enterUserName": "Benutzernamen eingeben",
-  "@enterUserName": {},
-  "password": "Passwort",
-  "@password": {},
-  "enterPassword": "Passwort eingeben",
-  "@enterPassword": {},
-  "checkLogin": "Prüfe, ob die Anmeldedaten korrekt sind",
-  "@checkLogin": {},
-  "saveCredentials": "Anmeldedaten lokal abspeichern?",
-  "@saveCredentials": {},
   "enterMasterPassword": "Bitte das Masterpasswort eingeben",
-  "@enterMasterPassword": {},
+  "@enterMasterPassword": {
+    "description": "title for popup to enter the masterpassword"
+  },
   "saveMasterPassword": "Masterpassword lokal speichern?",
-  "@saveMasterPassword": {},
+  "@saveMasterPassword": {
+    "description": "label for the checkbox if the master password shall be saved"
+  },
   "masterPasswordException": "Das Masterpasswort ist ungültig",
-  "@masterPasswordException": {},
+  "@masterPasswordException": {
+    "description": "the entered masterpassword is not valid"
+  },
   "credentialInputException": "Die Anmeldedaten sind ungültig",
-  "@credentialInputException": {},
-  "clientPassword": "Clientpasswort",
-  "@clientPassword": {},
+  "@credentialInputException": {
+    "description": "the entered credentials are not valid"
+  },
+  "clientPassword": "Client-Passwort",
+  "@clientPassword": {
+    "description": "password to secure the client itself"
+  },
   "enterClientPassword": "Bitte das Client-Passwort eingeben",
-  "@enterClientPassword": {},
+  "@enterClientPassword": {
+    "description": "title for popup to enter the client password"
+  },
   "clientPasswordException": "Das Client-Passwort ist ungültig",
-  "@clientPasswordException": {},
+  "@clientPasswordException": {
+    "description": "the entered client password is not valid"
+  },
   "ignoreMissingCredentials": "Diese Meldung nicht mehr anzeigen?",
-  "@ignoreMissingCredentials": {},
+  "@ignoreMissingCredentials": {
+    "description": "ignore missing credentials and work with local data if available"
+  },
   "enterCredentials": "Bitte Anmeldedaten eingeben",
-  "@enterCredentials": {},
+  "@enterCredentials": {
+    "description": "title for popup to enter the credentials"
+  },
   "nameColumn": "Name",
   "@nameColumn": {},
   "usernameColumn": "Benutzer",
-  "@usernameColumn": {},
+  "@usernameColumn": {
+    "description": "User for the password"
+  },
   "passwordColumn": "Passwort",
-  "@passwordColumn": {},
+  "@passwordColumn": {
+    "description": "the password itself"
+  },
   "urlColumn": "URL",
-  "@urlColumn": {},
+  "@urlColumn": {
+    "description": "Url to the website of the password"
+  },
   "detailsColumn": "Details",
-  "@detailsColumn": {},
+  "@detailsColumn": {
+    "description": "Details to the password"
+  },
   "notesColumn": "Notizen",
-  "@notesColumn": {},
+  "@notesColumn": {
+    "description": "Notes to the password"
+  },
   "revisionColumn": "Revisionen",
-  "@revisionColumn": {},
+  "@revisionColumn": {
+    "description": "Revisions to the password"
+  },
   "sharedColumn": "Geteilt",
-  "@sharedColumn": {},
+  "@sharedColumn": {
+    "description": "Is the password shared with other users"
+  },
   "statusColumn": "Status",
-  "@statusColumn": {},
+  "@statusColumn": {
+    "description": "The passwords security status (secure, unsecure...)"
+  },
   "systemMenu": "System",
-  "@systemMenu": {},
+  "@systemMenu": {
+    "description": "String for the menu bar to display system"
+  },
   "systemMenuTooltip": "Menü für Systemrelevante Inhalte",
-  "@systemMenuTooltip": {},
+  "@systemMenuTooltip": {
+    "description": "Tooltip for menuButton for system related topics"
+  },
   "settingsMenuItem": "Einstellungen",
-  "@settingsMenuItem": {},
+  "@settingsMenuItem": {
+    "description": "String for the menu item to display settings"
+  },
   "helpMenu": "Hilfe",
   "@helpMenu": {},
+
   "helpMenuTooltip": "Hilfe und weitere Informationen",
-  "@helpMenuTooltip": {},
+  "@helpMenuTooltip": {
+    "description": "Tooltip for menuButton for help and further information"
+  },
   "onlineHelpMenuItem": "Online-Hilfe",
-  "@onlineHelpMenuItem": {},
+  "@onlineHelpMenuItem": {
+    "description": "String for the menu item to display Online-Help"
+  },
   "donationMenuItem": "Spenden",
-  "@donationMenuItem": {},
+  "@donationMenuItem": {
+    "description": "String for the menu item to display Donate"
+  },
   "reportIssueMenuItem": "Einen Fehler melden",
-  "@reportIssueMenuItem": {},
+  "@reportIssueMenuItem": {
+    "description": "String for the menu item to display Report an issue"
+  },
   "aboutMenuItem": "Über",
-  "@aboutMenuItem": {},
-  "accept": "bestätigen",
-  "@accept": {},
-  "decline": "abbrechen",
-  "@decline": {},
-  "logout": "abmelden",
-  "@logout": {},
+  "@aboutMenuItem": {
+    "description": "String for the menu item to display About"
+  },
+  "accept": "accept",
+  "@accept": {
+    "description": "bestätigen"
+  },
+  "decline": "decline",
+  "@decline": {
+    "description": "ablehnen"
+  },
+  "logout": "Abmelden",
+  "@logout": {
+    "description": "logout from server"
+  },
   "syncRate": "Abrufintervall",
-  "@syncRate": {},
+  "@syncRate": {
+    "description": "time between object retrieval from server"
+  },
   "save": "speichern",
-  "@save": {},
-  "about": "Über",
-  "@about": {},
+  "@save": {
+    "description": "save"
+  },
+  "about": "über",
+  "@about": {
+    "description": "about the app"
+  },
   "recent": "kürzlich verwendet",
-  "@recent": {},
+  "@recent": {
+    "description": "recently used passwords"
+  },
   "all": "alle",
-  "@all": {},
+  "@all": {
+    "description": "all passwords"
+  },
   "favorites": "Favoriten",
-  "@favorites": {},
-  "shared": "Freigaben",
-  "@shared": {},
-  "tags": "Marker",
-  "@tags": {},
+  "@favorites": {
+    "description": "favorites passwords"
+  },
+  "shared": "geteilt",
+  "@shared": {
+    "description": "shared passwords"
+  },
+  "tags": "Tags",
+  "@tags": {
+    "description": "tags of passwords"
+  },
   "security": "Sicherheit",
-  "@security": {},
+  "@security": {
+    "description": "security level of passwords"
+  },
   "secure": "sicher",
-  "@secure": {},
+  "@secure": {
+    "description": "security level 'secure' of passwords"
+  },
   "weak": "schwach",
-  "@weak": {},
+  "@weak": {
+    "description": "security level 'weak' of passwords"
+  },
   "breached": "kompromittiert",
-  "@breached": {},
-  "sharedWithYou": "Mit Dir geteilt",
-  "@sharedWithYou": {},
-  "sharedByYou": "Von Dir geteilt",
-  "@sharedByYou": {},
+  "@breached": {
+    "description": "security level 'breached' of passwords"
+  },
+  "sharedWithYou": "mit Dir geteilt",
+  "@sharedWithYou": {
+    "description": "passwords someone shared with you"
+  },
+  "sharedByYou": "von Dir geteilt",
+  "@sharedByYou": {
+    "description": "passwords you shared with someone"
+  },
   "passwords": "Passwörter",
-  "@passwords": {},
+  "@passwords": {
+    "description": "passwords"
+  },
   "folder": "Ordner",
-  "@folder": {},
+  "@folder": {
+    "description": "folder"
+  },
   "dark": "Dunkel",
-  "@dark": {},
+  "@dark": {
+    "description": "dark theme"
+  },
   "light": "Hell",
-  "@light": {},
+  "@light": {
+    "description": "light theme"
+  },
   "custom": "Individuell",
-  "@custom": {},
-  "addTag": "Marker hinzufügen",
-  "@addTag": {},
+  "@custom": {
+    "description": "custom theme"
+  },
+  "addTag": "Tag hinzufügen",
+  "@addTag": {
+    "description": "add tag to password"
+  },
   "expired": "unsicher (abgelaufen)",
-  "@expired": {},
-  "duplicate": "unsicher (duplikat)",
-  "@duplicate": {},
+  "@expired": {
+    "description": "the password is unsecure because it has not been changed in a long time"
+  },
+  "duplicate": "unsicher (Duplikat)",
+  "@duplicate": {
+    "description": "the password is unsecure because it already use elsewhere"
+  },
   "sse1r1": "SSEv1r1 einfache Verschlüsselung (Gen. 1)",
-  "@sse1r1": {},
+  "@sse1r1": {
+    "description": "SSEv1r1 Simple encryption (Gen. 1)"
+  },
   "ssev1r2": "SSEv1r2 einfache Verschlüsselung (Gen. 2)",
-  "@ssev1r2": {},
+  "@ssev1r2": {
+    "description": "SSEv1r2 Simple encryption (Gen. 2)"
+  },
   "ssev2": "SSEv2 erweiterte Verschlüsselung (SSE V2)",
-  "@ssev2": {},
+  "@ssev2": {
+    "description": "SSEv2 Advanced encryption (SSE V2)"
+  },
   "noEncryption": "keine Verschlüsseung",
   "@noEncryption": {},
+
   "serverEncryption": "Serververschlüsselung",
-  "@serverEncryption": {},
+  "@serverEncryption": {
+    "description": "server encryption"
+  },
   "clientEncryption": "Clientverschlüsselung",
-  "@clientEncryption": {},
+  "@clientEncryption": {
+    "description": "client encryption"
+  },
   "id": "ID",
-  "@id": {},
+  "@id": {
+    "description": "ID"
+  },
   "lastEdited": "zuletzt bearbeitet",
-  "@lastEdited": {},
+  "@lastEdited": {
+    "description": "last edited"
+  },
   "created": "erstellt",
-  "@created": {},
+  "@created": {
+    "description": "created"
+  },
   "statistics": "Statistiken",
-  "@statistics": {},
+  "@statistics": {
+    "description": "statistical password details"
+  },
   "themes": "Farbschema",
-  "@themes": {},
+  "@themes": {
+    "description": "themes"
+  },
   "login": "Anmeldung",
-  "@login": {},
+  "@login": {
+    "description": "login"
+  },
   "general": "Allgemein",
-  "@general": {},
+  "@general": {
+    "description": "general password details"
+  },
   "share": "Teilen",
-  "@share": {},
+  "@share": {
+    "description": "manage password shares"
+  },
   "passwordRemoteUpdateError": "Das Password konnte auf dem Server nicht aktualisiert werden. Die Änderungen wurden lokal gespeichert und könnten später vom Server wieder überschrieben werden!",
-  "@passwordRemoteUpdateError": {},
+  "@passwordRemoteUpdateError": {
+    "description": "the password could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+  },
   "passwordMenu": "Passwordoptionen",
-  "@passwordMenu": {},
+  "@passwordMenu": {
+    "description": "menu for password options"
+  },
   "folderMenu": "Ordneroptionen",
-  "@folderMenu": {},
+  "@folderMenu": {
+    "description": "menu for folder options"
+  },
   "addPassword": "Passwort hinzufügen",
-  "@addPassword": {},
+  "@addPassword": {
+    "description": "menu entry for adding a password"
+  },
   "editPassword": "Passwort bearbeiten",
-  "@editPassword": {},
+  "@editPassword": {
+    "description": "menu entry for editing a password"
+  },
   "deletePassword": "Passwort löschen",
-  "@deletePassword": {},
+  "@deletePassword": {
+    "description": "menu entry for deleting a password"
+  },
   "addFolder": "Ordner hinzufügen",
-  "@addFolder": {},
+  "@addFolder": {
+    "description": "menu entry for adding a folder"
+  },
   "editFolder": "Ordner bearbeiten",
-  "@editFolder": {},
+  "@editFolder": {
+    "description": "menu entry for editing a folder"
+  },
   "deleteFolder": "Ordner löschen",
-  "@deleteFolder": {}
+  "@deleteFolder": {
+    "description": "menu entry for deleting a folder"
+  },
+  "initError": "Bei der Initialisierung der Anwendung trat ein Fehler auf!",
+  "@initError": {
+    "description": "There was an error initializing the app. Mostly because of missing dependencies."
+  },
+  "installationInstructionGeneral": "Bitte folge der Installationsanweisung!",
+  "@installationInstructionGeneral": {
+    "description": "Follow installation instruction to get the app running"
+  },
+  "installationInstructionWindows": "Installiere libsodium in C:\\Windows\\System32",
+  "@installationInstructionWindows": {
+    "description": "Install libsodium in C:\\Windows\\System32"
+  },
+  "installationInstructionLinux": "Installiere libsodium, libsecret, libjsoncpp und einen secret-service!",
+  "@installationInstructionLinux": {
+    "description": "Install libsodium, libsecret, libjsoncpp and asecret-service"
+  },
+  "installationInstructionMacOS": "Installiere libsodium!",
+  "@installationInstructionMacOS": {
+    "description": "Install libsodium"
+  }
 }

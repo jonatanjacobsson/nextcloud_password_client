@@ -40,7 +40,7 @@ Widget generalPasswordDetails(
         mainAxisSize: MainAxisSize.max,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Label(AppLocalizations.of(context)!.usernameColumn + ':'),
+          Label('${AppLocalizations.of(context)!.usernameColumn}:'),
           Label(configViewModel.keyChain
               .decrypt(password.cseKey, password.username)),
         ],
@@ -99,7 +99,7 @@ List<Widget> _getCustomFields(
                       value,
                       style: const TextStyle(color: Colors.blueAccent),
                     ),
-                    onTap: () => HttpUtils().openUrl('mailto:' + value))
+                    onTap: () => HttpUtils().openUrl('mailto:$value'))
               ],
             ),
           );

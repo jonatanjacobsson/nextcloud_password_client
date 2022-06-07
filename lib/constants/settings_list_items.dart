@@ -1,1 +1,1 @@
-enum settingsItems { login, system, themes, about }
+enum SettingsItems { login, system, themes, about }

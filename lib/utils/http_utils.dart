@@ -66,41 +66,41 @@ class HttpUtils {
     }
   }
 
-  Future<http.Response> httpGet(String _uri) async {
-    return _client.get(Uri.parse(_url + _uri), headers: _getHeaders());
+  Future<http.Response> httpGet(String uri) async {
+    return _client.get(Uri.parse(_url + uri), headers: _getHeaders());
   }
 
-  Future<http.Response> httpPost(String _uri, {String? body}) async {
-    return _client.post(Uri.parse(_url + _uri),
+  Future<http.Response> httpPost(String uri, {String? body}) async {
+    return _client.post(Uri.parse(_url + uri),
         headers: _getHeaders(), body: body);
   }
 
-  Future<http.Response> httpDelete(String _uri, {String? body}) async {
-    return _client.delete(Uri.parse(_url + _uri),
+  Future<http.Response> httpDelete(String uri, {String? body}) async {
+    return _client.delete(Uri.parse(_url + uri),
         headers: _getHeaders(), body: body);
   }
 
-  Future<http.Response> httpUpdate(String _uri, {String? body}) async {
-    return _client.patch(Uri.parse(_url + _uri),
+  Future<http.Response> httpUpdate(String uri, {String? body}) async {
+    return _client.patch(Uri.parse(_url + uri),
         headers: _getHeaders(), body: body);
   }
 
   Map<String, String> _getHeaders({bool contentType = true}) {
-    final _basicAuth =
-        'Basic ' + base64Encode(utf8.encode(_userName + ':' + _password));
-    Map<String, String> _headers = {
+    final basicAuth =
+        'Basic  + ${base64Encode(utf8.encode('$_userName:+$_password'))}';
+    Map<String, String> headers = {
       basicAuth: 'true',
-      authorization: _basicAuth,
+      authorization: basicAuth,
       if (_session != '') 'x-api-session': _session,
       if (contentType) 'Content-Type': 'application/json',
       if (contentType) 'accept': 'application/json'
     };
-    return _headers;
+    return headers;
   }
 
-  void openUrl(String _url) async {
-    await canLaunchUrlString(_url)
-        ? await launchUrlString(_url)
-        : throw 'Could not launch $_url';
+  void openUrl(String url) async {
+    await canLaunchUrlString(url)
+        ? await launchUrlString(url)
+        : throw 'Could not launch $url';
   }
 }

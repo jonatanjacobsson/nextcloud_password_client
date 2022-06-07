@@ -15,17 +15,18 @@ import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/widgets/themes_dropdown.dart';
 
 Widget settingsDetailScreen(
-    BuildContext context, settingsItems selectedSetting) {
+    BuildContext context, SettingsItems selectedSetting) {
   switch (selectedSetting) {
-    case settingsItems.login:
+    case SettingsItems.login:
       return TextButton(
         onPressed: () {
           context.read<ViewState>().handleLogout(context);
         },
         child: Text(AppLocalizations.of(context)!.logout),
       );
-    case settingsItems.system:
+    case SettingsItems.system:
       return Container(
+        alignment: Alignment.center,
         child: Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -53,12 +54,11 @@ Widget settingsDetailScreen(
             ],
           ),
         ),
-        alignment: Alignment.center,
       );
-    case settingsItems.themes:
+    case SettingsItems.themes:
       return const ThemesDropDown();
 
-    case settingsItems.about:
+    case SettingsItems.about:
       return Text(AppLocalizations.of(context)!.about);
   }
 }

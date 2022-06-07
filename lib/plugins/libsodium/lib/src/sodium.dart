@@ -1,4 +1,7 @@
 // Dart imports:
+// ignore_for_file: no_leading_underscores_for_local_identifiers, depend_on_referenced_packages
+
+// Dart imports:
 import 'dart:ffi';
 import 'dart:typed_data';
 

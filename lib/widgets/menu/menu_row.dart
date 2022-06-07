@@ -15,20 +15,20 @@ Widget getMenuBar(BuildContext context) {
   return Row(
     children: [
       Container(
+        margin: const EdgeInsets.symmetric(horizontal: 5),
         child: getPasswordMenu(context),
-        margin: const EdgeInsets.symmetric(horizontal: 5),
       ),
       Container(
+        margin: const EdgeInsets.symmetric(horizontal: 5),
         child: getFolderMenu(context),
-        margin: const EdgeInsets.symmetric(horizontal: 5),
       ),
       Container(
+        margin: const EdgeInsets.symmetric(horizontal: 5),
         child: getSystemMenu(context),
-        margin: const EdgeInsets.symmetric(horizontal: 5),
       ),
       Container(
-        child: getHelpMenu(context),
         margin: const EdgeInsets.symmetric(horizontal: 5),
+        child: getHelpMenu(context),
       ),
     ],
   );

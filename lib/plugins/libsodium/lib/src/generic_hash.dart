@@ -8,6 +8,9 @@ import 'package:ffi/ffi.dart';
 // Project imports:
 import 'sodium.dart';
 
+// Package imports:
+// ignore_for_file: depend_on_referenced_packages
+
 /// Computes a fixed-length fingerprint for an arbitrary long message using the BLAKE2b algorithm.
 class GenericHash {
   /// Generates a random key for use with generic hashing.
