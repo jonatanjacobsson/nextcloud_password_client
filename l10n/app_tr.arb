@@ -65,7 +65,7 @@
   "@masterPasswordException": {
     "description": "the entered masterpassword is not valid"
   },
-  "credentialInputException": "Ana parola yanlış",
+  "credentialInputException": "Girilen kimlik bilgileri yanlış",
   "@credentialInputException": {
     "description": "the entered masterpassword is not valid"
   },
@@ -346,5 +346,25 @@
   "deleteFolder": "klasörü sil",
   "@deleteFolder": {
     "description": "menu entry for deleting a folder"
+  },
+  "initError": "Uygulama başlatılırken bir hata oluştu!",
+  "@initError": {
+    "description": "There was an error initializing the app. Mostly because of missing dependencies."
+  },
+  "installationInstructionGeneral": "Lütfen kurulum talimatlarını takip edin!",
+  "@installationInstructionGeneral": {
+    "description": "Follow installation instruction to get the app running"
+  },
+  "installationInstructionLinux": "libsodium, libsecret, libjsoncpp ve asecret-service'i kurun!",
+  "@installationInstructionLinux": {
+    "description": "Install libsodium, libsecret, libjsoncpp and a secret-service"
+  },
+  "installationInstructionMacOS": "libsodium'u kurun!",
+  "@installationInstructionMacOS": {
+    "description": "Install libsodium"
+  },
+  "installationInstructionWindows": "libsodium'u C:\\Windows\\System32 konumuna kurun",
+  "@installationInstructionWindows": {
+    "description": "Install libsodium in C:\\Windows\\System32"
   }
 }
