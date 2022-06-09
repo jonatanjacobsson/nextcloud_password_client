@@ -15,6 +15,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 // Project imports:
 import 'package:nextcloud_password_client/screens/window_border.dart';
 import 'package:nextcloud_password_client/utils/http_utils.dart';
+import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 
 // Package imports:
 
@@ -40,7 +41,7 @@ class _MissingDependenciesScreenState extends State<MissingDependenciesScreen> {
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(AppLocalizations.of(context)!.initError),
+              Label(AppLocalizations.of(context)!.initError),
               InkWell(
                 child: Text(
                   AppLocalizations.of(context)!.installationInstructionGeneral,
