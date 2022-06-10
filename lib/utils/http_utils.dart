@@ -87,10 +87,10 @@ class HttpUtils {
 
   Map<String, String> _getHeaders({bool contentType = true}) {
     final basicAuth =
-        'Basic  + ${base64Encode(utf8.encode('$_userName:+$_password'))}';
+        'Basic ${base64Encode(utf8.encode('$_userName:$_password'))}';
     Map<String, String> headers = {
-      basicAuth: 'true',
-      authorization: basicAuth,
+      'OCS-APIRequest': 'true',
+      'authorization': basicAuth,
       if (_session != '') 'x-api-session': _session,
       if (contentType) 'Content-Type': 'application/json',
       if (contentType) 'accept': 'application/json'
