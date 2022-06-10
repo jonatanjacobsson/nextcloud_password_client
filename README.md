@@ -5,22 +5,22 @@
 [![pipeline status](https://gitlab.com/j0chn/nextcloud_password_client/badges/main/pipeline.svg)](https://gitlab.com/j0chn/nextcloud_password_client/-/commits/main) [![coverage report](https://gitlab.com/j0chn/nextcloud_password_client/badges/main/coverage.svg)](https://gitlab.com/j0chn/nextcloud_password_client/-/commits/main) [![Lines of code](https://img.shields.io/tokei/lines/gitlab.com/j0chn/nextcloud_password_client)]()\
 [![Discord](https://img.shields.io/discord/924751179991363694)](https://discord.gg/C6PbpjPYB7)
 
-<a href="https://hosted.weblate.org/engage/nextcloud_password_client/"> <img src="https://hosted.weblate.org/widgets/nextcloud\_password\_client/-/287x66-grey.png" alt="Translation status" /> </a>
+<a href="https://hosted.weblate.org/engage/nextcloud_password_client/"> <img src="https://hosted.weblate.org/widgets/nextcloud_password_client/-/287x66-grey.png" alt="Translation status" /> </a>
 
 I am again developing the app, I will do the tests little by little. For release on flathub, I need to find out how to properly use linux keyring. For automatic windows builds, I wait for gitlab to fix missing dependencies on there windows runner.\
 Additionally I need to find out how to add dependencies to a msix package. You can find my plans in the [roadmap](https://gitlab.com/j0chn/nextcloud_password_client/-/wikis/Roadmap)
 
 ## About the app
 
-Nextcloud Passwords Client is a Flutter based application to manage passwords from the corresponding [Nextcloud Passwords](https://apps.nextcloud.com/apps/passwords) app. The focus is set to desktop clients, especially linux.<p/> <img src= "desktop\_files/npc\_logo.svg" height="200" width="200"/>
+Nextcloud Passwords Client is a Flutter based application to manage passwords from the corresponding [Nextcloud Passwords](https://apps.nextcloud.com/apps/passwords) app. The focus is set to desktop clients, especially linux.<p/> <img src= "desktop_files/npc_logo.svg" height="200" width="200"/>
 
 ### Screenshots
 
-<img src= "assets/Screenshot\_1.png" height="200" width="200"/> <img src= "assets/Screenshot\_2.png" height="200" width="200"/> <img src= "assets/Screenshot\_3.png" height="200" width="200"/> <img src= "assets/Screenshot\_nextcloud\_password\_client\_1.png" height="200" width="200"/> <img src= "assets/Screenshot\_nextcloud\_password\_client\_2.png" height="200" width="200"/> <img src= "assets/Screenshot\_nextcloud\_password\_client\_3.png" height="200" width="200"/> <img src= "assets/Screenshot\_nextcloud\_password\_client\_4.png" height="200" width="200"/> <img src= "assets/Screenshot\_nextcloud\_password\_client\_5.png" height="200" width="200"/> <img src= "assets/Screenshot\_nextcloud\_password\_client\_6.png" height="200" width="200"/>
+<img src= "assets/Screenshot_1.png" height="200" width="200"/> <img src= "assets/Screenshot_2.png" height="200" width="200"/> <img src= "assets/Screenshot_3.png" height="200" width="200"/> <img src= "assets/Screenshot_nextcloud_password_client_1.png" height="200" width="200"/> <img src= "assets/Screenshot_nextcloud_password_client_2.png" height="200" width="200"/> <img src= "assets/Screenshot_nextcloud_password_client_3.png" height="200" width="200"/> <img src= "assets/Screenshot_nextcloud_password_client_4.png" height="200" width="200"/> <img src= "assets/Screenshot_nextcloud_password_client_5.png" height="200" width="200"/> <img src= "assets/Screenshot_nextcloud_password_client_6.png" height="200" width="200"/>
 
 ## Get it from
 
-<a href="https://www.microsoft.com/store/productId/9NXVZ0ZP6D5Z" target="\_blank"><img src="https://static.wikia.nocookie.net/logopedia/images/4/48/Badge\_windowsstore.png/revision/latest/scale-to-width-down/202?cb=20160422152629" alt="Download from Microsoft store" height="77" width="190"></a> <a href='https://flathub.org/apps/details/com.gitlab.j0chn.nextcloud\_password\_client'><img height='65' width='180' alt='Download on Flathub' src='https://flathub.org/assets/badges/flathub-badge-en.png'/></a>
+<a href="https://www.microsoft.com/store/productId/9NXVZ0ZP6D5Z" target="_blank"><img src="https://static.wikia.nocookie.net/logopedia/images/4/48/Badge_windowsstore.png/revision/latest/scale-to-width-down/202?cb=20160422152629" alt="Download from Microsoft store" height="77" width="190"></a> <a href='https://flathub.org/apps/details/com.gitlab.j0chn.nextcloud_password_client'><img height='65' width='180' alt='Download on Flathub' src='https://flathub.org/assets/badges/flathub-badge-en.png'/></a>
 
 For windows you additionally need to:
 
