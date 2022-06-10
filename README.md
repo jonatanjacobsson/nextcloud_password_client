@@ -5,7 +5,7 @@
 [![pipeline status](https://gitlab.com/j0chn/nextcloud_password_client/badges/main/pipeline.svg)](https://gitlab.com/j0chn/nextcloud_password_client/-/commits/main) [![coverage report](https://gitlab.com/j0chn/nextcloud_password_client/badges/main/coverage.svg)](https://gitlab.com/j0chn/nextcloud_password_client/-/commits/main) [![Lines of code](https://img.shields.io/tokei/lines/gitlab.com/j0chn/nextcloud_password_client)]()\
 [![Discord](https://img.shields.io/discord/924751179991363694)](https://discord.gg/C6PbpjPYB7)
 
-<a href="https://hosted.weblate.org/engage/nextcloud\_password\_client/"> <img src="https://hosted.weblate.org/widgets/nextcloud\_password\_client/-/287x66-grey.png" alt="Translation status" /> </a>
+<a href="https://hosted.weblate.org/engage/nextcloud_password_client/"> <img src="https://hosted.weblate.org/widgets/nextcloud\_password\_client/-/287x66-grey.png" alt="Translation status" /> </a>
 
 I am again developing the app, I will do the tests little by little. For release on flathub, I need to find out how to properly use linux keyring. For automatic windows builds, I wait for gitlab to fix missing dependencies on there windows runner.\
 Additionally I need to find out how to add dependencies to a msix package. You can find my plans in the [roadmap](https://gitlab.com/j0chn/nextcloud_password_client/-/wikis/Roadmap)
@@ -50,7 +50,7 @@ Feel free to\
 <a href="https://www.ko-fi.com/j0chn" target="\_blank"><img src="https://cdn.ko-fi.com/cdn/kofi2.png?v=3" alt="Buy Me A Ko-Fi" height="41" width="174"></a>
 
 To help me translating the app, please go to\
-<a href = "https://hosted.weblate.org/projects/nextcloud\_password\_client/translations/" target="\_blank"><img src ="https://s.weblate.org/cdn/Logo-Darktext-borders.png" height="41" width="174"></a>).
+<a href = "https://hosted.weblate.org/projects/nextcloud_password_client/translations/" target="\_blank"><img src ="https://s.weblate.org/cdn/Logo-Darktext-borders.png" height="41" width="174"></a>).
 
 Thank you.
 
