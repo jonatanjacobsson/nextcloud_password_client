@@ -37,7 +37,7 @@ Widget createTree(BuildContext context) {
         iconSize: 20,
         treeController: treeController,
         nodes: _createAllNodes(
-          context.read<FolderListViewModel>().folderViewModels,
+          context.watch<FolderListViewModel>().folderViewModels,
           apiRootFolder,
           context,
         ),
