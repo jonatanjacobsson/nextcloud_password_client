@@ -7,9 +7,6 @@ import 'package:http/http.dart' as http;
 import 'package:http/io_client.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
-// Project imports:
-import 'package:nextcloud_password_client/constants/http_constants.dart';
-
 class HttpUtils {
   static final HttpUtils _httpUtils = HttpUtils._internal();
   int? _status = 0;
