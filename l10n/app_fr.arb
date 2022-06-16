@@ -283,7 +283,7 @@
   "@enterMasterPassword": {
     "description": "title for popup to enter the masterpassword"
   },
-  "credentialInputException": "Le mot de passe maître est incorrect",
+  "credentialInputException": "Les identifiants saisis sont incorrects",
   "@credentialInputException": {
     "description": "the entered masterpassword is not valid"
   },
@@ -346,5 +346,25 @@
   "shared": "Partagé",
   "@shared": {
     "description": "shared passwords"
+  },
+  "initError": "Une erreur s'est produite lors de l'initialisation de l'application !",
+  "@initError": {
+    "description": "There was an error initializing the app. Mostly because of missing dependencies."
+  },
+  "installationInstructionGeneral": "Veuillez suivre les instructions d'installation !",
+  "@installationInstructionGeneral": {
+    "description": "Follow installation instruction to get the app running"
+  },
+  "installationInstructionMacOS": "Installez libsodium !",
+  "@installationInstructionMacOS": {
+    "description": "Install libsodium"
+  },
+  "installationInstructionLinux": "Installez libsodium, libsecret, libjsoncpp et asecret-service !",
+  "@installationInstructionLinux": {
+    "description": "Install libsodium, libsecret, libjsoncpp and a secret-service"
+  },
+  "installationInstructionWindows": "Installez libsodium dans C:\\Windows\\System32",
+  "@installationInstructionWindows": {
+    "description": "Install libsodium in C:\\Windows\\System32"
   }
 }
