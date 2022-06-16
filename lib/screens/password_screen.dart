@@ -67,8 +67,7 @@ class _PasswordScreenState extends State<PasswordScreen> {
     }
 
     MultiSplitView passwordSplitView = MultiSplitView(
-      onSizeChange: (int childIndex1, int childIndex2) =>
-          _savePasswordSplitWeights(childIndex1, childIndex2, context),
+      onWeightChange: () => _savePasswordSplitWeights(context),
       initialAreas: [Area(minimalWeight: 0.1)],
       axis: Axis.vertical,
       controller: passwordSplitController,
@@ -85,8 +84,7 @@ class _PasswordScreenState extends State<PasswordScreen> {
     MultiSplitView folderSplit = MultiSplitView(
       controller: folderSplitController,
       initialAreas: [Area(minimalWeight: 0.1)],
-      onSizeChange: (int childIndex1, int childIndex2) =>
-          _saveFolderSplitWeights(childIndex1, childIndex2, context),
+      onWeightChange: () => _saveFolderSplitWeights(context),
       children: [passwordFolderScreen(context), passwordSplitView],
     );
 
@@ -145,16 +143,14 @@ class _PasswordScreenState extends State<PasswordScreen> {
     await ClientPasswordDialogue.showClientPasswordDialogue(context);
   }
 
-  void _savePasswordSplitWeights(
-      int childIndex1, int childIndex2, BuildContext context) {
+  void _savePasswordSplitWeights(BuildContext context) {
     context.read<ViewState>().passwordSplitWeights = [
       passwordSplitController!.areas[0].weight!.toDouble(),
       passwordSplitController!.areas[1].weight!.toDouble()
     ];
   }
 
-  void _saveFolderSplitWeights(
-      int childIndex1, int childIndex2, BuildContext context) {
+  void _saveFolderSplitWeights(BuildContext context) {
     context.read<ViewState>().folderSplitWeights = [
       folderSplitController!.areas[0].weight!.toDouble(),
       folderSplitController!.areas[1].weight!.toDouble()

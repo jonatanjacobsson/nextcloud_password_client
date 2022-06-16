@@ -1,5 +1,5 @@
 // Flutter imports:
-import 'package:flutter/Material.dart';
+import 'package:flutter/material.dart';
 
 class Label extends Text {
   const Label(String text, {TextStyle? style, Key? key})

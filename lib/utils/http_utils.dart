@@ -7,9 +7,6 @@ import 'package:http/http.dart' as http;
 import 'package:http/io_client.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
-// Project imports:
-import 'package:nextcloud_password_client/constants/http_constants.dart';
-
 class HttpUtils {
   static final HttpUtils _httpUtils = HttpUtils._internal();
   int? _status = 0;
@@ -87,10 +84,10 @@ class HttpUtils {
 
   Map<String, String> _getHeaders({bool contentType = true}) {
     final basicAuth =
-        'Basic  + ${base64Encode(utf8.encode('$_userName:+$_password'))}';
+        'Basic ${base64Encode(utf8.encode('$_userName:$_password'))}';
     Map<String, String> headers = {
-      basicAuth: 'true',
-      authorization: basicAuth,
+      'OCS-APIRequest': 'true',
+      'authorization': basicAuth,
       if (_session != '') 'x-api-session': _session,
       if (contentType) 'Content-Type': 'application/json',
       if (contentType) 'accept': 'application/json'

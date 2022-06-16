@@ -113,6 +113,6 @@ msix_config:
   publisher_display_name: j0chn
   identity_name: 29167j0chn.NextcloudPasswordClient
   publisher: CN=D03256FB-147F-47A1-AE1F-9BB84B511E87
-  msix_version: 1.0.0.0
+  msix_version: 1.1.2.0
   logo_path: E:\Projekte\flutter\nextcloud_password_client\desktop_files\npc_logo.png
   capabilities: "documentsLibrary,internetClient,privateNetworkClientServer"
