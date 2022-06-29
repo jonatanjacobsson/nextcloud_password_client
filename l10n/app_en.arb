@@ -358,6 +358,25 @@
   "installationInstructionMacOS": "Install libsodium!",
   "@installationInstructionMacOS": {
     "description": "Install libsodium"
-  }
+  },
   
+  "confirmRevisionTitle": "Restore version?",
+  "@confirmRevisionTitle": {
+    "description": "Title for dialogue to confirm restoring password to chosen revision"
+  },
+    
+  "confirmRevisionText": "Do you want to restore this revision?",
+  "@confirmRevisionText": {
+    "description": "Main text for dialogue to confirm restoring password to chosen revision"
+  },
+
+  "restore": "restore",
+  "@restore": {
+    "description": "button for dialouge to restore password to revision"
+  },
+  
+  "cancel": "cancel",
+  "@cancel": {
+    "description": "cancel"
+  }
 }
