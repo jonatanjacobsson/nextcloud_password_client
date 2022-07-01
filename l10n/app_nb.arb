@@ -314,5 +314,73 @@
   "passwordRemoteUpdateError": "Passordet kunne ikke oppdateres annensteds fra. Endringene blir lagret lokalt og blir kanskje overskrevet fra tjeneren igjen en eller annen gang",
   "@passwordRemoteUpdateError": {
     "description": "the password could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+  },
+  "confirmRevisionTitle": "Gjenopprett versjonen?",
+  "@confirmRevisionTitle": {
+    "description": "Title for dialogue to confirm restoring password to chosen revision"
+  },
+  "confirmRevisionText": "Gjenopprett denne versjonen?",
+  "@confirmRevisionText": {
+    "description": "Main text for dialogue to confirm restoring password to chosen revision"
+  },
+  "installationInstructionGeneral": "Følg installasjonsinstruksen.",
+  "@installationInstructionGeneral": {
+    "description": "Follow installation instruction to get the app running"
+  },
+  "restore": "gjenopprett",
+  "@restore": {
+    "description": "button for dialouge to restore password to revision"
+  },
+  "installationInstructionLinux": "Installer libsodium, libsecret, libjsoncpp og asecret-service først.",
+  "@installationInstructionLinux": {
+    "description": "Install libsodium, libsecret, libjsoncpp and a secret-service"
+  },
+  "cancel": "avbryt",
+  "@cancel": {
+    "description": "cancel"
+  },
+  "passwordMenu": "Passordsalternativer",
+  "@passwordMenu": {
+    "description": "menu for password options"
+  },
+  "folderMenu": "Mappealternativer",
+  "@folderMenu": {
+    "description": "menu for folder options"
+  },
+  "addPassword": "legg til passord",
+  "@addPassword": {
+    "description": "menu entry for adding a password"
+  },
+  "editPassword": "rediger passord",
+  "@editPassword": {
+    "description": "menu entry for editing a password"
+  },
+  "deletePassword": "slett passord",
+  "@deletePassword": {
+    "description": "menu entry for deleting a password"
+  },
+  "addFolder": "legg til mappe",
+  "@addFolder": {
+    "description": "menu entry for adding a folder"
+  },
+  "editFolder": "rediger mappe",
+  "@editFolder": {
+    "description": "menu entry for editing a folder"
+  },
+  "deleteFolder": "slett mappe",
+  "@deleteFolder": {
+    "description": "menu entry for deleting a folder"
+  },
+  "initError": "Kunne ikke igangsette programmet.",
+  "@initError": {
+    "description": "There was an error initializing the app. Mostly because of missing dependencies."
+  },
+  "installationInstructionWindows": "Installer libsodium i C:\\Windows\\System32",
+  "@installationInstructionWindows": {
+    "description": "Install libsodium in C:\\Windows\\System32"
+  },
+  "installationInstructionMacOS": "Installer libsodium først.",
+  "@installationInstructionMacOS": {
+    "description": "Install libsodium"
   }
 }
