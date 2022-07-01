@@ -49,7 +49,7 @@
   "@enterMasterPassword": {
     "description": "title for popup to enter the masterpassword"
   },
-  "saveMasterPassword": "Masterpassword lokal speichern?",
+  "saveMasterPassword": "Masterpassword speichern?",
   "@saveMasterPassword": {
     "description": "label for the checkbox if the master password shall be saved"
   },
@@ -57,7 +57,7 @@
   "@masterPasswordException": {
     "description": "the entered masterpassword is not valid"
   },
-  "credentialInputException": "Die Anmeldedaten sind ungültig",
+  "credentialInputException": "Eingegebene Anmeldedaten sind ungültig",
   "@credentialInputException": {
     "description": "the entered credentials are not valid"
   },
@@ -129,7 +129,6 @@
   },
   "helpMenu": "Hilfe",
   "@helpMenu": {},
-
   "helpMenuTooltip": "Hilfe und weitere Informationen",
   "@helpMenuTooltip": {
     "description": "Tooltip for menuButton for help and further information"
@@ -150,11 +149,11 @@
   "@aboutMenuItem": {
     "description": "String for the menu item to display About"
   },
-  "accept": "accept",
+  "accept": "annehmen",
   "@accept": {
     "description": "bestätigen"
   },
-  "decline": "decline",
+  "decline": "ablehnen",
   "@decline": {
     "description": "ablehnen"
   },
@@ -264,7 +263,6 @@
   },
   "noEncryption": "keine Verschlüsseung",
   "@noEncryption": {},
-
   "serverEncryption": "Serververschlüsselung",
   "@serverEncryption": {
     "description": "server encryption"
