@@ -14,6 +14,7 @@ import 'package:nextcloud_password_client/widgets/password_grid/password_column.
 import 'package:nextcloud_password_client/widgets/password_grid/password_row.dart';
 
 Widget passwordGridScreen(BuildContext context) {
+  bool obscurePassword = context.watch<ViewState>().obscurePassword;
   return context.watch<PasswordListViewModel>().passwordViewModels.isEmpty ||
           context.watch<ViewState>().hideData
       ? const CircularProgressIndicator()
@@ -83,7 +84,7 @@ Widget passwordGridScreen(BuildContext context) {
               }
             });
           },
-          columns: getPasswordHeader(context),
+          columns: getPasswordHeader(context, obscurePassword),
           rows: getPasswordRows(context),
           mode: PlutoGridMode.select,
           configuration:

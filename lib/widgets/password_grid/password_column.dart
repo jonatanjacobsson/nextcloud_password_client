@@ -12,7 +12,8 @@ import 'package:nextcloud_password_client/constants/password_grid_header_constan
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 
-List<PlutoColumn> getPasswordHeader(BuildContext context) {
+List<PlutoColumn> getPasswordHeader(
+    BuildContext context, bool obscurePassword) {
   return [
     PlutoColumn(
       title: AppLocalizations.of(context)!.nameColumn,
@@ -43,8 +44,7 @@ List<PlutoColumn> getPasswordHeader(BuildContext context) {
       field: password,
       type: PlutoColumnType.text(),
       enableEditingMode: false,
-      formatter: (value) =>
-          context.watch<ViewState>().obscurePassword ? '*****' : value,
+      formatter: (value) => obscurePassword ? '*****' : value,
     ),
     PlutoColumn(
       title: AppLocalizations.of(context)!.urlColumn,
