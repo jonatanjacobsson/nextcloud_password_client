@@ -1,8 +1,8 @@
-image:
-   name: cirrusci/flutter
-   
 variables:
   GIT_SUBMODULE_STRATEGY: recursive
+  FLUTTER_VERSION: 3.0.2
+
+image: cirrusci/flutter:${FLUTTER_VERSION}
 
 .macos_saas_runners:
   tags:
