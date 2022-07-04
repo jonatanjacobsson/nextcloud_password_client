@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 // Package imports:
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:nextcloud_password_client/widgets/folder_selection_dropdown.dart';
 import 'package:provider/provider.dart';
 import 'package:simple_markdown_editor/simple_markdown_editor.dart';
 
@@ -12,8 +13,6 @@ import 'package:nextcloud_password_client/enums/ok_code.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
-import 'package:nextcloud_password_client/view_models/folder_list_view_model.dart';
-import 'package:nextcloud_password_client/view_models/folder_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/general_text_input.dart';
@@ -23,10 +22,12 @@ import 'package:nextcloud_password_client/widgets/single_elements/password_input
 class PasswordEditingDialogue {
   static Future<void> showPasswordEditDialogue(BuildContext context) async {
     context.read<ViewState>().inEditMode = true;
+
     KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
     PasswordViewModel passwordViewModel = context
         .read<PasswordListViewModel>()
         .getPasswordById(context.read<ViewState>().selectedPassword);
+    String originalFolderID = passwordViewModel.folder;
     TextFieldController.passwordController.text =
         keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.password);
     TextFieldController.userNameFieldController.text =
@@ -35,10 +36,6 @@ class PasswordEditingDialogue {
         keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.url);
     TextFieldController.passwordNameFieldController.text =
         keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.label);
-    FolderViewModel foldrViewModel = context
-        .read<FolderListViewModel>()
-        .getFolderById(keyChain.decrypt(
-            passwordViewModel.cseKey, passwordViewModel.label));
     TextFieldController.notesFieldController.text =
         keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.notes);
     return showDialog<void>(
@@ -100,17 +97,12 @@ class PasswordEditingDialogue {
                               TextFieldController.urlTextFieldController),
                         ),
                         Label(AppLocalizations.of(context)!.folder),
-                        SizedBox(
+                        /* const SizedBox(
                           width: 400,
-                          height: 70,
-                          child: TextButton(
-                            onPressed: () {},
-                            child: Label(
-                              keyChain.decrypt(
-                                  foldrViewModel.cseKey, foldrViewModel.label),
-                            ),
-                          ),
-                        ),
+                          height: 70,*/
+                        //child:
+                        const FolderSelctionDropDown(),
+                        //),
                       ],
                     ),
                     Row(
@@ -146,15 +138,15 @@ class PasswordEditingDialogue {
             TextButton(
               child: Text(AppLocalizations.of(context)!.decline),
               onPressed: () {
-                _handleDialogButtonPress(
-                    context, passwordViewModel, OKCode.cancel);
+                _handleDialogButtonPress(context, passwordViewModel,
+                    OKCode.cancel, originalFolderID);
               },
             ),
             TextButton(
               child: Text(AppLocalizations.of(context)!.save),
               onPressed: () {
-                _handleDialogButtonPress(
-                    context, passwordViewModel, OKCode.accept);
+                _handleDialogButtonPress(context, passwordViewModel,
+                    OKCode.accept, originalFolderID);
               },
             )
           ],
@@ -165,8 +157,14 @@ class PasswordEditingDialogue {
 }
 
 void _handleDialogButtonPress(
-    BuildContext context, PasswordViewModel passwordViewModel, OKCode okCode) {
+    BuildContext context,
+    PasswordViewModel passwordViewModel,
+    OKCode okCode,
+    String originalFolderID) {
   if (okCode == OKCode.accept) {
+    PasswordViewModel passwordRevision =
+        PasswordViewModel.fromModel(passwordViewModel);
+    passwordRevision.folder = originalFolderID;
     KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
     passwordViewModel.label = keyChain.encrypt(
         TextFieldController.passwordNameFieldController.text,
@@ -174,7 +172,7 @@ void _handleDialogButtonPress(
         passwordViewModel.cseKey);
 
     passwordViewModel.password = keyChain.encrypt(
-        TextFieldController.passwordFieldController.text,
+        TextFieldController.passwordController.text,
         passwordViewModel.cseType,
         passwordViewModel.cseKey);
 
@@ -192,11 +190,13 @@ void _handleDialogButtonPress(
         TextFieldController.notesFieldController.text,
         passwordViewModel.cseType,
         passwordViewModel.cseKey);
-
+    passwordViewModel.revisionViewModels.add(passwordRevision);
     passwordViewModel.refreshDataModel(passwordViewModel);
     passwordViewModel.updatePassword(context);
+  } else {
+    passwordViewModel.folder = originalFolderID;
   }
-  if (okCode == OKCode.cancel) {}
+
   context.read<ViewState>().inEditMode = false;
   Navigator.of(context).pop();
 }

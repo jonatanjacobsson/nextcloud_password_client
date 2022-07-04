@@ -313,13 +313,13 @@ class PasswordViewModel extends PasswordModel
 
   Future<void> updatePassword(BuildContext context) async {
     http.Response response = await HttpUtils()
-        .httpUpdate(apiPasswordUpdate, body: getBodyForTagUpdate());
+        .httpUpdate(apiPasswordUpdate, body: getBodyForPasswordUpdate());
     if (response.statusCode == 200) {
       var body = json.decode(response.body);
-      PasswordViewModel revision = PasswordViewModel.fromModel(this);
-      revision.id = body['revision'];
-      revisionViewModels.add(revision);
-      revisions.add(revision._passwordModel);
+      context
+          .read<PasswordListViewModel>()
+          .reassignPasswordToFolder(context, this);
+      revision = body["revision"];
       notifyListeners();
     } else {
       showToast(AppLocalizations.of(context)!.passwordRemoteUpdateError,
@@ -327,5 +327,33 @@ class PasswordViewModel extends PasswordModel
     }
     context.read<ViewState>().inEditMode = false;
     dataAccessLayer.savePassword(_passwordModel);
+  }
+
+  String getBodyForPasswordUpdate() {
+    return jsonEncode({
+      'id': id,
+      'label': label,
+      'username': username,
+      'password': password,
+      'revision': revision,
+      'url': url,
+      'notes': notes,
+      'customFields': customFields,
+      'status': status,
+      'statusCode': statusCode,
+      'hash': hash,
+      'folder': folder,
+      'cseType': cseType,
+      'cseKey': cseKey,
+      'sseType': sseType,
+      'client': client,
+      'hidden': hidden,
+      'trashed': trashed,
+      'favorite': favorite,
+      'edited': edited,
+      'updated': updated,
+      'created': created,
+      'tags': tags
+    });
   }
 }

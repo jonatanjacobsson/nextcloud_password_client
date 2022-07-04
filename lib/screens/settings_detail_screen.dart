@@ -12,7 +12,7 @@ import 'package:nextcloud_password_client/controller/textfield_controller.dart';
 import 'package:nextcloud_password_client/provider/nextcloud_provider.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
-import 'package:nextcloud_password_client/widgets/themes_dropdown.dart';
+import 'package:nextcloud_password_client/widgets/themes_selection_dropdown.dart';
 
 Widget settingsDetailScreen(
     BuildContext context, SettingsItems selectedSetting) {
@@ -56,7 +56,7 @@ Widget settingsDetailScreen(
         ),
       );
     case SettingsItems.themes:
-      return const ThemesDropDown();
+      return const ThemesSelectionDropDown();
 
     case SettingsItems.about:
       return Text(AppLocalizations.of(context)!.about);

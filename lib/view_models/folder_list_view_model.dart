@@ -26,6 +26,8 @@ class FolderListViewModel extends ChangeNotifier implements ViewModelInterface {
     notifyListeners();
   }
 
+  Map<String, List<FolderViewModel>> getFolderViewModels() => _folderViewModels;
+
   @override
   Future<void> initialize() async {
     loadModel();

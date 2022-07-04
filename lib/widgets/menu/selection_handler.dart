@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 // Package imports:
 import 'package:flutter_styled_toast/flutter_styled_toast.dart';
+import 'package:nextcloud_password_client/widgets/dialogues/password_editing_dialogue.dart';
 import 'package:provider/provider.dart';
 
 // Project imports:
@@ -12,7 +13,7 @@ import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/folder_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 
-void handleMenuItemSelection(BuildContext context, String value) {
+Future<void> handleMenuItemSelection(BuildContext context, String value) async {
   switch (value) {
     case settings:
       context.read<ViewState>().showSettings();
@@ -27,6 +28,9 @@ void handleMenuItemSelection(BuildContext context, String value) {
     case reportBug:
       HttpUtils().openUrl(
           'https://gitlab.com/j0chn/nextcloud-password-client/-/issues');
+      break;
+    case editPassword:
+      await PasswordEditingDialogue.showPasswordEditDialogue(context);
       break;
     case deletePassword:
       PasswordListViewModel passwordListViewModel =
