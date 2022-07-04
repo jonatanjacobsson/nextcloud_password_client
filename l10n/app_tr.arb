@@ -366,5 +366,21 @@
   "installationInstructionWindows": "libsodium'u C:\\Windows\\System32 konumuna kurun",
   "@installationInstructionWindows": {
     "description": "Install libsodium in C:\\Windows\\System32"
+  },
+  "confirmRevisionTitle": "Sürüm geri yüklensin mi?",
+  "@confirmRevisionTitle": {
+    "description": "Title for dialogue to confirm restoring password to chosen revision"
+  },
+  "restore": "Geri yükle",
+  "@restore": {
+    "description": "button for dialouge to restore password to revision"
+  },
+  "confirmRevisionText": "Bu sürümü geri yüklemek istiyor musunuz?",
+  "@confirmRevisionText": {
+    "description": "Main text for dialogue to confirm restoring password to chosen revision"
+  },
+  "cancel": "İptal",
+  "@cancel": {
+    "description": "cancel"
   }
 }
