@@ -12,14 +12,15 @@ import 'package:provider/provider.dart';
 import 'package:nextcloud_password_client/enums/themes.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 
-class ThemesDropDown extends StatefulWidget {
-  const ThemesDropDown({Key? key}) : super(key: key);
+class ThemesSelectionDropDown extends StatefulWidget {
+  const ThemesSelectionDropDown({Key? key}) : super(key: key);
 
   @override
-  _ThemesDropDownState createState() => _ThemesDropDownState();
+  _ThemesSelectionDropDownState createState() =>
+      _ThemesSelectionDropDownState();
 }
 
-class _ThemesDropDownState extends State<ThemesDropDown> {
+class _ThemesSelectionDropDownState extends State<ThemesSelectionDropDown> {
   Themes selectedTheme = Themes.nextcloud;
   @override
   Widget build(BuildContext context) {

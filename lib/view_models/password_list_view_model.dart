@@ -303,6 +303,15 @@ class PasswordListViewModel extends ChangeNotifier
     }
   }
 
+  void reassignPasswordToFolder(
+      BuildContext context, PasswordViewModel password) {
+    for (List<PasswordViewModel> passwords in _passwordViewModels.values) {
+      passwords.removeWhere((element) => element.id == password.id);
+    }
+    _passwordViewModels[password.folder]?.add(password);
+    setPasswordsInitially(context);
+  }
+
   void delete(BuildContext context,
       {String? passwordId, PasswordViewModel? password}) async {
     late PasswordViewModel passwordViewModel;
