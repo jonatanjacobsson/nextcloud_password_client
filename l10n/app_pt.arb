@@ -1,0 +1,30 @@
+{
+  "serverNotReached": "o servidor não foi encontrado.",
+  "@serverNotReached": {
+    "description": "status message when the given URL could not be reached."
+  },
+  "checkURLReachability": "Verifica se o servidor está acessível.",
+  "@checkURLReachability": {
+    "description": "check wether the server can be reached or not."
+  },
+  "userName": "usuário",
+  "@userName": {
+    "description": "name of the login user"
+  },
+  "enterUserName": "insira seu nome de usuário",
+  "@enterUserName": {
+    "description": "prompt to enter the username"
+  },
+  "enterURL": "Insira o endereço do servidor!",
+  "@enterURL": {
+    "description": "prompt that the user hast to enter the server URL."
+  },
+  "createLocalCopy": "salvar senhas localmente?",
+  "@createLocalCopy": {
+    "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
+  },
+  "serverReached": "o servidor foi encontrado.",
+  "@serverReached": {
+    "description": "status message when the given URL could be reached."
+  }
+}

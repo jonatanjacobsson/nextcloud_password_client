@@ -319,7 +319,7 @@
   "@favorites": {
     "description": "favorites passwords"
   },
-  "passwordRemoteUpdateError": "Le mot de passe n'a pas pu être mis à jour sur le serveur distant. Les modifications sont sauvegardées localement et peuvent être écrasées par le serveur ultérieurement!",
+  "passwordRemoteUpdateError": "Le mot de passe n'a pas pu être mis à jour sur le serveur distant. Les modifications sont sauvegardées localement et peuvent être écrasées par le serveur ultérieurement !",
   "@passwordRemoteUpdateError": {
     "description": "the password could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
   },
@@ -366,5 +366,21 @@
   "installationInstructionWindows": "Installez libsodium dans C:\\Windows\\System32",
   "@installationInstructionWindows": {
     "description": "Install libsodium in C:\\Windows\\System32"
+  },
+  "confirmRevisionTitle": "Restaurer la version ?",
+  "@confirmRevisionTitle": {
+    "description": "Title for dialogue to confirm restoring password to chosen revision"
+  },
+  "confirmRevisionText": "Voulez-vous restaurer cette révision ?",
+  "@confirmRevisionText": {
+    "description": "Main text for dialogue to confirm restoring password to chosen revision"
+  },
+  "restore": "Restaurer",
+  "@restore": {
+    "description": "button for dialouge to restore password to revision"
+  },
+  "cancel": "Annuler",
+  "@cancel": {
+    "description": "cancel"
   }
 }
