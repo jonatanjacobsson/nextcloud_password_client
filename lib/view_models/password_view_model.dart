@@ -98,6 +98,7 @@ class PasswordViewModel extends PasswordModel
   }
   void refreshModel(
       {required PasswordModel fromModel, required PasswordModel toModel}) {
+    toModel.favIconString = fromModel.favIconString;
     toModel.id = fromModel.id;
     toModel.label = fromModel.label;
     toModel.username = fromModel.username;
