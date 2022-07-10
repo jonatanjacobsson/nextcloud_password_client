@@ -109,7 +109,7 @@ build_linux_x64:
   needs: [test]
   before_script:
     - sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install keyboard-configuration -y
-    - sudo DEBIAN_FRONTEND=noninteractive TZ=Europe/Berlin apt-get install curl clang cmake ninja-build pkg-config libgtk-3-dev libblkid-dev liblzma-dev libjsoncpp-dev cmake-data libjsoncpp libsecret-1-dev libsecret-1-0 librhash0 -y
+    - sudo DEBIAN_FRONTEND=noninteractive TZ=Europe/Berlin apt-get install curl clang cmake ninja-build pkg-config libgtk-3-dev libblkid-dev liblzma-dev libjsoncpp-dev cmake-data  libsecret-1-dev libsecret-1-0 librhash0 -y
   script: 
     - flutter config --enable-linux-desktop
     - flutter clean
