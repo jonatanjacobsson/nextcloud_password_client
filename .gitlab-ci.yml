@@ -62,25 +62,25 @@ test:
     paths:
       - coverage
 
-#build_windows:
-#  extends:
-#   - .shared_windows_runners
-#  needs: [test]
-#  stage: build
-#  before_script: 
-#    - choco install flutter -y
-#    - Import-Module "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"
-#    - refreshenv
-#  script:
-#    - flutter doctor
-#    - flutter config --enable-windows-desktop
-#    - flutter clean
-#    - flutter pub get
-#    - flutter build windows --release -v
-#  artifacts:
-#    paths:
-#      - build/windows/runner/Release
-#  allow_failure: true
+build_windows:
+  extends:
+   - .shared_windows_runners
+  needs: [test]
+  stage: build
+  before_script: 
+    - choco install flutter -y
+    - Import-Module "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"
+    - refreshenv
+  script:
+    - flutter doctor
+    - flutter config --enable-windows-desktop
+    - flutter clean
+    - flutter pub get
+    - flutter build windows --release -v
+  artifacts:
+    paths:
+      - build/windows/runner/Release
+  allow_failure: true
 
 # build_macos:
  # extends:
