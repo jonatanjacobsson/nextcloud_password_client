@@ -1,1 +1,378 @@
-{}
+{
+  "checkLogin": "kijk na of de aanmeldgegevens geldig zijn",
+  "@checkLogin": {
+    "description": "check wether the given credentials are valid or not"
+  },
+  "createLocalCopy": "wachtwoorden op eigen toestel opslaan?",
+  "@createLocalCopy": {
+    "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
+  },
+  "serverNotReached": "kon server niet bereiken.",
+  "@serverNotReached": {
+    "description": "status message when the given URL could not be reached."
+  },
+  "checkURLReachability": "Kijk na of de server bereikbaar is.",
+  "@checkURLReachability": {
+    "description": "check wether the server can be reached or not."
+  },
+  "enterURL": "Voer server adres in!",
+  "@enterURL": {
+    "description": "prompt that the user hast to enter the server URL."
+  },
+  "enterPassword": "voer uw wachtwoord in",
+  "@enterPassword": {
+    "description": "prompt to enter the password"
+  },
+  "logout": "afmelden",
+  "@logout": {
+    "description": "logout from server"
+  },
+  "serverReached": "kon server niet bereiken.",
+  "@serverReached": {
+    "description": "status message when the given URL could be reached."
+  },
+  "continueText": "verder",
+  "@continueText": {},
+  "usernameColumn": "Gebruiker",
+  "@usernameColumn": {
+    "description": "User for the password"
+  },
+  "sharedByYou": "gedeeld door u",
+  "@sharedByYou": {
+    "description": "passwords you shared with someone"
+  },
+  "password": "wachtwoord",
+  "@password": {
+    "description": "password"
+  },
+  "credentialInputException": "Ingevoerde aanmeldgegevens zijn onjuist",
+  "@credentialInputException": {
+    "description": "the entered credentials are not valid"
+  },
+  "clientPassword": "cliëntwachtwoord",
+  "@clientPassword": {
+    "description": "password to secure the client itself"
+  },
+  "clientPasswordException": "Het cliëntwachtwoord is onjuist",
+  "@clientPasswordException": {
+    "description": "the entered client password is not valid"
+  },
+  "ignoreMissingCredentials": "Dit bericht niet meer laten zien?",
+  "@ignoreMissingCredentials": {
+    "description": "ignore missing credentials and work with local data if available"
+  },
+  "nameColumn": "Naam",
+  "@nameColumn": {},
+  "urlColumn": "URL",
+  "@urlColumn": {
+    "description": "Url to the website of the password"
+  },
+  "notesColumn": "Aantekeningen",
+  "@notesColumn": {
+    "description": "Notes to the password"
+  },
+  "revisionColumn": "Herzieningen",
+  "@revisionColumn": {
+    "description": "Revisions to the password"
+  },
+  "statusColumn": "Stand",
+  "@statusColumn": {
+    "description": "The passwords security status (secure, unsecure...)"
+  },
+  "systemMenu": "Systeem",
+  "@systemMenu": {
+    "description": "String for the menu bar to display system"
+  },
+  "systemMenuTooltip": "Menu voor onderwerpen over het systeem",
+  "@systemMenuTooltip": {
+    "description": "Tooltip for menuButton for system related topics"
+  },
+  "settingsMenuItem": "Instellingen",
+  "@settingsMenuItem": {
+    "description": "String for the menu item to display settings"
+  },
+  "helpMenu": "Hulp",
+  "@helpMenu": {},
+  "helpMenuTooltip": "Krijg hulp en verdere informatie",
+  "@helpMenuTooltip": {
+    "description": "Tooltip for menuButton for help and further information"
+  },
+  "onlineHelpMenuItem": "Online hulp",
+  "@onlineHelpMenuItem": {
+    "description": "String for the menu item to display Online-Help"
+  },
+  "reportIssueMenuItem": "Fout melden",
+  "@reportIssueMenuItem": {
+    "description": "String for the menu item to display Report an issue"
+  },
+  "aboutMenuItem": "Over",
+  "@aboutMenuItem": {
+    "description": "String for the menu item to display About"
+  },
+  "decline": "afwijzen",
+  "@decline": {
+    "description": "decline"
+  },
+  "syncRate": "interval van gelijkschakeling",
+  "@syncRate": {
+    "description": "time between object retrieval from server"
+  },
+  "tags": "kenmerken",
+  "@tags": {
+    "description": "tags of passwords"
+  },
+  "security": "beveiliging",
+  "@security": {
+    "description": "security level of passwords"
+  },
+  "folder": "map",
+  "@folder": {
+    "description": "folder"
+  },
+  "dark": "Donker",
+  "@dark": {
+    "description": "dark theme"
+  },
+  "expired": "onveilig (verlopen)",
+  "@expired": {
+    "description": "the password is unsecure because it has not been changed in a long time"
+  },
+  "sse1r1": "SSEv1r1 Simpele versleuteling (Gen. 1)",
+  "@sse1r1": {
+    "description": "SSEv1r1 Simple encryption (Gen. 1)"
+  },
+  "lastEdited": "laatst gewijzigd",
+  "@lastEdited": {
+    "description": "last edited"
+  },
+  "created": "aangemaakt",
+  "@created": {
+    "description": "created"
+  },
+  "statistics": "statistieken",
+  "@statistics": {
+    "description": "statistical password details"
+  },
+  "themes": "Thema's",
+  "@themes": {
+    "description": "themes"
+  },
+  "login": "Inloggen",
+  "@login": {
+    "description": "login"
+  },
+  "addPassword": "wachtwoord toevoegen",
+  "@addPassword": {
+    "description": "menu entry for adding a password"
+  },
+  "addFolder": "map toevoegen",
+  "@addFolder": {
+    "description": "menu entry for adding a folder"
+  },
+  "installationInstructionGeneral": "Volg a.u.b. de uitleg voor de installatie!",
+  "@installationInstructionGeneral": {
+    "description": "Follow installation instruction to get the app running"
+  },
+  "installationInstructionWindows": "Installer libsodium in C:\\Windows\\System32",
+  "@installationInstructionWindows": {
+    "description": "Install libsodium in C:\\Windows\\System32"
+  },
+  "installationInstructionLinux": "Installeer libsodium, libsecret, libjsoncpp en asecret-service!",
+  "@installationInstructionLinux": {
+    "description": "Install libsodium, libsecret, libjsoncpp and a secret-service"
+  },
+  "enterUserName": "voer uw gebruikersnaam in",
+  "@enterUserName": {
+    "description": "prompt to enter the username"
+  },
+  "enterClientPassword": "Voer a.u.b. uw cliëntwachtwoord in",
+  "@enterClientPassword": {
+    "description": "title for popup to enter the client password"
+  },
+  "confirmRevisionText": "Wilt u herstellen tot aan deze herziening?",
+  "@confirmRevisionText": {
+    "description": "Main text for dialogue to confirm restoring password to chosen revision"
+  },
+  "restore": "herstellen",
+  "@restore": {
+    "description": "button for dialouge to restore password to revision"
+  },
+  "userName": "gebruikersnaam",
+  "@userName": {
+    "description": "name of the login user"
+  },
+  "saveCredentials": "aanmeldgegevens op eigen toestel opslaan?",
+  "@saveCredentials": {
+    "description": "checkbox if the user wants to save the credentials on local hard drive"
+  },
+  "enterMasterPassword": "Voer a.u.b. uw meesterwachtwoord in",
+  "@enterMasterPassword": {
+    "description": "title for popup to enter the masterpassword"
+  },
+  "saveMasterPassword": "meesterwachtwoord opslaan?",
+  "@saveMasterPassword": {
+    "description": "label for the checkbox if the master password shall be saved"
+  },
+  "detailsColumn": "Eigenschappen",
+  "@detailsColumn": {
+    "description": "Details to the password"
+  },
+  "accept": "aanvaarden",
+  "@accept": {
+    "description": "accept"
+  },
+  "about": "over",
+  "@about": {
+    "description": "about the app"
+  },
+  "masterPasswordException": "Het meesterwachtwoord is onjuist",
+  "@masterPasswordException": {
+    "description": "the entered masterpassword is not valid"
+  },
+  "enterCredentials": "Voer a.u.b. uw aanmeldgegevens in",
+  "@enterCredentials": {
+    "description": "title for popup to enter the credentials"
+  },
+  "passwordColumn": "Wachtwoord",
+  "@passwordColumn": {
+    "description": "the password itself"
+  },
+  "sharedColumn": "Gedeeld",
+  "@sharedColumn": {
+    "description": "Is the password shared with other users"
+  },
+  "donationMenuItem": "Doneren",
+  "@donationMenuItem": {
+    "description": "String for the menu item to display Donate"
+  },
+  "save": "opslaan",
+  "@save": {
+    "description": "save"
+  },
+  "favorites": "lievelings",
+  "@favorites": {
+    "description": "favorites passwords"
+  },
+  "shared": "gedeeld",
+  "@shared": {
+    "description": "shared passwords"
+  },
+  "sharedWithYou": "gedeeld met u",
+  "@sharedWithYou": {
+    "description": "passwords someone shared with you"
+  },
+  "secure": "veilig",
+  "@secure": {
+    "description": "security level 'secure' of passwords"
+  },
+  "recent": "pas gebruikt",
+  "@recent": {
+    "description": "recently used passwords"
+  },
+  "all": "alles",
+  "@all": {
+    "description": "all passwords"
+  },
+  "passwords": "wachtwoorden",
+  "@passwords": {
+    "description": "passwords"
+  },
+  "light": "Licht",
+  "@light": {
+    "description": "light theme"
+  },
+  "weak": "zwak",
+  "@weak": {
+    "description": "security level 'weak' of passwords"
+  },
+  "breached": "doorbroken",
+  "@breached": {
+    "description": "security level 'breached' of passwords"
+  },
+  "custom": "Eigen voorkeur",
+  "@custom": {
+    "description": "custom theme"
+  },
+  "addTag": "kenmerk toevoegen",
+  "@addTag": {
+    "description": "add tag to password"
+  },
+  "ssev2": "SSEv2 Geavanceerde versleuteling (SSE V2)",
+  "@ssev2": {
+    "description": "SSEv2 Advanced encryption (SSE V2)"
+  },
+  "clientEncryption": "cliënt versleuteling",
+  "@clientEncryption": {
+    "description": "client encryption"
+  },
+  "passwordMenu": "Wachtwoord mogelijkheden",
+  "@passwordMenu": {
+    "description": "menu for password options"
+  },
+  "editFolder": "map wijzigen",
+  "@editFolder": {
+    "description": "menu entry for editing a folder"
+  },
+  "installationInstructionMacOS": "Installeer libsodium!",
+  "@installationInstructionMacOS": {
+    "description": "Install libsodium"
+  },
+  "duplicate": "onveilig (al gebruikt)",
+  "@duplicate": {
+    "description": "the password is unsecure because it already use elsewhere"
+  },
+  "ssev1r2": "SSEv1r2 Simpel versleuteling (Gen. 2)",
+  "@ssev1r2": {
+    "description": "SSEv1r2 Simple encryption (Gen. 2)"
+  },
+  "noEncryption": "Geen versleuteling",
+  "@noEncryption": {},
+  "serverEncryption": "server versleuteling",
+  "@serverEncryption": {
+    "description": "server encryption"
+  },
+  "editPassword": "wachtwoord wijzigen",
+  "@editPassword": {
+    "description": "menu entry for editing a password"
+  },
+  "deletePassword": "wachtwoord verwijderen",
+  "@deletePassword": {
+    "description": "menu entry for deleting a password"
+  },
+  "deleteFolder": "map verwijderen",
+  "@deleteFolder": {
+    "description": "menu entry for deleting a folder"
+  },
+  "id": "ID",
+  "@id": {
+    "description": "ID"
+  },
+  "passwordRemoteUpdateError": "Het wachtwoord kon niet op afstand worden bijgewerkt. De veranderingen worden op eigen toestel opgeslagen en zouden nog eens vanaf de server kunnen worden overschreven!",
+  "@passwordRemoteUpdateError": {
+    "description": "the password could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+  },
+  "initError": "Er was een fout bij het opstart van de applicatie!",
+  "@initError": {
+    "description": "There was an error initializing the app. Mostly because of missing dependencies."
+  },
+  "cancel": "afzeggen",
+  "@cancel": {
+    "description": "cancel"
+  },
+  "general": "Algemeen",
+  "@general": {
+    "description": "general password details"
+  },
+  "share": "Delen",
+  "@share": {
+    "description": "manage password shares"
+  },
+  "folderMenu": "Map mogelijkheden",
+  "@folderMenu": {
+    "description": "menu for folder options"
+  },
+  "confirmRevisionTitle": "Versie herstellen?",
+  "@confirmRevisionTitle": {
+    "description": "Title for dialogue to confirm restoring password to chosen revision"
+  }
+}
