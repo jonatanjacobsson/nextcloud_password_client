@@ -47,11 +47,11 @@ code_analyze:
 
 test:
   stage: test
-  tags: 
-     - j0chn
-     - arm64
-     - flutter
-     - raspberrypi
+  #tags: 
+  #   - j0chn
+  #   - arm64
+  #   - flutter
+  #   - raspberrypi
   script: 
     - flutter test --null-assertions --coverage ./lib 
     - flutter pub global activate remove_from_coverage
