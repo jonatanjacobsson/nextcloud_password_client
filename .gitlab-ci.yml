@@ -16,7 +16,7 @@ image: cirrusci/flutter:${FLUTTER_VERSION}
     - windows-1809
     
 stages:
-  - test
+  #- test
   - build
   - release
 
@@ -47,12 +47,7 @@ code_analyze:
 
 test:
   stage: test
-  #tags: 
-  #   - j0chn
-  #   - arm64
-  #   - flutter
-  #   - raspberrypi
-  script: 
+  script:
     - flutter test --null-assertions --coverage ./lib 
     - flutter pub global activate remove_from_coverage
     - flutter pub global run remove_from_coverage:remove_from_coverage -f coverage/lcov.info -r '\.g\.dart$' '/test/interfaces/*'
