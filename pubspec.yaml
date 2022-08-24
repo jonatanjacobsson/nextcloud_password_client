@@ -32,11 +32,11 @@ dependencies:
   libsodium: ^0.2.0
   #flutter_sodium: ^0.2.0
   multi_split_view: ^2.1.0
-  flutter_secure_storage: ^5.0.2
+  flutter_secure_storage: ^6.0.0
   hive: ^2.2.2
   hive_flutter: ^1.1.0
   flutter_simple_treeview: ^3.0.1
-  pluto_grid: ^4.0.1
+  pluto_grid: ^5.0.4
   url_launcher: ^6.1.4
   bitsdojo_window: ^0.1.2
   flutter_markdown: ^0.6.9+1
