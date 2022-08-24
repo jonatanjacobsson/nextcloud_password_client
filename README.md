@@ -29,6 +29,8 @@ For windows you additionally need to:
 
 ## Attention
 
+<span style="color:red">the app does not yet run on windows 11 due to a problem with a plugin - win 11 compatibility.</span>
+
 If you are coming from a version before December 24th you need to delete the configmodel.hive and configmodel.lock file within the "your documents"/nextcloud\_password\_client/ folder. If you do not do this the app won't start.\
 Reason is a newly added attribute which has to be persisted.
 
