@@ -363,17 +363,14 @@
   "@confirmRevisionTitle": {
     "description": "Titel für den Dialog, um das Password auf eine Revision zurückzusetzen"
   },
-  
   "confirmRevisionText": "Möchtest Du die Version wiederherstellen?",
   "@confirmRevisionText": {
     "description": "Haupttext für den Dialog, um das Password auf eine Revision zurückzusetzen"
   },
-  
   "restore": "wiederherstellen",
   "@restore": {
     "description": "Button zum Wiederherstellen des Passwortes auf die Revision"
   },
-  
   "cancel": "abbrechen",
   "@cancel": {
     "description": "abbrechen"
