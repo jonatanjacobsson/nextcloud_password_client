@@ -358,5 +358,21 @@
   "expired": "niebezpieczne (wygasłe)",
   "@expired": {
     "description": "the password is unsecure because it has not been changed in a long time"
+  },
+  "confirmRevisionTitle": "",
+  "@confirmRevisionTitle": {
+    "description": "Title for dialogue to confirm restoring password to chosen revision"
+  },
+  "confirmRevisionText": "",
+  "@confirmRevisionText": {
+    "description": "Main text for dialogue to confirm restoring password to chosen revision"
+  },
+  "cancel": "",
+  "@cancel": {
+    "description": "cancel"
+  },
+  "restore": "",
+  "@restore": {
+    "description": "button for dialouge to restore password to revision"
   }
 }
