@@ -7,8 +7,9 @@
 
 <a href="https://hosted.weblate.org/engage/nextcloud_password_client/"> <img src="https://hosted.weblate.org/widgets/nextcloud_password_client/-/287x66-grey.png" alt="Translation status" /> </a>
 
-I am again developing the app, I will do the tests little by little. For release on flathub, I need to find out how to properly use linux keyring. For automatic windows builds, I wait for gitlab to fix missing dependencies on there windows runner.\
-Additionally I need to find out how to add dependencies to a msix package. You can find my plans in the [roadmap](https://gitlab.com/j0chn/nextcloud_password_client/-/wikis/Roadmap)
+I had several problems implementing things because flutter does not provide needed methods or does it in a way I don't like it. Maybe it is because it is in an early age for desktops maybe not :D
+That's why I deciced to abandon this flutter project. I am currently trying to get into Rust and develop it there. Because I am new to Rust, this may take a while but I have a good feeling, that the result will be better than with flutter. 
+When reaching the state when everything is gathered from server and displayed I will move the flutter project to another repository and replace this one with the Rust app. All your translations will be moved as far as possible.
 
 ## About the app
 
