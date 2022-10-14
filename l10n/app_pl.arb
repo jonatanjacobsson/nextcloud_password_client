@@ -59,7 +59,7 @@
   "@reportIssueMenuItem": {
     "description": "String for the menu item to display Report an issue"
   },
-  "aboutMenuItem": "O",
+  "aboutMenuItem": "Informacje",
   "@aboutMenuItem": {
     "description": "String for the menu item to display About"
   },
@@ -79,7 +79,7 @@
   "@shared": {
     "description": "shared passwords"
   },
-  "passwordMenu": "Opcje Hasła",
+  "passwordMenu": "Opcje hasła",
   "@passwordMenu": {
     "description": "menu for password options"
   },
@@ -185,7 +185,7 @@
   },
   "helpMenu": "Pomoc",
   "@helpMenu": {},
-  "onlineHelpMenuItem": "Pomoc Online",
+  "onlineHelpMenuItem": "Pomoc online",
   "@onlineHelpMenuItem": {
     "description": "String for the menu item to display Online-Help"
   },
@@ -209,7 +209,7 @@
   "@save": {
     "description": "save"
   },
-  "about": "o",
+  "about": "informacje",
   "@about": {
     "description": "about the app"
   },
@@ -359,19 +359,19 @@
   "@expired": {
     "description": "the password is unsecure because it has not been changed in a long time"
   },
-  "confirmRevisionTitle": "",
+  "confirmRevisionTitle": "Przywrócić wersję?",
   "@confirmRevisionTitle": {
     "description": "Title for dialogue to confirm restoring password to chosen revision"
   },
-  "confirmRevisionText": "",
+  "confirmRevisionText": "Czy chcesz przywrócić tę wersję?",
   "@confirmRevisionText": {
     "description": "Main text for dialogue to confirm restoring password to chosen revision"
   },
-  "cancel": "",
+  "cancel": "anuluj",
   "@cancel": {
     "description": "cancel"
   },
-  "restore": "",
+  "restore": "przywróć",
   "@restore": {
     "description": "button for dialouge to restore password to revision"
   }

@@ -118,5 +118,261 @@
   "userName": "uživatelské jméno",
   "@userName": {
     "description": "name of the login user"
+  },
+  "passwords": "hesla",
+  "@passwords": {
+    "description": "passwords"
+  },
+  "helpMenu": "Nápověda",
+  "@helpMenu": {},
+  "helpMenuTooltip": "Nápověda a další informace",
+  "@helpMenuTooltip": {
+    "description": "Tooltip for menuButton for help and further information"
+  },
+  "onlineHelpMenuItem": "Nápověda na webu",
+  "@onlineHelpMenuItem": {
+    "description": "String for the menu item to display Online-Help"
+  },
+  "donationMenuItem": "Podpořit vývoj darem",
+  "@donationMenuItem": {
+    "description": "String for the menu item to display Donate"
+  },
+  "reportIssueMenuItem": "Nahlásit problém",
+  "@reportIssueMenuItem": {
+    "description": "String for the menu item to display Report an issue"
+  },
+  "aboutMenuItem": "O aplikaci",
+  "@aboutMenuItem": {
+    "description": "String for the menu item to display About"
+  },
+  "accept": "přijmout",
+  "@accept": {
+    "description": "accept"
+  },
+  "decline": "odmítnout",
+  "@decline": {
+    "description": "decline"
+  },
+  "logout": "odhlásit",
+  "@logout": {
+    "description": "logout from server"
+  },
+  "settingsMenuItem": "Nastavení",
+  "@settingsMenuItem": {
+    "description": "String for the menu item to display settings"
+  },
+  "about": "o aplikaci",
+  "@about": {
+    "description": "about the app"
+  },
+  "all": "vše",
+  "@all": {
+    "description": "all passwords"
+  },
+  "favorites": "oblíbené",
+  "@favorites": {
+    "description": "favorites passwords"
+  },
+  "shared": "sdílené",
+  "@shared": {
+    "description": "shared passwords"
+  },
+  "tags": "štítky",
+  "@tags": {
+    "description": "tags of passwords"
+  },
+  "weak": "slabé",
+  "@weak": {
+    "description": "security level 'weak' of passwords"
+  },
+  "breached": "prolomené",
+  "@breached": {
+    "description": "security level 'breached' of passwords"
+  },
+  "sharedWithYou": "nasdíleno vám",
+  "@sharedWithYou": {
+    "description": "passwords someone shared with you"
+  },
+  "sharedByYou": "nasdílené vámi",
+  "@sharedByYou": {
+    "description": "passwords you shared with someone"
+  },
+  "custom": "Uživatelsky určené",
+  "@custom": {
+    "description": "custom theme"
+  },
+  "addTag": "přidat štítek",
+  "@addTag": {
+    "description": "add tag to password"
+  },
+  "expired": "nebezpečné (platnost skončila)",
+  "@expired": {
+    "description": "the password is unsecure because it has not been changed in a long time"
+  },
+  "duplicate": "nebezpečené (figuruje na více místech)",
+  "@duplicate": {
+    "description": "the password is unsecure because it already use elsewhere"
+  },
+  "installationInstructionWindows": "Nainstalujte libsodium do C:\\Windows\\System32",
+  "@installationInstructionWindows": {
+    "description": "Install libsodium in C:\\Windows\\System32"
+  },
+  "installationInstructionGeneral": "Postupujte podle instalačních pokynů!",
+  "@installationInstructionGeneral": {
+    "description": "Follow installation instruction to get the app running"
+  },
+  "initError": "Došlo k chybě při inicializaci aplikace!",
+  "@initError": {
+    "description": "There was an error initializing the app. Mostly because of missing dependencies."
+  },
+  "deleteFolder": "smazat složku",
+  "@deleteFolder": {
+    "description": "menu entry for deleting a folder"
+  },
+  "editFolder": "upravit složku",
+  "@editFolder": {
+    "description": "menu entry for editing a folder"
+  },
+  "addFolder": "přidat složku",
+  "@addFolder": {
+    "description": "menu entry for adding a folder"
+  },
+  "deletePassword": "smazat heslo",
+  "@deletePassword": {
+    "description": "menu entry for deleting a password"
+  },
+  "folderMenu": "Možnosti složky",
+  "@folderMenu": {
+    "description": "menu for folder options"
+  },
+  "passwordMenu": "Možnosti hesla",
+  "@passwordMenu": {
+    "description": "menu for password options"
+  },
+  "passwordRemoteUpdateError": "Heslo se nepodařilo aktualizovat na serveru. Změny byly uloženy lokálně a v budoucnu může být přepsáno tím uloženým na serveru!",
+  "@passwordRemoteUpdateError": {
+    "description": "the password could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+  },
+  "share": "Nasdílet",
+  "@share": {
+    "description": "manage password shares"
+  },
+  "general": "Obecné",
+  "@general": {
+    "description": "general password details"
+  },
+  "login": "Přihlásit",
+  "@login": {
+    "description": "login"
+  },
+  "themes": "Motivy vzhledu",
+  "@themes": {
+    "description": "themes"
+  },
+  "statistics": "statistiky",
+  "@statistics": {
+    "description": "statistical password details"
+  },
+  "noEncryption": "Bez šifrování",
+  "@noEncryption": {},
+  "sse1r1": "SSEv1r1 jednoduché šifrování (1. gen)",
+  "@sse1r1": {
+    "description": "SSEv1r1 Simple encryption (Gen. 1)"
+  },
+  "ssev1r2": "SSEv1r2 jednoduché šifrování (2. gen)",
+  "@ssev1r2": {
+    "description": "SSEv1r2 Simple encryption (Gen. 2)"
+  },
+  "ssev2": "SSEv2 pokročilé šifrování (SSE V2)",
+  "@ssev2": {
+    "description": "SSEv2 Advanced encryption (SSE V2)"
+  },
+  "cancel": "storno",
+  "@cancel": {
+    "description": "cancel"
+  },
+  "restore": "obnovit",
+  "@restore": {
+    "description": "button for dialouge to restore password to revision"
+  },
+  "confirmRevisionText": "Opravdu chcete vrátit do podoby této revize?",
+  "@confirmRevisionText": {
+    "description": "Main text for dialogue to confirm restoring password to chosen revision"
+  },
+  "confirmRevisionTitle": "Obnovit verzi?",
+  "@confirmRevisionTitle": {
+    "description": "Title for dialogue to confirm restoring password to chosen revision"
+  },
+  "installationInstructionMacOS": "Je třeba nainstalovat knihovnu libsodium!",
+  "@installationInstructionMacOS": {
+    "description": "Install libsodium"
+  },
+  "installationInstructionLinux": "Nainstalujte libsodium, libsecret, libjsoncpp a asecret-service!",
+  "@installationInstructionLinux": {
+    "description": "Install libsodium, libsecret, libjsoncpp and a secret-service"
+  },
+  "systemMenuTooltip": "Nabídka pro témata související se systémem",
+  "@systemMenuTooltip": {
+    "description": "Tooltip for menuButton for system related topics"
+  },
+  "light": "Světlý",
+  "@light": {
+    "description": "light theme"
+  },
+  "syncRate": "interval synchronizace",
+  "@syncRate": {
+    "description": "time between object retrieval from server"
+  },
+  "save": "uložit",
+  "@save": {
+    "description": "save"
+  },
+  "security": "zabezpečení",
+  "@security": {
+    "description": "security level of passwords"
+  },
+  "folder": "složka",
+  "@folder": {
+    "description": "folder"
+  },
+  "dark": "Tmavý",
+  "@dark": {
+    "description": "dark theme"
+  },
+  "recent": "nedávno použité",
+  "@recent": {
+    "description": "recently used passwords"
+  },
+  "secure": "bezpečné",
+  "@secure": {
+    "description": "security level 'secure' of passwords"
+  },
+  "addPassword": "přidat heslo",
+  "@addPassword": {
+    "description": "menu entry for adding a password"
+  },
+  "created": "vytvořeno",
+  "@created": {
+    "description": "created"
+  },
+  "lastEdited": "naposledy upraveno",
+  "@lastEdited": {
+    "description": "last edited"
+  },
+  "id": "Identif.",
+  "@id": {
+    "description": "ID"
+  },
+  "editPassword": "upravit heslo",
+  "@editPassword": {
+    "description": "menu entry for editing a password"
+  },
+  "clientEncryption": "šifrování na straně klienta",
+  "@clientEncryption": {
+    "description": "client encryption"
+  },
+  "serverEncryption": "šifrování na straně serveru",
+  "@serverEncryption": {
+    "description": "server encryption"
   }
 }
