@@ -27,351 +27,351 @@
   "@serverReached": {
     "description": "status message when the given URL could be reached."
   },
-  "password": "",
+  "password": "senha",
   "@password": {
     "description": "password"
   },
-  "checkLogin": "",
+  "checkLogin": "confira se suas credenciais são válidas",
   "@checkLogin": {
     "description": "check wether the given credentials are valid or not"
   },
-  "continueText": "",
+  "continueText": "continuar",
   "@continueText": {},
-  "enterMasterPassword": "",
+  "enterMasterPassword": "Por favor, digite sua senha mestra",
   "@enterMasterPassword": {
     "description": "title for popup to enter the masterpassword"
   },
-  "enterCredentials": "",
+  "enterCredentials": "Por favor, insira suas credenciais",
   "@enterCredentials": {
     "description": "title for popup to enter the credentials"
   },
-  "about": "",
+  "about": "sobre",
   "@about": {
     "description": "about the app"
   },
-  "recent": "",
+  "recent": "usado recentemente",
   "@recent": {
     "description": "recently used passwords"
   },
-  "all": "",
+  "all": "todos",
   "@all": {
     "description": "all passwords"
   },
-  "favorites": "",
+  "favorites": "favoritos",
   "@favorites": {
     "description": "favorites passwords"
   },
-  "shared": "",
+  "shared": "compartilhado",
   "@shared": {
     "description": "shared passwords"
   },
-  "tags": "",
+  "tags": "tags",
   "@tags": {
     "description": "tags of passwords"
   },
-  "security": "",
+  "security": "segurança",
   "@security": {
     "description": "security level of passwords"
   },
-  "secure": "",
+  "secure": "seguro",
   "@secure": {
     "description": "security level 'secure' of passwords"
   },
-  "weak": "",
+  "weak": "fraca",
   "@weak": {
     "description": "security level 'weak' of passwords"
   },
-  "breached": "",
+  "breached": "violada",
   "@breached": {
     "description": "security level 'breached' of passwords"
   },
-  "sharedWithYou": "",
+  "sharedWithYou": "compartilhado com você",
   "@sharedWithYou": {
     "description": "passwords someone shared with you"
   },
-  "sharedByYou": "",
+  "sharedByYou": "compartilhado por você",
   "@sharedByYou": {
     "description": "passwords you shared with someone"
   },
-  "passwords": "",
+  "passwords": "senhas",
   "@passwords": {
     "description": "passwords"
   },
-  "folder": "",
+  "folder": "pasta",
   "@folder": {
     "description": "folder"
   },
-  "dark": "",
+  "dark": "Escuro",
   "@dark": {
     "description": "dark theme"
   },
-  "light": "",
+  "light": "Claro",
   "@light": {
     "description": "light theme"
   },
-  "ssev1r2": "",
+  "ssev1r2": "Criptografia simples SSEv1r2 (Gen. 2)",
   "@ssev1r2": {
     "description": "SSEv1r2 Simple encryption (Gen. 2)"
   },
-  "ssev2": "",
+  "ssev2": "Criptografia avançada SSEv2 (SSE V2)",
   "@ssev2": {
     "description": "SSEv2 Advanced encryption (SSE V2)"
   },
-  "clientEncryption": "",
+  "clientEncryption": "criptografia do cliente",
   "@clientEncryption": {
     "description": "client encryption"
   },
-  "sse1r1": "",
+  "sse1r1": "Criptografia simples SSEv1r1 (Gen. 1)",
   "@sse1r1": {
     "description": "SSEv1r1 Simple encryption (Gen. 1)"
   },
-  "id": "",
+  "id": "ID",
   "@id": {
     "description": "ID"
   },
-  "lastEdited": "",
+  "lastEdited": "última edição",
   "@lastEdited": {
     "description": "last edited"
   },
-  "statistics": "",
+  "statistics": "estatisticas",
   "@statistics": {
     "description": "statistical password details"
   },
-  "themes": "",
+  "themes": "Temas",
   "@themes": {
     "description": "themes"
   },
-  "login": "",
+  "login": "Login",
   "@login": {
     "description": "login"
   },
-  "general": "",
+  "general": "Em geral",
   "@general": {
     "description": "general password details"
   },
-  "share": "",
+  "share": "Compartilhar",
   "@share": {
     "description": "manage password shares"
   },
-  "passwordMenu": "",
+  "passwordMenu": "Opções de senha",
   "@passwordMenu": {
     "description": "menu for password options"
   },
-  "folderMenu": "",
+  "folderMenu": "Opções de pasta",
   "@folderMenu": {
     "description": "menu for folder options"
   },
-  "addPassword": "",
+  "addPassword": "adicionar senha",
   "@addPassword": {
     "description": "menu entry for adding a password"
   },
-  "editPassword": "",
+  "editPassword": "editar senha",
   "@editPassword": {
     "description": "menu entry for editing a password"
   },
-  "deletePassword": "",
+  "deletePassword": "excluir senha",
   "@deletePassword": {
     "description": "menu entry for deleting a password"
   },
-  "addFolder": "",
+  "addFolder": "adicionar pasta",
   "@addFolder": {
     "description": "menu entry for adding a folder"
   },
-  "editFolder": "",
+  "editFolder": "editar pasta",
   "@editFolder": {
     "description": "menu entry for editing a folder"
   },
-  "deleteFolder": "",
+  "deleteFolder": "apagar pasta",
   "@deleteFolder": {
     "description": "menu entry for deleting a folder"
   },
-  "initError": "",
+  "initError": "Ocorreu um erro ao inicializar o aplicativo!",
   "@initError": {
     "description": "There was an error initializing the app. Mostly because of missing dependencies."
   },
-  "installationInstructionGeneral": "",
+  "installationInstructionGeneral": "Siga as instruções de instalação!",
   "@installationInstructionGeneral": {
     "description": "Follow installation instruction to get the app running"
   },
-  "installationInstructionWindows": "",
+  "installationInstructionWindows": "Instale o libsodium em C:\\Windows\\System32",
   "@installationInstructionWindows": {
     "description": "Install libsodium in C:\\Windows\\System32"
   },
-  "installationInstructionLinux": "",
+  "installationInstructionLinux": "Instale libsodium, libsecret, libjsoncpp e asecret-service!",
   "@installationInstructionLinux": {
     "description": "Install libsodium, libsecret, libjsoncpp and a secret-service"
   },
-  "installationInstructionMacOS": "",
+  "installationInstructionMacOS": "Instale libsodium!",
   "@installationInstructionMacOS": {
     "description": "Install libsodium"
   },
-  "confirmRevisionTitle": "",
+  "confirmRevisionTitle": "Restaurar versão?",
   "@confirmRevisionTitle": {
     "description": "Title for dialogue to confirm restoring password to chosen revision"
   },
-  "confirmRevisionText": "",
+  "confirmRevisionText": "Deseja restaurar esta revisão?",
   "@confirmRevisionText": {
     "description": "Main text for dialogue to confirm restoring password to chosen revision"
   },
-  "restore": "",
+  "restore": "restaurar",
   "@restore": {
     "description": "button for dialouge to restore password to revision"
   },
-  "cancel": "",
+  "cancel": "cancelar",
   "@cancel": {
     "description": "cancel"
   },
-  "helpMenuTooltip": "",
+  "helpMenuTooltip": "Obtenha ajuda e mais informações",
   "@helpMenuTooltip": {
     "description": "Tooltip for menuButton for help and further information"
   },
-  "helpMenu": "",
+  "helpMenu": "Ajuda",
   "@helpMenu": {},
-  "aboutMenuItem": "",
+  "aboutMenuItem": "Sobre",
   "@aboutMenuItem": {
     "description": "String for the menu item to display About"
   },
-  "usernameColumn": "",
+  "usernameColumn": "Usuário",
   "@usernameColumn": {
     "description": "User for the password"
   },
-  "decline": "",
+  "decline": "recusar",
   "@decline": {
     "description": "decline"
   },
-  "systemMenu": "",
+  "systemMenu": "Sistema",
   "@systemMenu": {
     "description": "String for the menu bar to display system"
   },
-  "duplicate": "",
+  "duplicate": "inseguro (duplicado)",
   "@duplicate": {
     "description": "the password is unsecure because it already use elsewhere"
   },
-  "logout": "",
+  "logout": "sair",
   "@logout": {
     "description": "logout from server"
   },
-  "addTag": "",
+  "addTag": "adicionar tag",
   "@addTag": {
     "description": "add tag to password"
   },
-  "reportIssueMenuItem": "",
+  "reportIssueMenuItem": "Informar um problema",
   "@reportIssueMenuItem": {
     "description": "String for the menu item to display Report an issue"
   },
-  "clientPassword": "",
+  "clientPassword": "senha do cliente",
   "@clientPassword": {
     "description": "password to secure the client itself"
   },
-  "sharedColumn": "",
+  "sharedColumn": "Compartilhado",
   "@sharedColumn": {
     "description": "Is the password shared with other users"
   },
-  "passwordRemoteUpdateError": "",
+  "passwordRemoteUpdateError": "A senha não pôde ser atualizada remotamente. As alterações são salvas localmente e podem ser substituídas do servidor novamente em algum momento!",
   "@passwordRemoteUpdateError": {
     "description": "the password could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
   },
-  "custom": "",
+  "custom": "Personalizado",
   "@custom": {
     "description": "custom theme"
   },
-  "onlineHelpMenuItem": "",
+  "onlineHelpMenuItem": "Ajuda online",
   "@onlineHelpMenuItem": {
     "description": "String for the menu item to display Online-Help"
   },
-  "noEncryption": "",
+  "noEncryption": "Sem criptografia",
   "@noEncryption": {},
-  "created": "",
+  "created": "criado",
   "@created": {
     "description": "created"
   },
-  "masterPasswordException": "",
+  "masterPasswordException": "A senha mestra está incorreta",
   "@masterPasswordException": {
     "description": "the entered masterpassword is not valid"
   },
-  "donationMenuItem": "",
+  "donationMenuItem": "Doar",
   "@donationMenuItem": {
     "description": "String for the menu item to display Donate"
   },
-  "credentialInputException": "",
+  "credentialInputException": "As credenciais inseridas estão incorretas",
   "@credentialInputException": {
     "description": "the entered credentials are not valid"
   },
-  "syncRate": "",
+  "syncRate": "intervalo de sincronização",
   "@syncRate": {
     "description": "time between object retrieval from server"
   },
-  "statusColumn": "",
+  "statusColumn": "Status",
   "@statusColumn": {
     "description": "The passwords security status (secure, unsecure...)"
   },
-  "settingsMenuItem": "",
+  "settingsMenuItem": "Configurações",
   "@settingsMenuItem": {
     "description": "String for the menu item to display settings"
   },
-  "enterClientPassword": "",
+  "enterClientPassword": "Por favor, digite sua senha de cliente",
   "@enterClientPassword": {
     "description": "title for popup to enter the client password"
   },
-  "ignoreMissingCredentials": "",
+  "ignoreMissingCredentials": "Não mostrar esta mensagem novamente?",
   "@ignoreMissingCredentials": {
     "description": "ignore missing credentials and work with local data if available"
   },
-  "notesColumn": "",
+  "notesColumn": "Notas",
   "@notesColumn": {
     "description": "Notes to the password"
   },
-  "systemMenuTooltip": "",
+  "systemMenuTooltip": "Menu para tópicos relacionados ao sistema",
   "@systemMenuTooltip": {
     "description": "Tooltip for menuButton for system related topics"
   },
-  "clientPasswordException": "",
+  "clientPasswordException": "A senha do cliente está incorreta",
   "@clientPasswordException": {
     "description": "the entered client password is not valid"
   },
-  "expired": "",
+  "expired": "inseguro (expirado)",
   "@expired": {
     "description": "the password is unsecure because it has not been changed in a long time"
   },
-  "accept": "",
+  "accept": "aceito",
   "@accept": {
     "description": "accept"
   },
-  "saveCredentials": "",
+  "saveCredentials": "salvar credenciais localmente?",
   "@saveCredentials": {
     "description": "checkbox if the user wants to save the credentials on local hard drive"
   },
-  "nameColumn": "",
+  "nameColumn": "Nome",
   "@nameColumn": {},
-  "enterPassword": "",
+  "enterPassword": "insira a sua senha",
   "@enterPassword": {
     "description": "prompt to enter the password"
   },
-  "revisionColumn": "",
+  "revisionColumn": "Revisões",
   "@revisionColumn": {
     "description": "Revisions to the password"
   },
-  "saveMasterPassword": "",
+  "saveMasterPassword": "salvar senha mestra?",
   "@saveMasterPassword": {
     "description": "label for the checkbox if the master password shall be saved"
   },
-  "serverEncryption": "",
+  "serverEncryption": "criptografia do servidor",
   "@serverEncryption": {
     "description": "server encryption"
   },
-  "urlColumn": "",
+  "urlColumn": "URL",
   "@urlColumn": {
     "description": "Url to the website of the password"
   },
-  "passwordColumn": "",
+  "passwordColumn": "Senha",
   "@passwordColumn": {
     "description": "the password itself"
   },
-  "detailsColumn": "",
+  "detailsColumn": "Detalhes",
   "@detailsColumn": {
     "description": "Details to the password"
   },
-  "save": "",
+  "save": "salvar",
   "@save": {
     "description": "save"
   }

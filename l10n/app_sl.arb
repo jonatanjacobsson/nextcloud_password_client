@@ -1,0 +1,378 @@
+{
+  "createLocalCopy": "Želite gesla shraniti lokalno?",
+  "@createLocalCopy": {
+    "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
+  },
+  "serverReached": "Strežnik je dosegljiv.",
+  "@serverReached": {
+    "description": "status message when the given URL could be reached."
+  },
+  "checkURLReachability": "Preverite, ali je strežnik dosegljiv.",
+  "@checkURLReachability": {
+    "description": "check wether the server can be reached or not."
+  },
+  "serverNotReached": "Strežnik ni dosegljiv.",
+  "@serverNotReached": {
+    "description": "status message when the given URL could not be reached."
+  },
+  "userName": "uporabniško ime",
+  "@userName": {
+    "description": "name of the login user"
+  },
+  "enterPassword": "vnesite geslo",
+  "@enterPassword": {
+    "description": "prompt to enter the password"
+  },
+  "enterURL": "Vnesite URL naslov strežnika!",
+  "@enterURL": {
+    "description": "prompt that the user hast to enter the server URL."
+  },
+  "enterUserName": "vnesite uporabniško ime",
+  "@enterUserName": {
+    "description": "prompt to enter the username"
+  },
+  "password": "geslo",
+  "@password": {
+    "description": "password"
+  },
+  "continueText": "nadaljuj",
+  "@continueText": {},
+  "systemMenuTooltip": "Meni za teme, povezane s sistemom",
+  "@systemMenuTooltip": {
+    "description": "Tooltip for menuButton for system related topics"
+  },
+  "settingsMenuItem": "Nastavitve",
+  "@settingsMenuItem": {
+    "description": "String for the menu item to display settings"
+  },
+  "helpMenu": "Pomoč",
+  "@helpMenu": {},
+  "helpMenuTooltip": "Poišči pomoč in druge informacije",
+  "@helpMenuTooltip": {
+    "description": "Tooltip for menuButton for help and further information"
+  },
+  "reportIssueMenuItem": "Prijavi težavo",
+  "@reportIssueMenuItem": {
+    "description": "String for the menu item to display Report an issue"
+  },
+  "nameColumn": "Ime",
+  "@nameColumn": {},
+  "usernameColumn": "Uporabnik",
+  "@usernameColumn": {
+    "description": "User for the password"
+  },
+  "passwordColumn": "Geslo",
+  "@passwordColumn": {
+    "description": "the password itself"
+  },
+  "urlColumn": "URL",
+  "@urlColumn": {
+    "description": "Url to the website of the password"
+  },
+  "detailsColumn": "Podrobnosti",
+  "@detailsColumn": {
+    "description": "Details to the password"
+  },
+  "statusColumn": "Stanje",
+  "@statusColumn": {
+    "description": "The passwords security status (secure, unsecure...)"
+  },
+  "systemMenu": "Sistem",
+  "@systemMenu": {
+    "description": "String for the menu bar to display system"
+  },
+  "donationMenuItem": "Doniraj",
+  "@donationMenuItem": {
+    "description": "String for the menu item to display Donate"
+  },
+  "enterMasterPassword": "Prosimo, vnesite svoje glavno geslo",
+  "@enterMasterPassword": {
+    "description": "title for popup to enter the masterpassword"
+  },
+  "saveMasterPassword": "shrani glavno geslo?",
+  "@saveMasterPassword": {
+    "description": "label for the checkbox if the master password shall be saved"
+  },
+  "masterPasswordException": "Glavno geslo je napačno",
+  "@masterPasswordException": {
+    "description": "the entered masterpassword is not valid"
+  },
+  "clientPassword": "geslo odjemalca",
+  "@clientPassword": {
+    "description": "password to secure the client itself"
+  },
+  "clientPasswordException": "Geslo odjemalca je napačno",
+  "@clientPasswordException": {
+    "description": "the entered client password is not valid"
+  },
+  "revisionColumn": "Revizije",
+  "@revisionColumn": {
+    "description": "Revisions to the password"
+  },
+  "enterClientPassword": "Prosimo, vnesite svoje geslo odjemalca",
+  "@enterClientPassword": {
+    "description": "title for popup to enter the client password"
+  },
+  "ignoreMissingCredentials": "Ne prikaži več tega sporočila?",
+  "@ignoreMissingCredentials": {
+    "description": "ignore missing credentials and work with local data if available"
+  },
+  "notesColumn": "Opombe",
+  "@notesColumn": {
+    "description": "Notes to the password"
+  },
+  "onlineHelpMenuItem": "Spletna pomoč",
+  "@onlineHelpMenuItem": {
+    "description": "String for the menu item to display Online-Help"
+  },
+  "aboutMenuItem": "O aplikaciji",
+  "@aboutMenuItem": {
+    "description": "String for the menu item to display About"
+  },
+  "accept": "sprejmi",
+  "@accept": {
+    "description": "accept"
+  },
+  "favorites": "priljubljene",
+  "@favorites": {
+    "description": "favorites passwords"
+  },
+  "decline": "zavrni",
+  "@decline": {
+    "description": "decline"
+  },
+  "save": "shrani",
+  "@save": {
+    "description": "save"
+  },
+  "logout": "odjava",
+  "@logout": {
+    "description": "logout from server"
+  },
+  "syncRate": "sinhronizacijski interval",
+  "@syncRate": {
+    "description": "time between object retrieval from server"
+  },
+  "about": "O aplikaciji",
+  "@about": {
+    "description": "about the app"
+  },
+  "recent": "nedavno uporabljeno",
+  "@recent": {
+    "description": "recently used passwords"
+  },
+  "all": "vse",
+  "@all": {
+    "description": "all passwords"
+  },
+  "custom": "Po meri",
+  "@custom": {
+    "description": "custom theme"
+  },
+  "passwords": "gesla",
+  "@passwords": {
+    "description": "passwords"
+  },
+  "folder": "mapa",
+  "@folder": {
+    "description": "folder"
+  },
+  "dark": "Temna",
+  "@dark": {
+    "description": "dark theme"
+  },
+  "light": "Svetla",
+  "@light": {
+    "description": "light theme"
+  },
+  "addTag": "dodaj oznako",
+  "@addTag": {
+    "description": "add tag to password"
+  },
+  "duplicate": "geslo ni varno (podvojeno)",
+  "@duplicate": {
+    "description": "the password is unsecure because it already use elsewhere"
+  },
+  "expired": "geslo ni varno (poteklo)",
+  "@expired": {
+    "description": "the password is unsecure because it has not been changed in a long time"
+  },
+  "sse1r1": "SSEv1r1 enostavno šifriranje (1. generacija)",
+  "@sse1r1": {
+    "description": "SSEv1r1 Simple encryption (Gen. 1)"
+  },
+  "noEncryption": "Brez šifriranja",
+  "@noEncryption": {},
+  "ssev1r2": "SSEv1r2 enostavno šifriranje (2. generacija)",
+  "@ssev1r2": {
+    "description": "SSEv1r2 Simple encryption (Gen. 2)"
+  },
+  "ssev2": "Napredno šifriranje SSEv2 (SSE V2)",
+  "@ssev2": {
+    "description": "SSEv2 Advanced encryption (SSE V2)"
+  },
+  "serverEncryption": "strežniško šifriranje",
+  "@serverEncryption": {
+    "description": "server encryption"
+  },
+  "statistics": "statistika",
+  "@statistics": {
+    "description": "statistical password details"
+  },
+  "themes": "Teme",
+  "@themes": {
+    "description": "themes"
+  },
+  "login": "Prijava",
+  "@login": {
+    "description": "login"
+  },
+  "clientEncryption": "odjemalsko šifriranje",
+  "@clientEncryption": {
+    "description": "client encryption"
+  },
+  "id": "ID",
+  "@id": {
+    "description": "ID"
+  },
+  "lastEdited": "nazadnje urejeno",
+  "@lastEdited": {
+    "description": "last edited"
+  },
+  "created": "ustvarjeno",
+  "@created": {
+    "description": "created"
+  },
+  "shared": "gesla v skupni rabi",
+  "@shared": {
+    "description": "shared passwords"
+  },
+  "tags": "oznake",
+  "@tags": {
+    "description": "tags of passwords"
+  },
+  "security": "varnost gesla",
+  "@security": {
+    "description": "security level of passwords"
+  },
+  "secure": "Geslo je varno",
+  "@secure": {
+    "description": "security level 'secure' of passwords"
+  },
+  "weak": "Geslo je šibko",
+  "@weak": {
+    "description": "security level 'weak' of passwords"
+  },
+  "breached": "Geslo je ogroženo",
+  "@breached": {
+    "description": "security level 'breached' of passwords"
+  },
+  "sharedWithYou": "gesla, ki jih je nekdo delil s tabo",
+  "@sharedWithYou": {
+    "description": "passwords someone shared with you"
+  },
+  "sharedByYou": "gesla, ki si jih delil",
+  "@sharedByYou": {
+    "description": "passwords you shared with someone"
+  },
+  "editFolder": "uredi mapo",
+  "@editFolder": {
+    "description": "menu entry for editing a folder"
+  },
+  "sharedColumn": "Geslo deljeno",
+  "@sharedColumn": {
+    "description": "Is the password shared with other users"
+  },
+  "general": "Splošno",
+  "@general": {
+    "description": "general password details"
+  },
+  "share": "Deljenja gesel",
+  "@share": {
+    "description": "manage password shares"
+  },
+  "deletePassword": "izbriši geslo",
+  "@deletePassword": {
+    "description": "menu entry for deleting a password"
+  },
+  "initError": "Prišlo je do napake pri inicializaciji aplikacije!",
+  "@initError": {
+    "description": "There was an error initializing the app. Mostly because of missing dependencies."
+  },
+  "installationInstructionGeneral": "Prosimo, upoštevajte navodila za namestitev!",
+  "@installationInstructionGeneral": {
+    "description": "Follow installation instruction to get the app running"
+  },
+  "confirmRevisionTitle": "Želite obnoviti različico?",
+  "@confirmRevisionTitle": {
+    "description": "Title for dialogue to confirm restoring password to chosen revision"
+  },
+  "restore": "obnovi",
+  "@restore": {
+    "description": "button for dialouge to restore password to revision"
+  },
+  "passwordRemoteUpdateError": "Gesla ni bilo mogoče posodobiti na daljavo. Spremembe so shranjene lokalno in se lahko čez čas prepišejo s podatki iz strežnika!",
+  "@passwordRemoteUpdateError": {
+    "description": "the password could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+  },
+  "passwordMenu": "Možnosti gesla",
+  "@passwordMenu": {
+    "description": "menu for password options"
+  },
+  "folderMenu": "Možnosti mape",
+  "@folderMenu": {
+    "description": "menu for folder options"
+  },
+  "addPassword": "dodajte geslo",
+  "@addPassword": {
+    "description": "menu entry for adding a password"
+  },
+  "editPassword": "uredi geslo",
+  "@editPassword": {
+    "description": "menu entry for editing a password"
+  },
+  "addFolder": "dodaj mapo",
+  "@addFolder": {
+    "description": "menu entry for adding a folder"
+  },
+  "deleteFolder": "izbriši mapo",
+  "@deleteFolder": {
+    "description": "menu entry for deleting a folder"
+  },
+  "installationInstructionLinux": "Namestite libsodium, libsecret, libjsoncpp in asecret-service!",
+  "@installationInstructionLinux": {
+    "description": "Install libsodium, libsecret, libjsoncpp and a secret-service"
+  },
+  "installationInstructionWindows": "Namestite libsodium v C:\\Windows\\System32",
+  "@installationInstructionWindows": {
+    "description": "Install libsodium in C:\\Windows\\System32"
+  },
+  "installationInstructionMacOS": "Namestite libsodium!",
+  "@installationInstructionMacOS": {
+    "description": "Install libsodium"
+  },
+  "confirmRevisionText": "Ali želite obnoviti to različico?",
+  "@confirmRevisionText": {
+    "description": "Main text for dialogue to confirm restoring password to chosen revision"
+  },
+  "cancel": "prekliči",
+  "@cancel": {
+    "description": "cancel"
+  },
+  "credentialInputException": "Vnesene poverilnice so napačne",
+  "@credentialInputException": {
+    "description": "the entered credentials are not valid"
+  },
+  "checkLogin": "Preverite, ali so poverilnice veljavne",
+  "@checkLogin": {
+    "description": "check wether the given credentials are valid or not"
+  },
+  "enterCredentials": "Prosimo, vnesite svoje poverilnice",
+  "@enterCredentials": {
+    "description": "title for popup to enter the credentials"
+  },
+  "saveCredentials": "Shrani poverilnice lokalno?",
+  "@saveCredentials": {
+    "description": "checkbox if the user wants to save the credentials on local hard drive"
+  }
+}
