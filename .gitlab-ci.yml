@@ -2,8 +2,6 @@ variables:
   GIT_SUBMODULE_STRATEGY: recursive
   FLUTTER_VERSION: 3.7.7
 
-image: cirrusci/flutter:${FLUTTER_VERSION}
-
 #.macos_saas_runners:
 #  tags:
 #    - shared-macos-amd64
@@ -62,6 +60,7 @@ build_windows:
    - .shared_windows_runners
 # needs: [test]
   stage: build
+  image: cirrusci/flutter:${FLUTTER_VERSION}
   before_script: 
     - choco install flutter -y
     - Import-Module "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"
@@ -119,11 +118,12 @@ build_linux_x64:
 build_linux_arm64:
    stage: build
 #   needs: [test]
-   tags: 
-     - j0chn
-     - arm64
-     - flutter
-     - raspberrypi
+#   tags: 
+#     - j0chn
+#     - arm64
+#     - flutter
+#     - raspberrypi
+   image: hajajmaor/flutter-image:${FLUTTER_VERSION}
    script: 
     - flutter config --enable-linux-desktop
     - flutter clean
