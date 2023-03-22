@@ -46,12 +46,13 @@ class NextcloudProvider {
     }
     timer = Timer.periodic(Duration(seconds: waitTime), (_) async {
       if (((userName.isNotEmpty && password.isNotEmpty) ||
-              (context.read<FolderListViewModel>().folderViewModels.isEmpty &&
-                  context
-                      .read<PasswordListViewModel>()
-                      .passwordViewModels
-                      .isEmpty)) &&
-          !context.read<ViewState>().inEditMode) {
+          (context.read<FolderListViewModel>().folderViewModels.isEmpty &&
+              context
+                  .read<PasswordListViewModel>()
+                  .passwordViewModels
+                  .isEmpty))) //&&
+      //!context.read<ViewState>().inEditMode)
+      {
         FolderListViewModel folderListViewModel =
             context.read<FolderListViewModel>();
         PasswordListViewModel passwordListViewModel =

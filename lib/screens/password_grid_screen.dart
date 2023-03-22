@@ -90,6 +90,6 @@ Widget passwordGridScreen(BuildContext context) {
           configuration:
               context.read<ConfigViewModel>().selectedTheme == Themes.dark
                   ? const PlutoGridConfiguration.dark()
-                  : null,
+                  : const PlutoGridConfiguration.dark(),
         );
 }

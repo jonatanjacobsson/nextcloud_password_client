@@ -33,7 +33,7 @@ Widget tagWidget(PasswordViewModel password, BuildContext context, String tag) {
         TextButton(
           onPressed: () => showToast('not yet implemented', context: context),
           style: TextButton.styleFrom(
-            primary: Colors.black,
+            foregroundColor: Colors.black,
             padding: const EdgeInsets.only(left: 5, right: 0),
           ),
           child: Text(

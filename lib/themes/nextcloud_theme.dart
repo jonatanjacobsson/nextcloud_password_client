@@ -9,7 +9,7 @@ class CustomThemes {
     return ThemeData(
       brightness: Brightness.light,
       textTheme: TextTheme(
-          bodyText1: TextStyle(
+          bodyLarge: TextStyle(
               backgroundColor: Color(int.parse(serverConfigModel
                   .serverThemeColorBackground
                   .replaceFirst('#', '0xff'))),
