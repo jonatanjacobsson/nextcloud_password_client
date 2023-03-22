@@ -1,13 +1,13 @@
 variables:
   GIT_SUBMODULE_STRATEGY: recursive
-  FLUTTER_VERSION: 3.0.2
+  FLUTTER_VERSION: 3.7.7
 
 image: cirrusci/flutter:${FLUTTER_VERSION}
 
-.macos_saas_runners:
-  tags:
-    - shared-macos-amd64
-  image: macos-11-xcode-12
+#.macos_saas_runners:
+#  tags:
+#    - shared-macos-amd64
+#  image: macos-11-xcode-12
 
 .shared_windows_runners:
   tags:
@@ -57,25 +57,25 @@ stages:
 #    paths:
 #      - coverage
 
-#build_windows:
-#  extends:
-#   - .shared_windows_runners
+build_windows:
+  extends:
+   - .shared_windows_runners
 # needs: [test]
-#  stage: build
-#  before_script: 
-#    - choco install flutter -y
-#    - Import-Module "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"
-#    - refreshenv
-#  script:
-#    - flutter doctor
-#    - flutter config --enable-windows-desktop
-#    - flutter clean
-#    - flutter pub get
-#    - flutter build windows --release -v
-#  artifacts:
-#    paths:
-#      - build/windows/runner/Release
-#  allow_failure: true
+  stage: build
+  before_script: 
+    - choco install flutter -y
+    - Import-Module "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"
+    - refreshenv
+  script:
+    - flutter doctor
+    - flutter config --enable-windows-desktop
+    - flutter clean
+    - flutter pub get
+    - flutter build windows --release -v
+  artifacts:
+    paths:
+      - build/windows/runner/Release
+  allow_failure: true
 
 # build_macos:
  # extends:
