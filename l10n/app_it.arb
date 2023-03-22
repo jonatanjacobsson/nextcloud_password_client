@@ -1,1 +1,30 @@
-{}
+{
+  "serverNotReached": "non è stato possibile raggiungere il server.",
+  "@serverNotReached": {
+    "description": "status message when the given URL could not be reached."
+  },
+  "serverReached": "il server potrebbe essere raggiunto.",
+  "@serverReached": {
+    "description": "status message when the given URL could be reached."
+  },
+  "enterUserName": "Inserisci il tuo nome utente",
+  "@enterUserName": {
+    "description": "prompt to enter the username"
+  },
+  "password": "password",
+  "@password": {
+    "description": "password"
+  },
+  "createLocalCopy": "salvare le password in locale?",
+  "@createLocalCopy": {
+    "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
+  },
+  "enterURL": "Inserisci l'indirizzo del server!",
+  "@enterURL": {
+    "description": "prompt that the user hast to enter the server URL."
+  },
+  "userName": "Nome utente",
+  "@userName": {
+    "description": "name of the login user"
+  }
+}
