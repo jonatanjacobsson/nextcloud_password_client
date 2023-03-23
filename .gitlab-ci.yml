@@ -59,18 +59,37 @@ build_windows:
 #  extends:
 #   - .shared_windows_runners
 # needs: [test]
-  image: tauu/flutter-windows-builder:${FLUTTER_VERSIOn}
+  image: 
+    name: tauu/flutter-windows-builder:${FLUTTER_VERSIOn}
+    entrypoint: ["C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe"]
   stage: build
   before_script: 
     - choco install flutter -y
     - Import-Module "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"
     - refreshenv
   script:
+    # Move the whole source directory to C:\mysrc, as it is not possible to build
+    # the project in its default location. The default location is within an alias mount.
+    # Within this mount it is not possible to create a symlink to a file / directory
+    # outside of it. When downloading packages, flutter tries to create symlinks
+    # in windows\flutter\ephemeral\.plugin_symlinks, which point to the plugin
+    # directory in the local pub cache. The cache resides in the flutter
+    # installation and is not part of the filesystem exposed by the alias mount.
+    # Consequently creating the link will fail and the build exits with an error.
+    # Building in C:\src does also not work, as this directory is marked
+    # as a volume in the dockerfile
+    - New-Item -Path "C:\" -Name "mysrc" -ItemType "directory"
+    - Copy-Item -Path ".\*" -Destination "C:\mysrc\" -Recurse
+    - cd C:\mysrc\
     - flutter doctor
     - flutter config --enable-windows-desktop
     - flutter clean
     - flutter pub get
     - flutter build windows --release -v
+    # Copy output back to the original build directory,
+    # as gitlab-runner searches for it in this location.
+    - cd -
+    - Copy-Item -Path "C:\mysrc\build" -Destination "." -Recurse
   artifacts:
     paths:
       - build/windows/runner/Release
@@ -126,7 +145,7 @@ build_linux_arm64:
 #     - raspberrypi
    image: hajajmaor/flutter-image:${FLUTTER_VERSION}
    before_script:
-    - apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install keyboard-configuration -y
+    - apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install keyboard-configuration -y
     - DEBIAN_FRONTEND=noninteractive TZ=Europe/Berlin apt-get install curl clang cmake ninja-build pkg-config libgtk-3-dev libblkid-dev liblzma-dev libjsoncpp-dev cmake-data  libsecret-1-dev libsecret-1-0 librhash0 -y
    script: 
     - flutter config --enable-linux-desktop
