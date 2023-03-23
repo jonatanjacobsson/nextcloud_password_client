@@ -60,13 +60,13 @@ build_windows:
 #   - .shared_windows_runners
 # needs: [test]
   image: 
-    name: tauu/flutter-windows-builder:${FLUTTER_VERSIOn}
+    name: tauu/flutter-windows-builder:latest
     entrypoint: ["C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe"]
   stage: build
-  before_script: 
-    - choco install flutter -y
-    - Import-Module "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"
-    - refreshenv
+ # before_script: 
+ #   - choco install flutter -y
+ #   - Import-Module "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"
+ #   - refreshenv
   script:
     # Move the whole source directory to C:\mysrc, as it is not possible to build
     # the project in its default location. The default location is within an alias mount.
@@ -143,7 +143,7 @@ build_linux_arm64:
 #     - arm64
 #     - flutter
 #     - raspberrypi
-   image: hajajmaor/flutter-image:${FLUTTER_VERSION}
+   image: romu4/flutter-bcm2711:arm64
    before_script:
     - apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install keyboard-configuration -y
     - DEBIAN_FRONTEND=noninteractive TZ=Europe/Berlin apt-get install curl clang cmake ninja-build pkg-config libgtk-3-dev libblkid-dev liblzma-dev libjsoncpp-dev cmake-data  libsecret-1-dev libsecret-1-0 librhash0 -y
