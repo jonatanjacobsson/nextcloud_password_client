@@ -56,11 +56,11 @@ stages:
 #      - coverage
 
 build_windows:
-  extends:
-   - .shared_windows_runners
+#  extends:
+#   - .shared_windows_runners
 # needs: [test]
+  image: tauu/flutter-windows-builder:${FLUTTER_VERSIOn}
   stage: build
-  image: cirrusci/flutter:${FLUTTER_VERSION}
   before_script: 
     - choco install flutter -y
     - Import-Module "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"
@@ -100,6 +100,7 @@ build_windows:
 
 build_linux_x64:
   stage: build
+  image: cirrusci/flutter:${FLUTTER_VERSION}
 #  needs: [test]
   before_script:
     - sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install keyboard-configuration -y
@@ -124,6 +125,9 @@ build_linux_arm64:
 #     - flutter
 #     - raspberrypi
    image: hajajmaor/flutter-image:${FLUTTER_VERSION}
+   before_script:
+    - sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install keyboard-configuration -y
+    - sudo DEBIAN_FRONTEND=noninteractive TZ=Europe/Berlin apt-get install curl clang cmake ninja-build pkg-config libgtk-3-dev libblkid-dev liblzma-dev libjsoncpp-dev cmake-data  libsecret-1-dev libsecret-1-0 librhash0 -y
    script: 
     - flutter config --enable-linux-desktop
     - flutter clean
