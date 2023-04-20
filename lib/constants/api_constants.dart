@@ -12,6 +12,7 @@ const apiPostPasswordDelete =
 const apiGetTagList = '/index.php/apps/passwords/api/1.0/tag/list';
 const apiPasswordDetail = 'model+revisions+tag-ids+shares';
 const apiPasswordUpdate = '/index.php/apps/passwords/api/1.0/password/update';
+const apiPasswordRestore = '/index.php/apps/passwords/api/1.0/password/restore';
 const apiTagCreate = '/index.php/apps/passwords/api/1.0/tag/create';
 const apiTagShow = '/index.php/apps/passwords//api/1.0/tag/show';
 const apiGetServerSettingsList =

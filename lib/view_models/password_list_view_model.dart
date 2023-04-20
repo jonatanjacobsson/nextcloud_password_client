@@ -157,14 +157,14 @@ class PasswordListViewModel extends ChangeNotifier
         for (PasswordShareViewModel share
             in passwordViewModel.shareViewModels) {
           if (sharedByYou) {
-            if (share.owner['name'] ==
+            if (share.owner['id'] ==
                 context.read<CredentialsViewModel>().userName) {
               if (!_filteredPasswordViewModels.contains(passwordViewModel)) {
                 _filteredPasswordViewModels.add(passwordViewModel);
               }
             }
           } else {
-            if (share.receiver['name'] ==
+            if (share.receiver['id'] ==
                 context.read<CredentialsViewModel>().userName) {
               if (!_filteredPasswordViewModels.contains(passwordViewModel)) {
                 _filteredPasswordViewModels.add(passwordViewModel);

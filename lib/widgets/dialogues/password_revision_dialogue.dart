@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 // Package imports:
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:flutter_styled_toast/flutter_styled_toast.dart';
+import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:provider/provider.dart';
 import 'package:simple_markdown_editor/simple_markdown_editor.dart';
 
@@ -13,14 +13,12 @@ import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
-import 'package:nextcloud_password_client/widgets/single_elements/general_text_input.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
-import 'package:nextcloud_password_client/widgets/single_elements/password_input.dart';
 
 class PasswordRevisionDialouge {
   static Future<void> showPasswordRevisionDialouge(
       BuildContext context, PasswordViewModel passwordRevision) async {
-    context.read<ViewState>().inEditMode = true;
+    context.read<ViewState>().inEditMode = false;
     KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
     return showDialog<void>(
       context: context,
@@ -31,7 +29,7 @@ class PasswordRevisionDialouge {
           content: SingleChildScrollView(
             child: ListBody(
               children: <Widget>[
-                Row(
+                Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.center,
                   mainAxisSize: MainAxisSize.min,
@@ -45,8 +43,8 @@ class PasswordRevisionDialouge {
                         SizedBox(
                           width: 400,
                           height: 70,
-                          child: PasswordText(
-                              TextFieldController.passwordController),
+                          child: Label(keyChain.decrypt(passwordRevision.cseKey,
+                              passwordRevision.password)),
                         ),
                         const SizedBox(
                           width: 40,
@@ -56,8 +54,8 @@ class PasswordRevisionDialouge {
                         SizedBox(
                           width: 400,
                           height: 70,
-                          child: GeneralTextInput(
-                              TextFieldController.userNameFieldController),
+                          child: Label(keyChain.decrypt(passwordRevision.cseKey,
+                              passwordRevision.username)),
                         ),
                       ],
                     ),
@@ -70,15 +68,15 @@ class PasswordRevisionDialouge {
                         SizedBox(
                           width: 400,
                           height: 70,
-                          child: GeneralTextInput(
-                              TextFieldController.passwordNameFieldController),
+                          child: Label(keyChain.decrypt(
+                              passwordRevision.cseKey, passwordRevision.label)),
                         ),
                         Label(AppLocalizations.of(context)!.urlColumn),
                         SizedBox(
                           width: 400,
                           height: 70,
-                          child: GeneralTextInput(
-                              TextFieldController.urlTextFieldController),
+                          child: Label(keyChain.decrypt(
+                              passwordRevision.cseKey, passwordRevision.url)),
                         ),
                         Label(AppLocalizations.of(context)!.folder),
                         SizedBox(
@@ -133,7 +131,7 @@ class PasswordRevisionDialouge {
             TextButton(
               child: Text(AppLocalizations.of(context)!.restore),
               onPressed: () {
-                _setPasswordReveision(context);
+                _setPasswordReveision(context, passwordRevision.id);
               },
             )
           ],
@@ -143,8 +141,12 @@ class PasswordRevisionDialouge {
   }
 }
 
-void _setPasswordReveision(BuildContext context) {
-  showToast("not yet implemented", context: context);
+void _setPasswordReveision(BuildContext context, String revisionID) {
+  PasswordViewModel passwordViewModel = context
+      .read<PasswordListViewModel>()
+      .getPasswordById(context.read<ViewState>().selectedPassword);
+  passwordViewModel.restorePassword(context, revisionID);
+  Navigator.of(context).pop();
 }
 
 void _cancel(BuildContext context) {

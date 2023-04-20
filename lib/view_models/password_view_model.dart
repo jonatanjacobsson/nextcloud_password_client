@@ -330,6 +330,23 @@ class PasswordViewModel extends PasswordModel
     dataAccessLayer.savePassword(_passwordModel);
   }
 
+  Future<void> restorePassword(BuildContext context, String revisionID) async {
+    http.Response response = await HttpUtils().httpUpdate(apiPasswordRestore,
+        body: getBodyForPasswordRestore(revisionID));
+    if (response.statusCode == 200) {
+      var body = json.decode(response.body);
+      context
+          .read<PasswordListViewModel>()
+          .reassignPasswordToFolder(context, this);
+      revision = body["revision"];
+      notifyListeners();
+    } else {
+      showToast(AppLocalizations.of(context)!.passwordRemoteUpdateError,
+          duration: const Duration(seconds: 5), context: context);
+    }
+    dataAccessLayer.savePassword(_passwordModel);
+  }
+
   String getBodyForPasswordUpdate() {
     return jsonEncode({
       'id': id,
@@ -355,6 +372,13 @@ class PasswordViewModel extends PasswordModel
       'updated': updated,
       'created': created,
       'tags': tags
+    });
+  }
+
+  String getBodyForPasswordRestore(String revisionId) {
+    return jsonEncode({
+      'id': id,
+      'revision': revisionId,
     });
   }
 }
