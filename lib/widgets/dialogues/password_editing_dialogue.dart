@@ -97,12 +97,7 @@ class PasswordEditingDialogue {
                               TextFieldController.urlTextFieldController),
                         ),
                         Label(AppLocalizations.of(context)!.folder),
-                        /* const SizedBox(
-                          width: 400,
-                          height: 70,*/
-                        //child:
                         const FolderSelctionDropDown(),
-                        //),
                       ],
                     ),
                     Row(

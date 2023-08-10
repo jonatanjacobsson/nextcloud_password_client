@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 // Package imports:
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 import 'package:provider/provider.dart';
 
 // Project imports:
@@ -19,7 +20,7 @@ class ClientPasswordDialogue {
       barrierDismissible: false, // user must tap button!
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text(AppLocalizations.of(context)!.enterClientPassword),
+          title: Label(AppLocalizations.of(context)!.enterClientPassword),
           content: SingleChildScrollView(
             child: ListBody(
               children: <Widget>[

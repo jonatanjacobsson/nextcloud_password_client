@@ -317,10 +317,10 @@ class PasswordViewModel extends PasswordModel
         .httpUpdate(apiPasswordUpdate, body: getBodyForPasswordUpdate());
     if (response.statusCode == 200) {
       var body = json.decode(response.body);
+      revision = body["revision"];
       context
           .read<PasswordListViewModel>()
           .reassignPasswordToFolder(context, this);
-      revision = body["revision"];
       notifyListeners();
     } else {
       showToast(AppLocalizations.of(context)!.passwordRemoteUpdateError,
@@ -335,10 +335,10 @@ class PasswordViewModel extends PasswordModel
         body: getBodyForPasswordRestore(revisionID));
     if (response.statusCode == 200) {
       var body = json.decode(response.body);
+      handleNewRevision(context, body["revision"], revisionID);
       context
           .read<PasswordListViewModel>()
           .reassignPasswordToFolder(context, this);
-      revision = body["revision"];
       notifyListeners();
     } else {
       showToast(AppLocalizations.of(context)!.passwordRemoteUpdateError,
@@ -380,5 +380,22 @@ class PasswordViewModel extends PasswordModel
       'id': id,
       'revision': revisionId,
     });
+  }
+
+  void handleNewRevision(
+      BuildContext context, String newRevisionID, oldRevisionID) {
+    PasswordViewModel oldPassword = PasswordViewModel.fromModel(this);
+    PasswordViewModel restoredPassword = PasswordViewModel();
+    for (List<PasswordViewModel> passwords
+        in context.read<PasswordListViewModel>().passwordViewModels.values) {
+      restoredPassword =
+          passwords.firstWhere((element) => element.revision = oldRevisionID);
+      restoredPassword._passwordModel.revision =
+          restoredPassword.revision = newRevisionID;
+    }
+
+    refreshViewModel(restoredPassword);
+    revisionViewModels.add(oldPassword);
+    _passwordModel.revisions.add(oldPassword._passwordModel);
   }
 }

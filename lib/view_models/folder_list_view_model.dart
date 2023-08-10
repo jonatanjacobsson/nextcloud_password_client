@@ -3,6 +3,7 @@ import 'dart:convert';
 
 // Flutter imports:
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 
 // Project imports:
 import 'package:nextcloud_password_client/constants/api_constants.dart';
@@ -148,5 +149,11 @@ class FolderListViewModel extends ChangeNotifier implements ViewModelInterface {
         }
       }
     }
+  }
+
+  void createFolder(String folderName, String parentFolder) async {
+    http.Response response = await HttpUtils().httpPost(apiPostFolderCreate,
+        body: jsonEncode({'lable': folderName, 'parent': parentFolder}));
+    if (response.statusCode == 200) {}
   }
 }

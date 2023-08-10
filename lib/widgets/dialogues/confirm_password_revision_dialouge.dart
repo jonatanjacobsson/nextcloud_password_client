@@ -16,7 +16,6 @@ class ConfirmPasswordrevisionDialouge {
       barrierDismissible: false, // user must tap button!
       builder: (BuildContext context) {
         return AlertDialog(
-          scrollable: true,
           title: Label(
             AppLocalizations.of(context)!.confirmRevisionTitle,
             style: const TextStyle(fontWeight: FontWeight.w700),
@@ -40,7 +39,7 @@ class ConfirmPasswordrevisionDialouge {
             TextButton(
               child: Text(AppLocalizations.of(context)!.restore),
               onPressed: () {
-                _setPasswordReveision(context);
+                _setPasswordRevision(context);
               },
             )
           ],
@@ -50,7 +49,7 @@ class ConfirmPasswordrevisionDialouge {
   }
 }
 
-void _setPasswordReveision(BuildContext context) {
+void _setPasswordRevision(BuildContext context) {
   showToast("not yet implemented", context: context);
 }
 

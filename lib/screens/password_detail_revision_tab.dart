@@ -25,7 +25,7 @@ Widget getPasswordRevisionTab(
 
       return ListTile(
         onTap: () async {
-          await PasswordRevisionDialouge.showPasswordRevisionDialouge(
+          await PasswordRevisionDialouge.showPasswordRevisionDialogue(
               context, passwordRevisionMViewModel);
         },
         title: Text(keyChain.decrypt(passwordRevisionMViewModel.cseKey,

@@ -14,10 +14,10 @@ Widget getFolderMenu(BuildContext context) {
     onSelected: (value) => handleMenuItemSelection(context, value),
     itemBuilder: (context) => <PopupMenuEntry<String>>[
       PopupMenuItem<String>(
-        value: addFolder,
+        value: createFolder,
         child: ListTile(
           leading: const Icon(Icons.add),
-          title: Text(AppLocalizations.of(context)!.addFolder),
+          title: Text(AppLocalizations.of(context)!.createFolder),
         ),
       ),
       PopupMenuItem<String>(

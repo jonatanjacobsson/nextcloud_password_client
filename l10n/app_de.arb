@@ -327,9 +327,9 @@
   "@deletePassword": {
     "description": "menu entry for deleting a password"
   },
-  "addFolder": "Ordner hinzufügen",
-  "@addFolder": {
-    "description": "menu entry for adding a folder"
+  "createFolder": "Ordner erstellen",
+  "@createFolder": {
+    "description": "menu entry for creating a folder"
   },
   "editFolder": "Ordner bearbeiten",
   "@editFolder": {
@@ -374,5 +374,13 @@
   "cancel": "abbrechen",
   "@cancel": {
     "description": "abbrechen"
+  },
+  "create": "erstellen",
+  "@create": {
+    "description": "erstellen"
+  },
+  "folderName": "Ordnername",
+  "@folderName": {
+    "description": "Name des Ordners"
   }
 }

@@ -16,7 +16,7 @@ import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 
 class PasswordRevisionDialouge {
-  static Future<void> showPasswordRevisionDialouge(
+  static Future<void> showPasswordRevisionDialogue(
       BuildContext context, PasswordViewModel passwordRevision) async {
     context.read<ViewState>().inEditMode = false;
     KeyChain keyChain = context.read<ConfigViewModel>().keyChain;

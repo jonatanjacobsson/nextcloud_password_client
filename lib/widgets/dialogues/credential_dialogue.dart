@@ -25,7 +25,7 @@ class CredentialDialogue {
       barrierDismissible: false, // user must tap button!
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text(AppLocalizations.of(context)!.enterCredentials),
+          title: Label(AppLocalizations.of(context)!.enterCredentials),
           content: SingleChildScrollView(
             child: ListBody(
               children: <Widget>[
