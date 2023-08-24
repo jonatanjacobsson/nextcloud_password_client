@@ -7,6 +7,9 @@ import 'package:flutter/services.dart';
 
 // Package imports:
 import 'package:multi_split_view/multi_split_view.dart';
+import 'package:nextcloud_password_client/controller/textfield_controller.dart';
+import 'package:nextcloud_password_client/widgets/single_elements/general_text_input.dart';
+import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 import 'package:provider/provider.dart';
 
 // Project imports:
@@ -87,16 +90,35 @@ class _PasswordScreenState extends State<PasswordScreen> {
       onWeightChange: () => _saveFolderSplitWeights(context),
       children: [passwordFolderScreen(context), passwordSplitView],
     );
-
-    MultiSplitViewTheme theme = MultiSplitViewTheme(
-        data: MultiSplitViewThemeData(
-            dividerThickness: 1,
-            dividerPainter: DividerPainters.background(color: Colors.white)),
-        child: folderSplit);
+    Column content = Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: <Widget>[
+          Row(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                const SizedBox(height: 50, width: 200, child: Label('Suche')),
+                SizedBox(
+                    height: 50,
+                    width: 200,
+                    child:
+                        GeneralTextInput(TextFieldController.searchController))
+              ]),
+          Expanded(
+            child: MultiSplitViewTheme(
+                data: MultiSplitViewThemeData(
+                    dividerThickness: 1,
+                    dividerPainter:
+                        DividerPainters.background(color: Colors.white)),
+                child: folderSplit),
+          )
+        ]);
 
     return context.watch<ViewState>().clientAuthenticated ||
             context.read<CredentialsViewModel>().clientPassword.isEmpty
-        ? Scaffold(appBar: getWindowBorder(context, true), body: theme)
+        ? Scaffold(appBar: getWindowBorder(context, true), body: content)
         : Scaffold(
             appBar: getWindowBorder(context, true),
             body: const SizedBox.shrink());

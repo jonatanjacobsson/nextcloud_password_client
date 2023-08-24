@@ -20,4 +20,5 @@ class TextFieldController {
       TextEditingController();
   static TextEditingController tagController = TextEditingController();
   static TextEditingController folderNameController = TextEditingController();
+  static TextEditingController searchController = TextEditingController();
 }
