@@ -1,5 +1,5 @@
 {
-  "createLocalCopy": "spremiti lozinku lokalno?",
+  "createLocalCopy": "spremiti lozinke lokalno?",
   "@createLocalCopy": {
     "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
   },
@@ -11,7 +11,7 @@
   "@serverNotReached": {
     "description": "status message when the given URL could not be reached."
   },
-  "checkURLReachability": "Provjri dostupnost poslužitelja.",
+  "checkURLReachability": "Provjeri dostupnost poslužitelja.",
   "@checkURLReachability": {
     "description": "check wether the server can be reached or not."
   },
@@ -161,7 +161,7 @@
   "@reportIssueMenuItem": {
     "description": "String for the menu item to display Report an issue"
   },
-  "aboutMenuItem": "O biblioteci",
+  "aboutMenuItem": "Informacije",
   "@aboutMenuItem": {
     "description": "String for the menu item to display About"
   },
@@ -189,7 +189,7 @@
   "@favorites": {
     "description": "favorites passwords"
   },
-  "shared": "dijeljena",
+  "shared": "dijeljene",
   "@shared": {
     "description": "shared passwords"
   },
@@ -213,11 +213,11 @@
   "@breached": {
     "description": "security level 'breached' of passwords"
   },
-  "sharedWithYou": "tvoje dijeljenje",
+  "sharedWithYou": "s tobom dijeljene",
   "@sharedWithYou": {
     "description": "passwords someone shared with you"
   },
-  "sharedByYou": "tvoje dijeljenje",
+  "sharedByYou": "tvoje dijeljene",
   "@sharedByYou": {
     "description": "passwords you shared with someone"
   },
@@ -245,11 +245,11 @@
   "@addTag": {
     "description": "add tag to password"
   },
-  "expired": "nesigurno (isteklo)",
+  "expired": "nesigurna (istekla)",
   "@expired": {
     "description": "the password is unsecure because it has not been changed in a long time"
   },
-  "duplicate": "nesigurno (duplikat)",
+  "duplicate": "nesigurna (duplikat)",
   "@duplicate": {
     "description": "the password is unsecure because it already use elsewhere"
   },
@@ -307,7 +307,7 @@
   "@share": {
     "description": "manage password shares"
   },
-  "passwordRemoteUpdateError": "Lozinka se ne može aktualizirati izvana. Promjene se spremaju lokalno i poslužitelj će ih u nekom trenutku vjerojatno ponovo prepisati!",
+  "passwordRemoteUpdateError": "Nije bilo moguće aktualizirati lozinku na eksternom uređaju. Promjene se spremaju lokalno i poslužitelj će ih u nekom trenutku vjerojatno ponovo prepisati!",
   "@passwordRemoteUpdateError": {
     "description": "the password could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
   },
