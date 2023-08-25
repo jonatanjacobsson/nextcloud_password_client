@@ -3,6 +3,7 @@ import 'dart:convert';
 
 // Flutter imports:
 import 'package:flutter/material.dart';
+import 'package:nextcloud_password_client/utils/key_chain.dart';
 
 // Package imports:
 import 'package:pluto_grid/pluto_grid.dart';
@@ -22,6 +23,8 @@ import 'package:nextcloud_password_client/view_models/password_share_view_model.
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/widgets/password_grid/password_row.dart';
 
+import 'config_view_model.dart';
+
 class PasswordListViewModel extends ChangeNotifier
     implements ViewModelInterface {
   DataAccessLayer dataAccessLayer;
@@ -29,7 +32,9 @@ class PasswordListViewModel extends ChangeNotifier
 
   Map<String, List<PasswordViewModel>> _passwordViewModels = {};
   List<PasswordViewModel> _filteredPasswordViewModels = [];
+  List<PasswordViewModel> _filteredPasswordsBeforeSearch = [];
   List<PlutoRow> _passwordRows = [];
+  List<PlutoRow> _passwordRowsBeforeSearch = [];
 
   PasswordListViewModel({DataAccessLayer? dataAccessLayer})
       : dataAccessLayer = dataAccessLayer ?? DataAccessLayer();
@@ -76,6 +81,33 @@ class PasswordListViewModel extends ChangeNotifier
         _passwordRows
             .addAll(getPasswordRows(context, _passwordViewModels[folderID]!));
       }
+    }
+    resetPlutoGrid(context);
+  }
+
+  void searchPasswords(BuildContext context, String searchString) {
+    plutoStateManager.removeRows(_passwordRows);
+    if (searchString.isEmpty) {
+      _filteredPasswordViewModels = _filteredPasswordsBeforeSearch;
+      _passwordRows = _passwordRowsBeforeSearch;
+    } else {
+      KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
+      _filteredPasswordsBeforeSearch = _filteredPasswordViewModels;
+      _filteredPasswordViewModels = [];
+      _passwordRowsBeforeSearch = _passwordRows;
+      _passwordRows = [];
+      for (var passwordViewModels in passwordViewModels.values) {
+        for (PasswordViewModel passwordViewModel in passwordViewModels) {
+          String searchVariables =
+              '${keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.label)}_${keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.username)}_${keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.url)}_${keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.customFields)}'
+                  .toLowerCase();
+          if (searchVariables.contains(searchString.toLowerCase())) {
+            _filteredPasswordViewModels.add(passwordViewModel);
+          }
+        }
+      }
+      _passwordRows
+          .addAll(getPasswordRows(context, _filteredPasswordViewModels));
     }
     resetPlutoGrid(context);
   }

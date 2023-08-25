@@ -2,6 +2,8 @@
 // ignore_for_file: use_build_context_synchronously
 
 // Flutter imports:
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -94,18 +96,18 @@ class _PasswordScreenState extends State<PasswordScreen> {
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
-          Row(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                const SizedBox(height: 50, width: 200, child: Label('Suche')),
-                SizedBox(
-                    height: 50,
-                    width: 200,
-                    child:
-                        GeneralTextInput(TextFieldController.searchController))
-              ]),
+          SizedBox(
+              height: 50,
+              width: 200,
+              child: getGeneralTextInput(
+                TextFieldController.searchController,
+                label: 'Passwortsuche',
+                onChanged: (value) {
+                  context
+                      .read<PasswordListViewModel>()
+                      .searchPasswords(context, value);
+                },
+              )),
           Expanded(
             child: MultiSplitViewTheme(
                 data: MultiSplitViewThemeData(
