@@ -1,6 +1,9 @@
 variables:
   GIT_SUBMODULE_STRATEGY: recursive
-  FLUTTER_VERSION: 3.7.7
+  FLUTTER_VERSION: 3.13.1
+
+image: ghcr.io/cirruslabs/flutter:${FLUTTER_VERSION}
+
 
 #.macos_saas_runners:
 #  tags:
