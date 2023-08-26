@@ -35,6 +35,7 @@ class PasswordListViewModel extends ChangeNotifier
   List<PasswordViewModel> _filteredPasswordsBeforeSearch = [];
   List<PlutoRow> _passwordRows = [];
   List<PlutoRow> _passwordRowsBeforeSearch = [];
+  bool _isSearching = false;
 
   PasswordListViewModel({DataAccessLayer? dataAccessLayer})
       : dataAccessLayer = dataAccessLayer ?? DataAccessLayer();
@@ -88,20 +89,27 @@ class PasswordListViewModel extends ChangeNotifier
   void searchPasswords(BuildContext context, String searchString) {
     plutoStateManager.removeRows(_passwordRows);
     if (searchString.isEmpty) {
+      _isSearching = false;
       _filteredPasswordViewModels = _filteredPasswordsBeforeSearch;
       _passwordRows = _passwordRowsBeforeSearch;
+      _filteredPasswordsBeforeSearch.clear();
+      _passwordRowsBeforeSearch.clear();
     } else {
+      _isSearching = true;
       KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
-      _filteredPasswordsBeforeSearch = _filteredPasswordViewModels;
-      _filteredPasswordViewModels = [];
-      _passwordRowsBeforeSearch = _passwordRows;
-      _passwordRows = [];
+      if (_filteredPasswordsBeforeSearch.isEmpty) {
+        _filteredPasswordsBeforeSearch = _filteredPasswordViewModels;
+        _passwordRowsBeforeSearch = _passwordRows;
+      }
+      _passwordRows.clear();
+      _filteredPasswordViewModels.clear();
       for (var passwordViewModels in passwordViewModels.values) {
         for (PasswordViewModel passwordViewModel in passwordViewModels) {
           String searchVariables =
               '${keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.label)}_${keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.username)}_${keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.url)}_${keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.customFields)}'
                   .toLowerCase();
-          if (searchVariables.contains(searchString.toLowerCase())) {
+          if (searchVariables.contains(searchString.toLowerCase()) &&
+              !_filteredPasswordViewModels.contains(passwordViewModel)) {
             _filteredPasswordViewModels.add(passwordViewModel);
           }
         }
@@ -275,35 +283,37 @@ class PasswordListViewModel extends ChangeNotifier
   }
 
   void setPasswordsInitially(BuildContext context) {
-    ViewState viewState = context.read<ViewState>();
-    switch (viewState.selectedNode) {
-      case Nodes.all:
-        setPasswordsByFolder(context, apiRootFolder);
-        break;
-      case Nodes.folder:
-        setPasswordsByFolder(context, viewState.selectedFolder);
-        break;
-      case Nodes.recent:
-        setRecentPasswords(context);
-        break;
-      case Nodes.favorite:
-        if (viewState.selectedFolder.isNotEmpty) {
+    if (!_isSearching) {
+      ViewState viewState = context.read<ViewState>();
+      switch (viewState.selectedNode) {
+        case Nodes.all:
+          setPasswordsByFolder(context, apiRootFolder);
+          break;
+        case Nodes.folder:
           setPasswordsByFolder(context, viewState.selectedFolder);
-        } else if (viewState.selectedTag.isNotEmpty) {
+          break;
+        case Nodes.recent:
+          setRecentPasswords(context);
+          break;
+        case Nodes.favorite:
+          if (viewState.selectedFolder.isNotEmpty) {
+            setPasswordsByFolder(context, viewState.selectedFolder);
+          } else if (viewState.selectedTag.isNotEmpty) {
+            setPasswordsByTag(context, viewState.selectedTag);
+          } else {
+            setFavoritePasswords(context);
+          }
+          break;
+        case Nodes.shared:
+          setPasswordsByShare(context, viewState.sharedByYou);
+          break;
+        case Nodes.tag:
           setPasswordsByTag(context, viewState.selectedTag);
-        } else {
-          setFavoritePasswords(context);
-        }
-        break;
-      case Nodes.shared:
-        setPasswordsByShare(context, viewState.sharedByYou);
-        break;
-      case Nodes.tag:
-        setPasswordsByTag(context, viewState.selectedTag);
-        break;
-      case Nodes.security:
-        setSecurePasswords(context, viewState.selectedSecurity);
-        break;
+          break;
+        case Nodes.security:
+          setSecurePasswords(context, viewState.selectedSecurity);
+          break;
+      }
     }
   }
 
