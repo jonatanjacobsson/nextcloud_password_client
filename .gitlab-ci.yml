@@ -58,7 +58,7 @@ stages:
 #    paths:
 #      - coverage
 
- build_windows:
+build_windows:
    extends:
     - .shared_windows_runners
   # needs: [test]
