@@ -146,7 +146,7 @@ List<TreeNode> _createAllNodes(
               .read<PasswordListViewModel>()
               .setPasswordsByFolder(context, apiRootFolder);
         },
-        child: _nodeRow(const Icon(MdiIcons.earth), apiRootFolder,
+        child: _nodeRow(Icon(MdiIcons.earth), apiRootFolder,
             AppLocalizations.of(context)!.all, context, root),
       ),
       key: const ValueKey(root),
@@ -205,7 +205,7 @@ List<TreeNode> _createAllNodes(
       children: _getTagNodes(context),
       content: MaterialButton(
         onPressed: () {},
-        child: _nodeRow(const Icon(MdiIcons.tagMultiple), tags,
+        child: _nodeRow(Icon(MdiIcons.tagMultiple), tags,
             AppLocalizations.of(context)!.tags, context, tags),
       ),
       key: const ValueKey(tags),
@@ -217,7 +217,7 @@ List<TreeNode> _createAllNodes(
       children: _getSecurityNodes(context),
       content: MaterialButton(
         onPressed: () {},
-        child: _nodeRow(const Icon(MdiIcons.shieldHalfFull), security,
+        child: _nodeRow(Icon(MdiIcons.shieldHalfFull), security,
             AppLocalizations.of(context)!.security, context, security),
       ),
       key: const ValueKey(security),
@@ -246,12 +246,8 @@ _getSecurityNodes(BuildContext context) {
               .read<PasswordListViewModel>()
               .setSecurePasswords(context, Security.secure);
         },
-        child: _nodeRow(
-            const Icon(MdiIcons.shieldHalfFull, color: Colors.green),
-            secure,
-            AppLocalizations.of(context)!.secure,
-            context,
-            secure),
+        child: _nodeRow(Icon(MdiIcons.shieldHalfFull, color: Colors.green),
+            secure, AppLocalizations.of(context)!.secure, context, secure),
       ),
       key: const ValueKey(secure),
     ),
@@ -273,12 +269,8 @@ _getSecurityNodes(BuildContext context) {
               .read<PasswordListViewModel>()
               .setSecurePasswords(context, Security.weak);
         },
-        child: _nodeRow(
-            const Icon(MdiIcons.shieldHalfFull, color: Colors.amber),
-            weak,
-            AppLocalizations.of(context)!.weak,
-            context,
-            weak),
+        child: _nodeRow(Icon(MdiIcons.shieldHalfFull, color: Colors.amber),
+            weak, AppLocalizations.of(context)!.weak, context, weak),
       ),
       key: const ValueKey(weak),
     ),
@@ -301,7 +293,7 @@ _getSecurityNodes(BuildContext context) {
               .setSecurePasswords(context, Security.breached);
         },
         child: _nodeRow(
-            const Icon(MdiIcons.shieldHalfFull, color: Colors.red),
+            Icon(MdiIcons.shieldHalfFull, color: Colors.red),
             breached,
             AppLocalizations.of(context)!.breached,
             context,

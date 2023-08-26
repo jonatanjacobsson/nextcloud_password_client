@@ -69,13 +69,13 @@ List<PlutoColumn> getPasswordHeader(
         renderer: (rendererContext) {
           switch (rendererContext.cell.value) {
             case 0:
-              return const Icon(MdiIcons.shieldHalfFull, color: Colors.green);
+              return Icon(MdiIcons.shieldHalfFull, color: Colors.green);
             case 1:
-              return const Icon(MdiIcons.shieldHalfFull, color: Colors.amber);
+              return Icon(MdiIcons.shieldHalfFull, color: Colors.amber);
             case 2:
-              return const Icon(MdiIcons.shieldHalfFull, color: Colors.red);
+              return Icon(MdiIcons.shieldHalfFull, color: Colors.red);
             default:
-              return const Icon(MdiIcons.shieldHalfFull);
+              return Icon(MdiIcons.shieldHalfFull);
           }
         }),
     PlutoColumn(
