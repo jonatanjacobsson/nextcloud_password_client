@@ -113,7 +113,7 @@ build_windows:
 
 build_linux_x64:
   stage: build
-  image: cirrusci/flutter:${FLUTTER_VERSION}
+  image: registry.gitlab.com/famedly/company/frontend/flutter-dockerimages/flutter-linux/stable:${FLUTTER_VERSION}
 #  needs: [test]
   before_script:
     - sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install keyboard-configuration -y
