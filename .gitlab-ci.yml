@@ -70,11 +70,11 @@ build_windows:
 
      - flutter config --no-analytics
     # workarounding artifacts download being broken
-     - $response = Invoke-WebRequest -Uri "$CI_API_V4_URL/projects/$CI_PROJECT_ID/pipelines/$CI_PIPELINE_ID/jobs" -UseBasicParsing
-     - $jobs = $response | ConvertFrom-Json
-     - $job = $jobs | where { $_.name -eq "build_olm_windows" }
-     - $jobId = $job.id
-     - Invoke-WebRequest -Uri "$CI_API_V4_URL/projects/$CI_PROJECT_ID/jobs/$jobId/artifacts/libolm.dll" -UseBasicParsing -OutFile libolm.dll
+    # - $response = Invoke-WebRequest -Uri "$CI_API_V4_URL/projects/$CI_PROJECT_ID/pipelines/$CI_PIPELINE_ID/jobs" -UseBasicParsing
+    # - $jobs = $response | ConvertFrom-Json
+    # - $job = $jobs | where { $_.name -eq "build_windows" }
+    # - $jobId = $job.id
+    # - Invoke-WebRequest -Uri "$CI_API_V4_URL/projects/$CI_PROJECT_ID/jobs/$jobId/artifacts/libolm.dll" -UseBasicParsing -OutFile libolm.dll
 
    
    script:
@@ -113,7 +113,7 @@ build_windows:
 
 build_linux_x64:
   stage: build
-  image: registry.gitlab.com/famedly/company/frontend/flutter-dockerimages/flutter-linux/stable:${FLUTTER_VERSION}
+  image: ghcr.io/cirruslabs/flutter:${FLUTTER_VERSION}
 #  needs: [test]
   before_script:
     - sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install keyboard-configuration -y
