@@ -81,6 +81,7 @@ build_windows:
      - flutter doctor
      - flutter config --enable-windows-desktop
      - flutter clean
+     - flutter pub upgrade --null-safety --major-versions
      - flutter pub get
      - flutter build windows --release -v
      - Copy-Item -Path "libolm.dll" -Destination "build/windows/runner/Release"
@@ -121,8 +122,8 @@ build_linux_x64:
   script: 
     - flutter config --enable-linux-desktop
     - flutter clean
+    - flutter pub upgrade --null-safety --major-versions
     - flutter pub get
-    - flutter pub upgrade --null-safety
     - flutter build linux --release -v
   artifacts:
     when: on_success
@@ -146,8 +147,8 @@ build_linux_arm64:
 #      - rm -rf flutter flutter_linux_${FLUTTER_VERSION}-stable.tar.xz
 #      - cd ..
   script: 
+    - flutter pub upgrade --null-safety --major-versions
     - flutter pub get
-    - flutter pub upgrade --null-safety
     - flutter build linux --release -v
 
   only:
