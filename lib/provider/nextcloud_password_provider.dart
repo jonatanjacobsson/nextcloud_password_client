@@ -20,7 +20,7 @@ class NextcloudPasswordProvider {
     //KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
     http.Response passwordSessionResponse = await HttpUtils().httpPost(
         apiGetPasswordList,
-        body: jsonEncode({'details': apiPasswordDetail}));
+        body: jsonEncode({'details': apiGetPasswordDetail}));
     var body = json.decode(passwordSessionResponse.body);
     Map<String, List<PasswordViewModel>> models = {};
     for (Map<String, dynamic> password in body) {

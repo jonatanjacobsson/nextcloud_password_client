@@ -4,18 +4,23 @@ const apiSessionOpen = '/index.php/apps/passwords/api/1.0/session/open';
 const apiSessionKeepAlive =
     '/index.php/apps/passwords/api/1.0/session/keepalive';
 const apiGetFolderList = '/index.php/apps/passwords/api/1.0/folder/list';
-const apiGetPasswordList = '/index.php/apps/passwords/api/1.0/password/list';
-const apiGetPasswordShow = '/index.php/apps/passwords/api/1.0/password/show';
+const apiGetFolderListDetail = 'model+revisions';
 const apiPostFolderDelete = '/index.php/apps/passwords/api/1.0/folder/delete';
 const apiPostFolderCreate = '/index.php/apps/passwords/api/1.0/folder/create';
+const apiPatchFolderUpdate = '/index.php/apps/passwords/api/1.0/folder/update';
 const apiPostPasswordDelete =
     '/index.php/apps/passwords/api/1.0/password/delete';
+const apiGetPasswordList = '/index.php/apps/passwords/api/1.0/password/list';
+const apiGetPasswordShow = '/index.php/apps/passwords/api/1.0/password/show';
+const apiGetPasswordDetail = 'model+revisions+tag-ids+shares';
+const apiPatchPasswordUpdate =
+    '/index.php/apps/passwords/api/1.0/password/update';
+const apiPatchPasswordRestore =
+    '/index.php/apps/passwords/api/1.0/password/restore';
+
 const apiGetTagList = '/index.php/apps/passwords/api/1.0/tag/list';
-const apiPasswordDetail = 'model+revisions+tag-ids+shares';
-const apiPasswordUpdate = '/index.php/apps/passwords/api/1.0/password/update';
-const apiPasswordRestore = '/index.php/apps/passwords/api/1.0/password/restore';
-const apiTagCreate = '/index.php/apps/passwords/api/1.0/tag/create';
-const apiTagShow = '/index.php/apps/passwords//api/1.0/tag/show';
+const apiPostTagCreate = '/index.php/apps/passwords/api/1.0/tag/create';
+const apiPostTagShow = '/index.php/apps/passwords//api/1.0/tag/show';
 const apiGetServerSettingsList =
     '/index.php/apps/passwords/api/1.0/settings/list';
 const apiGetFavIcon =

@@ -97,7 +97,8 @@ class TagListViewModel extends ChangeNotifier implements ViewModelInterface {
 
   Future<TagViewModel> createTag(BuildContext context, TagViewModel tag) async {
     TagViewModel newTag = TagViewModel();
-    http.Response tagCreationResponse = await HttpUtils().httpPost(apiTagCreate,
+    http.Response tagCreationResponse = await HttpUtils().httpPost(
+        apiPostTagCreate,
         body: getBodyForTagCreation(context, tag.label));
     if (tagCreationResponse.statusCode == 201) {
       var body = jsonDecode(tagCreationResponse.body);
@@ -124,8 +125,8 @@ class TagListViewModel extends ChangeNotifier implements ViewModelInterface {
 
   Future<TagViewModel> showTag(BuildContext context, String tagId) async {
     TagViewModel newTag = TagViewModel();
-    http.Response tagShowResponse =
-        await HttpUtils().httpPost(apiTagShow, body: jsonEncode({"id": tagId}));
+    http.Response tagShowResponse = await HttpUtils()
+        .httpPost(apiPostTagShow, body: jsonEncode({"id": tagId}));
     if (tagShowResponse.statusCode == 200) {
       newTag = TagViewModel.fromMap(jsonDecode(tagShowResponse.body));
     }

@@ -12,8 +12,9 @@ import 'package:nextcloud_password_client/view_models/folder_view_model.dart';
 
 class NextcloudFolderProvider {
   static Future<Map<String, List<FolderViewModel>>> retrieveFolders() async {
-    http.Response requestSessionResponse =
-        await HttpUtils().httpGet(apiGetFolderList);
+    http.Response requestSessionResponse = await HttpUtils().httpPost(
+        apiGetFolderList,
+        body: jsonEncode({'details': apiGetFolderListDetail}));
     var body = json.decode(requestSessionResponse.body);
     Map<String, List<FolderViewModel>> models = {};
     for (Map<String, dynamic> folder in body) {

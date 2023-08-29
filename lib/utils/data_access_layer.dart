@@ -95,6 +95,10 @@ class DataAccessLayer {
     return _folderBox.isEmpty ? [] : _folderBox.values.toList();
   }
 
+  void saveFolder(FolderModel folder) {
+    _folderBox.put(folder.id, folder);
+  }
+
   void persistPasswords(List<PasswordModel> passwordModels) {
     for (var password in passwordModels) {
       _passwordBox.put(password.id, password);

@@ -147,7 +147,7 @@ class PasswordViewModel extends PasswordModel
     dataAccessLayer.savePassword(_passwordModel);
     notifyListeners();
     http.Response passwordUpdateResponse = await HttpUtils()
-        .httpUpdate(apiPasswordUpdate, body: getBodyForFavoriteUpdate());
+        .httpUpdate(apiPatchPasswordUpdate, body: getBodyForFavoriteUpdate());
     if (passwordUpdateResponse.statusCode == 200) {
       var body = json.decode(passwordUpdateResponse.body);
       PasswordViewModel revision = PasswordViewModel.fromModel(this);
@@ -253,7 +253,7 @@ class PasswordViewModel extends PasswordModel
     notifyListeners();
     context.read<PasswordListViewModel>().notifyListeners();
     http.Response passwordUpdateResponse = await HttpUtils()
-        .httpUpdate(apiPasswordUpdate, body: getBodyForTagUpdate());
+        .httpUpdate(apiPatchPasswordUpdate, body: getBodyForTagUpdate());
     if (passwordUpdateResponse.statusCode == 200) {
       var body = json.decode(passwordUpdateResponse.body);
       PasswordViewModel revision = PasswordViewModel.fromModel(this);
@@ -314,7 +314,7 @@ class PasswordViewModel extends PasswordModel
 
   Future<void> updatePassword(BuildContext context) async {
     http.Response response = await HttpUtils()
-        .httpUpdate(apiPasswordUpdate, body: getBodyForPasswordUpdate());
+        .httpUpdate(apiPatchPasswordUpdate, body: getBodyForPasswordUpdate());
     if (response.statusCode == 200) {
       var body = json.decode(response.body);
       revision = body["revision"];
@@ -331,7 +331,8 @@ class PasswordViewModel extends PasswordModel
   }
 
   Future<void> restorePassword(BuildContext context, String revisionID) async {
-    http.Response response = await HttpUtils().httpUpdate(apiPasswordRestore,
+    http.Response response = await HttpUtils().httpUpdate(
+        apiPatchPasswordRestore,
         body: getBodyForPasswordRestore(revisionID));
     if (response.statusCode == 200) {
       var body = json.decode(response.body);

@@ -311,6 +311,10 @@
   "@passwordRemoteUpdateError": {
     "description": "the password could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
   },
+  "folderRemoteUpdateError": "Der Ordner konnte auf dem Server nicht aktualisiert werden. Die Änderungen wurden lokal gespeichert und könnten später vom Server wieder überschrieben werden!",
+  "@folderRemoteUpdateError": {
+    "description": "the folder could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+  },
   "passwordMenu": "Passwordoptionen",
   "@passwordMenu": {
     "description": "menu for password options"
