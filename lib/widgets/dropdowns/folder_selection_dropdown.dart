@@ -4,7 +4,6 @@
 // Flutter imports:
 import 'package:flutter/material.dart';
 import 'package:nextcloud_password_client/constants/api_constants.dart';
-import 'package:nextcloud_password_client/constants/folder_keys.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 // Package imports:
