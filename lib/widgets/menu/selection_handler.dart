@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 // Package imports:
 import 'package:flutter_styled_toast/flutter_styled_toast.dart';
+import 'package:nextcloud_password_client/widgets/dialogues/folder_creation_dialogue.dart';
 import 'package:nextcloud_password_client/widgets/dialogues/password_editing_dialogue.dart';
 import 'package:provider/provider.dart';
 
@@ -38,9 +39,9 @@ Future<void> handleMenuItemSelection(BuildContext context, String value) async {
       passwordListViewModel.delete(context,
           passwordId: context.read<ViewState>().selectedPassword);
       break;
-    /*case createFolder:
+    case createFolder:
       await FolderCreationDialogue.showFolderCreationDialogue(context);
-      break;*/
+      break;
     case deleteFolder:
       FolderListViewModel folderListViewModel =
           context.read<FolderListViewModel>();

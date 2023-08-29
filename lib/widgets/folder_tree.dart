@@ -9,7 +9,7 @@ import 'package:provider/provider.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/constants/api_constants.dart';
-import 'package:nextcloud_password_client/constants/navigation_keys.dart';
+import 'package:nextcloud_password_client/constants/folder_keys.dart';
 import 'package:nextcloud_password_client/constants/widget_constants.dart';
 import 'package:nextcloud_password_client/enums/nodes.dart';
 import 'package:nextcloud_password_client/enums/security.dart';

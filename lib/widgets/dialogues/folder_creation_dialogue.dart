@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 // Package imports:
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
+import 'package:nextcloud_password_client/widgets/dropdowns/folder_selection_dropdown.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/general_text_input.dart';
 
 // Project imports:
@@ -27,7 +28,18 @@ class FolderCreationDialogue {
                   Row(
                     children: <Widget>[
                       Label(AppLocalizations.of(context)!.folderName),
-                      GeneralTextInput(TextFieldController.folderNameController)
+                      SizedBox(
+                          width: 400,
+                          height: 70,
+                          child: GeneralTextInput(
+                              TextFieldController.folderNameController))
+                    ],
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      Label(AppLocalizations.of(context)!.subfolder),
+                      const FolderSelectionDropDown()
                     ],
                   )
                 ]),

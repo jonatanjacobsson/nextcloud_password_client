@@ -1,7 +1,6 @@
 // Flutter imports:
 // ignore_for_file: library_private_types_in_public_api
 
-// Flutter imports:
 import 'package:flutter/material.dart';
 
 // Package imports:
@@ -12,15 +11,14 @@ import 'package:provider/provider.dart';
 import 'package:nextcloud_password_client/enums/themes.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 
-class ThemesSelectionDropDown extends StatefulWidget {
-  const ThemesSelectionDropDown({Key? key}) : super(key: key);
+class ThemeSelectionDropDown extends StatefulWidget {
+  const ThemeSelectionDropDown({Key? key}) : super(key: key);
 
   @override
-  _ThemesSelectionDropDownState createState() =>
-      _ThemesSelectionDropDownState();
+  _ThemeSelectionDropDownState createState() => _ThemeSelectionDropDownState();
 }
 
-class _ThemesSelectionDropDownState extends State<ThemesSelectionDropDown> {
+class _ThemeSelectionDropDownState extends State<ThemeSelectionDropDown> {
   Themes selectedTheme = Themes.nextcloud;
   @override
   Widget build(BuildContext context) {

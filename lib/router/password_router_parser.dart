@@ -10,12 +10,11 @@ class PasswordRouteParser extends RouteInformationParser<PageConfiguration> {
   @override
   Future<PageConfiguration> parseRouteInformation(
       RouteInformation routeInformation) async {
-    final uri = Uri.parse(routeInformation.location as String);
-    if (uri.pathSegments.isEmpty) {
+    if (routeInformation.uri.pathSegments.isEmpty) {
       return loginPageConfig;
     }
 
-    final path = uri.pathSegments[0];
+    final path = routeInformation.uri.pathSegments[0];
     switch (path) {
       case routingPathLogin:
         return loginPageConfig;

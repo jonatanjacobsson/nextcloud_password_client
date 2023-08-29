@@ -3,6 +3,9 @@
 
 // Flutter imports:
 import 'package:flutter/material.dart';
+import 'package:nextcloud_password_client/constants/api_constants.dart';
+import 'package:nextcloud_password_client/constants/folder_keys.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 // Package imports:
 import 'package:nextcloud_password_client/utils/key_chain.dart';
@@ -16,14 +19,15 @@ import 'package:provider/provider.dart';
 // Project imports:
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 
-class FolderSelctionDropDown extends StatefulWidget {
-  const FolderSelctionDropDown({Key? key}) : super(key: key);
+class FolderSelectionDropDown extends StatefulWidget {
+  const FolderSelectionDropDown({Key? key}) : super(key: key);
 
   @override
-  _FolderSelctionDropDownState createState() => _FolderSelctionDropDownState();
+  _FolderSelectionDropDownState createState() =>
+      _FolderSelectionDropDownState();
 }
 
-class _FolderSelctionDropDownState extends State<FolderSelctionDropDown> {
+class _FolderSelectionDropDownState extends State<FolderSelectionDropDown> {
   @override
   Widget build(BuildContext context) {
     PasswordViewModel password = context
@@ -48,6 +52,11 @@ List<DropdownMenuItem<FolderViewModel>> createFolderItems(
     BuildContext context) {
   List<DropdownMenuItem<FolderViewModel>> dropdDownItems = [];
   KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
+  FolderViewModel rootFolder = FolderViewModel();
+  rootFolder.id = apiRootFolder;
+  rootFolder.label = AppLocalizations.of(context)!.all;
+  dropdDownItems
+      .add(DropdownMenuItem(value: rootFolder, child: Text(rootFolder.label)));
   for (List<FolderViewModel> folderViewModels
       in context.read<FolderListViewModel>().folderViewModels.values) {
     for (FolderViewModel folderViewModel in folderViewModels) {

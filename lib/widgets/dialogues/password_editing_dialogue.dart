@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 // Package imports:
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:nextcloud_password_client/widgets/folder_selection_dropdown.dart';
+import 'package:nextcloud_password_client/widgets/dropdowns/folder_selection_dropdown.dart';
 import 'package:provider/provider.dart';
 import 'package:simple_markdown_editor/simple_markdown_editor.dart';
 
@@ -97,7 +97,7 @@ class PasswordEditingDialogue {
                               TextFieldController.urlTextFieldController),
                         ),
                         Label(AppLocalizations.of(context)!.folder),
-                        const FolderSelctionDropDown(),
+                        const FolderSelectionDropDown(),
                       ],
                     ),
                     Row(

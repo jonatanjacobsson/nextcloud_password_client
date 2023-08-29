@@ -225,6 +225,10 @@
   "@folder": {
     "description": "folder"
   },
+  "subfolder": "Unterordner",
+  "@subfolder": {
+    "description": "subfolder"
+  },
   "dark": "Dunkel",
   "@dark": {
     "description": "dark theme"

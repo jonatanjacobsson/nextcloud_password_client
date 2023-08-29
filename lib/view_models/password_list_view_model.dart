@@ -4,6 +4,7 @@ import 'dart:convert';
 // Flutter imports:
 import 'package:flutter/material.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
+import 'package:nextcloud_password_client/view_models/folder_view_model.dart';
 
 // Package imports:
 import 'package:pluto_grid/pluto_grid.dart';
@@ -29,7 +30,6 @@ class PasswordListViewModel extends ChangeNotifier
     implements ViewModelInterface {
   DataAccessLayer dataAccessLayer;
   late PlutoGridStateManager plutoStateManager;
-
   Map<String, List<PasswordViewModel>> _passwordViewModels = {};
   List<PasswordViewModel> _filteredPasswordViewModels = [];
   List<PasswordViewModel> _filteredPasswordsBeforeSearch = [];
