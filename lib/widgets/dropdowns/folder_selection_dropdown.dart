@@ -18,9 +18,10 @@ import 'package:provider/provider.dart';
 // Project imports:
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 
+// ignore: must_be_immutable
 class FolderSelectionDropDown extends StatefulWidget {
-  const FolderSelectionDropDown({Key? key}) : super(key: key);
-
+  FolderSelectionDropDown({Key? key}) : super(key: key);
+  FolderViewModel folder = FolderViewModel();
   @override
   _FolderSelectionDropDownState createState() =>
       _FolderSelectionDropDownState();
@@ -29,19 +30,22 @@ class FolderSelectionDropDown extends StatefulWidget {
 class _FolderSelectionDropDownState extends State<FolderSelectionDropDown> {
   @override
   Widget build(BuildContext context) {
-    PasswordViewModel password = context
-        .read<PasswordListViewModel>()
-        .getPasswordById(context.read<ViewState>().selectedPassword);
-    FolderViewModel folder =
-        context.read<FolderListViewModel>().getFolderById(password.folder);
+    widget.folder = widget.folder.id.isEmpty
+        ? context
+            .read<FolderListViewModel>()
+            .getFolderById(context.read<ViewState>().selectedFolder)
+        : widget.folder;
+    if (widget.folder.id.isEmpty) {
+      widget.folder.id = apiRootFolder;
+      widget.folder.label = AppLocalizations.of(context)!.all;
+    }
 
     return DropdownButton(
-        value: folder,
+        value: widget.folder,
         items: createFolderItems(context),
         onChanged: (value) {
           setState(() {
-            folder = value as FolderViewModel;
-            password.folder = folder.id;
+            widget.folder = value as FolderViewModel;
           });
         });
   }

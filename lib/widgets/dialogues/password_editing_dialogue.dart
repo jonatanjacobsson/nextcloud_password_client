@@ -38,6 +38,7 @@ class PasswordEditingDialogue {
         keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.label);
     TextFieldController.notesFieldController.text =
         keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.notes);
+    FolderSelectionDropDown folderSelectionDropDown = FolderSelectionDropDown();
     return showDialog<void>(
       context: context,
       barrierDismissible: false, // user must tap button!
@@ -97,7 +98,7 @@ class PasswordEditingDialogue {
                               TextFieldController.urlTextFieldController),
                         ),
                         Label(AppLocalizations.of(context)!.folder),
-                        const FolderSelectionDropDown(),
+                        folderSelectionDropDown,
                       ],
                     ),
                     Row(
@@ -140,6 +141,7 @@ class PasswordEditingDialogue {
             TextButton(
               child: Text(AppLocalizations.of(context)!.save),
               onPressed: () {
+                passwordViewModel.folder = folderSelectionDropDown.folder.id;
                 _handleDialogButtonPress(context, passwordViewModel,
                     OKCode.accept, originalFolderID);
               },

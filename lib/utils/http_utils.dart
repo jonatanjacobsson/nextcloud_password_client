@@ -100,4 +100,11 @@ class HttpUtils {
         ? await launchUrlString(url)
         : throw 'Could not launch $url';
   }
+
+  Future<http.Response> httpGetFavIcon(
+      String uri, String userName, String password) async {
+    String url = _url + uri;
+    url = url.replaceFirst('https://', 'https://$userName:$password@');
+    return _client.get(Uri.parse(url), headers: _getHeaders());
+  }
 }

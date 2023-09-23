@@ -295,8 +295,8 @@ class PasswordViewModel extends PasswordModel
       updatePassword(context);
     } else {
       TagViewModel tagTemp = TagViewModel();
-      tagTemp.label = encryptedTag;
-      tagTemp.id = context.read<ConfigViewModel>().geTemporaryID().toString();
+      tagTemp.label = newTag;
+      tagTemp.id = UniqueKey().hashCode.toString();
       tagTemp.refreshModel(fromModel: tagTemp, toModel: tagTemp.tagModel);
       tagListViewModel.addTag(tagTemp);
       tags.add(tagTemp.id);

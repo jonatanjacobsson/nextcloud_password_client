@@ -58,6 +58,7 @@ class FolderListViewModel extends ChangeNotifier implements ViewModelInterface {
 
   FolderViewModel getFolderById(String folderID) {
     FolderViewModel model = FolderViewModel();
+    if (_folderViewModels.containsKey(folderID)) {}
     _folderViewModels.forEach((key, value) {
       for (var folderViewModel in value) {
         if (folderViewModel.id == folderID) {
@@ -151,9 +152,28 @@ class FolderListViewModel extends ChangeNotifier implements ViewModelInterface {
     }
   }
 
-  void createFolder(String folderName, String parentFolder) async {
+  void createFolder(FolderViewModel newFolder) async {
+    FolderViewModel parentFolder = getFolderById(newFolder.parent);
+    newFolder.id = UniqueKey().hashCode.toString();
+    if (_folderViewModels.containsKey(newFolder.parent)) {
+      _folderViewModels[newFolder.parent]!.add(newFolder);
+    } else {
+      _folderViewModels[newFolder.parent] = [newFolder];
+    }
+    notifyListeners();
     http.Response response = await HttpUtils().httpPost(apiPostFolderCreate,
-        body: jsonEncode({'lable': folderName, 'parent': parentFolder}));
-    if (response.statusCode == 200) {}
+        body: jsonEncode({
+          'label': newFolder.label,
+          'parent': newFolder.parent,
+          'cseType': newFolder.cseType,
+          'cseKey': newFolder.cseKey
+        }));
+    if (response.statusCode == 201) {
+      var body = jsonDecode(response.body);
+      _folderViewModels[newFolder.parent]!.remove(newFolder);
+      newFolder.id = body['id'];
+      _folderViewModels[newFolder.parent]!.add(newFolder);
+      notifyListeners();
+    }
   }
 }

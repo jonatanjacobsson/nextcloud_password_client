@@ -1,4 +1,6 @@
 // Flutter imports:
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 
 // Package imports:
@@ -24,7 +26,7 @@ List<PlutoColumn> getPasswordHeader(
         return Row(
           mainAxisSize: MainAxisSize.max,
           children: [
-            //Image.memory(const Base64Decoder().convert(values[0])),
+            Image.memory(const Base64Decoder().convert(values[0])),
             const SizedBox(width: 10),
             Text(
               values[1],

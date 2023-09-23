@@ -56,7 +56,7 @@ Widget settingsDetailScreen(
         ),
       );
     case SettingsItems.themes:
-      return const FolderSelectionDropDown();
+      return FolderSelectionDropDown();
 
     case SettingsItems.about:
       return Text(AppLocalizations.of(context)!.about);
