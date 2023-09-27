@@ -26,8 +26,8 @@ List<PlutoColumn> getPasswordHeader(
         return Row(
           mainAxisSize: MainAxisSize.max,
           children: [
-            Image.memory(const Base64Decoder().convert(values[0])),
-            const SizedBox(width: 10),
+            // Image.memory(const Base64Decoder().convert(values[0])),
+            // const SizedBox(width: 10),
             Text(
               values[1],
               overflow: TextOverflow.fade,

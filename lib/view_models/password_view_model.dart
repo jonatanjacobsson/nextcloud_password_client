@@ -294,19 +294,21 @@ class PasswordViewModel extends PasswordModel
       notifyListeners();
       updatePassword(context);
     } else {
-      TagViewModel tagTemp = TagViewModel();
-      tagTemp.label = newTag;
-      tagTemp.id = UniqueKey().hashCode.toString();
-      tagTemp.refreshModel(fromModel: tagTemp, toModel: tagTemp.tagModel);
-      tagListViewModel.addTag(tagTemp);
-      tags.add(tagTemp.id);
+      tag.label = encryptedTag;
+      tag.cseType = keyChain.type;
+      tag.cseKey = keyChain.current;
+      tag.color = keyChain.encrypt(tag.color, tag.cseType, tag.cseKey);
+      tag.id = UniqueKey().hashCode.toString();
+      tag.refreshModel(fromModel: tag, toModel: tag.tagModel);
+      tagListViewModel.addTag(tag);
+      tags.add(tag.id);
       passwordList.notifyListeners();
       notifyListeners();
       dataAccessLayer.savePassword(_passwordModel);
-      tagListViewModel.createTag(context, tagTemp).then((newTag) {
-        tags.remove(tagTemp.id);
-        tags.add(newTag.id);
-        tagListViewModel.deleteTag(tagTemp);
+      tagListViewModel.createTag(tag).then((answerTag) {
+        tags.remove(tag.id);
+        tags.add(answerTag.id);
+        tagListViewModel.deleteTag(tag);
         updatePassword(context);
       });
     }

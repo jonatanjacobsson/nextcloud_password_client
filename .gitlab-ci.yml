@@ -58,17 +58,17 @@ stages:
 #    paths:
 #      - coverage
 
-build_windows:
-   extends:
-    - .shared_windows_runners
+#build_windows:
+#   extends:
+#    - .shared_windows_runners
   # needs: [test]
-   stage: build
-   before_script: 
-     - choco install flutter cmake --installargs 'ADD_CMAKE_TO_PATH=System' -y
-     - Import-Module "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"
-     - refreshenv
+#   stage: build
+#   before_script: 
+#     - choco install flutter cmake --installargs 'ADD_CMAKE_TO_PATH=System' -y
+#     - Import-Module "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"
+#     - refreshenv
 
-     - flutter config --no-analytics
+#     - flutter config --no-analytics
     # workarounding artifacts download being broken
     # - $response = Invoke-WebRequest -Uri "$CI_API_V4_URL/projects/$CI_PROJECT_ID/pipelines/$CI_PIPELINE_ID/jobs" -UseBasicParsing
     # - $jobs = $response | ConvertFrom-Json
@@ -77,14 +77,14 @@ build_windows:
     # - Invoke-WebRequest -Uri "$CI_API_V4_URL/projects/$CI_PROJECT_ID/jobs/$jobId/artifacts/libolm.dll" -UseBasicParsing -OutFile libolm.dll
 
    
-   script:
-     - flutter doctor
-     - flutter config --enable-windows-desktop
-     - flutter clean
-     - flutter pub upgrade --major-versions
-     - flutter pub get
-     - flutter build windows --release -v
-     - Copy-Item -Path "libolm.dll" -Destination "build/windows/runner/Release"
+#   script:
+#     - flutter doctor
+#     - flutter config --enable-windows-desktop
+#     - flutter clean
+#     - flutter pub upgrade --major-versions
+#     - flutter pub get
+#     - flutter build windows --release -v
+#     - Copy-Item -Path "libolm.dll" -Destination "build/windows/runner/Release"
 #   artifacts:
 #     paths:
 #       - build/windows/runner/Release

@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 // Package imports:
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
+import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/folder_list_view_model.dart';
@@ -82,11 +83,9 @@ void _cancel(BuildContext context) {
 void _createFolder(
     BuildContext context, String folderName, String parentFolder) async {
   FolderViewModel newFolder = FolderViewModel();
-  FolderViewModel currentFolder = context
-      .read<FolderListViewModel>()
-      .getFolderById(context.read<ViewState>().selectedFolder);
-  newFolder.cseKey = currentFolder.cseKey;
-  newFolder.cseType = currentFolder.cseType;
+  KeyChain keyChain = context.read<KeyChain>();
+  newFolder.cseKey = keyChain.current;
+  newFolder.cseType = keyChain.type;
   newFolder.label = context
       .read<ConfigViewModel>()
       .keyChain

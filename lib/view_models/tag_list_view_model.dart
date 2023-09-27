@@ -95,14 +95,13 @@ class TagListViewModel extends ChangeNotifier implements ViewModelInterface {
     return tagViewModels;
   }
 
-  Future<TagViewModel> createTag(BuildContext context, TagViewModel tag) async {
+  Future<TagViewModel> createTag(TagViewModel tag) async {
     TagViewModel newTag = TagViewModel();
-    http.Response tagCreationResponse = await HttpUtils().httpPost(
-        apiPostTagCreate,
-        body: getBodyForTagCreation(context, tag.label));
+    http.Response tagCreationResponse = await HttpUtils()
+        .httpPost(apiPostTagCreate, body: getBodyForTagCreation(tag));
     if (tagCreationResponse.statusCode == 201) {
       var body = jsonDecode(tagCreationResponse.body);
-      newTag = await showTag(context, body['id']);
+      newTag = await showTag(body['id']);
       if (newTag.id == body['id']) {
         _tagViewModels.add(newTag);
         notifyListeners();
@@ -112,18 +111,16 @@ class TagListViewModel extends ChangeNotifier implements ViewModelInterface {
     return newTag;
   }
 
-  String getBodyForTagCreation(BuildContext context, String encryptedTag) {
-    KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
-
+  String getBodyForTagCreation(TagViewModel tag) {
     return jsonEncode({
-      'label': encryptedTag,
-      'cseType': keyChain.type,
-      'cseKey': keyChain.current,
-      'color': "#ffffff"
+      'label': tag.label,
+      'cseType': tag.cseType,
+      'cseKey': tag.cseKey,
+      'color': tag.color
     });
   }
 
-  Future<TagViewModel> showTag(BuildContext context, String tagId) async {
+  Future<TagViewModel> showTag(String tagId) async {
     TagViewModel newTag = TagViewModel();
     http.Response tagShowResponse = await HttpUtils()
         .httpPost(apiPostTagShow, body: jsonEncode({"id": tagId}));
