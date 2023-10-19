@@ -87,9 +87,9 @@ Widget passwordGridScreen(BuildContext context) {
           columns: getPasswordHeader(context, obscurePassword),
           rows: getPasswordRows(context),
           mode: PlutoGridMode.select,
-          configuration:
+          /*configuration:  
               context.read<ConfigViewModel>().selectedTheme == Themes.dark
                   ? const PlutoGridConfiguration.dark()
-                  : const PlutoGridConfiguration.dark(),
+                  : const PlutoGridConfiguration.dark(),*/
         );
 }
