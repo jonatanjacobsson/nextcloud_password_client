@@ -11,7 +11,7 @@
   "@enterUserName": {
     "description": "prompt to enter the username"
   },
-  "password": "password",
+  "password": "parola chiave",
   "@password": {
     "description": "password"
   },
@@ -111,7 +111,7 @@
   "@sharedByYou": {
     "description": "passwords you shared with someone"
   },
-  "passwords": "password",
+  "passwords": "parole chiave",
   "@passwords": {
     "description": "passwords"
   },
@@ -299,7 +299,7 @@
   "@expired": {
     "description": "the password is unsecure because it has not been changed in a long time"
   },
-  "logout": "logout",
+  "logout": "disconnessione",
   "@logout": {
     "description": "logout from server"
   },
