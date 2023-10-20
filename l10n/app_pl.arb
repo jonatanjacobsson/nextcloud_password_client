@@ -374,5 +374,25 @@
   "restore": "przywróć",
   "@restore": {
     "description": "button for dialouge to restore password to revision"
+  },
+  "create": "utwórz",
+  "@create": {
+    "description": "create"
+  },
+  "folderName": "Nazwa folderu",
+  "@folderName": {
+    "description": "Name des Ordners"
+  },
+  "subfolder": "Podfolder",
+  "@subfolder": {
+    "description": "subfolder"
+  },
+  "folderRemoteUpdateError": "Nie udało się zdalnie zaktualizować folderu. Zmiany są zapisywane lokalnie i po pewnym czasie mogą zostać ponownie nadpisane przez serwer!",
+  "@folderRemoteUpdateError": {
+    "description": "the folder could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+  },
+  "createFolder": "utwórz folder",
+  "@createFolder": {
+    "description": "menu entry for creating a folder"
   }
 }
