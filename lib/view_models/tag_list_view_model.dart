@@ -9,7 +9,6 @@ import 'package:flutter/material.dart';
 
 // Package imports:
 import 'package:http/http.dart' as http;
-import 'package:provider/provider.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/constants/api_constants.dart';
@@ -19,7 +18,6 @@ import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/view_models/tag_view_model.dart';
-import 'config_view_model.dart';
 
 class TagListViewModel extends ChangeNotifier implements ViewModelInterface {
   List<TagViewModel> _tagViewModels = [];
@@ -58,10 +56,11 @@ class TagListViewModel extends ChangeNotifier implements ViewModelInterface {
     dataAccessLayer.persistTags(models);
   }
 
-  TagViewModel getTagByLabel(String tagLabel) {
+  TagViewModel getTagByLabel(KeyChain keyChain, String newTagLabel) {
     TagViewModel model = TagViewModel();
     for (TagViewModel tag in _tagViewModels) {
-      if (tag.label == tagLabel) {
+      String tagLabel = keyChain.decrypt(tag.cseKey, tag.label);
+      if (tagLabel == newTagLabel) {
         model = tag;
         break;
       }

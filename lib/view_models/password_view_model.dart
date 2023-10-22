@@ -287,8 +287,8 @@ class PasswordViewModel extends PasswordModel
     TagListViewModel tagListViewModel = context.read<TagListViewModel>();
     String encryptedTag =
         keyChain.encrypt(newTag, keyChain.type, keyChain.current);
-    TagViewModel tag = tagListViewModel.getTagByLabel(encryptedTag);
-    if (tag.label == encryptedTag) {
+    TagViewModel tag = tagListViewModel.getTagByLabel(keyChain, newTag);
+    if (tag.id.isNotEmpty) {
       tags.add(tag.id);
       passwordList.notifyListeners();
       notifyListeners();

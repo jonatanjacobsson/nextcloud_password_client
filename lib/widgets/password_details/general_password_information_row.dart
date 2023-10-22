@@ -65,7 +65,7 @@ Widget generalPasswordInformationRow(
           const SizedBox(width: 5),
           if (password.tags.isNotEmpty)
             for (String tag in password.tags) tagWidget(password, context, tag),
-/*          SizedBox(
+          SizedBox(
             width: 200,
             child: AddNewTagShortcut(
               onAddNewTagDetected: () {
@@ -79,7 +79,7 @@ Widget generalPasswordInformationRow(
                 label: AppLocalizations.of(context)!.addTag,
               ),
             ),
-          ),*/
+          ),
         ],
       ),
     ],

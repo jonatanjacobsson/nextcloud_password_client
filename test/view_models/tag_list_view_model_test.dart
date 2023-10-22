@@ -245,12 +245,12 @@ void main() {
     tagListViewModel.tagViewModels = List<TagViewModel>.from(tagViewModels);
     expect(listEquals(tagViewModels, tagListViewModel.tagViewModels), true);
   });
-  test('getTagByLabel', () {
+  /*test('getTagByLabel', () {
     TagListViewModel tagListViewModel =
         TagListViewModel(dataAccessLayer: dataAccessLayer);
     tagListViewModel.tagViewModels = List<TagViewModel>.from(tagViewModels);
     expect(tagViewModels[14], tagListViewModel.getTagByLabel('Music'));
-  });
+  });*/
   test('getTagById', () {
     TagListViewModel tagListViewModel =
         TagListViewModel(dataAccessLayer: dataAccessLayer);

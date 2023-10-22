@@ -153,7 +153,6 @@ class FolderListViewModel extends ChangeNotifier implements ViewModelInterface {
   }
 
   void createFolder(FolderViewModel newFolder) async {
-    FolderViewModel parentFolder = getFolderById(newFolder.parent);
     newFolder.id = UniqueKey().hashCode.toString();
     if (_folderViewModels.containsKey(newFolder.parent)) {
       _folderViewModels[newFolder.parent]!.add(newFolder);
