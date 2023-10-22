@@ -11,8 +11,6 @@ import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/folder_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/folder_view_model.dart';
-import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
-import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:provider/provider.dart';
 
 // Project imports:

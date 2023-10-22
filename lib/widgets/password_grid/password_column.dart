@@ -1,6 +1,3 @@
-// Flutter imports:
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 
 // Package imports:
