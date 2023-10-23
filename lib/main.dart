@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:bitsdojo_window/bitsdojo_window.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:locale_switcher/locale_switcher.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 
@@ -125,59 +126,63 @@ Future<StatelessWidget> myApp(bool initError) async {
         ? delegate.setInitialRoutePath(passwordScreenPageConfig)
         : delegate.setInitialRoutePath(loginPageConfig);
     return MultiProvider(
-      providers: [
-        ChangeNotifierProvider.value(
-          value: configViewModel,
-        ),
-        ChangeNotifierProvider.value(
-          value: serverConfigViewModel,
-        ),
-        ChangeNotifierProvider.value(
-          value: viewState,
-        ),
-        ChangeNotifierProvider.value(
-          value: folderListViewModel,
-        ),
-        ChangeNotifierProvider.value(
-          value: passwordListViewModel,
-        ),
-        ChangeNotifierProvider.value(
-          value: credentialsViewModel,
-        ),
-        ChangeNotifierProvider.value(
-          value: tagListViewModel,
-        ),
-      ],
-      builder: (context, _) => MaterialApp.router(
-        theme: ThemeUtils.getTheme(
-            context.watch<ConfigViewModel>().selectedTheme,
-            serverConfigModel: context.watch<ServerConfigViewModel>()),
-        title: appTitle,
-        debugShowCheckedModeBanner: false,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        routerDelegate: delegate,
-        routeInformationParser: parser,
-      ),
-    );
+        providers: [
+          ChangeNotifierProvider.value(
+            value: configViewModel,
+          ),
+          ChangeNotifierProvider.value(
+            value: serverConfigViewModel,
+          ),
+          ChangeNotifierProvider.value(
+            value: viewState,
+          ),
+          ChangeNotifierProvider.value(
+            value: folderListViewModel,
+          ),
+          ChangeNotifierProvider.value(
+            value: passwordListViewModel,
+          ),
+          ChangeNotifierProvider.value(
+            value: credentialsViewModel,
+          ),
+          ChangeNotifierProvider.value(
+            value: tagListViewModel,
+          ),
+        ],
+        builder: (context, _) => LocaleManager(
+              child: MaterialApp.router(
+                theme: ThemeUtils.getTheme(
+                    context.watch<ConfigViewModel>().selectedTheme,
+                    serverConfigModel: context.watch<ServerConfigViewModel>()),
+                title: appTitle,
+                debugShowCheckedModeBanner: false,
+                locale: LocaleSwitcher.localeBestMatch,
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                supportedLocales: AppLocalizations.supportedLocales,
+                routerDelegate: delegate,
+                routeInformationParser: parser,
+              ),
+            ));
   } else {
     viewState.initError = initError;
     final delegate = PasswordRouterDelegate(viewState);
     delegate.setInitialRoutePath(missingDependenciesPageConfig);
     return MultiProvider(
-      providers: [
-        ChangeNotifierProvider.value(
-          value: viewState,
-        ),
-      ],
-      builder: (context, _) => MaterialApp.router(
-        title: appTitle,
-        debugShowCheckedModeBanner: false,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        routerDelegate: delegate,
-        routeInformationParser: parser,
-      ),
-    );
+        providers: [
+          ChangeNotifierProvider.value(
+            value: viewState,
+          ),
+        ],
+        builder: (context, _) => LocaleManager(
+              child: MaterialApp.router(
+                title: appTitle,
+                debugShowCheckedModeBanner: false,
+                locale: LocaleSwitcher.localeBestMatch,
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                supportedLocales: AppLocalizations.supportedLocales,
+                routerDelegate: delegate,
+                routeInformationParser: parser,
+              ),
+            ));
   }
 }

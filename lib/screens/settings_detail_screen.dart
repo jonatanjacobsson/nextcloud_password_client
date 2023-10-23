@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 
 // Package imports:
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:locale_switcher/locale_switcher.dart';
 import 'package:provider/provider.dart';
 
 // Project imports:
@@ -33,6 +34,8 @@ Widget settingsDetailScreen(
             mainAxisAlignment: MainAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,
             children: [
+              LocaleSwitcher.menu(
+                  title: AppLocalizations.of(context)!.languageSelection),
               Text(AppLocalizations.of(context)!.syncRate),
               TextField(
                 controller: TextFieldController.refreshRateController,

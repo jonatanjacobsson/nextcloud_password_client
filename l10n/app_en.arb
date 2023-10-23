@@ -394,5 +394,9 @@
   "folderName": "Ordnername",
   "@folderName": {
     "description": "Name des Ordners"
+  },
+  "languageSelection": "Choose a language",
+  "@languageSelection": {
+    "description": "Title for language selection"
   }
 }
