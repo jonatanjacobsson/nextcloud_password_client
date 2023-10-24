@@ -107,15 +107,29 @@ _nodeMenubutton(BuildContext context, String id, String type) {
           onSelected: (value) =>
               context.read<FolderListViewModel>().delete(context, folderId: id),
           itemBuilder: (context) => <PopupMenuEntry<String>>[
-            const PopupMenuItem<String>(
+            PopupMenuItem<String>(
               value: 'deleteFolder',
               child: ListTile(
-                title: Text('delete Folder'),
+                title: Text(AppLocalizations.of(context)!.deleteFolder),
               ),
             ),
           ],
         );
       }
+      break;
+    case tags:
+      widget = PopupMenuButton<String>(
+        onSelected: (value) =>
+            context.read<TagListViewModel>().delete(context, tagId: id),
+        itemBuilder: (context) => <PopupMenuEntry<String>>[
+          PopupMenuItem<String>(
+            value: 'deleteTag',
+            child: ListTile(
+              title: Text(AppLocalizations.of(context)!.deleteTag),
+            ),
+          ),
+        ],
+      );
       break;
     default:
       widget = const SizedBox.shrink();

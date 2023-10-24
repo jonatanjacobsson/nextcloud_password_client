@@ -347,6 +347,10 @@
   "@deleteFolder": {
     "description": "menu entry for deleting a folder"
   },
+  "deleteTag": "Tag löschen",
+  "@deleteFolder": {
+    "description": "menu entry for deleting a tag"
+  },
   "initError": "Bei der Initialisierung der Anwendung trat ein Fehler auf!",
   "@initError": {
     "description": "There was an error initializing the app. Mostly because of missing dependencies."

@@ -152,4 +152,25 @@ class TagListViewModel extends ChangeNotifier implements ViewModelInterface {
           fromModel: tagViewModel.tagModel, toModel: tagViewModel);
     }
   }
+
+  delete(BuildContext context, {String? tagId, TagViewModel? tag}) async {
+    TagViewModel tagViewModel = TagViewModel();
+
+    if (tagId != null) {
+      tagViewModel = getTagById(tagId);
+    } else if (tag != null) {
+      tagViewModel = tag;
+    } else {
+      return;
+    }
+    HttpUtils().httpDelete(apiPostTagDelete,
+        body: jsonEncode({'id': tagViewModel.id}));
+
+    removeTag(tagViewModel);
+    notifyListeners();
+  }
+
+  void removeTag(TagViewModel tagViewModel) {
+    _tagViewModels.remove(tagViewModel);
+  }
 }
