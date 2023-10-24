@@ -307,7 +307,7 @@
   "@share": {
     "description": "manage password shares"
   },
-  "passwordRemoteUpdateError": "Nije bilo moguće aktualizirati lozinku na eksternom uređaju. Promjene se spremaju lokalno i poslužitelj će ih u nekom trenutku vjerojatno ponovo prepisati!",
+  "passwordRemoteUpdateError": "Nije bilo moguće aktualizirati lozinku. Promjene se spremaju lokalno i server će ih u nekom trenutku možda prepisati!",
   "@passwordRemoteUpdateError": {
     "description": "the password could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
   },
@@ -374,5 +374,25 @@
   "restore": "obnovi",
   "@restore": {
     "description": "button for dialouge to restore password to revision"
+  },
+  "create": "stvori",
+  "@create": {
+    "description": "create"
+  },
+  "folderName": "Ime mape",
+  "@folderName": {
+    "description": "Name des Ordners"
+  },
+  "subfolder": "podmapa",
+  "@subfolder": {
+    "description": "subfolder"
+  },
+  "folderRemoteUpdateError": "Nije bilo moguće aktualizirati mapu. Promjene se spremaju lokalno i server će ih u nekom trenutku možda prepisati!",
+  "@folderRemoteUpdateError": {
+    "description": "the folder could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+  },
+  "createFolder": "stvori mapu",
+  "@createFolder": {
+    "description": "menu entry for creating a folder"
   }
 }
