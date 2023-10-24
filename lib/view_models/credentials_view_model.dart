@@ -33,6 +33,7 @@ class CredentialsViewModel extends CredentialsModel
     toModel.password = fromModel.password;
     toModel.masterPassword = fromModel.masterPassword;
     toModel.clientPassword = fromModel.clientPassword;
+    notifyListeners();
   }
 
   @override

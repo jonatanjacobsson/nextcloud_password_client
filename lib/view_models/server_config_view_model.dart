@@ -62,6 +62,7 @@ class ServerConfigViewModel extends ServerConfigModel {
     toModel.serverThemeFolderIcon = fromModel.serverThemeFolderIcon;
     toModel.serverHandbookUrl = fromModel.serverHandbookUrl;
     toModel.serverPerformance = fromModel.serverPerformance;
+    notifyListeners();
   }
 
   void persistConfig() async {

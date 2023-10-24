@@ -38,5 +38,6 @@ class PasswordShareViewModel extends PasswordShareModel {
     toModel.updatePending = fromModel.updatePending;
     toModel.owner = fromModel.owner;
     toModel.receiver = fromModel.receiver;
+    notifyListeners();
   }
 }

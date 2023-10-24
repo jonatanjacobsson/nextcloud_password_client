@@ -403,5 +403,17 @@
   "languageSelection": "Choose a language",
   "@languageSelection": {
     "description": "Title for language selection"
+  },
+  "searchPassword": "search password",
+  "@searchPassword": {
+    "description": "Label for password search input field"
+  },
+  "searchUser": "search user",
+  "@searchUser": {
+    "description": "Label for the user search field"
+  },
+  "passwordSharedWithYou": "shared this password with you",
+  "@passwordSharedWithYou": {
+    "description": "text for the password share information"
   }
 }

@@ -1,6 +1,8 @@
 // Flutter imports:
 import 'package:flutter/material.dart';
 
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 // Project imports:
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
 import 'package:nextcloud_password_client/view_models/password_share_view_model.dart';
@@ -12,8 +14,7 @@ Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
   if (password.passwordShareView.owner.toString().isNotEmpty) {
     owner = password.passwordShareView.owner['name'];
   }
-  return //Expanded(    child:
-      Column(
+  return Column(
     mainAxisSize: MainAxisSize.min,
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
@@ -26,7 +27,8 @@ Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
                   width: 400,
                   height: 30,
                   child: Text(password.passwordShareView.owner['name'] +
-                      ' shared this password with you'),
+                      ' ' +
+                      AppLocalizations.of(context)!.passwordSharedWithYou),
                 )
               : const SizedBox.shrink(),
         ],
@@ -34,7 +36,7 @@ Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
       SizedBox(
         width: 400,
         child: getGeneralTextInput(TextFieldController.userNameFieldController,
-            label: 'Benutzer suchen'),
+            label: AppLocalizations.of(context)!.searchUser),
       ),
       Expanded(
         child: ListView.builder(
@@ -80,5 +82,4 @@ Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
       ),
     ],
   );
-  //);
 }

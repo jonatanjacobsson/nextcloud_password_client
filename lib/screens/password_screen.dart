@@ -10,6 +10,7 @@ import 'package:multi_split_view/multi_split_view.dart';
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/general_text_input.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/provider/nextcloud_provider.dart';
@@ -98,7 +99,7 @@ class _PasswordScreenState extends State<PasswordScreen> {
               width: 200,
               child: getGeneralTextInput(
                 TextFieldController.searchController,
-                label: 'Passwortsuche',
+                label: AppLocalizations.of(context)!.searchPassword,
                 onChanged: (value) {
                   context
                       .read<PasswordListViewModel>()

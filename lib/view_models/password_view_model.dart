@@ -132,12 +132,14 @@ class PasswordViewModel extends PasswordModel
     revisionViewModels = getRevisionViewModelsFromModels(_passwordModel);
     shareViewModels = getShareViewModelFromModels(_passwordModel);
     passwordShareView = PasswordShareViewModel.fromModel(_passwordModel.share);
+    notifyListeners();
   }
 
   void refreshDataModel(PasswordViewModel passwordViewModel) {
     refreshModel(fromModel: passwordViewModel, toModel: _passwordModel);
     _passwordModel.revisions = getRevisionModelFromViewModels();
     _passwordModel.shares = getShareModelsFromViewModels();
+    notifyListeners();
   }
 
   @override
@@ -310,6 +312,7 @@ class PasswordViewModel extends PasswordModel
         tags.add(answerTag.id);
         tagListViewModel.deleteTag(tag);
         updatePassword(context);
+        notifyListeners();
       });
     }
   }
@@ -400,5 +403,6 @@ class PasswordViewModel extends PasswordModel
     refreshViewModel(restoredPassword);
     revisionViewModels.add(oldPassword);
     _passwordModel.revisions.add(oldPassword._passwordModel);
+    notifyListeners();
   }
 }

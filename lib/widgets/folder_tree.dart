@@ -220,7 +220,7 @@ List<TreeNode> _createAllNodes(
       content: MaterialButton(
         onPressed: () {},
         child: _nodeRow(Icon(MdiIcons.tagMultiple), tags,
-            AppLocalizations.of(context)!.tags, context, tags),
+            AppLocalizations.of(context)!.tags, context, tagsRoot),
       ),
       key: const ValueKey(tags),
     ),

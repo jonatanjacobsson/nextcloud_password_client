@@ -85,6 +85,7 @@ class ConfigViewModel extends ConfigModel implements ViewModelInterface {
     toModel.keyChain = fromModel.keyChain;
     toModel.$selectedTheme = fromModel.$selectedTheme;
     toModel.$refreshRateInSeconds = fromModel.$refreshRateInSeconds;
+    notifyListeners();
   }
 
   @override

@@ -7,6 +7,7 @@ const favoriteTag = 'favoriteTag';
 const security = 'security';
 const recent = 'recent';
 const shares = 'shares';
+const tagsRoot = 'tagsRoot';
 const tags = 'tags';
 const secure = 'secure';
 const weak = 'weak';

@@ -72,6 +72,7 @@ class FolderListViewModel extends ChangeNotifier implements ViewModelInterface {
   @override
   void handleLogout() {
     _folderViewModels.clear();
+    notifyListeners();
   }
 
   List<FolderViewModel> getFavoriteFolder() {

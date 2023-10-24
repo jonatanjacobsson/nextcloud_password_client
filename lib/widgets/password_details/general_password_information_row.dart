@@ -42,6 +42,7 @@ Widget generalPasswordInformationRow(
                 .decrypt(password.cseKey, password.label),
           ),
           IconButton(
+            tooltip: AppLocalizations.of(context)!.editPassword,
             onPressed: () async {
               await PasswordEditingDialogue.showPasswordEditDialogue(context);
             },
@@ -53,6 +54,7 @@ Widget generalPasswordInformationRow(
                   context.read<PasswordListViewModel>();
               passwordListViewModel.delete(context, password: password);
             },
+            tooltip: AppLocalizations.of(context)!.deletePassword,
             icon: const Icon(Icons.delete),
           ),
         ],

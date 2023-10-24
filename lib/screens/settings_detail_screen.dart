@@ -36,6 +36,7 @@ Widget settingsDetailScreen(
             children: [
               LocaleSwitcher.menu(
                   title: AppLocalizations.of(context)!.languageSelection),
+              const Divider(height: 2, color: Colors.black),
               Text(AppLocalizations.of(context)!.syncRate),
               TextField(
                 controller: TextFieldController.refreshRateController,

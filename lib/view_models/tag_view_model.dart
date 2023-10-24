@@ -46,5 +46,6 @@ class TagViewModel extends TagModel {
     toModel.created = fromModel.created;
     toModel.updated = fromModel.updated;
     toModel.edited = fromModel.edited;
+    notifyListeners();
   }
 }

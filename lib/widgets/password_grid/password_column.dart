@@ -93,10 +93,10 @@ List<PlutoColumn> getPasswordHeader(
             }
           },
           itemBuilder: (context) => <PopupMenuEntry<String>>[
-            const PopupMenuItem<String>(
+            PopupMenuItem<String>(
               value: 'delete',
               child: ListTile(
-                title: Text('delete'),
+                title: Text(AppLocalizations.of(context)!.deletePassword),
               ),
             ),
           ],

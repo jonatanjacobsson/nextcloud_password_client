@@ -398,5 +398,17 @@
   "languageSelection": "Wähle eine Sprache",
   "@languageSelection": {
     "description": "Titel für die Sprachauswahl"
+  },
+  "searchPassword": "Passwort suchen",
+  "@searchPassword": {
+    "description": "Label für das Passwortsuchfeld"
+  },
+  "searchUser": "Benutzer suchen",
+  "@searchUser": {
+    "description": "Label für das Benutzersuchfeld"
+  },
+  "passwordSharedWithYou": "hat dieses Password mit Dir geteilt",
+  "@passwordSharedWithYou": {
+    "description": "Text für die geteilten Password Informationen"
   }
 }

@@ -63,6 +63,7 @@ class FolderViewModel extends FolderModel {
     toModel.created = fromModel.created;
     toModel.updated = fromModel.updated;
     toModel.edited = fromModel.edited;
+    notifyListeners();
   }
 
   void refreshViewModel(FolderModel folderModel) {

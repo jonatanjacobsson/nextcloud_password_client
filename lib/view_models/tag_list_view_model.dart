@@ -103,8 +103,8 @@ class TagListViewModel extends ChangeNotifier implements ViewModelInterface {
       newTag = await showTag(body['id']);
       if (newTag.id == body['id']) {
         _tagViewModels.add(newTag);
-        notifyListeners();
         persistModel();
+        notifyListeners();
       }
     }
     return newTag;
@@ -131,10 +131,12 @@ class TagListViewModel extends ChangeNotifier implements ViewModelInterface {
 
   void addTag(TagViewModel tag) {
     _tagViewModels.add(tag);
+    notifyListeners();
   }
 
   void deleteTag(TagViewModel tag) {
     _tagViewModels.remove(tag);
+    notifyListeners();
   }
 
   @override
