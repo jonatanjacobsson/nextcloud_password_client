@@ -394,5 +394,19 @@
   "createFolder": "stvori mapu",
   "@createFolder": {
     "description": "menu entry for creating a folder"
+  },
+  "searchPassword": "traži lozinku",
+  "@searchPassword": {
+    "description": "Label for password search input field"
+  },
+  "deleteTag": "izbriši oznaku",
+  "@deleteTag": {},
+  "searchUser": "traži korisnika",
+  "@searchUser": {
+    "description": "Label for the user search field"
+  },
+  "languageSelection": "Odaberi jezik",
+  "@languageSelection": {
+    "description": "Title for language selection"
   }
 }
