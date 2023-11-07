@@ -394,5 +394,23 @@
   "createFolder": "utwórz folder",
   "@createFolder": {
     "description": "menu entry for creating a folder"
+  },
+  "languageSelection": "Wybierz język",
+  "@languageSelection": {
+    "description": "Title for language selection"
+  },
+  "searchPassword": "wyszukaj hasło",
+  "@searchPassword": {
+    "description": "Label for password search input field"
+  },
+  "deleteTag": "usuń tag",
+  "@deleteTag": {},
+  "searchUser": "wyszukaj użytkownika",
+  "@searchUser": {
+    "description": "Label for the user search field"
+  },
+  "passwordSharedWithYou": "udostępnił Ci to hasło",
+  "@passwordSharedWithYou": {
+    "description": "text for the password share information"
   }
 }

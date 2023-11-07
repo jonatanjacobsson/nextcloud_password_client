@@ -7,8 +7,6 @@
 
 <a href="https://hosted.weblate.org/engage/nextcloud_password_client/"> <img src="https://hosted.weblate.org/widgets/nextcloud_password_client/-/287x66-grey.png" alt="Translation status" /> </a>
 
-Due to private circumatances, I am currently not able to work on this. if I have time again, I will continue the work
-
 ## About the app
 
 Nextcloud Passwords Client is a Flutter based application to manage passwords from the corresponding [Nextcloud Passwords](https://apps.nextcloud.com/apps/passwords) app. The focus is set to desktop clients, especially linux.<p/> <img src= "desktop_files/npc_logo.svg" height="200" width="200"/>
@@ -28,13 +26,10 @@ For windows you additionally need to:
 
 ## Attention
 
-<span style="color:red">the app does not yet run on windows 11 due to a problem with a plugin - win 11 compatibility.</span>
-
-If you are coming from a version before December 24th you need to delete the configmodel.hive and configmodel.lock file within the "your documents"/nextcloud\_password\_client/ folder. If you do not do this the app won't start.\
+If you are coming from a version before December 24th 2022 you need to delete the configmodel.hive and configmodel.lock file within the "your documents"/nextcloud\_password\_client/ folder. If you do not do this the app won't start.\
 Reason is a newly added attribute which has to be persisted.
 
 This app is under development and in an early state. A lot of functionality is missing and the UI is not yet optimized.\
-When using this app you are just able to retrieve your folders and passwords and navigate between them. Everything else will be implemented little by little.
 
 ## Features
 
