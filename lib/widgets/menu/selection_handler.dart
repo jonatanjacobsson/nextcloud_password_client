@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 // Package imports:
 import 'package:flutter_styled_toast/flutter_styled_toast.dart';
+import 'package:nextcloud_password_client/view_models/tag_list_view_model.dart';
 import 'package:nextcloud_password_client/widgets/dialogues/folder_creation_dialogue.dart';
 import 'package:nextcloud_password_client/widgets/dialogues/password_editing_dialogue.dart';
 import 'package:provider/provider.dart';
@@ -47,6 +48,11 @@ Future<void> handleMenuItemSelection(BuildContext context, String value) async {
           context.read<FolderListViewModel>();
       folderListViewModel.delete(context,
           folderId: context.read<ViewState>().selectedFolder);
+      break;
+    case deleteTag:
+      TagListViewModel tagListViewModel = context.read<TagListViewModel>();
+      tagListViewModel.delete(context,
+          tagId: context.read<ViewState>().selectedTag);
       break;
     default:
       showToast("not yet implemented", context: context);

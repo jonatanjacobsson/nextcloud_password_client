@@ -1,5 +1,6 @@
 // Flutter imports:
 import 'package:flutter/material.dart';
+import 'package:nextcloud_password_client/widgets/menu/tag_menu.dart';
 
 // Package imports:
 import 'package:provider/provider.dart';
@@ -21,6 +22,10 @@ Widget getMenuBar(BuildContext context) {
       Container(
         margin: const EdgeInsets.symmetric(horizontal: 5),
         child: getFolderMenu(context),
+      ),
+      Container(
+        margin: const EdgeInsets.symmetric(horizontal: 5),
+        child: getTagMenu(context),
       ),
       Container(
         margin: const EdgeInsets.symmetric(horizontal: 5),

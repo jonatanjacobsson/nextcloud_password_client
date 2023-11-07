@@ -323,6 +323,10 @@
   "@folderMenu": {
     "description": "menu for folder options"
   },
+  "tagMenu": "Tag options",
+  "@tagMenu": {
+    "description": "menu for tag options"
+  },
   "addPassword": "add password",
   "@addPassword": {
     "description": "menu entry for adding a password"
@@ -347,10 +351,21 @@
   "@deleteFolder": {
     "description": "menu entry for deleting a folder"
   },
-
+  "tag": "Tag",
+  "@tag": {
+    "description": "tag"
+  },
   "deleteTag": "delete tag",
-  "@deleteFolder": {
+  "@deleteTag": {
     "description": "menu entry for deleting a tag"
+  },
+  "editTag": "edit tag",
+  "@editTag": {
+    "description": "menu entry for editing a tag"
+  },
+  "createTag": "create tg",
+  "@createTag": {
+    "description": "menu entry for creating a tag"
   },
   "initError": "There was an error initializing the app!",
   "@initError": {

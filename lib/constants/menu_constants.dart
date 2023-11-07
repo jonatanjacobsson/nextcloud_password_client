@@ -11,3 +11,6 @@ const deletePassword = 'deletePassword';
 const createFolder = 'createFolder';
 const editFolder = 'editFolder';
 const deleteFolder = 'deleteFolder';
+const createTag = 'createTag';
+const editTag = 'editTag';
+const deleteTag = 'deleteTag';
