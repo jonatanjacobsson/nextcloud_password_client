@@ -250,7 +250,8 @@ List<TreeNode> _createAllNodes(
 
   allNodes.add(
     TreeNode(
-      children: _getTagNodes(context),
+      children: _getTagNodes(
+          context, context.read<TagListViewModel>().tagViewModels, false),
       content: MaterialButton(
         onPressed: () {},
         child: _nodeRow(context, Icon(MdiIcons.tagMultiple), tags,
@@ -361,11 +362,11 @@ _getSecurityNodes(BuildContext context) {
   return treeNodes;
 }
 
-_getTagNodes(BuildContext context) {
+_getTagNodes(
+    BuildContext context, List<TagViewModel> tagsModels, bool favorite) {
   KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
   List<TreeNode> treeNodes = [];
-  for (TagViewModel tagViewModel
-      in context.read<TagListViewModel>().tagViewModels) {
+  for (TagViewModel tagViewModel in tagsModels) {
     treeNodes.add(
       TreeNode(
         content: MaterialButton(
@@ -399,7 +400,9 @@ _getTagNodes(BuildContext context) {
               keyChain.decrypt(tagViewModel.cseKey, tagViewModel.label),
               tags),
         ),
-        key: ValueKey(tagViewModel.id),
+        key: favorite
+            ? ValueKey('${tagViewModel.id}favorite')
+            : ValueKey(tagViewModel.id),
       ),
     );
   }
@@ -490,45 +493,7 @@ List<TreeNode> _getFavoriteNodes(BuildContext context) {
     treeNodes.addAll(_createFolders({}, folderViewModel.id, context, true));
   }
 
-  for (TagViewModel tagViewModel in tagViewModels) {
-    treeNodes.add(
-      TreeNode(
-        content: MaterialButton(
-          onPressed: () {
-            ViewState viewState = context.read<ViewState>();
-            viewState.selectedFolder = '';
-            viewState.selectedPassword = '';
-            viewState.selectedFavorite = '';
-            viewState.sharedByYou = true;
-            viewState.selectedSecurity = Security.secure;
-            viewState.selectedTag = tagViewModel.id;
-            viewState.selectedNode = Nodes.favorite;
-            viewState.persistViewState();
-            context
-                .read<PasswordListViewModel>()
-                .setPasswordsByTag(context, tagViewModel.id);
-          },
-          child: _nodeRow(
-              context,
-              Icon(
-                MdiIcons.tag,
-                color: Color(
-                  int.parse(
-                    keyChain
-                        .decrypt(tagViewModel.cseKey, tagViewModel.color)
-                        .replaceFirst(colorHashTag, colorPrefix),
-                  ),
-                ),
-              ),
-              tagViewModel.id,
-              keyChain.decrypt(tagViewModel.cseKey, tagViewModel.label),
-              favoriteTag,
-              favIcon: FavoriteIcon(tagViewModel)),
-        ),
-        key: ValueKey(tagViewModel.id + favorites),
-      ),
-    );
-  }
+  treeNodes.addAll(_getTagNodes(context, tagViewModels, true));
   return treeNodes;
 }
 
