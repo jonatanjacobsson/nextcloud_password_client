@@ -11,11 +11,11 @@ part 'base_model.g.dart';
 class BaseModel extends PasswordObjectsInterface with EquatableMixin {
   @HiveField(0)
 
-  /// The UUID of the folder
+  /// The UUID of the object
   String id = '';
   @HiveField(1)
 
-  /// User defined label of the folder
+  /// User defined label of the object
   String label = '';
   @HiveField(2)
 

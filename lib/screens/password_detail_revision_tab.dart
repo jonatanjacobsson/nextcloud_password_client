@@ -34,7 +34,8 @@ Widget getPasswordRevisionTab(
         trailing: IconButton(
           icon: const Icon(Icons.restore),
           onPressed: () => ConfirmPasswordrevisionDialouge
-              .showConfirmPasswordrevisionDialouge(context),
+              .showConfirmPasswordrevisionDialouge(
+                  context, passwordRevisionMViewModel.id),
         ),
         leading: const Icon(Icons.eleven_mp),
       );
