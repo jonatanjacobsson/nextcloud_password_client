@@ -8,6 +8,7 @@ const about = 'about';
 const addPassword = 'addPassword';
 const editPassword = 'editPassword';
 const deletePassword = 'deletePassword';
+const createPassword = 'createPassword';
 const createFolder = 'createFolder';
 const editFolder = 'editFolder';
 const deleteFolder = 'deleteFolder';

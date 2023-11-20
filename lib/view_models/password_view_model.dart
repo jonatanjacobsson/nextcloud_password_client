@@ -406,4 +406,7 @@ class PasswordViewModel extends PasswordModel
     _passwordModel.revisions.add(oldPassword._passwordModel);
     notifyListeners();
   }
+
+  void createPassword(
+      BuildContext context, PasswordViewModel passwordViewModel) {}
 }

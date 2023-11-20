@@ -75,7 +75,7 @@ class TagCreationDialogue {
               },
             ),
             TextButton(
-              child: Text(AppLocalizations.of(context)!.restore),
+              child: Text(AppLocalizations.of(context)!.create),
               onPressed: () {
                 _createTag(context, pickerColor);
               },
