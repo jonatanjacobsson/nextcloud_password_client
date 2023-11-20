@@ -1,4 +1,6 @@
 // Flutter imports:
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:flutter/material.dart';
 
 // Package imports:
@@ -6,6 +8,7 @@ import 'package:flutter_styled_toast/flutter_styled_toast.dart';
 import 'package:nextcloud_password_client/view_models/tag_list_view_model.dart';
 import 'package:nextcloud_password_client/widgets/dialogues/folder_creation_dialogue.dart';
 import 'package:nextcloud_password_client/widgets/dialogues/password_editing_dialogue.dart';
+import 'package:nextcloud_password_client/widgets/dialogues/tag_creation_dialogue.dart';
 import 'package:provider/provider.dart';
 
 // Project imports:
@@ -53,6 +56,9 @@ Future<void> handleMenuItemSelection(BuildContext context, String value) async {
       TagListViewModel tagListViewModel = context.read<TagListViewModel>();
       tagListViewModel.delete(context,
           tagId: context.read<ViewState>().selectedTag);
+      break;
+    case createTag:
+      TagCreationDialogue.showTagCreationDialogue(context);
       break;
     default:
       showToast("not yet implemented", context: context);

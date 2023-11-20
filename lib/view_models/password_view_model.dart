@@ -311,6 +311,7 @@ class PasswordViewModel extends PasswordModel
         tags.remove(tag.id);
         tags.add(answerTag.id);
         tagListViewModel.deleteTag(tag);
+        tagListViewModel.addTag(answerTag);
         updatePassword(context);
         notifyListeners();
       });
