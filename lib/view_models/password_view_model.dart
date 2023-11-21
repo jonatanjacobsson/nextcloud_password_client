@@ -407,6 +407,43 @@ class PasswordViewModel extends PasswordModel
     notifyListeners();
   }
 
-  void createPassword(
-      BuildContext context, PasswordViewModel passwordViewModel) {}
+  void createPassword(BuildContext context) async {
+    http.Response response = await HttpUtils()
+        .httpPost(apiPostPasswordCreate, body: getBodyForPasswordCreation());
+    if (response.statusCode == 201) {
+      var body = json.decode(response.body);
+      id = body["id"];
+      revision = body["revision"];
+      refreshDataModel(this);
+      context
+          .read<PasswordListViewModel>()
+          .reassignPasswordToFolder(context, this);
+      notifyListeners();
+    } else {
+      showToast(AppLocalizations.of(context)!.passwordRemoteUpdateError,
+          duration: const Duration(seconds: 5), context: context);
+    }
+    context.read<ViewState>().inEditMode = false;
+    dataAccessLayer.savePassword(_passwordModel);
+  }
+
+  String getBodyForPasswordCreation() {
+    return jsonEncode({
+      'label': label,
+      'username': username,
+      'password': password,
+      'url': url,
+      'notes': notes,
+      'customFields': customFields,
+      'hash': hash,
+      'folder': folder,
+      'cseType': cseType,
+      'cseKey': cseKey,
+      'sseType': sseType,
+      'hidden': hidden,
+      'favorite': favorite,
+      'edited': edited,
+      'tags': tags
+    });
+  }
 }

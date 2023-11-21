@@ -3,12 +3,10 @@ import 'package:flutter/material.dart';
 
 // Package imports:
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/tag_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/tag_view_model.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/general_text_input.dart';
 import 'package:provider/provider.dart';
-import 'package:simple_markdown_editor/simple_markdown_editor.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 
 // Project imports:
@@ -16,7 +14,6 @@ import 'package:nextcloud_password_client/controller/textfield_controller.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
-import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 
 class TagCreationDialogue {
@@ -27,7 +24,7 @@ class TagCreationDialogue {
       barrierDismissible: false, // user must tap button!
       builder: (BuildContext context) {
         // create some values
-        Color pickerColor = Color(0xff443a49);
+        Color pickerColor = Color.fromRGBO(0, 0, 0, 0);
         return AlertDialog(
           scrollable: true,
           content: SingleChildScrollView(
@@ -95,8 +92,8 @@ void _createTag(BuildContext context, Color color) {
   TextFieldController.tagController.clear();
   tag.cseKey = keyChain.current;
   tag.cseType = keyChain.type;
-  tag.color = keyChain.encrypt(
-      '#${colorToHex(color)}', keyChain.type, keyChain.current);
+  String col = colorToHex(color, enableAlpha: false, includeHashSign: true);
+  tag.color = keyChain.encrypt(col, keyChain.type, keyChain.current);
   tag.id = UniqueKey().hashCode.toString();
   tag.refreshModel(fromModel: tag, toModel: tag.tagModel);
   TagListViewModel tagListViewModel = context.read<TagListViewModel>();
@@ -104,8 +101,8 @@ void _createTag(BuildContext context, Color color) {
   tagListViewModel.createTag(tag).then((answerTag) {
     tagListViewModel.deleteTag(tag);
     tagListViewModel.addTag(answerTag);
-    Navigator.of(context).pop();
   });
+  Navigator.of(context).pop();
 }
 
 void _cancel(BuildContext context) {

@@ -1,4 +1,7 @@
 // Flutter imports:
+import 'dart:convert';
+
+import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 
 // Package imports:
@@ -12,7 +15,6 @@ import 'package:nextcloud_password_client/controller/textfield_controller.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
-import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/general_text_input.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
@@ -26,6 +28,12 @@ class PasswordCreationDialogue {
       context: context,
       barrierDismissible: false, // user must tap button!
       builder: (BuildContext context) {
+        TextFieldController.notesFieldController.clear();
+        TextFieldController.passwordController.clear();
+        TextFieldController.passwordFieldController.clear();
+        TextFieldController.passwordNameFieldController.clear();
+        TextFieldController.urlTextFieldController.clear();
+        TextFieldController.userNameFieldController.clear();
         return AlertDialog(
           scrollable: true,
           content: SingleChildScrollView(
@@ -115,15 +123,15 @@ class PasswordCreationDialogue {
           ),
           actions: <Widget>[
             TextButton(
-              child: Text(AppLocalizations.of(context)!.decline),
+              child: Text(AppLocalizations.of(context)!.cancel),
               onPressed: () {
-                _createPassword(context);
+                _cancel(context);
               },
             ),
             TextButton(
               child: Text(AppLocalizations.of(context)!.save),
               onPressed: () {
-                _cancel(context);
+                _createPassword(context, folderSelectionDropDown.folder.id);
               },
             )
           ],
@@ -134,38 +142,46 @@ class PasswordCreationDialogue {
 }
 
 void _cancel(BuildContext context) {
+  context.read<ViewState>().inEditMode = false;
   Navigator.of(context).pop();
 }
 
-void _createPassword(BuildContext context) {
+void _createPassword(BuildContext context, String folder) {
   KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
   PasswordViewModel passwordViewModel = PasswordViewModel();
+  passwordViewModel.folder = folder;
   passwordViewModel.label = keyChain.encrypt(
       TextFieldController.passwordNameFieldController.text,
-      passwordViewModel.cseType,
-      passwordViewModel.cseKey);
+      keyChain.type,
+      keyChain.current);
 
   passwordViewModel.password = keyChain.encrypt(
       TextFieldController.passwordController.text,
-      passwordViewModel.cseType,
-      passwordViewModel.cseKey);
+      keyChain.type,
+      keyChain.current);
 
   passwordViewModel.username = keyChain.encrypt(
       TextFieldController.userNameFieldController.text,
-      passwordViewModel.cseType,
-      passwordViewModel.cseKey);
+      keyChain.type,
+      keyChain.current);
 
   passwordViewModel.url = keyChain.encrypt(
       TextFieldController.urlTextFieldController.text,
-      passwordViewModel.cseType,
-      passwordViewModel.cseKey);
+      keyChain.type,
+      keyChain.current);
 
   passwordViewModel.notes = keyChain.encrypt(
       TextFieldController.notesFieldController.text,
-      passwordViewModel.cseType,
-      passwordViewModel.cseKey);
+      keyChain.type,
+      keyChain.current);
+  passwordViewModel.cseKey = keyChain.current;
+  passwordViewModel.cseType = keyChain.type;
+  final bytes = utf8.encode(passwordViewModel.password); // data being hashed
+
+  final digest = sha1.convert(bytes);
+  passwordViewModel.hash = digest.toString();
   passwordViewModel.refreshDataModel(passwordViewModel);
-  passwordViewModel.createPassword(context, passwordViewModel);
+  passwordViewModel.createPassword(context);
   context.read<ViewState>().inEditMode = false;
   Navigator.of(context).pop();
 }

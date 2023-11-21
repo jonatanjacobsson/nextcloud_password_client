@@ -14,10 +14,10 @@ Widget getPasswordMenu(BuildContext context) {
     onSelected: (value) => handleMenuItemSelection(context, value),
     itemBuilder: (context) => <PopupMenuEntry<String>>[
       PopupMenuItem<String>(
-        value: addPassword,
+        value: createPassword,
         child: ListTile(
           leading: const Icon(Icons.add),
-          title: Text(AppLocalizations.of(context)!.addPassword),
+          title: Text(AppLocalizations.of(context)!.createPassword),
         ),
       ),
       PopupMenuItem<String>(

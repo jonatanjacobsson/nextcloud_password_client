@@ -36,6 +36,7 @@ dependencies:
   flutter_secure_storage: ^8.0.0
   hive: ^2.2.2
   hive_flutter: ^1.1.0
+  crypto: ^3.0.3
   flutter_simple_treeview: ^3.0.1
   pluto_grid: ^7.0.2
   url_launcher: ^6.1.4

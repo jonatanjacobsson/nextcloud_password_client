@@ -48,7 +48,7 @@ class MasterPasswordDialogue {
           ),
           actions: <Widget>[
             TextButton(
-              child: Text(AppLocalizations.of(context)!.decline),
+              child: Text(AppLocalizations.of(context)!.cancel),
               onPressed: () {
                 context.read<ViewState>().masterPasswordInputError = true;
                 _handleDialogButtonPress(context, OKCode.cancel);

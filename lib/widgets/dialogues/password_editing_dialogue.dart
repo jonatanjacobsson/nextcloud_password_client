@@ -132,7 +132,7 @@ class PasswordEditingDialogue {
           ),
           actions: <Widget>[
             TextButton(
-              child: Text(AppLocalizations.of(context)!.decline),
+              child: Text(AppLocalizations.of(context)!.cancel),
               onPressed: () {
                 _handleDialogButtonPress(context, passwordViewModel,
                     OKCode.cancel, originalFolderID);

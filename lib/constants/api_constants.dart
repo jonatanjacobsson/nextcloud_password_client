@@ -15,6 +15,8 @@ const apiGetPasswordShow = '/index.php/apps/passwords/api/1.0/password/show';
 const apiGetPasswordDetail = 'model+revisions+tag-ids+shares';
 const apiPatchPasswordUpdate =
     '/index.php/apps/passwords/api/1.0/password/update';
+const apiPostPasswordCreate =
+    '/index.php/apps/passwords/api/1.0/password/create';
 const apiPatchPasswordRestore =
     '/index.php/apps/passwords/api/1.0/password/restore';
 

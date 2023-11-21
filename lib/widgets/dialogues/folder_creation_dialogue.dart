@@ -86,10 +86,8 @@ void _createFolder(
   KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
   newFolder.cseKey = keyChain.current;
   newFolder.cseType = keyChain.type;
-  newFolder.label = context
-      .read<ConfigViewModel>()
-      .keyChain
-      .encrypt(folderName, newFolder.cseType, newFolder.cseKey);
+  newFolder.label =
+      keyChain.encrypt(folderName, newFolder.cseType, newFolder.cseKey);
   newFolder.parent = parentFolder;
   context.read<FolderListViewModel>().createFolder(newFolder);
   Navigator.of(context).pop();
