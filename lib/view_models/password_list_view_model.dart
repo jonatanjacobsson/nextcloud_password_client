@@ -35,6 +35,11 @@ class PasswordListViewModel extends ChangeNotifier
   List<PlutoRow> _passwordRows = [];
   List<PlutoRow> _passwordRowsBeforeSearch = [];
   bool _isSearching = false;
+  int numberOfSecurePasswords = 0;
+  int numberOfWeakPasswords = 0;
+  int numberOfBreachedPasswords = 0;
+  int numberOfSharedPasswordsByYou = 0;
+  int numberOfSharedPasswordsWithYou = 0;
 
   PasswordListViewModel({DataAccessLayer? dataAccessLayer})
       : dataAccessLayer = dataAccessLayer ?? DataAccessLayer();
@@ -47,7 +52,33 @@ class PasswordListViewModel extends ChangeNotifier
 
   set passwordViewModels(
       Map<String, List<PasswordViewModel>> passwordViewModels) {
+    numberOfSecurePasswords = 0;
+    numberOfWeakPasswords = 0;
+    numberOfBreachedPasswords = 0;
+    numberOfSharedPasswordsByYou = 0;
+    numberOfSharedPasswordsWithYou = 0;
     _passwordViewModels = passwordViewModels;
+    for (var passwordViewModels in passwordViewModels.values) {
+      for (PasswordViewModel passwordViewModel in passwordViewModels) {
+        switch (passwordViewModel.status) {
+          case 0:
+            numberOfSecurePasswords += 1;
+            break;
+          case 1:
+            numberOfWeakPasswords += 1;
+            break;
+          case 2:
+            numberOfBreachedPasswords += 1;
+            break;
+        }
+        if (passwordViewModel.shared) {
+          numberOfSharedPasswordsByYou += 1;
+        }
+        if (passwordViewModel.shares.isNotEmpty) {
+          numberOfSharedPasswordsWithYou += 1;
+        }
+      }
+    }
     notifyListeners();
   }
 

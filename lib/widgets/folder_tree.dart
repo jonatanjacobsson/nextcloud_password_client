@@ -299,7 +299,7 @@ _getSecurityNodes(BuildContext context) {
             context,
             Icon(MdiIcons.shieldHalfFull, color: Colors.green),
             secure,
-            AppLocalizations.of(context)!.secure,
+            '${AppLocalizations.of(context)!.secure} (${context.read<PasswordListViewModel>().numberOfSecurePasswords})',
             secure),
       ),
       key: const ValueKey(secure),
@@ -326,7 +326,7 @@ _getSecurityNodes(BuildContext context) {
             context,
             Icon(MdiIcons.shieldHalfFull, color: Colors.amber),
             weak,
-            AppLocalizations.of(context)!.weak,
+            '${AppLocalizations.of(context)!.weak} (${context.read<PasswordListViewModel>().numberOfWeakPasswords})',
             weak),
       ),
       key: const ValueKey(weak),
@@ -353,7 +353,7 @@ _getSecurityNodes(BuildContext context) {
             context,
             Icon(MdiIcons.shieldHalfFull, color: Colors.red),
             breached,
-            AppLocalizations.of(context)!.breached,
+            '${AppLocalizations.of(context)!.breached} (${context.read<PasswordListViewModel>().numberOfBreachedPasswords})',
             breached),
       ),
       key: const ValueKey(breached),
@@ -428,8 +428,12 @@ List<TreeNode> _getShareNodes(BuildContext context) {
           viewState.selectedNode = Nodes.shared;
           viewState.persistViewState();
         },
-        child: _nodeRow(context, const Icon(Icons.share), sharedWithYou,
-            AppLocalizations.of(context)!.sharedWithYou, sharedWithYou),
+        child: _nodeRow(
+            context,
+            const Icon(Icons.share),
+            sharedWithYou,
+            '${AppLocalizations.of(context)!.sharedWithYou} (${context.read<PasswordListViewModel>().numberOfSharedPasswordsWithYou})',
+            sharedWithYou),
       ),
       key: const ValueKey(sharedWithYou),
     ),
@@ -451,8 +455,12 @@ List<TreeNode> _getShareNodes(BuildContext context) {
           viewState.selectedNode = Nodes.shared;
           viewState.persistViewState();
         },
-        child: _nodeRow(context, const Icon(Icons.share), sharedByYou,
-            AppLocalizations.of(context)!.sharedByYou, sharedByYou),
+        child: _nodeRow(
+            context,
+            const Icon(Icons.share),
+            sharedByYou,
+            '${AppLocalizations.of(context)!.sharedByYou} (${context.read<PasswordListViewModel>().numberOfSharedPasswordsByYou})',
+            sharedByYou),
       ),
       key: const ValueKey(sharedByYou),
     ),
