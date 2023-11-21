@@ -71,10 +71,6 @@
   "@reportIssueMenuItem": {
     "description": "String for the menu item to display Report an issue"
   },
-  "decline": "rifiuta",
-  "@decline": {
-    "description": "decline"
-  },
   "save": "salva",
   "@save": {
     "description": "save"

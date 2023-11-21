@@ -149,10 +149,6 @@
   "@accept": {
     "description": "accept"
   },
-  "decline": "odmítnout",
-  "@decline": {
-    "description": "decline"
-  },
   "logout": "odhlásit",
   "@logout": {
     "description": "logout from server"

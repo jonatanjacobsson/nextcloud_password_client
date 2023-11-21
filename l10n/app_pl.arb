@@ -193,10 +193,6 @@
   "@accept": {
     "description": "accept"
   },
-  "decline": "odrzuć",
-  "@decline": {
-    "description": "decline"
-  },
   "logout": "wyloguj",
   "@logout": {
     "description": "logout from server"

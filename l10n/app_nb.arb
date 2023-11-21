@@ -199,10 +199,6 @@
   "@credentialInputException": {
     "description": "the entered masterpassword is not valid"
   },
-  "decline": "avslå",
-  "@decline": {
-    "description": "decline"
-  },
   "weak": "usikkert",
   "@weak": {
     "description": "security level 'weak' of passwords"

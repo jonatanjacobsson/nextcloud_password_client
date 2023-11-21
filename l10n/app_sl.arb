@@ -137,10 +137,6 @@
   "@favorites": {
     "description": "favorites passwords"
   },
-  "decline": "zavrni",
-  "@decline": {
-    "description": "decline"
-  },
   "save": "shrani",
   "@save": {
     "description": "save"

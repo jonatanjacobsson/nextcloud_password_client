@@ -1,173 +1,176 @@
 {
   "createLocalCopy": "Passwörter lokal abspeichern?",
   "@createLocalCopy": {
-    "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
+    "description": "Abfrage, ob eine lokale Kopie erstellt werden soll (als Fallback, falls der Server nicht erreichbar sein soltle)."
   },
   "serverReached": "Der Server konnte erreicht werden.",
   "@serverReached": {
-    "description": "status message when the given URL could be reached."
+    "description": "Statsumeldung, wenn der Server nicht erreichbar ist."
   },
   "serverNotReached": "Der Server konnte nicht erreicht werden.",
   "@serverNotReached": {
-    "description": "status message when the given URL could not be reached."
+    "description": "Statusmeldung, wenn die eingegebene URL nicht erreichbar ist."
   },
   "checkURLReachability": "Prüfe, ob der Server erreichbar ist.",
   "@checkURLReachability": {
-    "description": "check wether the server can be reached or not."
+    "description": "Tooltip für den Button zur Prüfung der Server erreichbarkeit."
   },
   "enterURL": "Serveradresse eingeben!",
   "@enterURL": {
-    "description": "prompt that the user hast to enter the server URL."
+    "description": "Aufforderung an den Benutzer, die Server URL einzutragen."
   },
   "userName": "Benutzername",
   "@userName": {
-    "description": "name of the login user"
+    "description": "Name des Anmeldenutzers"
   },
   "enterUserName": "Benutzernamen eingeben",
   "@enterUserName": {
-    "description": "prompt to enter the username"
+    "description": "Aufforderung an den Benuter, seinen Benutzernamen einzugeben."
   },
   "password": "Passwort",
   "@password": {
-    "description": "password"
+    "description": "Passwort"
   },
   "enterPassword": "Passwort eingeben",
   "@enterPassword": {
-    "description": "prompt to enter the password"
+    "description": "Aufforderung an den Benuter, sein Passwort einzugeben"
   },
   "checkLogin": "Prüfe, ob die Anmeldedaten korrekt sind",
   "@checkLogin": {
-    "description": "check wether the given credentials are valid or not"
+    "description": "Abfrage, ob bereitgestellten Anmeldedaten korrekt sind"
   },
   "saveCredentials": "Anmeldedaten lokal abspeichern?",
   "@saveCredentials": {
-    "description": "checkbox if the user wants to save the credentials on local hard drive"
+    "description": "Abfrage, ob der Nutzer seine Anmeldedaten lokal speichern möchte"
   },
   "continueText": "weiter",
-  "@continueText": {},
+  "@continueText": {
+      "description": "Button-Text weiter"
+  },
   "enterMasterPassword": "Bitte das Masterpasswort eingeben",
   "@enterMasterPassword": {
-    "description": "title for popup to enter the masterpassword"
+    "description": "Titel für das PopUp Fenster, um das Masterpasswort einzugeben"
   },
   "saveMasterPassword": "Masterpassword speichern?",
   "@saveMasterPassword": {
-    "description": "label for the checkbox if the master password shall be saved"
+    "description": "Abfrage, ob der Nutzer sein Masterpasswort speichern möchte."
   },
   "masterPasswordException": "Das Masterpasswort ist ungültig",
   "@masterPasswordException": {
-    "description": "the entered masterpassword is not valid"
+    "description": "Meldung, dass das eingegebene Masterpassword falsch ist"
   },
   "credentialInputException": "Eingegebene Anmeldedaten sind ungültig",
   "@credentialInputException": {
-    "description": "the entered credentials are not valid"
+    "description": "Meldung, dass die eingegebenen Anmeldedaten inkorret sind"
   },
-  "clientPassword": "Client-Passwort",
+  "clientPassword": "Client-Passwort (optional)",
   "@clientPassword": {
-    "description": "password to secure the client itself"
+    "description": "Optionales Client-Passwort, das beim Start der Anwendung geprüft wird."
   },
   "enterClientPassword": "Bitte das Client-Passwort eingeben",
   "@enterClientPassword": {
-    "description": "title for popup to enter the client password"
+    "description": "Titel für das PopUp für die Client-Passwort-Eingabe"
   },
   "clientPasswordException": "Das Client-Passwort ist ungültig",
   "@clientPasswordException": {
-    "description": "the entered client password is not valid"
+    "description": "Meldung für die Falscheingabe des Client-Passworts"
   },
   "ignoreMissingCredentials": "Diese Meldung nicht mehr anzeigen?",
   "@ignoreMissingCredentials": {
-    "description": "ignore missing credentials and work with local data if available"
+    "description": "Meldung, um die Eingabe der fehlenden Anmeldedaten zu umgehen und mit den lokalen Daten zu arbeiten."
   },
   "enterCredentials": "Bitte Anmeldedaten eingeben",
   "@enterCredentials": {
-    "description": "title for popup to enter the credentials"
+    "description": "Titel für das PopUp, um seine Anmeldedaten einzugeben"
   },
   "nameColumn": "Name",
-  "@nameColumn": {},
+  "@nameColumn": {
+      "description": "Bezeichnung für die Spalte für den Namen des Dienstes"
+  },
+
   "usernameColumn": "Benutzer",
   "@usernameColumn": {
-    "description": "User for the password"
+    "description": "Bezeichnung für die Spalte für den Benutzernamen des Dienstes"
   },
   "passwordColumn": "Passwort",
   "@passwordColumn": {
-    "description": "the password itself"
+    "description": "Bezeichnung für die Spalte für das Passwort des Dienstes"
   },
   "urlColumn": "URL",
   "@urlColumn": {
-    "description": "Url to the website of the password"
+    "description": "Bezeichnung für die Spalte für die URL des Dienstes"
   },
   "detailsColumn": "Details",
   "@detailsColumn": {
-    "description": "Details to the password"
+    "description": "Bezeichnung für die Spalte für die Details des Passwortes"
   },
   "notesColumn": "Notizen",
   "@notesColumn": {
-    "description": "Notes to the password"
+    "description": "Bezeichnung für die Spalte für die Notizen des Passwortes"
   },
   "revisionColumn": "Revisionen",
   "@revisionColumn": {
-    "description": "Revisions to the password"
+    "description": "Bezeichnung für die Spalte für die Revisionen des Passwortes"
   },
   "sharedColumn": "Geteilt",
   "@sharedColumn": {
-    "description": "Is the password shared with other users"
+    "description": "Bezeichnung für die Spalte, ob das Passwort geteilt wurde"
   },
   "statusColumn": "Status",
   "@statusColumn": {
-    "description": "The passwords security status (secure, unsecure...)"
+    "description": "Bezeichnung für die Spalte für die Passwortstärke (sicher, unsicher, ...)"
   },
   "systemMenu": "System",
   "@systemMenu": {
-    "description": "String for the menu bar to display system"
+    "description": "Titel für den Menüpunkt System in der Menüleiste"
   },
   "systemMenuTooltip": "Menü für Systemrelevante Inhalte",
   "@systemMenuTooltip": {
-    "description": "Tooltip for menuButton for system related topics"
+    "description": "Tooltip für den Menüpunkt System in der Menüleiste"
   },
   "settingsMenuItem": "Einstellungen",
   "@settingsMenuItem": {
-    "description": "String for the menu item to display settings"
+    "description": "Titel für den Menüpunkt Einstellungen in dem Menü System in der Menüleiste"
   },
   "helpMenu": "Hilfe",
-  "@helpMenu": {},
+  "@helpMenu": {
+    "description": "Titel für den Menüpunkt Hilfe in der Menüleiste"
+  },
   "helpMenuTooltip": "Hilfe und weitere Informationen",
   "@helpMenuTooltip": {
-    "description": "Tooltip for menuButton for help and further information"
+    "description": "Tooltip für den Menüpunkt Hilfe in der Menüleiste"
   },
   "onlineHelpMenuItem": "Online-Hilfe",
   "@onlineHelpMenuItem": {
-    "description": "String for the menu item to display Online-Help"
+    "description": "Titel für den Menüpunkt Online-Hilfe in dem Menü Hilfe in der Menüleiste"
   },
   "donationMenuItem": "Spenden",
   "@donationMenuItem": {
-    "description": "String for the menu item to display Donate"
+    "description": "Titel für den Menüpunkt Spenden in dem Menü Hilfe in der Menüleiste"
   },
   "reportIssueMenuItem": "Einen Fehler melden",
   "@reportIssueMenuItem": {
-    "description": "String for the menu item to display Report an issue"
+    "description": "Titel für den Menüpunkt Einen Fehler Melden in dem Menü Hilfe in der Menüleiste"
   },
   "aboutMenuItem": "Über",
   "@aboutMenuItem": {
-    "description": "String for the menu item to display About"
+    "description": "Titel für den Menüpunkt Über in dem Menü Hilfe in der Menüleiste"
   },
   "accept": "annehmen",
   "@accept": {
-    "description": "bestätigen"
-  },
-  "decline": "ablehnen",
-  "@decline": {
-    "description": "ablehnen"
+    "description": "Button-Text, um etwas zu bestätigen"
   },
   "logout": "Abmelden",
   "@logout": {
-    "description": "logout from server"
+    "description": "Button-Text, ums ich abzumelden"
   },
   "syncRate": "Abrufintervall",
   "@syncRate": {
-    "description": "time between object retrieval from server"
+    "description": "Text für das Abrufintervall (Abstand in Sekunden für den Datenabruf) "
   },
   "save": "speichern",
   "@save": {
-    "description": "save"
+    "description": "Button-Text, um etwas zu speichern"
   },
   "about": "über",
   "@about": {
@@ -175,105 +178,107 @@
   },
   "recent": "kürzlich verwendet",
   "@recent": {
-    "description": "recently used passwords"
+    "description": "Text für kürzlich verwendete Passwörter"
   },
   "all": "alle",
   "@all": {
-    "description": "all passwords"
+    "description": "Text für 'alle Passwörter'"
   },
   "favorites": "Favoriten",
   "@favorites": {
-    "description": "favorites passwords"
+    "description": "Text für favorisierte Passwörter"
   },
   "shared": "geteilt",
   "@shared": {
-    "description": "shared passwords"
+    "description": "Text für geteilte Passwörter"
   },
   "tags": "Tags",
   "@tags": {
-    "description": "tags of passwords"
+    "description": "Text für Tags"
   },
   "security": "Sicherheit",
   "@security": {
-    "description": "security level of passwords"
+    "description": "Text für die Sicherheit der Passwörter"
   },
   "secure": "sicher",
   "@secure": {
-    "description": "security level 'secure' of passwords"
+    "description": "Text für das Sicherheitslevel 'sicher' bei Passwörtern"
   },
   "weak": "schwach",
   "@weak": {
-    "description": "security level 'weak' of passwords"
+    "description": "Text für das Sicherheitslevel 'schwach' bei Passwörtern"
   },
   "breached": "kompromittiert",
   "@breached": {
-    "description": "security level 'breached' of passwords"
+    "description": "Text für das Sicherheitslevel 'kompromittiert' bei Passwörtern"
   },
   "sharedWithYou": "mit Dir geteilt",
   "@sharedWithYou": {
-    "description": "passwords someone shared with you"
+    "description": "Text für das Passwörter, die mit Dir geteilt wurden"
   },
   "sharedByYou": "von Dir geteilt",
   "@sharedByYou": {
-    "description": "passwords you shared with someone"
+    "description": "Text für das Passwörter, die du geteilt hast"
   },
   "passwords": "Passwörter",
   "@passwords": {
-    "description": "passwords"
+    "description": "Passwörter"
   },
   "folder": "Ordner",
   "@folder": {
-    "description": "folder"
+    "description": "Ordner"
   },
   "subfolder": "Unterordner",
   "@subfolder": {
-    "description": "subfolder"
+    "description": "Unterordner"
   },
   "dark": "Dunkel",
   "@dark": {
-    "description": "dark theme"
+    "description": "Dunkles Farbschema"
   },
   "light": "Hell",
   "@light": {
-    "description": "light theme"
+    "description": "Helles Farbschema"
   },
   "custom": "Individuell",
   "@custom": {
-    "description": "custom theme"
+    "description": "Individuelles Farbschema"
   },
   "addTag": "Tag hinzufügen",
   "@addTag": {
-    "description": "add tag to password"
+    "description": "Tag zu Passwort hinzufügen"
   },
   "expired": "unsicher (abgelaufen)",
   "@expired": {
-    "description": "the password is unsecure because it has not been changed in a long time"
+    "description": "Das Passwort ist unsicher, da es lange Zeit nicht geändert wurde"
   },
   "duplicate": "unsicher (Duplikat)",
   "@duplicate": {
-    "description": "the password is unsecure because it already use elsewhere"
+    "description": "Das Passwort ist unsicher, da es bereits an anderer Stelle verwendet wird."
   },
   "sse1r1": "SSEv1r1 einfache Verschlüsselung (Gen. 1)",
   "@sse1r1": {
-    "description": "SSEv1r1 Simple encryption (Gen. 1)"
+    "description": "SSEv1r1 einfache Verschlüsselung (Gen. 1)"
   },
   "ssev1r2": "SSEv1r2 einfache Verschlüsselung (Gen. 2)",
   "@ssev1r2": {
-    "description": "SSEv1r2 Simple encryption (Gen. 2)"
+    "description": "SSEv1r2 einfache Verschlüsselung (Gen. 2)"
   },
   "ssev2": "SSEv2 erweiterte Verschlüsselung (SSE V2)",
   "@ssev2": {
-    "description": "SSEv2 Advanced encryption (SSE V2)"
+    "description": "SSEv2 erweiterte Verschlüsselung (SSE V2)"
   },
   "noEncryption": "keine Verschlüsseung",
-  "@noEncryption": {},
+  "@noEncryption": {
+       "description": "keine Verschlüsselung"
+  },
   "serverEncryption": "Serververschlüsselung",
   "@serverEncryption": {
-    "description": "server encryption"
+    "description": "Serververschlüsselung"
   },
   "clientEncryption": "Clientverschlüsselung",
   "@clientEncryption": {
-    "description": "client encryption"
+    "description": "Clientverschlüsselung"
   },
   "id": "ID",
   "@id": {
@@ -327,9 +332,9 @@
   "@tagMenu": {
     "description": "menu for tag options"
   },
-  "addPassword": "Passwort hinzufügen",
-  "@addPassword": {
-    "description": "menu entry for adding a password"
+  "createPassword": "Passwort erstellen",
+  "@createPassword": {
+    "description": "menu entry for creating a password"
   },
   "editPassword": "Passwort bearbeiten",
   "@editPassword": {
@@ -381,7 +386,7 @@
   },
   "installationInstructionLinux": "Installiere libsodium, libsecret, libjsoncpp und einen secret-service!",
   "@installationInstructionLinux": {
-    "description": "Install libsodium, libsecret, libjsoncpp and asecret-service"
+    "description": "Install libsodium, libsecret, libjsoncpp and a secret-service"
   },
   "installationInstructionMacOS": "Installiere libsodium!",
   "@installationInstructionMacOS": {

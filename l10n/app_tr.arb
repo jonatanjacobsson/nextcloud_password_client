@@ -161,10 +161,6 @@
   "@accept": {
     "description": "accept"
   },
-  "decline": "reddet",
-  "@decline": {
-    "description": "decline"
-  },
   "logout": "oturumu kapat",
   "@logout": {
     "description": "logout from server"

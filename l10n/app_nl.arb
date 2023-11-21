@@ -109,10 +109,6 @@
   "@aboutMenuItem": {
     "description": "String for the menu item to display About"
   },
-  "decline": "afwijzen",
-  "@decline": {
-    "description": "decline"
-  },
   "syncRate": "interval van gelijkschakeling",
   "@syncRate": {
     "description": "time between object retrieval from server"

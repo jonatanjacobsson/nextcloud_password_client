@@ -153,10 +153,6 @@
   "@accept": {
     "description": "accept"
   },
-  "decline": "decline",
-  "@decline": {
-    "description": "decline"
-  },
   "logout": "logout",
   "@logout": {
     "description": "logout from server"
@@ -327,9 +323,9 @@
   "@tagMenu": {
     "description": "menu for tag options"
   },
-  "addPassword": "add password",
-  "@addPassword": {
-    "description": "menu entry for adding a password"
+  "createPassword": "create password",
+  "@createPassword": {
+    "description": "menu entry for creating a password"
   },
   "editPassword": "edit password",
   "@editPassword": {
@@ -351,7 +347,7 @@
   "@deleteFolder": {
     "description": "menu entry for deleting a folder"
   },
-  "tag": "Tag",
+  "tag": "tag",
   "@tag": {
     "description": "tag"
   },
@@ -411,9 +407,9 @@
   "@create": {
     "description": "create"
   },
-  "folderName": "Ordnername",
+  "folderName": "folder name",
   "@folderName": {
-    "description": "Name des Ordners"
+    "description": "name of the folder"
   },
   "languageSelection": "Choose a language",
   "@languageSelection": {

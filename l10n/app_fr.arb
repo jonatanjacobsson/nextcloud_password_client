@@ -121,10 +121,6 @@
   "@accept": {
     "description": "accept"
   },
-  "decline": "Refuser",
-  "@decline": {
-    "description": "decline"
-  },
   "filepath": "Chemin du fichier",
   "@filepath": {
     "description": "filepath of local copy"

@@ -235,10 +235,6 @@
   "@usernameColumn": {
     "description": "User for the password"
   },
-  "decline": "recusar",
-  "@decline": {
-    "description": "decline"
-  },
   "systemMenu": "Sistema",
   "@systemMenu": {
     "description": "String for the menu bar to display system"

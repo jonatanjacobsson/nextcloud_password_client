@@ -169,10 +169,6 @@
   "@accept": {
     "description": "accept"
   },
-  "decline": "odbij",
-  "@decline": {
-    "description": "decline"
-  },
   "logout": "odjavi se",
   "@logout": {
     "description": "logout from server"
