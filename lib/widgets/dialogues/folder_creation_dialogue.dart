@@ -89,6 +89,6 @@ void _createFolder(
   newFolder.label =
       keyChain.encrypt(folderName, newFolder.cseType, newFolder.cseKey);
   newFolder.parent = parentFolder;
-  context.read<FolderListViewModel>().createFolder(newFolder);
+  context.read<FolderListViewModel>().createFolder(context, newFolder);
   _closePopUp(context);
 }

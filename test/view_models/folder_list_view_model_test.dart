@@ -321,7 +321,7 @@ void main() {
     }
     parents.sort((a, b) => a.compareTo(b));
     parentsFromListViewModel = folderListViewModel
-        .getParentFolder('b2ab16e6-994c-47ac-8324-7b6c0f6f4553');
+        .getParentFolders('b2ab16e6-994c-47ac-8324-7b6c0f6f4553');
     parentsFromListViewModel.sort((a, b) => a.compareTo(b));
     expect(listEquals(parents, parentsFromListViewModel), true);
   });

@@ -431,5 +431,9 @@
   "passwordSharedWithYou": "hat dieses Password mit Dir geteilt",
   "@passwordSharedWithYou": {
     "description": "Text für die geteilten Password Informationen"
+  },
+  "parentFolder": "Überordner",
+  "@parentFolder": {
+    "description": "Text für die selektion des übergeordneten Ordners"
   }
 }

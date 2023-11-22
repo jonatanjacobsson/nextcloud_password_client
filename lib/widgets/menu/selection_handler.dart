@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_styled_toast/flutter_styled_toast.dart';
 import 'package:nextcloud_password_client/view_models/tag_list_view_model.dart';
 import 'package:nextcloud_password_client/widgets/dialogues/folder_creation_dialogue.dart';
+import 'package:nextcloud_password_client/widgets/dialogues/folder_editing_dialogue.dart';
 import 'package:nextcloud_password_client/widgets/dialogues/password_creation_dialogue.dart';
 import 'package:nextcloud_password_client/widgets/dialogues/password_editing_dialogue.dart';
 import 'package:nextcloud_password_client/widgets/dialogues/tag_creation_dialogue.dart';
@@ -46,6 +47,9 @@ Future<void> handleMenuItemSelection(BuildContext context, String value) async {
       break;
     case createFolder:
       await FolderCreationDialogue.showFolderCreationDialogue(context);
+      break;
+    case editFolder:
+      await FolderEditingDialogue.showFolderEditingDialogue(context);
       break;
     case deleteFolder:
       FolderListViewModel folderListViewModel =

@@ -50,7 +50,7 @@ Widget createTree(BuildContext context) {
   switch (viewState.selectedNode) {
     case Nodes.folder:
       parentFolders =
-          folderListViewModel.getParentFolder(viewState.selectedFolder);
+          folderListViewModel.getParentFolders(viewState.selectedFolder);
       treeController.expandNode(const ValueKey(apiRootFolder));
       for (String folder in parentFolders) {
         treeController.expandNode(ValueKey(folder));
@@ -60,7 +60,7 @@ Widget createTree(BuildContext context) {
       treeController.expandNode(const ValueKey('favorite'));
       if (viewState.selectedFolder.isNotEmpty) {
         parentFolders =
-            folderListViewModel.getParentFolder(viewState.selectedFolder);
+            folderListViewModel.getParentFolders(viewState.selectedFolder);
         treeController
             .expandNode(ValueKey('${viewState.selectedFolder}favorite'));
       } else if (viewState.selectedTag.isNotEmpty) {

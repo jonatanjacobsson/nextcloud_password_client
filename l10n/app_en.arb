@@ -426,5 +426,9 @@
   "passwordSharedWithYou": "shared this password with you",
   "@passwordSharedWithYou": {
     "description": "text for the password share information"
+  },
+  "parentFolder": "parent folder",
+  "@parentFolder": {
+    "description": "text for the selection of the parent folder"
   }
 }
