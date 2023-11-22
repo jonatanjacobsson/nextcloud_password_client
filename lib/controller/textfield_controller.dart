@@ -18,7 +18,17 @@ class TextFieldController {
   static TextEditingController refreshRateController = TextEditingController();
   static TextEditingController searchUserTextController =
       TextEditingController();
-  static TextEditingController tagController = TextEditingController();
+  static TextEditingController tagTextController = TextEditingController();
   static TextEditingController folderNameController = TextEditingController();
   static TextEditingController searchController = TextEditingController();
+  static TextEditingController urlEditingTextFieldController =
+      TextEditingController();
+  static TextEditingController userNameEditingFieldController =
+      TextEditingController();
+  static TextEditingController notesEditingFieldController =
+      TextEditingController();
+  static TextEditingController passwordNameEditingFieldController =
+      TextEditingController();
+  static TextEditingController passwordEditingFieldController =
+      TextEditingController();
 }

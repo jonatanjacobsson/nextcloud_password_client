@@ -7,7 +7,6 @@ import 'package:provider/provider.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
-import 'package:nextcloud_password_client/enums/ok_code.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/credentials_view_model.dart';
@@ -51,13 +50,13 @@ class MasterPasswordDialogue {
               child: Text(AppLocalizations.of(context)!.cancel),
               onPressed: () {
                 context.read<ViewState>().masterPasswordInputError = true;
-                _handleDialogButtonPress(context, OKCode.cancel);
+                _closePopUp(context, false);
               },
             ),
             TextButton(
               child: Text(AppLocalizations.of(context)!.accept),
               onPressed: () {
-                _handleDialogButtonPress(context, OKCode.accept);
+                _accept(context);
               },
             )
           ],
@@ -67,13 +66,15 @@ class MasterPasswordDialogue {
   }
 }
 
-void _handleDialogButtonPress(BuildContext context, okCode) {
-  if (okCode == OKCode.accept) {
-    context.read<CredentialsViewModel>().masterPassword =
-        TextFieldController.masterPasswordFieldController.text;
-  }
-  context.read<ViewState>().masterPasswordInputAnswer = okCode;
+void _closePopUp(BuildContext context, bool answer) {
+  context.read<ViewState>().masterPasswordInputAnswer = answer;
   Navigator.of(context).pop();
+}
+
+void _accept(BuildContext context) {
+  context.read<CredentialsViewModel>().masterPassword =
+      TextFieldController.masterPasswordFieldController.text;
+  _closePopUp(context, true);
 }
 
 class _SaveCredentialCheckBox extends StatefulWidget {

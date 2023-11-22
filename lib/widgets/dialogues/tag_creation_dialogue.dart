@@ -45,7 +45,7 @@ class TagCreationDialogue {
                           width: 400,
                           height: 70,
                           child: GeneralTextInput(
-                              TextFieldController.tagController),
+                              TextFieldController.tagTextController),
                         ),
                       ],
                     ),
@@ -87,9 +87,9 @@ class TagCreationDialogue {
 void _createTag(BuildContext context, Color color) {
   KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
   TagViewModel tag = TagViewModel();
-  tag.label = keyChain.encrypt(
-      TextFieldController.tagController.text, keyChain.type, keyChain.current);
-  TextFieldController.tagController.clear();
+  tag.label = keyChain.encrypt(TextFieldController.tagTextController.text,
+      keyChain.type, keyChain.current);
+  TextFieldController.tagTextController.clear();
   tag.cseKey = keyChain.current;
   tag.cseType = keyChain.type;
   String col = colorToHex(color, enableAlpha: false, includeHashSign: true);

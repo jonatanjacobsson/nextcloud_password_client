@@ -13,7 +13,6 @@ import 'package:provider/provider.dart';
 // Project imports:
 import 'package:nextcloud_password_client/constants/api_constants.dart';
 import 'package:nextcloud_password_client/constants/exception_constants.dart';
-import 'package:nextcloud_password_client/enums/ok_code.dart';
 import 'package:nextcloud_password_client/exceptions/credentials_exception.dart';
 import 'package:nextcloud_password_client/exceptions/general_exception.dart';
 import 'package:nextcloud_password_client/exceptions/master_password_exception.dart';
@@ -159,7 +158,7 @@ class NextcloudProvider {
             if (displayLoadingOverlay) {
               LoadingOverlay.of(context).show();
             }
-            if (viewState.masterPasswordInputAnswer == OKCode.cancel) {
+            if (viewState.masterPasswordInputAnswer) {
               if (displayLoadingOverlay) {
                 LoadingOverlay.of(context).hide();
               }

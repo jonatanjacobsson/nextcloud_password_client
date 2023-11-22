@@ -28,12 +28,6 @@ class PasswordCreationDialogue {
       context: context,
       barrierDismissible: false, // user must tap button!
       builder: (BuildContext context) {
-        TextFieldController.notesFieldController.clear();
-        TextFieldController.passwordController.clear();
-        TextFieldController.passwordFieldController.clear();
-        TextFieldController.passwordNameFieldController.clear();
-        TextFieldController.urlTextFieldController.clear();
-        TextFieldController.userNameFieldController.clear();
         return AlertDialog(
           scrollable: true,
           content: SingleChildScrollView(
@@ -53,8 +47,8 @@ class PasswordCreationDialogue {
                         SizedBox(
                           width: 400,
                           height: 70,
-                          child: PasswordText(
-                              TextFieldController.passwordController),
+                          child: PasswordText(TextFieldController
+                              .passwordEditingFieldController),
                         ),
                         const SizedBox(
                           width: 40,
@@ -64,8 +58,8 @@ class PasswordCreationDialogue {
                         SizedBox(
                           width: 400,
                           height: 70,
-                          child: GeneralTextInput(
-                              TextFieldController.userNameFieldController),
+                          child: GeneralTextInput(TextFieldController
+                              .userNameEditingFieldController),
                         ),
                       ],
                     ),
@@ -78,15 +72,15 @@ class PasswordCreationDialogue {
                         SizedBox(
                           width: 400,
                           height: 70,
-                          child: GeneralTextInput(
-                              TextFieldController.passwordNameFieldController),
+                          child: GeneralTextInput(TextFieldController
+                              .passwordNameEditingFieldController),
                         ),
                         Label(AppLocalizations.of(context)!.urlColumn),
                         SizedBox(
                           width: 400,
                           height: 70,
-                          child: GeneralTextInput(
-                              TextFieldController.urlTextFieldController),
+                          child: GeneralTextInput(TextFieldController
+                              .urlEditingTextFieldController),
                         ),
                         Label(AppLocalizations.of(context)!.folder),
                         folderSelectionDropDown,
@@ -105,8 +99,8 @@ class PasswordCreationDialogue {
                                 borderRadius: BorderRadius.circular(20),
                               ),
                               child: MarkdownFormField(
-                                controller:
-                                    TextFieldController.notesFieldController,
+                                controller: TextFieldController
+                                    .notesEditingFieldController,
                                 enableToolBar: true,
                                 emojiConvert: true,
                                 autoCloseAfterSelectEmoji: false,
@@ -125,7 +119,7 @@ class PasswordCreationDialogue {
             TextButton(
               child: Text(AppLocalizations.of(context)!.cancel),
               onPressed: () {
-                _cancel(context);
+                _closePopUp(context);
               },
             ),
             TextButton(
@@ -141,8 +135,15 @@ class PasswordCreationDialogue {
   }
 }
 
-void _cancel(BuildContext context) {
+void _closePopUp(BuildContext context) {
   context.read<ViewState>().inEditMode = false;
+
+  TextFieldController.passwordNameEditingFieldController.clear();
+  TextFieldController.passwordEditingFieldController.clear();
+  TextFieldController.userNameEditingFieldController.clear();
+  TextFieldController.urlEditingTextFieldController.clear();
+  TextFieldController.notesEditingFieldController.clear();
+
   Navigator.of(context).pop();
 }
 
@@ -151,37 +152,38 @@ void _createPassword(BuildContext context, String folder) {
   PasswordViewModel passwordViewModel = PasswordViewModel();
   passwordViewModel.folder = folder;
   passwordViewModel.label = keyChain.encrypt(
-      TextFieldController.passwordNameFieldController.text,
+      TextFieldController.passwordNameEditingFieldController.text,
       keyChain.type,
       keyChain.current);
 
   passwordViewModel.password = keyChain.encrypt(
-      TextFieldController.passwordController.text,
+      TextFieldController.passwordEditingFieldController.text,
       keyChain.type,
       keyChain.current);
 
   passwordViewModel.username = keyChain.encrypt(
-      TextFieldController.userNameFieldController.text,
+      TextFieldController.userNameEditingFieldController.text,
       keyChain.type,
       keyChain.current);
 
   passwordViewModel.url = keyChain.encrypt(
-      TextFieldController.urlTextFieldController.text,
+      TextFieldController.urlEditingTextFieldController.text,
       keyChain.type,
       keyChain.current);
 
   passwordViewModel.notes = keyChain.encrypt(
-      TextFieldController.notesFieldController.text,
+      TextFieldController.notesEditingFieldController.text,
       keyChain.type,
       keyChain.current);
+
   passwordViewModel.cseKey = keyChain.current;
   passwordViewModel.cseType = keyChain.type;
-  final bytes = utf8.encode(passwordViewModel.password); // data being hashed
 
+  final bytes = utf8.encode(passwordViewModel.password);
   final digest = sha1.convert(bytes);
   passwordViewModel.hash = digest.toString();
+
   passwordViewModel.refreshDataModel(passwordViewModel);
   passwordViewModel.createPassword(context);
-  context.read<ViewState>().inEditMode = false;
-  Navigator.of(context).pop();
+  _closePopUp(context);
 }

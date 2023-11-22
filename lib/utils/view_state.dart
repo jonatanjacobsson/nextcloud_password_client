@@ -10,7 +10,6 @@ import 'package:provider/provider.dart';
 import 'package:nextcloud_password_client/constants/page_config_constants.dart';
 import 'package:nextcloud_password_client/constants/settings_list_items.dart';
 import 'package:nextcloud_password_client/enums/nodes.dart';
-import 'package:nextcloud_password_client/enums/ok_code.dart';
 import 'package:nextcloud_password_client/enums/page_state.dart';
 import 'package:nextcloud_password_client/enums/security.dart';
 import 'package:nextcloud_password_client/router/page_action.dart';
@@ -26,7 +25,7 @@ part 'view_state.g.dart';
 @HiveType(typeId: 6)
 class ViewState extends ChangeNotifier with EquatableMixin {
   bool _isURLReachable = false;
-  OKCode _masterPasswordInputAnswer = OKCode.cancel;
+  bool _masterPasswordInputAnswer = false;
   bool _isLoading = false;
   bool _isLoggedIn = false;
   bool _clientAuthenticated = false;
@@ -81,7 +80,7 @@ class ViewState extends ChangeNotifier with EquatableMixin {
   bool get isLoading => _isLoading;
   bool get sharedByYou => _sharedByYou;
   bool get isLoggedIn => _isLoggedIn;
-  OKCode get masterPasswordInputAnswer => _masterPasswordInputAnswer;
+  bool get masterPasswordInputAnswer => _masterPasswordInputAnswer;
   String get selectedFolder => _selectedFolder;
   String get selectedPassword => _selectedPassword;
   Nodes get selectedNode => _selectedNode;
@@ -293,7 +292,7 @@ class ViewState extends ChangeNotifier with EquatableMixin {
 
   void resetViewState() {
     isURLReachable = false;
-    _masterPasswordInputAnswer = OKCode.cancel;
+    _masterPasswordInputAnswer = false;
     _isLoading = false;
     _clientAuthenticated = false;
     _masterPasswordInputError = false;

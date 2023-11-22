@@ -9,7 +9,6 @@ import 'package:simple_markdown_editor/simple_markdown_editor.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
-import 'package:nextcloud_password_client/enums/ok_code.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
@@ -28,15 +27,15 @@ class PasswordEditingDialogue {
         .read<PasswordListViewModel>()
         .getPasswordById(context.read<ViewState>().selectedPassword);
     String originalFolderID = passwordViewModel.folder;
-    TextFieldController.passwordController.text =
+    TextFieldController.passwordEditingFieldController.text =
         keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.password);
-    TextFieldController.userNameFieldController.text =
+    TextFieldController.userNameEditingFieldController.text =
         keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.username);
-    TextFieldController.urlTextFieldController.text =
+    TextFieldController.urlEditingTextFieldController.text =
         keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.url);
-    TextFieldController.passwordNameFieldController.text =
+    TextFieldController.passwordNameEditingFieldController.text =
         keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.label);
-    TextFieldController.notesFieldController.text =
+    TextFieldController.notesEditingFieldController.text =
         keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.notes);
     FolderSelectionDropDown folderSelectionDropDown = FolderSelectionDropDown();
     return showDialog<void>(
@@ -62,8 +61,8 @@ class PasswordEditingDialogue {
                         SizedBox(
                           width: 400,
                           height: 70,
-                          child: PasswordText(
-                              TextFieldController.passwordController),
+                          child: PasswordText(TextFieldController
+                              .passwordEditingFieldController),
                         ),
                         const SizedBox(
                           width: 40,
@@ -73,8 +72,8 @@ class PasswordEditingDialogue {
                         SizedBox(
                           width: 400,
                           height: 70,
-                          child: GeneralTextInput(
-                              TextFieldController.userNameFieldController),
+                          child: GeneralTextInput(TextFieldController
+                              .userNameEditingFieldController),
                         ),
                       ],
                     ),
@@ -87,15 +86,15 @@ class PasswordEditingDialogue {
                         SizedBox(
                           width: 400,
                           height: 70,
-                          child: GeneralTextInput(
-                              TextFieldController.passwordNameFieldController),
+                          child: GeneralTextInput(TextFieldController
+                              .passwordEditingFieldController),
                         ),
                         Label(AppLocalizations.of(context)!.urlColumn),
                         SizedBox(
                           width: 400,
                           height: 70,
-                          child: GeneralTextInput(
-                              TextFieldController.urlTextFieldController),
+                          child: GeneralTextInput(TextFieldController
+                              .urlEditingTextFieldController),
                         ),
                         Label(AppLocalizations.of(context)!.folder),
                         folderSelectionDropDown,
@@ -114,8 +113,8 @@ class PasswordEditingDialogue {
                                 borderRadius: BorderRadius.circular(20),
                               ),
                               child: MarkdownFormField(
-                                controller:
-                                    TextFieldController.notesFieldController,
+                                controller: TextFieldController
+                                    .notesEditingFieldController,
                                 enableToolBar: true,
                                 emojiConvert: true,
                                 autoCloseAfterSelectEmoji: false,
@@ -134,16 +133,14 @@ class PasswordEditingDialogue {
             TextButton(
               child: Text(AppLocalizations.of(context)!.cancel),
               onPressed: () {
-                _handleDialogButtonPress(context, passwordViewModel,
-                    OKCode.cancel, originalFolderID);
+                _closePopUp(context);
               },
             ),
             TextButton(
               child: Text(AppLocalizations.of(context)!.save),
               onPressed: () {
                 passwordViewModel.folder = folderSelectionDropDown.folder.id;
-                _handleDialogButtonPress(context, passwordViewModel,
-                    OKCode.accept, originalFolderID);
+                _save(context, passwordViewModel, originalFolderID);
               },
             )
           ],
@@ -153,47 +150,48 @@ class PasswordEditingDialogue {
   }
 }
 
-void _handleDialogButtonPress(
-    BuildContext context,
-    PasswordViewModel passwordViewModel,
-    OKCode okCode,
-    String originalFolderID) {
-  if (okCode == OKCode.accept) {
-    PasswordViewModel passwordRevision =
-        PasswordViewModel.fromModel(passwordViewModel);
-    passwordRevision.folder = originalFolderID;
-    KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
-    passwordViewModel.label = keyChain.encrypt(
-        TextFieldController.passwordNameFieldController.text,
-        passwordViewModel.cseType,
-        passwordViewModel.cseKey);
-
-    passwordViewModel.password = keyChain.encrypt(
-        TextFieldController.passwordController.text,
-        passwordViewModel.cseType,
-        passwordViewModel.cseKey);
-
-    passwordViewModel.username = keyChain.encrypt(
-        TextFieldController.userNameFieldController.text,
-        passwordViewModel.cseType,
-        passwordViewModel.cseKey);
-
-    passwordViewModel.url = keyChain.encrypt(
-        TextFieldController.urlTextFieldController.text,
-        passwordViewModel.cseType,
-        passwordViewModel.cseKey);
-
-    passwordViewModel.notes = keyChain.encrypt(
-        TextFieldController.notesFieldController.text,
-        passwordViewModel.cseType,
-        passwordViewModel.cseKey);
-    passwordViewModel.revisionViewModels.add(passwordRevision);
-    passwordViewModel.refreshDataModel(passwordViewModel);
-    passwordViewModel.updatePassword(context);
-  } else {
-    passwordViewModel.folder = originalFolderID;
-  }
-
+void _closePopUp(BuildContext context) {
+  TextFieldController.passwordEditingFieldController.clear();
+  TextFieldController.userNameEditingFieldController.clear();
+  TextFieldController.urlEditingTextFieldController.clear();
+  TextFieldController.passwordNameEditingFieldController.clear();
+  TextFieldController.notesEditingFieldController.clear();
   context.read<ViewState>().inEditMode = false;
   Navigator.of(context).pop();
+}
+
+void _save(BuildContext context, PasswordViewModel passwordViewModel,
+    String originalFolderID) {
+  PasswordViewModel passwordRevision =
+      PasswordViewModel.fromModel(passwordViewModel);
+  passwordRevision.folder = originalFolderID;
+  KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
+  passwordViewModel.label = keyChain.encrypt(
+      TextFieldController.passwordNameEditingFieldController.text,
+      passwordViewModel.cseType,
+      passwordViewModel.cseKey);
+
+  passwordViewModel.password = keyChain.encrypt(
+      TextFieldController.passwordEditingFieldController.text,
+      passwordViewModel.cseType,
+      passwordViewModel.cseKey);
+
+  passwordViewModel.username = keyChain.encrypt(
+      TextFieldController.userNameEditingFieldController.text,
+      passwordViewModel.cseType,
+      passwordViewModel.cseKey);
+
+  passwordViewModel.url = keyChain.encrypt(
+      TextFieldController.urlEditingTextFieldController.text,
+      passwordViewModel.cseType,
+      passwordViewModel.cseKey);
+
+  passwordViewModel.notes = keyChain.encrypt(
+      TextFieldController.notesEditingFieldController.text,
+      passwordViewModel.cseType,
+      passwordViewModel.cseKey);
+  passwordViewModel.revisionViewModels.add(passwordRevision);
+  passwordViewModel.refreshDataModel(passwordViewModel);
+  passwordViewModel.updatePassword(context);
+  _closePopUp(context);
 }

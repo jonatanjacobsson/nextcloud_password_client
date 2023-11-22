@@ -8,7 +8,6 @@ import 'package:provider/provider.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
-import 'package:nextcloud_password_client/enums/ok_code.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/credentials_view_model.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/password_input.dart';
@@ -44,7 +43,7 @@ class ClientPasswordDialogue {
             TextButton(
               child: Text(AppLocalizations.of(context)!.accept),
               onPressed: () {
-                _handleDialogButtonPress(context, OKCode.accept);
+                _accept(context);
               },
             ),
           ],
@@ -54,7 +53,7 @@ class ClientPasswordDialogue {
   }
 }
 
-void _handleDialogButtonPress(BuildContext context, okCode) {
+void _accept(BuildContext context) {
   ViewState viewState = context.read<ViewState>();
   if (context.read<CredentialsViewModel>().clientPassword ==
       TextFieldController.clientPasswordFieldController.text) {

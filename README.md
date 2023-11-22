@@ -26,8 +26,8 @@ For windows you additionally need to:
 
 ## Attention
 
-If you are coming from a version before December 24th 2022 you need to delete the configmodel.hive and configmodel.lock file within the "your documents"/nextcloud\_password\_client/ folder. If you do not do this the app won't start.\
-Reason is a newly added attribute which has to be persisted.
+If you are coming from a version before November 30th 2023 you may need to delete the files within the "your documents"/nextcloud\_password\_client/ folder. If you do not do this the app may not start.\
+Reason is a deleted attribute.
 
 This app is under development and in an early state. A lot of functionality is missing and the UI is not yet optimized.\
 

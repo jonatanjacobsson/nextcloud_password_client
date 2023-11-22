@@ -72,12 +72,12 @@ Widget generalPasswordInformationRow(
             child: AddNewTagShortcut(
               onAddNewTagDetected: () {
                 password.addTag(
-                    context, TextFieldController.tagController.text);
-                TextFieldController.tagController.text = '';
+                    context, TextFieldController.tagTextController.text);
+                TextFieldController.tagTextController.clear();
               },
               key: const Key('test'),
               child: getGeneralTextInput(
-                TextFieldController.tagController,
+                TextFieldController.tagTextController,
                 label: AppLocalizations.of(context)!.addTag,
               ),
             ),

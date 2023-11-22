@@ -56,7 +56,7 @@ class FolderCreationDialogue {
             TextButton(
               child: Text(AppLocalizations.of(context)!.cancel),
               onPressed: () {
-                _cancel(context);
+                _closePopUp(context);
               },
             ),
             TextButton(
@@ -75,7 +75,7 @@ class FolderCreationDialogue {
   }
 }
 
-void _cancel(BuildContext context) {
+void _closePopUp(BuildContext context) {
   TextFieldController.folderNameController.clear();
   Navigator.of(context).pop();
 }
@@ -90,5 +90,5 @@ void _createFolder(
       keyChain.encrypt(folderName, newFolder.cseType, newFolder.cseKey);
   newFolder.parent = parentFolder;
   context.read<FolderListViewModel>().createFolder(newFolder);
-  Navigator.of(context).pop();
+  _closePopUp(context);
 }

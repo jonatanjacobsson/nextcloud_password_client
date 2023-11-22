@@ -8,7 +8,6 @@ import 'package:mockito/mockito.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/constants/settings_list_items.dart';
-import 'package:nextcloud_password_client/enums/ok_code.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
@@ -29,7 +28,7 @@ void main() {
   test('resetViewState', () {
     viewState.selectedPassword = 'testPassword';
     viewState.isURLReachable = true;
-    viewState.masterPasswordInputAnswer = OKCode.accept;
+    viewState.masterPasswordInputAnswer = true;
     viewState.isLoading = true;
     viewState.isLoggedIn = true;
     viewState.masterPasswordInputError = true;
