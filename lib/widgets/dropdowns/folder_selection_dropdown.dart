@@ -1,7 +1,4 @@
 // Flutter imports:
-// ignore_for_file: library_private_types_in_public_api
-
-// Flutter imports:
 import 'package:flutter/material.dart';
 import 'package:nextcloud_password_client/constants/api_constants.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -19,8 +16,11 @@ import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 // ignore: must_be_immutable
 class FolderSelectionDropDown extends StatefulWidget {
   FolderSelectionDropDown({Key? key}) : super(key: key);
+
   FolderViewModel folder = FolderViewModel();
+
   @override
+  // ignore: library_private_types_in_public_api
   _FolderSelectionDropDownState createState() =>
       _FolderSelectionDropDownState();
 }

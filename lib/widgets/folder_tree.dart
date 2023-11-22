@@ -194,8 +194,12 @@ List<TreeNode> _createAllNodes(
               .read<PasswordListViewModel>()
               .setPasswordsByFolder(context, apiRootFolder);
         },
-        child: _nodeRow(context, Icon(MdiIcons.earth), apiRootFolder,
-            AppLocalizations.of(context)!.all, root),
+        child: _nodeRow(
+            context,
+            Icon(MdiIcons.earth),
+            apiRootFolder,
+            '${AppLocalizations.of(context)!.all} (${context.read<PasswordListViewModel>().numberOfFolderPasswords[apiRootFolder]})',
+            root),
       ),
       key: const ValueKey(root),
     ),
@@ -397,7 +401,7 @@ _getTagNodes(
                 ),
               ),
               tagViewModel.id,
-              keyChain.decrypt(tagViewModel.cseKey, tagViewModel.label),
+              '${keyChain.decrypt(tagViewModel.cseKey, tagViewModel.label)} (${context.read<PasswordListViewModel>().numberOfTaggedPasswords[tagViewModel.id]})',
               tags),
         ),
         key: favorite
@@ -543,10 +547,7 @@ List<TreeNode> _createFolders(Map<String, List<FolderViewModel>> folderMap,
             context,
             const Icon(Icons.folder),
             folderViewModel.id,
-            context
-                .read<ConfigViewModel>()
-                .keyChain
-                .decrypt(folderViewModel.cseKey, folderViewModel.label),
+            '${context.read<ConfigViewModel>().keyChain.decrypt(folderViewModel.cseKey, folderViewModel.label)} (${context.read<PasswordListViewModel>().numberOfFolderPasswords[folderViewModel.id]})',
             folder,
             favIcon: folderViewModel.id != apiRootFolder
                 ? FavoriteIcon(folderViewModel)

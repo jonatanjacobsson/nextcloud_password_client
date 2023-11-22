@@ -24,7 +24,7 @@ class TagCreationDialogue {
       barrierDismissible: false, // user must tap button!
       builder: (BuildContext context) {
         // create some values
-        Color pickerColor = Color.fromRGBO(0, 0, 0, 0);
+        Color pickerColor = const Color.fromARGB(0, 236, 48, 48);
         return AlertDialog(
           scrollable: true,
           content: SingleChildScrollView(

@@ -1,6 +1,3 @@
-// Flutter imports:
-// ignore_for_file: library_private_types_in_public_api
-
 import 'package:flutter/material.dart';
 
 // Package imports:
@@ -11,10 +8,12 @@ import 'package:provider/provider.dart';
 import 'package:nextcloud_password_client/enums/themes.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 
+// ignore: must_be_immutable
 class ThemeSelectionDropDown extends StatefulWidget {
-  const ThemeSelectionDropDown({Key? key}) : super(key: key);
+  ThemeSelectionDropDown({Key? key}) : super(key: key);
 
   @override
+  // ignore: library_private_types_in_public_api
   _ThemeSelectionDropDownState createState() => _ThemeSelectionDropDownState();
 }
 

@@ -4,6 +4,7 @@ import 'dart:convert';
 // Flutter imports:
 import 'package:flutter/material.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
+import 'package:nextcloud_password_client/view_models/tag_view_model.dart';
 
 // Package imports:
 import 'package:pluto_grid/pluto_grid.dart';
@@ -40,6 +41,8 @@ class PasswordListViewModel extends ChangeNotifier
   int numberOfBreachedPasswords = 0;
   int numberOfSharedPasswordsByYou = 0;
   int numberOfSharedPasswordsWithYou = 0;
+  Map<String, int> numberOfTaggedPasswords = {};
+  Map<String, int> numberOfFolderPasswords = {};
 
   PasswordListViewModel({DataAccessLayer? dataAccessLayer})
       : dataAccessLayer = dataAccessLayer ?? DataAccessLayer();
@@ -52,33 +55,8 @@ class PasswordListViewModel extends ChangeNotifier
 
   set passwordViewModels(
       Map<String, List<PasswordViewModel>> passwordViewModels) {
-    numberOfSecurePasswords = 0;
-    numberOfWeakPasswords = 0;
-    numberOfBreachedPasswords = 0;
-    numberOfSharedPasswordsByYou = 0;
-    numberOfSharedPasswordsWithYou = 0;
     _passwordViewModels = passwordViewModels;
-    for (var passwordViewModels in passwordViewModels.values) {
-      for (PasswordViewModel passwordViewModel in passwordViewModels) {
-        switch (passwordViewModel.status) {
-          case 0:
-            numberOfSecurePasswords += 1;
-            break;
-          case 1:
-            numberOfWeakPasswords += 1;
-            break;
-          case 2:
-            numberOfBreachedPasswords += 1;
-            break;
-        }
-        if (passwordViewModel.shared) {
-          numberOfSharedPasswordsByYou += 1;
-        }
-        if (passwordViewModel.shares.isNotEmpty) {
-          numberOfSharedPasswordsWithYou += 1;
-        }
-      }
-    }
+    getPasswordsCount();
     notifyListeners();
   }
 
@@ -406,5 +384,58 @@ class PasswordListViewModel extends ChangeNotifier
     _passwordRows.addAll(getPasswordRows(context, _filteredPasswordViewModels));
     resetPlutoGrid(context);
     notifyListeners();
+  }
+
+  void getPasswordsCount() {
+    numberOfSecurePasswords = 0;
+    numberOfWeakPasswords = 0;
+    numberOfBreachedPasswords = 0;
+    numberOfSharedPasswordsByYou = 0;
+    numberOfSharedPasswordsWithYou = 0;
+    numberOfTaggedPasswords = {};
+    numberOfFolderPasswords = {};
+    int apiRootFolderCount = 0;
+    for (var passwordViewModels in _passwordViewModels.values) {
+      for (PasswordViewModel passwordViewModel in passwordViewModels) {
+        apiRootFolderCount += 1;
+        numberOfFolderPasswords.addAll({apiRootFolder: apiRootFolderCount});
+        switch (passwordViewModel.status) {
+          case 0:
+            numberOfSecurePasswords += 1;
+            break;
+          case 1:
+            numberOfWeakPasswords += 1;
+            break;
+          case 2:
+            numberOfBreachedPasswords += 1;
+            break;
+        }
+        if (passwordViewModel.shared) {
+          numberOfSharedPasswordsByYou += 1;
+        }
+        if (passwordViewModel.shares.isNotEmpty) {
+          numberOfSharedPasswordsWithYou += 1;
+        }
+
+        for (String tag in passwordViewModel.tags) {
+          if (numberOfTaggedPasswords.containsKey(tag)) {
+            int count = numberOfTaggedPasswords[tag]!;
+            count += 1;
+            numberOfTaggedPasswords.update(tag, (value) => count);
+          } else {
+            numberOfTaggedPasswords.addAll({tag: 1});
+          }
+        }
+
+        if (numberOfFolderPasswords.containsKey(passwordViewModel.folder)) {
+          int count = numberOfFolderPasswords[passwordViewModel.folder]!;
+          count += 1;
+          numberOfFolderPasswords.update(
+              passwordViewModel.folder, (value) => count);
+        } else {
+          numberOfFolderPasswords.addAll({passwordViewModel.folder: 1});
+        }
+      }
+    }
   }
 }

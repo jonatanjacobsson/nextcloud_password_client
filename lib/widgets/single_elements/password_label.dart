@@ -17,6 +17,6 @@ class PasswordLabelState extends State<PasswordLabel> {
     PasswordViewModel pw = context
         .read<PasswordListViewModel>()
         .getPasswordById(context.read<ViewState>().selectedPassword);
-    return const PasswordLabel("test");
+    return PasswordLabel(pw.label.toString());
   }
 }
