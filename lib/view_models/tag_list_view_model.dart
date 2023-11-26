@@ -175,4 +175,20 @@ class TagListViewModel extends ChangeNotifier implements ViewModelInterface {
   void removeTag(TagViewModel tagViewModel) {
     _tagViewModels.remove(tagViewModel);
   }
+
+  void updateTag(TagViewModel tag) async {
+    http.Response tagUpdateResponse = await HttpUtils()
+        .httpUpdate(apiPatchTagUpdate, body: getBodyForTagUpdate(tag));
+    if (tagUpdateResponse.statusCode == 200) {}
+  }
+
+  String getBodyForTagUpdate(TagViewModel tag) {
+    return jsonEncode({
+      'label': tag.label,
+      'cseType': tag.cseType,
+      'cseKey': tag.cseKey,
+      'color': tag.color,
+      'favorite': tag.favorite
+    });
+  }
 }

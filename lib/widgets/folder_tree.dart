@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_simple_treeview/flutter_simple_treeview.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:nextcloud_password_client/widgets/dialogues/tag_editing_dialogue.dart';
 import 'package:provider/provider.dart';
 
 // Project imports:
@@ -153,8 +154,12 @@ _nodeMenubutton(BuildContext context, String id, String type) {
       break;
     case tags:
       widget = PopupMenuButton<String>(
-        onSelected: (value) =>
-            context.read<TagListViewModel>().delete(context, tagId: id),
+        onSelected: (value) => {
+          if (value == 'deleteTag')
+            {context.read<TagListViewModel>().delete(context, tagId: id)}
+          else if (value == 'editTag')
+            {TagEditingDialogue.showTagEditingDialogue(context, id)}
+        },
         itemBuilder: (context) => <PopupMenuEntry<String>>[
           PopupMenuItem<String>(
             value: 'deleteTag',
@@ -162,6 +167,12 @@ _nodeMenubutton(BuildContext context, String id, String type) {
               title: Text(AppLocalizations.of(context)!.deleteTag),
             ),
           ),
+          PopupMenuItem<String>(
+            value: 'editTag',
+            child: ListTile(
+              title: Text(AppLocalizations.of(context)!.editTag),
+            ),
+          )
         ],
       );
       break;
