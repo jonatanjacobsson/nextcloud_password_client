@@ -7,6 +7,7 @@ import 'dart:typed_data';
 
 // Flutter imports:
 import 'package:flutter/material.dart';
+import 'package:flutter_sodium/flutter_sodium.dart';
 
 // Package imports:
 import 'package:http/http.dart' as http;
@@ -18,7 +19,6 @@ import 'package:nextcloud_password_client/constants/exception_constants.dart';
 import 'package:nextcloud_password_client/constants/http_constants.dart';
 import 'package:nextcloud_password_client/exceptions/credentials_exception.dart';
 import 'package:nextcloud_password_client/exceptions/master_password_exception.dart';
-import 'package:nextcloud_password_client/plugins/libsodium/lib/libsodium.dart';
 import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';

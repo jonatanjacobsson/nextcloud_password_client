@@ -3,11 +3,12 @@ import 'dart:async';
 import 'dart:io';
 
 // Flutter imports:
+import 'package:bitsdojo_window_v3/bitsdojo_window_v3.dart';
 import 'package:flutter/material.dart';
 
 // Package imports:
-import 'package:bitsdojo_window/bitsdojo_window.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_sodium/flutter_sodium.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:locale_switcher/locale_switcher.dart';
 import 'package:path_provider/path_provider.dart';
@@ -27,7 +28,6 @@ import 'package:nextcloud_password_client/models/password_model.dart';
 import 'package:nextcloud_password_client/models/password_share_model.dart';
 import 'package:nextcloud_password_client/models/server_config_model.dart';
 import 'package:nextcloud_password_client/models/tag_model.dart';
-import 'package:nextcloud_password_client/plugins/flutter_sodium/sodium.dart';
 import 'package:nextcloud_password_client/router/password_router_parser.dart';
 import 'package:nextcloud_password_client/router/router_delegate.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
