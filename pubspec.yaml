@@ -32,7 +32,7 @@ dependencies:
   locale_switcher: ^1.0.0
   flutter_sodium:
     git:
-      url: https://github.com/neotivDev/flutter_sodium_libs.git
+      url: https://github.com/j0chn1/flutter_sodium.git
       ref: master
   multi_split_view: ^2.1.0
   flutter_secure_storage: ^8.0.0
