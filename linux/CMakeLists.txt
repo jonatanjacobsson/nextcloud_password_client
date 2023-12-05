@@ -84,7 +84,7 @@ install(CODE "
 
 set(INSTALL_BUNDLE_DATA_DIR "${CMAKE_INSTALL_PREFIX}/data")
 set(INSTALL_BUNDLE_LIB_DIR "${CMAKE_INSTALL_PREFIX}/lib")
-if(EXISTS "./app/lib")
+if(EXISTS "/app/lib")
   set(LIBSODIUM_DIR "/app/lib")
   add_library( libsodium ${LIBSODIUM_DIR} )
 endif()
