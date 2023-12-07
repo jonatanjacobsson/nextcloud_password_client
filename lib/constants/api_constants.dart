@@ -1,34 +1,34 @@
 const apiProtocol = 'https://';
-const apiSessionRequest = 'index.php/apps/passwords/api/1.0/session/request';
-const apiSessionOpen = 'index.php/apps/passwords/api/1.0/session/open';
+const apiSessionRequest = '/index.php/apps/passwords/api/1.0/session/request';
+const apiSessionOpen = '/index.php/apps/passwords/api/1.0/session/open';
 const apiSessionKeepAlive =
-    'index.php/apps/passwords/api/1.0/session/keepalive';
-const apiGetFolderList = 'index.php/apps/passwords/api/1.0/folder/list';
+    '/index.php/apps/passwords/api/1.0/session/keepalive';
+const apiGetFolderList = '/index.php/apps/passwords/api/1.0/folder/list';
 const apiGetFolderListDetail = 'model+revisions';
-const apiPostFolderDelete = 'index.php/apps/passwords/api/1.0/folder/delete';
-const apiPostFolderCreate = 'index.php/apps/passwords/api/1.0/folder/create';
-const apiPatchFolderUpdate = 'index.php/apps/passwords/api/1.0/folder/update';
+const apiPostFolderDelete = '/index.php/apps/passwords/api/1.0/folder/delete';
+const apiPostFolderCreate = '/index.php/apps/passwords/api/1.0/folder/create';
+const apiPatchFolderUpdate = '/index.php/apps/passwords/api/1.0/folder/update';
 const apiPostPasswordDelete =
-    'index.php/apps/passwords/api/1.0/password/delete';
-const apiGetPasswordList = 'index.php/apps/passwords/api/1.0/password/list';
-const apiGetPasswordShow = 'index.php/apps/passwords/api/1.0/password/show';
+    '/index.php/apps/passwords/api/1.0/password/delete';
+const apiGetPasswordList = '/index.php/apps/passwords/api/1.0/password/list';
+const apiGetPasswordShow = '/index.php/apps/passwords/api/1.0/password/show';
 const apiGetPasswordDetail = 'model+revisions+tag-ids+shares';
 const apiPatchPasswordUpdate =
-    'index.php/apps/passwords/api/1.0/password/update';
+    '/index.php/apps/passwords/api/1.0/password/update';
 const apiPostPasswordCreate =
-    'index.php/apps/passwords/api/1.0/password/create';
+    '/index.php/apps/passwords/api/1.0/password/create';
 const apiPatchPasswordRestore =
-    'index.php/apps/passwords/api/1.0/password/restore';
+    '/index.php/apps/passwords/api/1.0/password/restore';
 
-const apiGetTagList = 'index.php/apps/passwords/api/1.0/tag/list';
-const apiPostTagCreate = 'index.php/apps/passwords/api/1.0/tag/create';
-const apiPostTagShow = 'index.php/apps/passwords/api/1.0/tag/show';
-const apiPatchTagUpdate = 'index.php/apps/passwords/api/1.0/tag/update';
-const apiPostTagDelete = 'index.php/apps/passwords/api/1.0/tag/delete';
+const apiGetTagList = '/index.php/apps/passwords/api/1.0/tag/list';
+const apiPostTagCreate = '/index.php/apps/passwords/api/1.0/tag/create';
+const apiPostTagShow = '/index.php/apps/passwords/api/1.0/tag/show';
+const apiPatchTagUpdate = '/index.php/apps/passwords/api/1.0/tag/update';
+const apiPostTagDelete = '/index.php/apps/passwords/api/1.0/tag/delete';
 const apiGetServerSettingsList =
-    'index.php/apps/passwords/api/1.0/settings/list';
+    '/index.php/apps/passwords/api/1.0/settings/list';
 const apiGetFavIcon =
-    'index.php/apps/passwords/api/1.0/service/favicon/{domain}/32';
+    '/index.php/apps/passwords/api/1.0/service/favicon/{domain}/32';
 const apiChallenge = 'challenge';
 const apiType = 'type';
 const apiPWDv1r1 = 'PWDv1r1';
