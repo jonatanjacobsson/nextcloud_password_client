@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 // Package imports:
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:locale_switcher/locale_switcher.dart';
+import 'package:nextcloud_password_client/widgets/dropdowns/theme_selection_dropdown%20.dart';
 import 'package:provider/provider.dart';
 
 // Project imports:
@@ -13,7 +14,6 @@ import 'package:nextcloud_password_client/controller/textfield_controller.dart';
 import 'package:nextcloud_password_client/provider/nextcloud_provider.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
-import 'package:nextcloud_password_client/widgets/dropdowns/folder_selection_dropdown.dart';
 
 Widget settingsDetailScreen(
     BuildContext context, SettingsItems selectedSetting) {
@@ -60,7 +60,7 @@ Widget settingsDetailScreen(
         ),
       );
     case SettingsItems.themes:
-      return FolderSelectionDropDown();
+      return ThemeSelectionDropDown();
 
     case SettingsItems.about:
       return Text(AppLocalizations.of(context)!.about);
