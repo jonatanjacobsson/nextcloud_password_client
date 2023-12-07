@@ -430,5 +430,13 @@
   "parentFolder": "parent folder",
   "@parentFolder": {
     "description": "text for the selection of the parent folder"
+  },
+  "folderNotEditable": "The root folder can't be edited.",
+  "@folderNotEditable": {
+    "description": "Notification if the user wants to edit the root folde"
+  },
+  "folderNotDeletable": "The root folder can't be deleted.",
+  "@folderNotDeletable": {
+    "description": "Notification if the user wants to edit the root folde"
   }
 }

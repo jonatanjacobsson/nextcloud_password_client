@@ -435,5 +435,13 @@
   "parentFolder": "Überordner",
   "@parentFolder": {
     "description": "Text für die selektion des übergeordneten Ordners"
+  },
+  "folderNotEditable": "Der Wurzelordner kann nicht bearbeitet werden",
+  "@folderNotEditable": {
+    "description": "Hinweis, falls der User den Wurzelordner bearbeiten möchte"
+  },
+  "folderNotDeletable": "Der Wurzelordner kann nicht gelöscht werden",
+  "@folderNotDeletable": {
+    "description": "Hinweis, falls der User den Wurzelordner löschen möchte"
   }
 }

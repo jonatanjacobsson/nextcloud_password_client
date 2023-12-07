@@ -13,6 +13,7 @@ import 'package:nextcloud_password_client/widgets/dialogues/password_creation_di
 import 'package:nextcloud_password_client/widgets/dialogues/password_editing_dialogue.dart';
 import 'package:nextcloud_password_client/widgets/dialogues/tag_creation_dialogue.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/constants/menu_constants.dart';
@@ -52,16 +53,21 @@ Future<void> handleMenuItemSelection(BuildContext context, String value) async {
     case editFolder:
     String folderId = context.read<ViewState>().selectedFolder;
     if(folderId == apiRootFolder){
-      showToast("you can't edit the root folder", context: context);
+      showToast(AppLocalizations.of(context)!.folderNotEditable, context: context);
     }else{
       await FolderEditingDialogue.showFolderEditingDialogue(context, folderId);
     }
       break;
     case deleteFolder:
+    String folderId = context.read<ViewState>().selectedFolder;
+       if(folderId == apiRootFolder){
+      showToast(AppLocalizations.of(context)!.folderNotDeletable, context: context);
+    }else{
       FolderListViewModel folderListViewModel =
           context.read<FolderListViewModel>();
       folderListViewModel.delete(context,
-          folderId: context.read<ViewState>().selectedFolder);
+          folderId: folderId);
+    }
       break;
     case deleteTag:
       TagListViewModel tagListViewModel = context.read<TagListViewModel>();
