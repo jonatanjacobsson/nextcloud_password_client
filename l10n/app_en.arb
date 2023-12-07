@@ -438,5 +438,9 @@
   "folderNotDeletable": "The root folder can't be deleted.",
   "@folderNotDeletable": {
     "description": "Notification if the user wants to edit the root folde"
+  },
+  "notYetImplemented": "not yet implemented.",
+  "@notYetImplemented": {
+    "description": "Notification if some logic is not yet implemented."
   }
 }

@@ -81,6 +81,6 @@ Future<void> handleMenuItemSelection(BuildContext context, String value) async {
       PasswordCreationDialogue.showPasswordCreationDialogue(context);
       break;
     default:
-      showToast("not yet implemented", context: context);
+      showToast(AppLocalizations.of(context)!.notYetImplemented, context: context);
   }
 }

@@ -443,5 +443,9 @@
   "folderNotDeletable": "Der Wurzelordner kann nicht gelöscht werden",
   "@folderNotDeletable": {
     "description": "Hinweis, falls der User den Wurzelordner löschen möchte"
+  },
+  "notYetImplemented": "Derzeit nicht implementiert.",
+  "@notYetImplemented": {
+    "description": "Benachrichtigung, dass etwass derzeit nicht implementiertist."
   }
 }
