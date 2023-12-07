@@ -20,12 +20,12 @@ import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 import 'package:provider/provider.dart';
 
 class FolderEditingDialogue {
-  static Future<void> showFolderEditingDialogue(BuildContext context) async {
+  static Future<void> showFolderEditingDialogue(BuildContext context, String id) async {
     KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
     FolderListViewModel folderListViewModel =
         context.read<FolderListViewModel>();
     FolderViewModel folderViewModel = folderListViewModel
-        .getFolderById(context.read<ViewState>().selectedFolder);
+        .getFolderById(id);
     TextFieldController.folderNameController.text =
         keyChain.decrypt(folderViewModel.cseKey, folderViewModel.label);
     var folderSelectionDropdown = FolderSelectionDropDown();

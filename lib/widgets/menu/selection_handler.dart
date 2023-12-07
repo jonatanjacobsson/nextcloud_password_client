@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 // Package imports:
 import 'package:flutter_styled_toast/flutter_styled_toast.dart';
+import 'package:nextcloud_password_client/constants/api_constants.dart';
 import 'package:nextcloud_password_client/view_models/tag_list_view_model.dart';
 import 'package:nextcloud_password_client/widgets/dialogues/folder_creation_dialogue.dart';
 import 'package:nextcloud_password_client/widgets/dialogues/folder_editing_dialogue.dart';
@@ -49,7 +50,12 @@ Future<void> handleMenuItemSelection(BuildContext context, String value) async {
       await FolderCreationDialogue.showFolderCreationDialogue(context);
       break;
     case editFolder:
-      await FolderEditingDialogue.showFolderEditingDialogue(context);
+    String folderId = context.read<ViewState>().selectedFolder;
+    if(folderId == apiRootFolder){
+      showToast("you can't edit the root folder", context: context);
+    }else{
+      await FolderEditingDialogue.showFolderEditingDialogue(context, folderId);
+    }
       break;
     case deleteFolder:
       FolderListViewModel folderListViewModel =

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_simple_treeview/flutter_simple_treeview.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:nextcloud_password_client/widgets/dialogues/folder_editing_dialogue.dart';
 import 'package:nextcloud_password_client/widgets/dialogues/tag_editing_dialogue.dart';
 import 'package:provider/provider.dart';
 
@@ -139,8 +140,12 @@ _nodeMenubutton(BuildContext context, String id, String type) {
         widget = const SizedBox.shrink();
       } else {
         widget = PopupMenuButton<String>(
-          onSelected: (value) =>
-              context.read<FolderListViewModel>().delete(context, folderId: id),
+           onSelected: (value) => {
+          if (value == 'deleteFolder')
+            {context.read<FolderListViewModel>().delete(context, folderId: id)}
+          else if (value == 'editFolder')
+            {FolderEditingDialogue.showFolderEditingDialogue(context, id)}
+        },
           itemBuilder: (context) => <PopupMenuEntry<String>>[
             PopupMenuItem<String>(
               value: 'deleteFolder',
@@ -148,7 +153,14 @@ _nodeMenubutton(BuildContext context, String id, String type) {
                 title: Text(AppLocalizations.of(context)!.deleteFolder),
               ),
             ),
+          PopupMenuItem<String>(
+              value: 'editFolder',
+              child: ListTile(
+                title: Text(AppLocalizations.of(context)!.editFolder),
+              ),
+            ),
           ],
+
         );
       }
       break;
