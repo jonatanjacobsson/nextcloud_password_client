@@ -378,5 +378,81 @@
   "cancel": "İptal",
   "@cancel": {
     "description": "cancel"
+  },
+  "createTag": "etiket oluştur",
+  "@createTag": {
+    "description": "menu entry for creating a tag"
+  },
+  "parentFolder": "üst klasör",
+  "@parentFolder": {
+    "description": "text for the selection of the parent folder"
+  },
+  "searchPassword": "parola ara",
+  "@searchPassword": {
+    "description": "Label for password search input field"
+  },
+  "create": "oluştur",
+  "@create": {
+    "description": "create"
+  },
+  "folderName": "klasör adı",
+  "@folderName": {
+    "description": "name of the folder"
+  },
+  "editTag": "etiketi düzenle",
+  "@editTag": {
+    "description": "menu entry for editing a tag"
+  },
+  "deleteTag": "etiketi sil",
+  "@deleteTag": {
+    "description": "menu entry for deleting a tag"
+  },
+  "notYetImplemented": "henüz uygulanmadı.",
+  "@notYetImplemented": {
+    "description": "Notification if some logic is not yet implemented."
+  },
+  "folderNotDeletable": "Kök klasör silinemez.",
+  "@folderNotDeletable": {
+    "description": "Notification if the user wants to edit the root folde"
+  },
+  "subfolder": "alt klasör",
+  "@subfolder": {
+    "description": "subfolder"
+  },
+  "tag": "etiket",
+  "@tag": {
+    "description": "tag"
+  },
+  "createPassword": "parola oluştur",
+  "@createPassword": {
+    "description": "menu entry for creating a password"
+  },
+  "tagMenu": "Etiket seçenekleri",
+  "@tagMenu": {
+    "description": "menu for tag options"
+  },
+  "searchUser": "kullanıcı ara",
+  "@searchUser": {
+    "description": "Label for the user search field"
+  },
+  "passwordSharedWithYou": "bu parola sizinle paylaşıldı",
+  "@passwordSharedWithYou": {
+    "description": "text for the password share information"
+  },
+  "languageSelection": "Dil seç",
+  "@languageSelection": {
+    "description": "Title for language selection"
+  },
+  "folderRemoteUpdateError": "Klasör uzaktan güncellenemedi. Değişiklikler yerel olarak kaydedildi ve bir süre sonra sunucudan tekrar üzerine yazılabilir!",
+  "@folderRemoteUpdateError": {
+    "description": "the folder could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+  },
+  "createFolder": "klasör oluştur",
+  "@createFolder": {
+    "description": "menu entry for creating a folder"
+  },
+  "folderNotEditable": "Kök klasör düzenlenemez.",
+  "@folderNotEditable": {
+    "description": "Notification if the user wants to edit the root folde"
   }
 }

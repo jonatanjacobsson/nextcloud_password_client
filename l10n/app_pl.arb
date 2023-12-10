@@ -375,7 +375,7 @@
   "@create": {
     "description": "create"
   },
-  "folderName": "Nazwa folderu",
+  "folderName": "nazwa folderu",
   "@folderName": {
     "description": "Name des Ordners"
   },
@@ -408,5 +408,41 @@
   "passwordSharedWithYou": "udostępnił Ci to hasło",
   "@passwordSharedWithYou": {
     "description": "text for the password share information"
+  },
+  "createTag": "utwórz tag",
+  "@createTag": {
+    "description": "menu entry for creating a tag"
+  },
+  "parentFolder": "folder nadrzędny",
+  "@parentFolder": {
+    "description": "text for the selection of the parent folder"
+  },
+  "editTag": "edytuj tag",
+  "@editTag": {
+    "description": "menu entry for editing a tag"
+  },
+  "notYetImplemented": "jeszcze nie zaimplementowano.",
+  "@notYetImplemented": {
+    "description": "Notification if some logic is not yet implemented."
+  },
+  "folderNotDeletable": "Folderu głównego nie można usunąć.",
+  "@folderNotDeletable": {
+    "description": "Notification if the user wants to edit the root folde"
+  },
+  "tag": "tag",
+  "@tag": {
+    "description": "tag"
+  },
+  "createPassword": "utwórz hasło",
+  "@createPassword": {
+    "description": "menu entry for creating a password"
+  },
+  "tagMenu": "Opcje tagów",
+  "@tagMenu": {
+    "description": "menu for tag options"
+  },
+  "folderNotEditable": "Folderu głównego nie można edytować.",
+  "@folderNotEditable": {
+    "description": "Notification if the user wants to edit the root folde"
   }
 }
