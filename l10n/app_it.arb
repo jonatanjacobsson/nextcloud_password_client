@@ -370,5 +370,81 @@
   "confirmRevisionTitle": "Ripristina versione?",
   "@confirmRevisionTitle": {
     "description": "Title for dialogue to confirm restoring password to chosen revision"
+  },
+  "createTag": "crea tag",
+  "@createTag": {
+    "description": "menu entry for creating a tag"
+  },
+  "parentFolder": "cartella principale",
+  "@parentFolder": {
+    "description": "text for the selection of the parent folder"
+  },
+  "searchPassword": "cerca password",
+  "@searchPassword": {
+    "description": "Label for password search input field"
+  },
+  "create": "crea",
+  "@create": {
+    "description": "create"
+  },
+  "folderName": "nome cartella",
+  "@folderName": {
+    "description": "name of the folder"
+  },
+  "editTag": "modifica tag",
+  "@editTag": {
+    "description": "menu entry for editing a tag"
+  },
+  "deleteTag": "cancella tag",
+  "@deleteTag": {
+    "description": "menu entry for deleting a tag"
+  },
+  "notYetImplemented": "non ancora implementato.",
+  "@notYetImplemented": {
+    "description": "Notification if some logic is not yet implemented."
+  },
+  "folderNotDeletable": "La cartella di root non può essere eliminata.",
+  "@folderNotDeletable": {
+    "description": "Notification if the user wants to edit the root folde"
+  },
+  "subfolder": "sottocartella",
+  "@subfolder": {
+    "description": "subfolder"
+  },
+  "tag": "tag",
+  "@tag": {
+    "description": "tag"
+  },
+  "createPassword": "crea password",
+  "@createPassword": {
+    "description": "menu entry for creating a password"
+  },
+  "tagMenu": "Opzioni dei tag",
+  "@tagMenu": {
+    "description": "menu for tag options"
+  },
+  "searchUser": "cerca utente",
+  "@searchUser": {
+    "description": "Label for the user search field"
+  },
+  "passwordSharedWithYou": "condiviso questa password con te",
+  "@passwordSharedWithYou": {
+    "description": "text for the password share information"
+  },
+  "languageSelection": "Scegli una lingua",
+  "@languageSelection": {
+    "description": "Title for language selection"
+  },
+  "folderRemoteUpdateError": "Impossibile aggiornare la cartella in remoto. Le modifiche vengono salvate localmente e potrebbero essere sovrascritte nuovamente dal server in qualche momento!",
+  "@folderRemoteUpdateError": {
+    "description": "the folder could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+  },
+  "createFolder": "crea cartella",
+  "@createFolder": {
+    "description": "menu entry for creating a folder"
+  },
+  "folderNotEditable": "La cartella di root non può essere modificata.",
+  "@folderNotEditable": {
+    "description": "Notification if the user wants to edit the root folde"
   }
 }
