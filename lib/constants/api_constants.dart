@@ -1,4 +1,7 @@
 const apiProtocol = 'https://';
+const apiGetUsers = '/index.php/apps/passwords/api/1.0/share/partners';
+const apiShareWithUser = 
+'/index.php/apps/passwords/api/1.0/share/create';
 const apiSessionRequest = '/index.php/apps/passwords/api/1.0/session/request';
 const apiSessionOpen = '/index.php/apps/passwords/api/1.0/session/open';
 const apiSessionKeepAlive =

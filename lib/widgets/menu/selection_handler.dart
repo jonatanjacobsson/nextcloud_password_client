@@ -12,6 +12,7 @@ import 'package:nextcloud_password_client/widgets/dialogues/folder_editing_dialo
 import 'package:nextcloud_password_client/widgets/dialogues/password_creation_dialogue.dart';
 import 'package:nextcloud_password_client/widgets/dialogues/password_editing_dialogue.dart';
 import 'package:nextcloud_password_client/widgets/dialogues/tag_creation_dialogue.dart';
+import 'package:nextcloud_password_client/widgets/dialogues/tag_editing_dialogue.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -73,6 +74,9 @@ Future<void> handleMenuItemSelection(BuildContext context, String value) async {
       TagListViewModel tagListViewModel = context.read<TagListViewModel>();
       tagListViewModel.delete(context,
           tagId: context.read<ViewState>().selectedTag);
+      break;
+    case editTag:
+      TagEditingDialogue.showTagEditingDialogue(context, context.read<ViewState>().selectedTag);
       break;
     case createTag:
       TagCreationDialogue.showTagCreationDialogue(context);

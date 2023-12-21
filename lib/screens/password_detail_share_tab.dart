@@ -4,10 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 // Project imports:
-import 'package:nextcloud_password_client/controller/textfield_controller.dart';
+import 'package:flutter_typeahead/flutter_typeahead.dart';
+import 'package:nextcloud_password_client/provider/nextcloud_user_provider.dart';
 import 'package:nextcloud_password_client/view_models/password_share_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
-import 'package:nextcloud_password_client/widgets/single_elements/general_text_input.dart';
 
 Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
   String owner = '';
@@ -35,9 +35,31 @@ Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
       ),
       SizedBox(
         width: 400,
-        child: getGeneralTextInput(TextFieldController.userNameFieldController,
-            label: AppLocalizations.of(context)!.searchUser),
-      ),
+        child: 
+        TypeAheadField<List<String>>(
+          suggestionsCallback: (search) => NextcloudUserProvider.retrieveUsers(search),
+          builder: (context, controller, focusNode) {
+            return TextField(
+              controller: controller,
+              focusNode: focusNode,
+              autofocus: true,
+              decoration: InputDecoration(
+                border: const OutlineInputBorder(),
+                labelText: AppLocalizations.of(context)!.searchUser,
+              )
+            );
+          },
+          itemBuilder: (context, user) {
+            return ListTile(
+              title: Text(user.first),
+              subtitle: Text(user.last),
+            );
+          },
+          onSelected: (user) {
+            NextcloudUserProvider.shareWithuser(password.id, user.first);
+          },
+        ),
+      ),    
       Expanded(
         child: ListView.builder(
           itemCount: password.shareViewModels.length,
