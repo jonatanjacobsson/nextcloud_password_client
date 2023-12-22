@@ -12,4 +12,5 @@ const persistenceCredentialBox = 'credentialModel';
 const persistencePasswordsBox = 'passwordsModel';
 const persistenceTagsBox = 'tagsModel';
 const persistenceFolderBox = 'folderModel';
+const persistenceUserBox = 'userModel';
 const npcFolder = 'nextcloud_password_client';

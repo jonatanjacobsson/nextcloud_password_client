@@ -126,7 +126,7 @@ class NextcloudAuthProvider {
   }
 
   void _handleCSEv1r1(String csev1r1) {
-    final p = utf8.encode(_masterPassword) as Uint8List;
+    final p = utf8.encode(_masterPassword);
     final key = csev1r1;
     final keyE = Sodium.hex2bin(key);
     final keySalt = keyE.sublist(0, Sodium.cryptoPwhashSaltbytes);

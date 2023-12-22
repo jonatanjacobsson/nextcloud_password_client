@@ -15,12 +15,8 @@ class CustomThemes {
                   .replaceFirst('#', '0xff'))),
               color: Color(int.parse(serverConfigModel.serverThemeColorText
                   .replaceFirst('#', '0xff'))))),
-      backgroundColor: Color(int.parse(serverConfigModel
-          .serverThemeColorBackground
-          .replaceFirst('#', '0xff'))),
       primaryColor: Color(int.parse(
-          serverConfigModel.serverThemeColorPrimary.replaceFirst('#', '0xff'))),
-      colorScheme: ColorScheme.fromSwatch(
+          serverConfigModel.serverThemeColorPrimary.replaceFirst('#', '0xff'))), colorScheme: ColorScheme.fromSwatch(
         brightness: Brightness.light,
         primarySwatch: MaterialColor(
           int.parse(serverConfigModel.serverThemeColorPrimary
@@ -48,7 +44,9 @@ class CustomThemes {
                 .replaceFirst('#', '0xff'))),
           },
         ),
-      ),
+      ).copyWith(background: Color(int.parse(serverConfigModel
+          .serverThemeColorBackground
+          .replaceFirst('#', '0xff')))),
     );
   }
 

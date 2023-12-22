@@ -8,6 +8,9 @@ import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:nextcloud_password_client/provider/nextcloud_user_provider.dart';
 import 'package:nextcloud_password_client/view_models/password_share_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
+import 'package:nextcloud_password_client/view_models/user_list_view_model.dart';
+import 'package:nextcloud_password_client/view_models/user_view_model.dart';
+import 'package:provider/provider.dart';
 
 Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
   String owner = '';
@@ -36,8 +39,8 @@ Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
       SizedBox(
         width: 400,
         child: 
-        TypeAheadField<List<String>>(
-          suggestionsCallback: (search) => NextcloudUserProvider.retrieveUsers(search),
+        TypeAheadField<UserViewModel>(
+          suggestionsCallback: (search) => context.read<UserListViewModel>().userViewModels,
           builder: (context, controller, focusNode) {
             return TextField(
               controller: controller,
@@ -51,12 +54,12 @@ Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
           },
           itemBuilder: (context, user) {
             return ListTile(
-              title: Text(user.first),
-              subtitle: Text(user.last),
+              title: Text(user.id),
+              subtitle: Text(user.displayName),
             );
           },
           onSelected: (user) {
-            NextcloudUserProvider.shareWithuser(password.id, user.first);
+            NextcloudUserProvider.shareWithuser(password.id, user.id);
           },
         ),
       ),    

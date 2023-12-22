@@ -4,7 +4,6 @@ import 'dart:convert';
 // Flutter imports:
 import 'package:flutter/material.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
-import 'package:nextcloud_password_client/view_models/tag_view_model.dart';
 
 // Package imports:
 import 'package:pluto_grid/pluto_grid.dart';
