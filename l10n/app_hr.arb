@@ -375,7 +375,7 @@
   "@create": {
     "description": "create"
   },
-  "folderName": "Ime mape",
+  "folderName": "ime mape",
   "@folderName": {
     "description": "Name des Ordners"
   },
@@ -404,5 +404,45 @@
   "languageSelection": "Odaberi jezik",
   "@languageSelection": {
     "description": "Title for language selection"
+  },
+  "createTag": "stvori oznaku",
+  "@createTag": {
+    "description": "menu entry for creating a tag"
+  },
+  "parentFolder": "nadređena mapa",
+  "@parentFolder": {
+    "description": "text for the selection of the parent folder"
+  },
+  "editTag": "uredi oznaku",
+  "@editTag": {
+    "description": "menu entry for editing a tag"
+  },
+  "notYetImplemented": "još nije implementirano.",
+  "@notYetImplemented": {
+    "description": "Notification if some logic is not yet implemented."
+  },
+  "folderNotDeletable": "Osnovna mapa se ne može izbrisati.",
+  "@folderNotDeletable": {
+    "description": "Notification if the user wants to edit the root folde"
+  },
+  "tag": "oznaka",
+  "@tag": {
+    "description": "tag"
+  },
+  "createPassword": "stvori lozinku",
+  "@createPassword": {
+    "description": "menu entry for creating a password"
+  },
+  "tagMenu": "Opcije za oznake",
+  "@tagMenu": {
+    "description": "menu for tag options"
+  },
+  "passwordSharedWithYou": "je dijelio/la ovu lozinku s tobom",
+  "@passwordSharedWithYou": {
+    "description": "text for the password share information"
+  },
+  "folderNotEditable": "Osnovna mapa se ne može urediti.",
+  "@folderNotEditable": {
+    "description": "Notification if the user wants to edit the root folde"
   }
 }
