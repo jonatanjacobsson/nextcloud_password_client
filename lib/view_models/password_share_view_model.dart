@@ -1,5 +1,11 @@
 // Project imports:
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:http/src/response.dart';
+import 'package:nextcloud_password_client/constants/api_constants.dart';
 import 'package:nextcloud_password_client/models/password_share_model.dart';
+import 'package:nextcloud_password_client/utils/http_utils.dart';
 
 class PasswordShareViewModel extends PasswordShareModel {
   PasswordShareModel _passwordShareModel = PasswordShareModel();
@@ -40,4 +46,18 @@ class PasswordShareViewModel extends PasswordShareModel {
     toModel.receiver = fromModel.receiver;
     notifyListeners();
   }
+
+  updateEditable() async{
+    Future<Response> response = HttpUtils().httpUpdate(apiShareUpdate, body: jsonEncode({'id': id, 'editable':!editable}));
+  }
+  updateShareable() async{
+    Future<Response> response = HttpUtils().httpUpdate(apiShareUpdate, body: jsonEncode({'id':id, 'editable': !shareable}));
+  }
+  updateExpiration({int? timestamp} ) async{
+    Future<Response> response = HttpUtils().httpUpdate(apiShareUpdate, body: jsonEncode({'id': id}));
+  }
+  deleteShare( ) async{
+    Future<Response> response = HttpUtils().httpDelete(apiShareDelete, body: jsonEncode({'id': id}));
+  }
+
 }

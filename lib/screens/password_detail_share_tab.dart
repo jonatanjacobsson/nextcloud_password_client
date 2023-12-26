@@ -85,23 +85,21 @@ Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         IconButton(
-                            onPressed: () {},
+                            onPressed: () {passwordShareViewModel.updateEditable(); },
                             icon: const Icon(Icons.create_rounded)),
                         IconButton(
-                            onPressed: () {}, icon: const Icon(Icons.share)),
+                            onPressed: () {passwordShareViewModel.updateShareable();}, icon: const Icon(Icons.share)),
                         IconButton(
                             onPressed: () {},
                             icon: const Icon(Icons.calendar_today)),
                         IconButton(
-                            onPressed: () {}, icon: const Icon(Icons.delete))
+                            onPressed: () {passwordShareViewModel.deleteShare();}, icon: const Icon(Icons.delete))
                       ],
                     ),
                   ),
                 ],
               ),
             );
-            //onTap: () => context.read<ViewState>().selectedSettingsItem =
-            //passwordViewModel.revisions.elementAt(index),
           },
         ),
       ),
