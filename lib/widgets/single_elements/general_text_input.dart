@@ -10,7 +10,6 @@ Widget getGeneralTextInput(TextEditingController textController,
   return TextField(
     controller: textController,
     showCursor: true,
-    maxLength: 50,
     decoration: getInputDecoration(label: label, prefix: prefix, error: error),
     onChanged: onChanged,
   );
