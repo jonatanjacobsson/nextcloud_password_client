@@ -42,6 +42,7 @@ dependencies:
   flutter_simple_treeview: ^3.0.1
   pluto_grid: ^7.0.2
   url_launcher: ^6.1.4
+  flutter_typeahead: ^5.0.1
   bitsdojo_window_v3: 
     git:
       url: https://github.com/yalong0521/bitsdojo_window.git

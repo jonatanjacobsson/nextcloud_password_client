@@ -13,6 +13,7 @@ import 'package:nextcloud_password_client/models/folder_model.dart';
 import 'package:nextcloud_password_client/models/password_model.dart';
 import 'package:nextcloud_password_client/models/server_config_model.dart';
 import 'package:nextcloud_password_client/models/tag_model.dart';
+import 'package:nextcloud_password_client/models/user_model.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 
 class DataAccessLayer {
@@ -23,6 +24,7 @@ class DataAccessLayer {
   late Box<CredentialsModel> _credentialBox;
   late Box<ViewState> _viewStateBox;
   late Box<TagModel> _tagBox;
+  late Box<UserModel> _userBox;
 
   static final DataAccessLayer _dataAccessLayer = DataAccessLayer._internal();
   factory DataAccessLayer() => _dataAccessLayer;
@@ -51,6 +53,7 @@ class DataAccessLayer {
         encryptionCipher: HiveAesCipher(encryptionKey));
     _credentialBox =
         await Hive.openBox<CredentialsModel>(persistenceCredentialBox);
+    _userBox = await Hive.openBox<UserModel>(persistenceUserBox, encryptionCipher: HiveAesCipher(encryptionKey));
   }
 
   ConfigModel? loadConfig() {
@@ -172,5 +175,15 @@ class DataAccessLayer {
     deleteViewState();
     deletePasswords();
     deleteFolder();
+  }
+
+  void persistUsers(List<UserModel> users) {
+    for (UserModel user in users) {
+      _userBox.put(user.id, user);
+    }
+  }
+
+  List<UserModel> loadUser() {
+     return _userBox.isEmpty ? [] : _userBox.values.toList();
   }
 }

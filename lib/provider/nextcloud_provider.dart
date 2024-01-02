@@ -6,6 +6,8 @@ import 'dart:async';
 
 // Flutter imports:
 import 'package:flutter/cupertino.dart';
+import 'package:nextcloud_password_client/provider/nextcloud_user_provider.dart';
+import 'package:nextcloud_password_client/view_models/user_list_view_model.dart';
 
 // Package imports:
 import 'package:provider/provider.dart';
@@ -58,12 +60,15 @@ class NextcloudProvider {
         ServerConfigViewModel serverConfigViewModel =
             context.read<ServerConfigViewModel>();
         TagListViewModel tagListViewModel = context.read<TagListViewModel>();
+        UserListViewModel userListViewModel =
+            context.read<UserListViewModel>();
         try {
           await Future.wait([
             receiveServerConfig(serverConfigViewModel),
             retrieveFolders(folderListViewModel),
             retrieveTags(tagListViewModel),
             retrievePasswords(passwordListViewModel, context),
+            retrieveUsers(userListViewModel),
           ]);
           passwordListViewModel.setPasswordsInitially(context);
           if (context.read<ConfigViewModel>().useLocalCopy) {
@@ -93,6 +98,12 @@ class NextcloudProvider {
       PasswordListViewModel passwordListViewModel, BuildContext context) async {
     passwordListViewModel.passwordViewModels =
         await NextcloudPasswordProvider.retrievePasswords(context);
+  }
+
+   static Future<void> retrieveUsers(
+      UserListViewModel userListViewModel) async {
+    userListViewModel.userViewModels =
+        await NextcloudUserProvider.retrieveUsers();
   }
 
   static Future<void> retrieveFolders(

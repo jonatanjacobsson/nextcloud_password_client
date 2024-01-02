@@ -60,7 +60,7 @@ Widget settingsDetailScreen(
         ),
       );
     case SettingsItems.themes:
-      return ThemeSelectionDropDown();
+      return const ThemeSelectionDropDown();
 
     case SettingsItems.about:
       return Text(AppLocalizations.of(context)!.about);

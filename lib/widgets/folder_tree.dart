@@ -501,7 +501,6 @@ List<TreeNode> _getFavoriteNodes(BuildContext context) {
       context.read<FolderListViewModel>().getFavoriteFolder();
   List<TagViewModel> tagViewModels =
       context.read<TagListViewModel>().getFavoriteTags();
-  KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
 
   treeNodes.add(
     TreeNode(

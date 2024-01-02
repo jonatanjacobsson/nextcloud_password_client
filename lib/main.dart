@@ -11,6 +11,8 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_sodium/flutter_sodium.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:locale_switcher/locale_switcher.dart';
+import 'package:nextcloud_password_client/models/user_model.dart';
+import 'package:nextcloud_password_client/view_models/user_list_view_model.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 
@@ -89,6 +91,7 @@ Future<bool> initializeApp() async {
   Hive.registerAdapter(PasswordShareModelAdapter());
   Hive.registerAdapter(TagModelAdapter());
   Hive.registerAdapter(SecurityAdapter());
+  Hive.registerAdapter(UserModelAdapter());
   Hive.registerAdapter(NodesAdapter());
   await DataAccessLayer().openBoxes();
   return false;
@@ -100,6 +103,7 @@ Future<StatelessWidget> myApp(bool initError) async {
 
   if (!initError) {
     ConfigViewModel configViewModel = ConfigViewModel();
+    UserListViewModel userListViewModel = UserListViewModel();
     ServerConfigViewModel serverConfigViewModel = ServerConfigViewModel();
     FolderListViewModel folderListViewModel = FolderListViewModel();
     TagListViewModel tagListViewModel = TagListViewModel();
@@ -112,7 +116,8 @@ Future<StatelessWidget> myApp(bool initError) async {
       folderListViewModel.initialize(),
       passwordListViewModel.initialize(),
       credentialsViewModel.initialize(),
-      tagListViewModel.initialize()
+      tagListViewModel.initialize(),
+      userListViewModel.initialize()
     ]);
     viewState.isLoggedIn =
         viewState.isURLReachable = configViewModel.loginSucceeded;
@@ -147,6 +152,9 @@ Future<StatelessWidget> myApp(bool initError) async {
           ),
           ChangeNotifierProvider.value(
             value: tagListViewModel,
+          ),
+           ChangeNotifierProvider.value(
+            value: userListViewModel,
           ),
         ],
         builder: (context, _) => LocaleManager(

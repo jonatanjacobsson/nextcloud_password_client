@@ -87,7 +87,7 @@ class PasswordEditingDialogue {
                           width: 400,
                           height: 70,
                           child: GeneralTextInput(TextFieldController
-                              .passwordEditingFieldController),
+                              .passwordNameEditingFieldController),
                         ),
                         Label(AppLocalizations.of(context)!.urlColumn),
                         SizedBox(

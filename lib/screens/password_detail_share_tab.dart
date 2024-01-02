@@ -4,10 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 // Project imports:
-import 'package:nextcloud_password_client/controller/textfield_controller.dart';
+import 'package:flutter_typeahead/flutter_typeahead.dart';
+import 'package:nextcloud_password_client/provider/nextcloud_user_provider.dart';
 import 'package:nextcloud_password_client/view_models/password_share_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
-import 'package:nextcloud_password_client/widgets/single_elements/general_text_input.dart';
+import 'package:nextcloud_password_client/view_models/user_list_view_model.dart';
+import 'package:nextcloud_password_client/view_models/user_view_model.dart';
+import 'package:provider/provider.dart';
 
 Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
   String owner = '';
@@ -35,9 +38,31 @@ Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
       ),
       SizedBox(
         width: 400,
-        child: getGeneralTextInput(TextFieldController.userNameFieldController,
-            label: AppLocalizations.of(context)!.searchUser),
-      ),
+        child: 
+        TypeAheadField<UserViewModel>(
+          suggestionsCallback: (search) => context.read<UserListViewModel>().userViewModels,
+          builder: (context, controller, focusNode) {
+            return TextField(
+              controller: controller,
+              focusNode: focusNode,
+              autofocus: true,
+              decoration: InputDecoration(
+                border: const OutlineInputBorder(),
+                labelText: AppLocalizations.of(context)!.searchUser,
+              )
+            );
+          },
+          itemBuilder: (context, user) {
+            return ListTile(
+              title: Text(user.id),
+              subtitle: Text(user.displayName),
+            );
+          },
+          onSelected: (user) {
+            NextcloudUserProvider.shareWithuser(password.id, user.id);
+          },
+        ),
+      ),    
       Expanded(
         child: ListView.builder(
           itemCount: password.shareViewModels.length,
@@ -60,23 +85,21 @@ Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         IconButton(
-                            onPressed: () {},
+                            onPressed: () {passwordShareViewModel.updateEditable(); },
                             icon: const Icon(Icons.create_rounded)),
                         IconButton(
-                            onPressed: () {}, icon: const Icon(Icons.share)),
+                            onPressed: () {passwordShareViewModel.updateShareable();}, icon: const Icon(Icons.share)),
                         IconButton(
                             onPressed: () {},
                             icon: const Icon(Icons.calendar_today)),
                         IconButton(
-                            onPressed: () {}, icon: const Icon(Icons.delete))
+                            onPressed: () {passwordShareViewModel.deleteShare();}, icon: const Icon(Icons.delete))
                       ],
                     ),
                   ),
                 ],
               ),
             );
-            //onTap: () => context.read<ViewState>().selectedSettingsItem =
-            //passwordViewModel.revisions.elementAt(index),
           },
         ),
       ),

@@ -113,5 +113,6 @@ void _createTag(BuildContext context, TagViewModel tag) {
 
 void _closePopUp(BuildContext context) {
   context.read<ViewState>().inEditMode = false;
+  TextFieldController.tagTextController.clear();
   Navigator.of(context).pop();
 }
