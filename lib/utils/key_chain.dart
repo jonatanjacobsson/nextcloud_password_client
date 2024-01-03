@@ -57,7 +57,8 @@ class KeyChain {
       return decryptedValue;
     }
     final nonce = Sodium.randombytesBuf(Sodium.cryptoSecretboxNoncebytes);
-    final vals = utf8.encode(decryptedValue);
+    //final vals = utf8.encode(decryptedValue);
+    final vals = utf8.encoder.convert(decryptedValue);
     final value =
         Sodium.cryptoSecretboxEasy(vals, nonce, Sodium.hex2bin(_keychain[key]));
     final encryptedValue = nonce.toList();
