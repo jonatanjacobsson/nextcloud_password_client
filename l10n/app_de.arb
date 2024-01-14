@@ -45,7 +45,7 @@
   },
   "continueText": "weiter",
   "@continueText": {
-      "description": "Button-Text weiter"
+    "description": "Button-Text weiter"
   },
   "enterMasterPassword": "Bitte das Masterpasswort eingeben",
   "@enterMasterPassword": {
@@ -85,9 +85,8 @@
   },
   "nameColumn": "Name",
   "@nameColumn": {
-      "description": "Bezeichnung für die Spalte für den Namen des Dienstes"
+    "description": "Bezeichnung für die Spalte für den Namen des Dienstes"
   },
-
   "usernameColumn": "Benutzer",
   "@usernameColumn": {
     "description": "Bezeichnung für die Spalte für den Benutzernamen des Dienstes"
@@ -270,7 +269,7 @@
   },
   "noEncryption": "keine Verschlüsseung",
   "@noEncryption": {
-       "description": "keine Verschlüsselung"
+    "description": "keine Verschlüsselung"
   },
   "serverEncryption": "Serververschlüsselung",
   "@serverEncryption": {
