@@ -567,7 +567,7 @@ void main() {
     listModels.sort((a, b) => a.id.compareTo(b.id));
     expect(listEquals(localModels, listModels), false);
 
-    passwordListViewModel.refreshViewModel();
+    passwordListViewModel.refreshViewModels();
     listModels.clear();
 
     for (List<PasswordViewModel> passwordViewList
@@ -608,7 +608,7 @@ void main() {
     localModels.sort((a, b) => a.id.compareTo(b.id));
     listModels.sort((a, b) => a.id.compareTo(b.id));
     expect(listEquals(localModels, listModels), false);
-    passwordListViewModel.refreshDataModel();
+    passwordListViewModel.refreshDataModels();
     listModels.clear();
 
     for (List<PasswordViewModel> passwordViewList

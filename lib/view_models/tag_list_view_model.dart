@@ -14,6 +14,7 @@ import 'package:http/http.dart' as http;
 import 'package:nextcloud_password_client/constants/api_constants.dart';
 import 'package:nextcloud_password_client/interfaces/view_model_interface.dart';
 import 'package:nextcloud_password_client/models/tag_model.dart';
+import 'package:nextcloud_password_client/provider/nextcloud_tag_provider.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
@@ -140,7 +141,7 @@ class TagListViewModel extends ChangeNotifier implements ViewModelInterface {
   }
 
   @override
-  void refreshDataModel() {
+  void refreshDataModels() {
     for (TagViewModel tagViewModel in _tagViewModels) {
       tagViewModel.refreshModel(
           fromModel: tagViewModel, toModel: tagViewModel.tagModel);
@@ -148,7 +149,7 @@ class TagListViewModel extends ChangeNotifier implements ViewModelInterface {
   }
 
   @override
-  void refreshViewModel() {
+  void refreshViewModels() {
     for (TagViewModel tagViewModel in _tagViewModels) {
       tagViewModel.refreshModel(
           fromModel: tagViewModel.tagModel, toModel: tagViewModel);
@@ -165,9 +166,8 @@ class TagListViewModel extends ChangeNotifier implements ViewModelInterface {
     } else {
       return;
     }
-    HttpUtils().httpDelete(apiPostTagDelete,
-        body: jsonEncode({'id': tagViewModel.id}));
-
+    NextcloudTagProvider.deleteTag(jsonEncode({'id': tagViewModel.id}));
+    
     removeTag(tagViewModel);
     notifyListeners();
   }

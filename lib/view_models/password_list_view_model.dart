@@ -335,7 +335,7 @@ class PasswordListViewModel extends ChangeNotifier
   }
 
   @override
-  void refreshDataModel() {
+  void refreshDataModels() {
     for (var passwordViewModels in passwordViewModels.values) {
       for (PasswordViewModel passwordViewModel in passwordViewModels) {
         passwordViewModel.refreshDataModel(passwordViewModel);
@@ -344,7 +344,7 @@ class PasswordListViewModel extends ChangeNotifier
   }
 
   @override
-  void refreshViewModel() {
+  void refreshViewModels() {
     for (var passwordViewModels in passwordViewModels.values) {
       for (PasswordViewModel passwordViewModel in passwordViewModels) {
         passwordViewModel.refreshViewModel(passwordViewModel.passwordModel);

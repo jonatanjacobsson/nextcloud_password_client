@@ -332,7 +332,7 @@ void main() {
     localModels.sort((a, b) => a.id.compareTo(b.id));
     listModels.sort((a, b) => a.id.compareTo(b.id));
     expect(listEquals(localModels, listModels), false);
-    tagListViewModel.refreshDataModel();
+    tagListViewModel.refreshDataModels();
     listModels.clear();
 
     for (TagViewModel tagView in tagListViewModel.tagViewModels) {
@@ -364,7 +364,7 @@ void main() {
     listModels.sort((a, b) => a.id.compareTo(b.id));
     expect(listEquals(localModels, listModels), false);
 
-    tagListViewModel.refreshViewModel();
+    tagListViewModel.refreshViewModels();
     listModels.clear();
 
     for (TagViewModel folderViewModel in tagListViewModel.tagViewModels) {

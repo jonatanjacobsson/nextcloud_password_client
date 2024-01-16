@@ -370,7 +370,7 @@ void main() {
     localModels.sort((a, b) => a.id.compareTo(b.id));
     listModels.sort((a, b) => a.id.compareTo(b.id));
     expect(listEquals(localModels, listModels), false);
-    folderListViewModel.refreshDataModel();
+    folderListViewModel.refreshDataModels();
     listModels.clear();
     for (List<FolderViewModel> folderViewModels
         in folderListViewModel.folderViewModels.values) {
@@ -414,7 +414,7 @@ void main() {
     listModels.sort((a, b) => a.id.compareTo(b.id));
     expect(localModels == listModels, false);
 
-    folderListViewModel.refreshViewModel();
+    folderListViewModel.refreshViewModels();
     listModels.clear();
     for (List<FolderViewModel> folderViewModels
         in folderListViewModel.folderViewModels.values) {

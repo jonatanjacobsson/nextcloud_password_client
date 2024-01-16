@@ -30,6 +30,7 @@ const apiPostTagCreate = '/index.php/apps/passwords/api/1.0/tag/create';
 const apiPostTagShow = '/index.php/apps/passwords/api/1.0/tag/show';
 const apiPatchTagUpdate = '/index.php/apps/passwords/api/1.0/tag/update';
 const apiPostTagDelete = '/index.php/apps/passwords/api/1.0/tag/delete';
+const apiGetTagDetail = 'model+revisions';
 const apiGetServerSettingsList =
     '/index.php/apps/passwords/api/1.0/settings/list';
 const apiGetFavIcon =

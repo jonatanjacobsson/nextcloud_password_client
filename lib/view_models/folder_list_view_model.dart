@@ -3,19 +3,19 @@ import 'dart:convert';
 
 // Flutter imports:
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 
 // Project imports:
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:nextcloud_password_client/constants/api_constants.dart';
 import 'package:nextcloud_password_client/interfaces/view_model_interface.dart';
 import 'package:nextcloud_password_client/models/folder_model.dart';
+import 'package:nextcloud_password_client/provider/nextcloud_folder_provider.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:flutter_styled_toast/flutter_styled_toast.dart';
-import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:nextcloud_password_client/view_models/folder_view_model.dart';
 
 class FolderListViewModel extends ChangeNotifier implements ViewModelInterface {
+
   Map<String, List<FolderViewModel>> _folderViewModels = {};
   DataAccessLayer dataAccessLayer;
 
@@ -40,12 +40,16 @@ class FolderListViewModel extends ChangeNotifier implements ViewModelInterface {
   void loadModel() {
     List<FolderModel> models = dataAccessLayer.loadFolder();
     for (FolderModel folder in models) {
-      if (!_folderViewModels.containsKey(folder.parent)) {
-        _folderViewModels[folder.parent] = [];
-      }
-      _folderViewModels[folder.parent]!.add(FolderViewModel.fromModel(folder));
+      addFolderToList(folder);
     }
     notifyListeners();
+  }
+
+  void addFolderToList(FolderModel folder) {
+     if (!_folderViewModels.containsKey(folder.parent)) {
+      _folderViewModels[folder.parent] = [];
+    }
+    _folderViewModels[folder.parent]!.add(FolderViewModel.fromModel(folder));
   }
 
   @override
@@ -118,21 +122,19 @@ class FolderListViewModel extends ChangeNotifier implements ViewModelInterface {
   }
 
   @override
-  void refreshDataModel() {
+  void refreshDataModels() {
     for (List<FolderViewModel> folderViewModels in _folderViewModels.values) {
       for (FolderViewModel folderViewModel in folderViewModels) {
-        folderViewModel.refreshModel(
-            fromModel: folderViewModel, toModel: folderViewModel.folderModel);
+        folderViewModel.refreshDataModel(folderViewModel);
       }
     }
   }
 
   @override
-  void refreshViewModel() {
+  void refreshViewModels() {
     for (List<FolderViewModel> folderViewModels in _folderViewModels.values) {
       for (FolderViewModel folderViewModel in folderViewModels) {
-        folderViewModel.refreshModel(
-            fromModel: folderViewModel.folderModel, toModel: folderViewModel);
+        folderViewModel.refreshViewModel(folderViewModel.folderModel);
       }
     }
   }
@@ -148,11 +150,19 @@ class FolderListViewModel extends ChangeNotifier implements ViewModelInterface {
     } else {
       return;
     }
+
     if (folderViewModel.id == apiRootFolder) {
+      showToast(AppLocalizations.of(context)!.rootFolderDeletionError,
+          duration: const Duration(seconds: 5), context: context);
       return;
     }
-    HttpUtils().httpDelete(apiPostFolderDelete,
-        body: jsonEncode({'id': folderViewModel.id}));
+
+    NextcloudFolderProvider.deleteFolder(jsonEncode({'id': folderViewModel.id})).then((folderDeleted) => {
+      if(!folderDeleted){
+        showToast(AppLocalizations.of(context)!.folderRemoteDeletionError + AppLocalizations.of(context)!.localChangesOverwriteHint,
+          duration: const Duration(seconds: 5), context: context)
+      }
+      });
 
     removeFolder(folderViewModel);
     notifyListeners();
@@ -172,46 +182,32 @@ class FolderListViewModel extends ChangeNotifier implements ViewModelInterface {
 
   void createFolder(BuildContext context, FolderViewModel newFolder) async {
     newFolder.id = UniqueKey().hashCode.toString();
+    FolderViewModel newFolderTemp =FolderViewModel.fromModel(newFolder);
     if (_folderViewModels.containsKey(newFolder.parent)) {
-      _folderViewModels[newFolder.parent]!.add(newFolder);
+      _folderViewModels[newFolder.parent]!.add(newFolderTemp);
     } else {
-      _folderViewModels[newFolder.parent] = [newFolder];
+      _folderViewModels[newFolder.parent] = [newFolderTemp];
     }
     notifyListeners();
-    http.Response response = await HttpUtils().httpPost(apiPostFolderCreate,
-        body: jsonEncode({
-          'label': newFolder.label,
-          'parent': newFolder.parent,
-          'cseType': newFolder.cseType,
-          'cseKey': newFolder.cseKey
-        }));
-    if (response.statusCode == 201) {
-      var body = jsonDecode(response.body);
-      _folderViewModels[newFolder.parent]!.remove(newFolder);
-      newFolder.id = body['id'];
-      _folderViewModels[newFolder.parent]!.add(newFolder);
-      notifyListeners();
-    } else {
-      showToast(AppLocalizations.of(context)!.passwordRemoteUpdateError,
-          duration: const Duration(seconds: 5), context: context);
-    }
+    newFolder.createFolder().then((folderCreated) => {
+          if(folderCreated){
+             _folderViewModels[newFolder.parent]!.remove(newFolderTemp),
+             _folderViewModels[newFolder.parent]!.add(newFolder),
+            notifyListeners()
+          } else {
+            showToast(AppLocalizations.of(context)!.passwordRemoteUpdateError + AppLocalizations.of(context)!.localChangesOverwriteHint,
+                duration: const Duration(seconds: 5), context: context)
+          }
+      }); 
   }
 
   void updateFolder(BuildContext context, FolderViewModel folder) async {
     notifyListeners();
-    http.Response response = await HttpUtils().httpUpdate(apiPatchFolderUpdate,
-        body: jsonEncode({
-          'id': folder.id,
-          'label': folder.label,
-          'parent': folder.parent,
-          'cseType': folder.cseType,
-          'cseKey': folder.cseKey,
-          'favorite': folder.favorite,
-          'hidden': folder.hidden
-        }));
-    if (response.statusCode != 200) {
-      showToast(AppLocalizations.of(context)!.passwordRemoteUpdateError,
-          duration: const Duration(seconds: 5), context: context);
-    }
+    folder.updateFolder().then((folderUpdated) => {
+      if(!folderUpdated){
+         showToast(AppLocalizations.of(context)!.passwordRemoteUpdateError + AppLocalizations.of(context)!.localChangesOverwriteHint,
+          duration: const Duration(seconds: 5), context: context)
+      }
+    });
   }
 }

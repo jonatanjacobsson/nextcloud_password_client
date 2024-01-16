@@ -68,7 +68,7 @@ class UserListViewModel extends ChangeNotifier implements ViewModelInterface {
  
 
   @override
-  void refreshDataModel() {
+  void refreshDataModels() {
       for (UserViewModel userViewModel in _userViewModels) {
         userViewModel.refreshModel(
             fromModel: userViewModel, toModel: userViewModel.userModel);
@@ -77,7 +77,7 @@ class UserListViewModel extends ChangeNotifier implements ViewModelInterface {
   
 
   @override
-  void refreshViewModel() {
+  void refreshViewModels() {
       for (UserViewModel userViewModel in _userViewModels) {
         userViewModel.refreshModel(
             fromModel: userViewModel.userModel, toModel: userViewModel);

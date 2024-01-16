@@ -5,24 +5,27 @@ import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 
 class CredentialsViewModel extends CredentialsModel
     implements ViewModelInterface {
+
   CredentialsModel _credentialsModel = CredentialsModel();
   DataAccessLayer dataAccessLayer;
   CredentialsViewModel({DataAccessLayer? dataAccessLayer})
       : dataAccessLayer = dataAccessLayer ?? DataAccessLayer();
+
   @override
   Future<void> initialize() async {
     loadModel();
-    refreshViewModel();
+    refreshViewModels();
   }
 
   CredentialsModel get credentialsModel => _credentialsModel;
+  
   @override
-  void refreshDataModel() {
+  void refreshDataModels() {
     refreshModel(fromModel: this, toModel: _credentialsModel);
   }
 
   @override
-  void refreshViewModel() {
+  void refreshViewModels() {
     refreshModel(fromModel: _credentialsModel, toModel: this);
   }
 
@@ -38,7 +41,7 @@ class CredentialsViewModel extends CredentialsModel
 
   @override
   void persistModel([bool firstBool = false, bool secondBool = false]) {
-    refreshDataModel();
+    refreshDataModels();
     if (!firstBool) {
       _credentialsModel.userName = '';
       _credentialsModel.password = '';
@@ -57,6 +60,6 @@ class CredentialsViewModel extends CredentialsModel
   @override
   void handleLogout() {
     _credentialsModel = CredentialsModel();
-    refreshViewModel();
+    refreshViewModels();
   }
 }

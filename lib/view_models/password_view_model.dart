@@ -143,7 +143,7 @@ class PasswordViewModel extends PasswordModel
   }
 
   @override
-  Future<void> setFavorite(BuildContext context, bool newFavorite) async {
+  Future<String> setFavorite(BuildContext context, bool newFavorite) async {
     favorite = newFavorite;
     _passwordModel.favorite = favorite;
     dataAccessLayer.savePassword(_passwordModel);
@@ -157,12 +157,12 @@ class PasswordViewModel extends PasswordModel
       revision.favorite = !revision.favorite;
       revisionViewModels.add(revision);
       revisions.add(revision._passwordModel);
+      notifyListeners();
+      return "";
     } else {
-      showToast(AppLocalizations.of(context)!.passwordRemoteUpdateError,
-          duration: const Duration(seconds: 5), context: context);
+      return AppLocalizations.of(context)!.passwordRemoteUpdateError + AppLocalizations.of(context)!.localChangesOverwriteHint;
     }
 
-    notifyListeners();
   }
 
   List<PasswordViewModel> getRevisionsFromAPI(
@@ -263,7 +263,7 @@ class PasswordViewModel extends PasswordModel
       revisionViewModels.add(revision);
       revisions.add(revision._passwordModel);
     } else {
-      showToast(AppLocalizations.of(context)!.passwordRemoteUpdateError,
+      showToast(AppLocalizations.of(context)!.passwordRemoteUpdateError + AppLocalizations.of(context)!.localChangesOverwriteHint,
           duration: const Duration(seconds: 5), context: context);
     }
 
@@ -329,7 +329,7 @@ class PasswordViewModel extends PasswordModel
           .reassignPasswordToFolder(context, this);
       notifyListeners();
     } else {
-      showToast(AppLocalizations.of(context)!.passwordRemoteUpdateError,
+      showToast(AppLocalizations.of(context)!.passwordRemoteUpdateError + AppLocalizations.of(context)!.localChangesOverwriteHint,
           duration: const Duration(seconds: 5), context: context);
     }
     context.read<ViewState>().inEditMode = false;
@@ -348,7 +348,7 @@ class PasswordViewModel extends PasswordModel
           .reassignPasswordToFolder(context, this);
       notifyListeners();
     } else {
-      showToast(AppLocalizations.of(context)!.passwordRemoteUpdateError,
+      showToast(AppLocalizations.of(context)!.passwordRemoteUpdateError + AppLocalizations.of(context)!.localChangesOverwriteHint,
           duration: const Duration(seconds: 5), context: context);
     }
     dataAccessLayer.savePassword(_passwordModel);
@@ -420,7 +420,7 @@ class PasswordViewModel extends PasswordModel
           .reassignPasswordToFolder(context, this);
       notifyListeners();
     } else {
-      showToast(AppLocalizations.of(context)!.passwordRemoteUpdateError,
+      showToast(AppLocalizations.of(context)!.passwordRemoteUpdateError + AppLocalizations.of(context)!.localChangesOverwriteHint,
           duration: const Duration(seconds: 5), context: context);
     }
     context.read<ViewState>().inEditMode = false;

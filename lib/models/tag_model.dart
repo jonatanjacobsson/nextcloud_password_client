@@ -14,6 +14,10 @@ class TagModel extends BaseModel {
   @HiveField(13)
   String color = '0xFFFFFF';
 
+    ///list of all revisions
+  @HiveField(14)
+  List<TagModel> revisions = [];
+
   TagModel() {
     String tempColor = Color((math.Random().nextDouble() * 0xFFFFFF).toInt())
         .withOpacity(1.0)

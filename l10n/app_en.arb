@@ -303,13 +303,17 @@
   "@share": {
     "description": "manage password shares"
   },
-  "passwordRemoteUpdateError": "The password could not be updated remotely. The changes are saved locally and might be overwritten from server again at some time!",
-  "@passwordRemoteUpdateError": {
-    "description": "the password could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+  "localChangesOverwriteHint": "The changes are saved locally and might be overwritten from server again at some time!",
+  "@localChangesOverwriteHint": {
+    "description": "the change could not be processed by the api. Eventually the local changes will be overwritten when data is received from server in background process"
   },
-   "folderRemoteUpdateError": "The folder could not be updated remotely. The changes are saved locally and might be overwritten from server again at some time!",
+  "passwordRemoteUpdateError": "The password could not be updated remotely.",
+  "@passwordRemoteUpdateError": {
+    "description": "the password could not be updated by the api."
+  },
+   "folderRemoteUpdateError": "The folder could not be updated remotely.",
   "@folderRemoteUpdateError": {
-    "description": "the folder could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+    "description": "the folder could not be updated by the api."
   },
   "passwordMenu": "Password options",
   "@passwordMenu": {
@@ -442,5 +446,14 @@
   "notYetImplemented": "not yet implemented.",
   "@notYetImplemented": {
     "description": "Notification if some logic is not yet implemented."
+  },
+  "folderRemoteDeletionError": "The folder could not be deleted remotely. ",
+  "@folderRemoteDeletionError": {
+    "description": "The folder could not be deleted by the API."
+  },
+  "rootFolderDeletionError": "The root folder can not be deletet.",
+  "@rootFolderDeletionError": {
+    "description": "The root folder can and may not be deleted!"
   }
+  
 }

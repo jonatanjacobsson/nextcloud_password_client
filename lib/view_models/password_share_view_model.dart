@@ -1,6 +1,5 @@
 // Project imports:
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:http/src/response.dart';
 import 'package:nextcloud_password_client/constants/api_constants.dart';

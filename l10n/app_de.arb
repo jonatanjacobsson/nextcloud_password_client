@@ -311,13 +311,17 @@
   "@share": {
     "description": "manage password shares"
   },
-  "passwordRemoteUpdateError": "Das Password konnte auf dem Server nicht aktualisiert werden. Die Änderungen wurden lokal gespeichert und könnten später vom Server wieder überschrieben werden!",
-  "@passwordRemoteUpdateError": {
-    "description": "the password could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+  "localChangesOverwriteHint": "Die Änderungen wurden lokal gespeichert und könnten später vom Server wieder überschrieben werden!",
+  "@localChangesOverwriteHint": {
+    "description": "Die Änderng konnte nicht von der API verarbeitet werden. Die lokalen Änderungen werden eventuell überschrieben, wenn der Hintergrundprozess die Daten vom Server abruft"
   },
-  "folderRemoteUpdateError": "Der Ordner konnte auf dem Server nicht aktualisiert werden. Die Änderungen wurden lokal gespeichert und könnten später vom Server wieder überschrieben werden!",
+  "passwordRemoteUpdateError": "Das Password konnte auf dem Server nicht aktualisiert werden. ",
+  "@passwordRemoteUpdateError": {
+    "description": "Das Passwort konnte durch die API nicht geändert werden."
+  },
+  "folderRemoteUpdateError": "Der Ordner konnte auf dem Server nicht aktualisiert werden.",
   "@folderRemoteUpdateError": {
-    "description": "the folder could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+    "description": "the folder could not be updated by the api."
   },
   "passwordMenu": "Passwordoptionen",
   "@passwordMenu": {
@@ -446,5 +450,13 @@
   "notYetImplemented": "Derzeit nicht implementiert.",
   "@notYetImplemented": {
     "description": "Benachrichtigung, dass etwass derzeit nicht implementiertist."
+  },
+  "folderRemoteDeletionError": "Der Ordner konnte auf dem Server nicht gelöscht werden. ",
+  "@folderRemoteDeletionError": {
+    "description": "Der Ordner konnte von der API nicht gelöscht werden."
+  },
+  "rootFolderDeletionError": "Der Hauptordner kann nicht gelöscht werden.",
+  "@rootFolderDeletionError": {
+    "description": "Der Hauptordner kann und darf nicht gelöscht werden!"
   }
 }

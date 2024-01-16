@@ -7,13 +7,14 @@ import 'package:nextcloud_password_client/models/config_model.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 
 class ConfigViewModel extends ConfigModel implements ViewModelInterface {
+  
   ConfigModel _configModel = ConfigModel();
   DataAccessLayer dataAccessLayer;
 
   @override
   Future<void> initialize() async {
     loadModel();
-    refreshViewModel();
+    refreshViewModels();
   }
 
   ConfigViewModel({DataAccessLayer? dataAccessLayer})
@@ -65,12 +66,12 @@ class ConfigViewModel extends ConfigModel implements ViewModelInterface {
   }
 
   @override
-  void refreshDataModel() {
+  void refreshDataModels() {
     refreshModel(fromModel: this, toModel: _configModel);
   }
 
   @override
-  void refreshViewModel() {
+  void refreshViewModels() {
     refreshModel(fromModel: _configModel, toModel: this);
   }
 
@@ -90,7 +91,7 @@ class ConfigViewModel extends ConfigModel implements ViewModelInterface {
 
   @override
   void persistModel([bool firstBool = false, bool secondBool = false]) async {
-    refreshDataModel();
+    refreshDataModels();
     dataAccessLayer.persistConfig(_configModel);
   }
 
@@ -102,6 +103,6 @@ class ConfigViewModel extends ConfigModel implements ViewModelInterface {
   @override
   void handleLogout() {
     _configModel = ConfigModel();
-    refreshViewModel();
+    refreshViewModels();
   }
 }

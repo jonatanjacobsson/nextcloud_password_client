@@ -22,7 +22,10 @@ class NextcloudUserProvider {
   }
  
   static void shareWithuser(String password, String user) async{
-    HttpUtils().httpPost(apiShareWithUser,body: jsonEncode({'password':password, 'receiver':user})).then((response) => print(response.statusCode));
-
+   http.Response shareWithUserResponse = await HttpUtils().httpPost(apiShareWithUser,body: 
+      jsonEncode({'password':password, 'receiver':user}));
+   if (shareWithUserResponse.statusCode == 200) {
+   
+   }
   }
 }

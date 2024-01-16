@@ -1,13 +1,10 @@
 // Project imports:
 import 'dart:convert';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_styled_toast/flutter_styled_toast.dart';
-import 'package:nextcloud_password_client/constants/api_constants.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:nextcloud_password_client/models/folder_model.dart';
+import 'package:nextcloud_password_client/provider/nextcloud_folder_provider.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
-import 'package:http/http.dart' as http;
-import 'package:nextcloud_password_client/utils/http_utils.dart';
 
 class FolderViewModel extends FolderModel {
   DataAccessLayer dataAccessLayer = DataAccessLayer();
@@ -77,26 +74,23 @@ class FolderViewModel extends FolderModel {
   }
 
   @override
-  Future<void> setFavorite(BuildContext context, bool newFavorite) async {
+  Future<String> setFavorite(BuildContext context, bool newFavorite) async {
     favorite = newFavorite;
     _folderModel.favorite = favorite;
     dataAccessLayer.saveFolder(_folderModel);
     notifyListeners();
-    http.Response folderUpdateResponse = await HttpUtils()
-        .httpUpdate(apiPatchFolderUpdate, body: getBodyForFavoriteUpdate());
-    if (folderUpdateResponse.statusCode == 200) {
-      var body = json.decode(folderUpdateResponse.body);
+    FolderViewModel remoteModel =  await NextcloudFolderProvider.setFolderToFavorite(getBodyForFavoriteUpdate());
+    if (remoteModel.id.isNotEmpty) {
       FolderViewModel revision = FolderViewModel.fromModel(this);
-      revision.id = body['revision'];
+      revision.id = remoteModel.id;
       revision.favorite = !revision.favorite;
       revisionViewModels.add(revision);
       revisions.add(revision._folderModel);
+      notifyListeners();
+      return "";
     } else {
-      showToast(AppLocalizations.of(context)!.passwordRemoteUpdateError,
-          duration: const Duration(seconds: 5), context: context);
+      return AppLocalizations.of(context)!.folderRemoteUpdateError + AppLocalizations.of(context)!.localChangesOverwriteHint;
     }
-
-    notifyListeners();
   }
 
   getBodyForFavoriteUpdate() {
@@ -133,5 +127,40 @@ class FolderViewModel extends FolderModel {
       models.add(FolderViewModel.fromMap(revision));
     }
     return models;
+  }
+
+  Future<bool> updateFolder() async{
+    dataAccessLayer.saveFolder(this);
+    return await NextcloudFolderProvider.updateFolder(getBodyForUpdate());
+  }
+
+  String getBodyForUpdate() {
+    return jsonEncode({
+        'id': id,
+        'label': label,
+        'parent': parent,
+        'cseType': cseType,
+        'cseKey': cseKey,
+        'favorite': favorite,
+        'hidden': hidden
+      });
+  }
+
+  Future<bool> createFolder() async{
+    
+    FolderViewModel remoteFolder = await NextcloudFolderProvider.createFolder(getBodyForCreation());
+    if(remoteFolder.id.isNotEmpty){
+        id = remoteFolder.id;
+    }
+    return remoteFolder.id.isNotEmpty;
+  }
+
+  String getBodyForCreation() {
+    return jsonEncode({
+        'label': label,
+        'parent': parent,
+        'cseType': cseType,
+        'cseKey': cseKey
+      });
   }
 }

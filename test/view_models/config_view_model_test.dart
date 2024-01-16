@@ -61,7 +61,7 @@ void main() {
         ConfigViewModel(dataAccessLayer: dataAccessLayer);
     configViewModel.refreshRateInSeconds = 30;
     expect(configViewModel.props == configViewModel.configModel.props, false);
-    configViewModel.refreshDataModel();
+    configViewModel.refreshDataModels();
     expect(configViewModel.props, configViewModel.configModel.props);
   });
 
@@ -71,7 +71,7 @@ void main() {
     expect(configViewModel.props, configViewModel.configModel.props);
     configViewModel.configModel.loginSucceeded = true;
     expect(configViewModel.props == configViewModel.configModel.props, false);
-    configViewModel.refreshViewModel();
+    configViewModel.refreshViewModels();
     expect(configViewModel.props, configViewModel.configModel.props);
   });
   test('handle logout', () {

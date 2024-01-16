@@ -28,7 +28,7 @@ void main() {
         credentialsViewModel.props ==
             credentialsViewModel.credentialsModel.props,
         false);
-    credentialsViewModel.refreshDataModel();
+    credentialsViewModel.refreshDataModels();
     expect(credentialsViewModel.props,
         credentialsViewModel.credentialsModel.props);
   });
@@ -43,7 +43,7 @@ void main() {
         credentialsViewModel.props ==
             credentialsViewModel.credentialsModel.props,
         false);
-    credentialsViewModel.refreshViewModel();
+    credentialsViewModel.refreshViewModels();
     expect(credentialsViewModel.props,
         credentialsViewModel.credentialsModel.props);
   });
