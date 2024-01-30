@@ -6,7 +6,7 @@ import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:provider/provider.dart';
 
 class PasswordLabel extends StatefulWidget {
-  const PasswordLabel(String text, {Key? key}) : super(key: key);
+  const PasswordLabel(String text, {super.key});
   @override
   PasswordLabelState createState() => PasswordLabelState();
 }

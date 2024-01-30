@@ -2,8 +2,7 @@
 import 'package:nextcloud_password_client/exceptions/general_exception.dart';
 
 class CredentialsException extends GeneralException {
-  CredentialsException(String msg, int errorCode)
-      : super(msg, errorCode: errorCode);
+  CredentialsException(super.msg, int errorCode) : super(errorCode: errorCode);
 
   @override
   String toString() {

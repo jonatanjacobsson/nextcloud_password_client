@@ -2,6 +2,5 @@
 import 'package:flutter/material.dart';
 
 class Label extends Text {
-  const Label(String text, {TextStyle? style, Key? key})
-      : super(text, key: key, style: style);
+  const Label(super.text, {super.style, super.key});
 }

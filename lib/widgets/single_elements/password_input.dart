@@ -8,13 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/general_text_input.dart';
 
 class PasswordText extends GeneralTextInput {
-  const PasswordText(textEditingController,
-      {key, labelText, errorText, onChanged})
-      : super(textEditingController,
-            key: key,
-            labelText: labelText,
-            errorText: errorText,
-            onChanged: onChanged);
+  const PasswordText(super.textEditingController,
+      {super.key, super.labelText, super.errorText, super.onChanged});
 
   @override
   _PasswordTextFieldState createState() => _PasswordTextFieldState();
@@ -57,8 +52,7 @@ class PasswordInputDeco extends GeneralInputDeco {
 }
 
 class PasswordTextField extends GeneralTextField {
-  const PasswordTextField(controller, obscureText, decoration,
-      {Key? key, ValueChanged<String>? onChanged})
-      : super(controller, decoration,
-            key: key, obscureText: obscureText, onChanged: onChanged);
+  const PasswordTextField(super.controller, obscureText, super.decoration,
+      {super.key, super.onChanged})
+      : super(obscureText: obscureText);
 }

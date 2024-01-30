@@ -6,7 +6,7 @@ import 'package:nextcloud_password_client/screens/window_border.dart';
 import 'package:nextcloud_password_client/widgets/settings/settings.dart';
 
 class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({Key? key}) : super(key: key);
+  const SettingsScreen({super.key});
 
   @override
   State<StatefulWidget> createState() => SettingsScreenState();

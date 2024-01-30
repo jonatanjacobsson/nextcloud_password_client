@@ -39,12 +39,11 @@ class GeneralTextInput extends StatefulWidget {
   final String? errorText;
   final ValueChanged<String>? onChanged;
   const GeneralTextInput(this.textEditingController,
-      {Key? key,
+      {super.key,
       this.labelText,
       this.prefixText,
       this.errorText,
-      this.onChanged})
-      : super(key: key);
+      this.onChanged});
 
   @override
   GeneralTextInputState createState() => GeneralTextInputState();
@@ -66,17 +65,12 @@ class GeneralTextInputState extends State<GeneralTextInput> {
 
 class GeneralInputDeco extends InputDecoration {
   const GeneralInputDeco(
-      {isDense = false,
-      suffixIcon,
-      labelText = '',
-      prefixText = '',
-      String? errorText})
+      {super.isDense = false,
+      super.suffixIcon,
+      super.labelText = '',
+      super.prefixText = '',
+      super.errorText})
       : super(
-          isDense: isDense,
-          suffixIcon: suffixIcon,
-          labelText: labelText,
-          prefixText: prefixText,
-          errorText: errorText,
           border: const UnderlineInputBorder(),
         );
 }
@@ -84,14 +78,10 @@ class GeneralInputDeco extends InputDecoration {
 class GeneralTextField extends TextField {
   const GeneralTextField(
       TextEditingController controller, InputDecoration decoration,
-      {obscureText = false, ValueChanged<String>? onChanged, Key? key})
+      {super.obscureText = false, super.onChanged, super.key})
       : super(
             obscuringCharacter: '*',
-            obscureText: obscureText,
             showCursor: true,
-            maxLength: 50,
-            onChanged: onChanged,
             decoration: decoration,
-            controller: controller,
-            key: key);
+            controller: controller);
 }

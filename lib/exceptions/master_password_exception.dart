@@ -2,8 +2,8 @@
 import 'package:nextcloud_password_client/exceptions/general_exception.dart';
 
 class MasterPasswordException extends GeneralException {
-  MasterPasswordException(String msg, int errorCode)
-      : super(msg, errorCode: errorCode);
+  MasterPasswordException(super.msg, int errorCode)
+      : super(errorCode: errorCode);
 
   @override
   String toString() {

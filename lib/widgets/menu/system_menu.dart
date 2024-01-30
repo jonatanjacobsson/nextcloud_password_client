@@ -11,12 +11,7 @@ import 'package:nextcloud_password_client/widgets/menu/selection_handler.dart';
 class MyPopUpMenu<T> extends PopupMenuButton {
   final BuildContext context;
   const MyPopUpMenu(this.context,
-      {Key? key,
-      required PopupMenuItemBuilder itemBuilder,
-      String? tooltip,
-      Widget? child})
-      : super(
-            key: key, itemBuilder: itemBuilder, tooltip: tooltip, child: child);
+      {super.key, required super.itemBuilder, super.tooltip, super.child});
 
   @override
   PopupMenuItemSelected? get onSelected =>

@@ -10,7 +10,7 @@ import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 
 // ignore: must_be_immutable
 class ThemeSelectionDropDown extends StatefulWidget {
-  const ThemeSelectionDropDown({Key? key}) : super(key: key);
+  const ThemeSelectionDropDown({super.key});
 
   @override
   // ignore: library_private_types_in_public_api

@@ -41,7 +41,7 @@ Widget serverConnection(BuildContext context) {
 class ConnectionCheckButton extends StatefulWidget {
   static bool _loading = false;
   static _ConnectionCheckButtonState state = _ConnectionCheckButtonState();
-  const ConnectionCheckButton({Key? key}) : super(key: key);
+  const ConnectionCheckButton({super.key});
 
   @override
   // ignore: no_logic_in_create_state

@@ -14,7 +14,7 @@ import 'package:nextcloud_password_client/widgets/local_copy.dart';
 import 'package:nextcloud_password_client/widgets/server_connection.dart';
 
 class LoginScreen extends StatelessWidget {
-  const LoginScreen({Key? key}) : super(key: key);
+  const LoginScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

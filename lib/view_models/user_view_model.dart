@@ -27,11 +27,11 @@ class UserViewModel extends UserModel {
     notifyListeners();
   }
 
-  void refreshViewModel(UserModel UserModel) {
-    refreshModel(fromModel: UserModel, toModel: this);
+  void refreshViewModel(UserModel userModel) {
+    refreshModel(fromModel: userModel, toModel: this);
   }
 
-  void refreshDataModel(UserViewModel UserViewModel) {
-    refreshModel(fromModel: UserViewModel, toModel: _userModel);
+  void refreshDataModel(UserViewModel userViewModel) {
+    refreshModel(fromModel: userViewModel, toModel: _userModel);
   }
 }

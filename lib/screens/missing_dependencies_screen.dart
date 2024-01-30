@@ -23,7 +23,7 @@ import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 // Project imports:
 
 class MissingDependenciesScreen extends StatefulWidget {
-  const MissingDependenciesScreen({Key? key}) : super(key: key);
+  const MissingDependenciesScreen({super.key});
 
   @override
   State<StatefulWidget> createState() => _MissingDependenciesScreenState();

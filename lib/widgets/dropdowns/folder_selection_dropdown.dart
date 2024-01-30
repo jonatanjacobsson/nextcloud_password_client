@@ -15,7 +15,7 @@ import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 
 // ignore: must_be_immutable
 class FolderSelectionDropDown extends StatefulWidget {
-  FolderSelectionDropDown({Key? key}) : super(key: key);
+  FolderSelectionDropDown({super.key});
 
   FolderViewModel folder = FolderViewModel();
 
