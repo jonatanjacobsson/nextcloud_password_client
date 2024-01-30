@@ -12,16 +12,16 @@
 Nextcloud Passwords Client is a Flutter based application to manage passwords from the corresponding [Nextcloud Passwords](https://apps.nextcloud.com/apps/passwords) app. The focus is set to desktop clients, especially linux.<p/> <img src= "desktop_files/npc_logo.svg" height="200" width="200"/>
 
 ### Screenshots
-  <img src="assets/login_screen.jpg height="200" width="200"/>
-  <img src="assets/main_screen.jpg height="200" width="200"/>
-  <img src="assets/navigation_tree.jpg height="200" width="200"/>
-  <img src="assets/password_grid.jpg height="200" width="200"/>
-  <img src="assets/password_search.jpg height="200" width="200"/>
-  <img src="assets/password_details.jpg height="200" width="200"/>
-  <img src="assets/password_notes.jpg height="200" width="200"/>
-  <img src="assets/password_sharing.jpg height="200" width="200"/>
-  <img src="assets/password_revisions.jpg height="200" width="200"/>
-  <img src="assets/language_support.jpg.jpg height="200" width="200"/>
+<img src="assets/login_screen.jpg" height="200" width="200"/>
+<img src="assets/main_screen.jpg" height="200" width="200"/>
+<img src="assets/navigation_tree.jpg" height="200" width="200"/>
+<img src="assets/password_grid.jpg" height="200" width="200"/>
+<img src="assets/password_search.jpg" height="200" width="200"/>
+<img src="assets/password_details.jpg" height="200" width="200"/>
+<img src="assets/password_notes.jpg" height="200" width="200"/>
+<img src="assets/password_sharing.jpg" height="200" width="200"/>
+<img src="assets/password_revisions.jpg" height="200" width="200"/>
+<img src="assets/language_support.jpg" height="200" width="200"/>
 
 ## Get it from
 
