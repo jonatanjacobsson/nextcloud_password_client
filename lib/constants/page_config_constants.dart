@@ -9,16 +9,19 @@ PageConfiguration loginPageConfig = PageConfiguration(
     path: routingPathLogin,
     uiPage: RoutingPath.login,
     currentPageAction: null);
+
 PageConfiguration settingsPageConfig = PageConfiguration(
     key: pageKeySettings,
     path: routingPathSettings,
     uiPage: RoutingPath.settings,
     currentPageAction: null);
+
 PageConfiguration passwordScreenPageConfig = PageConfiguration(
     key: pageKeyPasswordScreen,
     path: routingPathPasswordScreen,
     uiPage: RoutingPath.passwordScreen,
     currentPageAction: null);
+    
 PageConfiguration missingDependenciesPageConfig = PageConfiguration(
     key: pageKeymissingDependenciesScreen,
     path: routingPathMissingDependenciesScreen,

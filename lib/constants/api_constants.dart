@@ -1,7 +1,7 @@
 const apiProtocol = 'https://';
 const apiGetUsers = '/index.php/apps/passwords/api/1.0/share/partners';
 const apiShareWithUser = 
-'/index.php/apps/passwords/api/1.0/share/create';
+    '/index.php/apps/passwords/api/1.0/share/create';
 const apiShareUpdate = '/index.php/apps/passwords/api/1.0/share/update';
 const apiShareDelete = '/index.php/apps/passwords/api/1.0/share/delete';
 const apiSessionRequest = '/index.php/apps/passwords/api/1.0/session/request';

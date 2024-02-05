@@ -12,55 +12,53 @@ part 'password_model.g.dart';
 
 @HiveType(typeId: 4)
 class PasswordModel extends BaseModel {
-  @HiveField(13)
 
   /// Username associated with the password
+  @HiveField(13)
   String username = '';
-  @HiveField(14)
 
   /// The actual password
+  @HiveField(14)
   String password = '';
-  @HiveField(15)
 
   ///Url of the website
+  @HiveField(15)
   String url = '';
-  @HiveField(16)
 
   /// Notes for the password. Can be formatted with Markdown
+  @HiveField(16)
   String notes = '';
-  @HiveField(17)
 
   /// Custom fields created by the user. (See custom fields)
+  @HiveField(17)
   String customFields = '';
-  @HiveField(18)
 
   /// Security status level of the password (0 = ok, 1 = user rules violated, 2 = breached)
+  @HiveField(18)
   int status = 0;
-  @HiveField(19)
 
   /// Specific code for the current security status (GOOD, OUTDATED, DUPLICATE, BREACHED)
+  @HiveField(19)
   String statusCode = '';
-  @HiveField(20)
 
   /// SHA1 hash of the password
+  @HiveField(20)
   String hash = '';
-  @HiveField(21)
 
   /// UUID of the current folder of the password
+  @HiveField(21)
   String folder = '';
 
-  @HiveField(22)
-
   /// UUID of the share if the password was shared by someone else with the user
+  @HiveField(22)
   PasswordShareModel share = PasswordShareModel();
-  @HiveField(23)
 
   /// True if the password is shared with other users
+  @HiveField(23)
   bool shared = false;
 
-  @HiveField(24)
-
   /// Specifies if the encrypted properties can be changed. Might be false for shared passwords
+  @HiveField(24)
   bool editable = false;
 
   ///list of all revisions
@@ -99,5 +97,7 @@ class PasswordModel extends BaseModel {
       shares,
       favIconString
     ]);
+
   PasswordModel();
+
 }

@@ -7,8 +7,9 @@ import 'dart:async';
 // Flutter imports:
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:nextcloud_password_client/main.dart';
 import 'package:nextcloud_password_client/provider/nextcloud_user_provider.dart';
+import 'package:nextcloud_password_client/view_models/folder_view_model.dart';
+import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/view_models/user_list_view_model.dart';
 
 // Package imports:
@@ -37,75 +38,112 @@ import 'package:nextcloud_password_client/widgets/dialogues/master_password_dial
 import 'package:nextcloud_password_client/widgets/loading_overlay.dart';
 
 class NextcloudProvider {
+
   static late String url;
   static late String userName;
   static late String password;
   static late String session;
   static Timer? timer;
+
   static Future<void> retrieveObjects(
       BuildContext context, int waitTime) async {
+
     if (timer != null) {
       timer!.cancel();
     }
+
     timer = Timer.periodic(Duration(seconds: waitTime), (_) async {
+      
+      Map<String,List<FolderViewModel>> folderViewModels = context.read<FolderListViewModel>().folderViewModels;
+      Map<String, List<PasswordViewModel>> passwordViewModels = context.read<PasswordListViewModel>().passwordViewModels;
+      
       if (((userName.isNotEmpty && password.isNotEmpty) ||
-              (context.read<FolderListViewModel>().folderViewModels.isEmpty &&
-                  context
-                      .read<PasswordListViewModel>()
-                      .passwordViewModels
-                      .isEmpty)) &&
+           (folderViewModels.isEmpty && passwordViewModels.isEmpty)) &&
           !context.read<ViewState>().inEditMode) {
+
         FolderListViewModel folderListViewModel =
             context.read<FolderListViewModel>();
+
         PasswordListViewModel passwordListViewModel =
             context.read<PasswordListViewModel>();
+
         ServerConfigViewModel serverConfigViewModel =
             context.read<ServerConfigViewModel>();
+
         TagListViewModel tagListViewModel = context.read<TagListViewModel>();
+        
         UserListViewModel userListViewModel =
             context.read<UserListViewModel>();
+
         try {
+
           await Future.wait([
+            
             receiveServerConfig(serverConfigViewModel),
             retrieveFolders(folderListViewModel),
             retrieveTags(tagListViewModel),
             retrievePasswords(passwordListViewModel, context),
             retrieveUsers(userListViewModel),
+            
           ]);
+
           passwordListViewModel.setPasswordsInitially(context);
+
           if (context.read<ConfigViewModel>().useLocalCopy) {
+
             serverConfigViewModel.persistConfig();
             folderListViewModel.persistModel();
             passwordListViewModel.persistModel();
             tagListViewModel.persistModel();
+
           }
-        } catch (e) {
+
+        } catch (error) {
+
           ConfigViewModel configViewModel = context.read<ConfigViewModel>();
+          
           if (configViewModel.loginSucceeded) {
+          
             configViewModel.loginSucceeded = false;
+
             await handleRelogin(context);
             await logIntoNextcloud(context, false);
+
             ViewState viewState = context.read<ViewState>();
+          
             if (viewState.credentialInputError ||
+          
                 viewState.masterPasswordInputError) {
+          
               return;
+          
             }
+          
           }
+        
         }
+      
       }
+   
     });
+  
   }
 
   static Future<void> retrievePasswords(
-      PasswordListViewModel passwordListViewModel, BuildContext context) async {
+    PasswordListViewModel passwordListViewModel, 
+    BuildContext context) async {
+
     passwordListViewModel.passwordViewModels =
         await NextcloudPasswordProvider.retrievePasswords(context);
+  
   }
 
-   static Future<void> retrieveUsers(
+  static Future<void> retrieveUsers(
       UserListViewModel userListViewModel) async {
+
     userListViewModel.userViewModels =
         await NextcloudUserProvider.retrieveUsers();
+  
   }
 
   static Future<void> retrieveFolders(
@@ -116,90 +154,153 @@ class NextcloudProvider {
 
   static Future<void> receiveServerConfig(
       ServerConfigViewModel serverConfigViewModel) async {
+
     serverConfigViewModel.serverConfigModel =
         await NextcloudServerConfigProvider.retrieveServerConfig();
+
   }
 
   static Future<void> retrieveTags(TagListViewModel tagListViewModel) async {
+
     tagListViewModel.tagViewModels = await NextcloudTagProvider.retrieveTags();
+ 
   }
 
   static Future<void> handleRelogin(BuildContext context) async {
+
     ConfigViewModel configViewModel = context.read<ConfigViewModel>();
+
     CredentialsViewModel credentialsViewModel =
         context.read<CredentialsViewModel>();
+
     ViewState viewState = context.read<ViewState>();
+
     url = apiProtocol + configViewModel.serverURL;
     userName = credentialsViewModel.userName;
     password = credentialsViewModel.password;
     session = configViewModel.session;
     bool ignoreMessage = viewState.ignoreMissingCredentials;
+    
     while ((userName.isEmpty || password.isEmpty) && ignoreMessage == false) {
+
       await CredentialDialogue.showCredentialsDialogue(context);
+
       ignoreMessage = viewState.ignoreMissingCredentials;
       userName = credentialsViewModel.userName;
       password = credentialsViewModel.password;
+
     }
+
   }
 
   static Future<void> logIntoNextcloud(
-      BuildContext context, bool displayLoadingOverlay) async {
+      BuildContext context, 
+      bool displayLoadingOverlay) async {
+
     ViewState viewState = context.read<ViewState>();
+
     if (displayLoadingOverlay) {
+    
       LoadingOverlay.of(context).show();
+    
     }
+    
     while (true) {
+    
       try {
+    
         await NextcloudAuthProvider().handleLogin(context);
 
         handleSuccessfulLogin(context);
+
         if (displayLoadingOverlay) {
+
           LoadingOverlay.of(context).hide();
+
         }
+
         break;
-      } catch (e) {
-        if (e is GeneralException) {
-          GeneralException exception = e;
-          if (e.runtimeType == MasterPasswordException) {
+
+      } catch (error) {
+
+        if (error is GeneralException) {
+
+          GeneralException exception = error;
+          
+          if (error.runtimeType == MasterPasswordException) {
+
             if (exception.errorCode == masterpasswordWrongErrorCode) {
+
               viewState.masterPasswordInputError = true;
+
             }
+
             if (displayLoadingOverlay) {
+
               LoadingOverlay.of(context).hide();
+
             }
+
             await MasterPasswordDialogue.showMasterPasswordDialogue(context);
+            
             if (displayLoadingOverlay) {
+            
               LoadingOverlay.of(context).show();
+            
             }
+            
             if (viewState.masterPasswordInputAnswer) {
+            
               if (displayLoadingOverlay) {
+            
                 LoadingOverlay.of(context).hide();
+            
               }
+            
               return;
+            
             }
-          } else if (e.runtimeType == CredentialsException) {
+
+          } else if (error.runtimeType == CredentialsException) {
+
             viewState.credentialInputError = true;
+            
             if (displayLoadingOverlay) {
+            
               LoadingOverlay.of(context).hide();
+            
             }
+            
             return;
           }
+
         }
+
       }
+    
     }
+
   }
 
   static void handleSuccessfulLogin(BuildContext context) {
+
     ConfigViewModel configViewModel = context.read<ConfigViewModel>();
+    
     ViewState viewState = context.read<ViewState>();
+    
     configViewModel.loginSucceeded = true;
     viewState.credentialInputError = false;
     viewState.masterPasswordInputError = false;
     viewState.clientPasswordInputError = false;
     configViewModel.persistModel();
+    
     context.read<CredentialsViewModel>().persistModel(
-        configViewModel.saveCredentials, configViewModel.saveMasterPassword);
+        configViewModel.saveCredentials, 
+        configViewModel.saveMasterPassword
+      );
+
     viewState.isLoggedIn = true;
     viewState.clientAuthenticated = true;
   }
+  
 }

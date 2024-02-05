@@ -13,18 +13,27 @@ import 'package:nextcloud_password_client/view_models/user_view_model.dart';
 import 'package:provider/provider.dart';
 
 Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
+
   String owner = '';
+  
   if (password.passwordShareView.owner.toString().isNotEmpty) {
+  
     owner = password.passwordShareView.owner['name'];
+  
   }
+  
   return Column(
+  
     mainAxisSize: MainAxisSize.min,
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
+  
       Row(
         mainAxisSize: MainAxisSize.max,
         mainAxisAlignment: MainAxisAlignment.start,
-        children: [
+        children: 
+        
+        [
           owner.toString().isNotEmpty
               ? SizedBox(
                   width: 400,
@@ -35,74 +44,115 @@ Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
                 )
               : const SizedBox.shrink(),
         ],
+
       ),
+
       SizedBox(
         width: 400,
         child: 
+
         TypeAheadField<UserViewModel>(
           suggestionsCallback: (search) => context.read<UserListViewModel>().userViewModels,
           builder: (context, controller, focusNode) {
+            
             return TextField(
               controller: controller,
               focusNode: focusNode,
               autofocus: true,
-              decoration: InputDecoration(
+              decoration: 
+              
+              InputDecoration(
                 border: const OutlineInputBorder(),
                 labelText: AppLocalizations.of(context)!.searchUser,
               )
+
             );
+
           },
+
           itemBuilder: (context, user) {
+            
             return ListTile(
               title: Text(user.id),
               subtitle: Text(user.displayName),
             );
+
           },
+
           onSelected: (user) {
+            
             NextcloudUserProvider.shareWithuser(password.id, user.id);
           },
+
         ),
-      ),    
+
+      ),
+
       Expanded(
-        child: ListView.builder(
+        child: 
+        
+        ListView.builder(
           itemCount: password.shareViewModels.length,
           itemBuilder: (BuildContext context, int index) {
+
             PasswordShareViewModel passwordShareViewModel =
                 password.shareViewModels.elementAt(index);
+            
             return ListTile(
               hoverColor: Colors.black12,
               onTap: () {},
-              title: Row(
+              title: 
+              
+              Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 mainAxisSize: MainAxisSize.max,
                 children: [
+                  
                   Text(
                     passwordShareViewModel.receiver['name'],
                   ),
+
                   Expanded(
-                    child: Row(
+                    child: 
+                    
+                    Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       mainAxisSize: MainAxisSize.min,
                       children: [
+
                         IconButton(
                             onPressed: () {passwordShareViewModel.updateEditable(); },
                             icon: const Icon(Icons.create_rounded)),
+                        
                         IconButton(
                             onPressed: () {passwordShareViewModel.updateShareable();}, icon: const Icon(Icons.share)),
+                        
                         IconButton(
                             onPressed: () {},
                             icon: const Icon(Icons.calendar_today)),
+                        
                         IconButton(
                             onPressed: () {passwordShareViewModel.deleteShare();}, icon: const Icon(Icons.delete))
                       ],
+
                     ),
+
                   ),
+
                 ],
+
               ),
+
             );
+
           },
+
         ),
+
       ),
+
     ],
+
   );
+  
 }

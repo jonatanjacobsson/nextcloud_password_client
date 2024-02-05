@@ -13,38 +13,61 @@ import 'package:nextcloud_password_client/widgets/menu/menu_row.dart';
 const borderColor = Color(0xFF805306);
 
 PreferredSize getWindowBorder(BuildContext context, bool createMenus) {
+
   return PreferredSize(
     preferredSize: const Size.fromHeight(35.0),
-    child: AppBar(
+    child: 
+    
+    AppBar(
       flexibleSpace: WindowBorder(
         color: const Color(0xFF805306),
         width: 1,
         child: getWindow(context, createMenus),
       ),
+
     ),
+
   );
+
 }
 
 const sidebarColor = Color(0xFFF6A00C);
 
 Widget getWindow(BuildContext context, bool createMenus) {
   return Column(children: [
+    
     WindowTitleBarBox(
-      child: Row(
+      child: 
+
+      Row(
         mainAxisSize: MainAxisSize.min,
         children: [
+          
           if (createMenus) ...[getMenuBar(context)],
           Expanded(
-            child: MoveWindow(
-              child: Container(
+            child: 
+
+            MoveWindow(
+              child: 
+            
+              Container(
                   alignment: Alignment.center, child: const Text(appTitle)),
             ),
+
           ),
+
           const WindowButtons()
+        
         ],
+
       ),
+
     ),
-  ]);
+
+  ]
+  
+  );
+  
 }
 
 final buttonColors = WindowButtonColors(

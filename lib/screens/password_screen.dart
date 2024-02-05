@@ -34,39 +34,59 @@ class PasswordScreen extends StatefulWidget {
 }
 
 class _PasswordScreenState extends State<PasswordScreen> {
+
   MultiSplitViewController? folderSplitController;
   List<LogicalKeyboardKey> shortcut = [];
   MultiSplitViewController? passwordSplitController;
+  
   @override
   void initState() {
+  
     RawKeyboard.instance.addListener(_handleKeyDown);
+  
     ViewState viewState = context.read<ViewState>();
+  
     super.initState();
+  
     WidgetsBinding.instance.addPostFrameCallback((_) async {
+  
       if (context.read<CredentialsViewModel>().clientPassword.isNotEmpty) {
+  
         if (!viewState.clientAuthenticated) {
+  
           await showClientPasswordDialog(context);
+  
         }
+  
       }
+  
       if (viewState.relogin) {
+  
         await relogin(context);
+  
       }
+  
       NextcloudProvider.retrieveObjects(
           context, context.read<ConfigViewModel>().$refreshRateInSeconds);
     });
+
   }
 
   @override
   Widget build(BuildContext context) {
+
     if (folderSplitController == null) {
+    
       folderSplitController = MultiSplitViewController(areas: [
         Area(weight: context.read<ViewState>().folderSplitWeights[0]),
         Area(weight: context.read<ViewState>().folderSplitWeights[1])
       ]);
+
       passwordSplitController = MultiSplitViewController(areas: [
         Area(weight: context.read<ViewState>().passwordSplitWeights[0]),
         Area(weight: context.read<ViewState>().passwordSplitWeights[1])
       ]);
+
     }
 
     MultiSplitView passwordSplitView = MultiSplitView(
@@ -75,13 +95,17 @@ class _PasswordScreenState extends State<PasswordScreen> {
       axis: Axis.vertical,
       controller: passwordSplitController,
       children: [
+      
         Center(
           child: passwordGridScreen(context),
         ),
+      
         Center(
           child: passwordDetailScreen(context),
         ),
+
       ],
+
     );
 
     MultiSplitView folderSplit = MultiSplitView(
@@ -90,10 +114,13 @@ class _PasswordScreenState extends State<PasswordScreen> {
       onWeightChange: () => _saveFolderSplitWeights(context),
       children: [passwordFolderScreen(context), passwordSplitView],
     );
+
     Column content = Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
+        children: 
+        
+        <Widget>[
           SizedBox(
               height: 50,
               width: 200,
@@ -105,77 +132,122 @@ class _PasswordScreenState extends State<PasswordScreen> {
                       .read<PasswordListViewModel>()
                       .searchPasswords(context, value);
                 },
-              )),
+              
+              )
+              ),
+
           Expanded(
-            child: MultiSplitViewTheme(
+            child:
+            
+            MultiSplitViewTheme(
                 data: MultiSplitViewThemeData(
                     dividerThickness: 1,
                     dividerPainter:
-                        DividerPainters.background(color: Colors.white)),
+                        DividerPainters.background(color: Colors.white)
+                      ),
                 child: folderSplit),
           )
-        ]);
+
+        ]
+
+        );
 
     return context.watch<ViewState>().clientAuthenticated ||
             context.read<CredentialsViewModel>().clientPassword.isEmpty
-        ? Scaffold(appBar: getWindowBorder(context, true), body: content)
+        ? Scaffold(appBar: getWindowBorder(
+          context, true), 
+          body: content
+        )
         : Scaffold(
             appBar: getWindowBorder(context, true),
             body: const SizedBox.shrink());
   }
 
   void _handleKeyDown(RawKeyEvent value) {
+
     if (value is RawKeyDownEvent) {
+    
       final k = value.logicalKey;
       shortcut.add(k);
+    
     }
 
     if (value is RawKeyUpEvent) {
+    
       final k = value.logicalKey;
       shortcut.remove(k);
+    
     }
+    
     if ((shortcut.contains(LogicalKeyboardKey.controlLeft) ||
-            shortcut.contains(LogicalKeyboardKey.controlRight)) &&
+        shortcut.contains(LogicalKeyboardKey.controlRight)) &&
         shortcut.contains(LogicalKeyboardKey.keyC)) {
+
       String passwordID = context.read<ViewState>().selectedPassword;
       KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
+
       PasswordViewModel password =
           context.read<PasswordListViewModel>().getPasswordById(passwordID);
+
       Clipboard.setData(ClipboardData(
-          text: keyChain.decrypt(password.cseKey, password.password)));
+          text: keyChain.decrypt(
+            password.cseKey, 
+            password.password)
+          )
+        );
+    
     }
 
     if ((shortcut.contains(LogicalKeyboardKey.controlLeft) ||
             shortcut.contains(LogicalKeyboardKey.controlRight)) &&
         shortcut.contains(LogicalKeyboardKey.keyB)) {
+
       String passwordID = context.read<ViewState>().selectedPassword;
       KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
+      
       PasswordViewModel password =
           context.read<PasswordListViewModel>().getPasswordById(passwordID);
+      
       Clipboard.setData(ClipboardData(
-          text: keyChain.decrypt(password.cseKey, password.username)));
+          text: keyChain.decrypt(
+            password.cseKey, 
+            password.username
+          )
+        )
+      );
+    
     }
   }
 
+
   Future<void> relogin(BuildContext context) async {
+
     await NextcloudProvider.handleRelogin(context);
+  
   }
 
   Future<void> showClientPasswordDialog(BuildContext context) async {
+
     await ClientPasswordDialogue.showClientPasswordDialogue(context);
+  
   }
 
   void _savePasswordSplitWeights(BuildContext context) {
+  
     context.read<ViewState>().passwordSplitWeights = [
       passwordSplitController!.areas[0].weight!.toDouble(),
       passwordSplitController!.areas[1].weight!.toDouble()
     ];
+  
   }
 
   void _saveFolderSplitWeights(BuildContext context) {
+  
     context.read<ViewState>().folderSplitWeights = [
       folderSplitController!.areas[0].weight!.toDouble(),
       folderSplitController!.areas[1].weight!.toDouble()
     ];
+  
   }
+
 }

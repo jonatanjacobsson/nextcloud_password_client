@@ -43,7 +43,7 @@
   "@saveCredentials": {
     "description": "checkbox if the user wants to save the credentials on local hard drive"
   },
-  "continueText": "continue",
+  "continueText": "Continue",
   "@continueText": {},
   "enterMasterPassword": "Please enter your masterpassword",
   "@enterMasterPassword": {

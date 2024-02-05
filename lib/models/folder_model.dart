@@ -8,15 +8,18 @@ part 'folder_model.g.dart';
 
 @HiveType(typeId: 3)
 class FolderModel extends BaseModel {
-  @HiveField(13)
-
+  
   /// UUID of the parent folder
+  @HiveField(13)
   String parent = '';
 
+  /// every passwords object gets revisions if changed
   @HiveField(14)
   List<FolderModel> revisions = [];
 
   @override
   List<Object?> get props => super.props..addAll([parent, revision]);
+  
   FolderModel();
+
 }

@@ -16,6 +16,7 @@ import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/widgets/password_details/general_password_information_row.dart';
 
 Widget passwordDetailScreen(BuildContext context) {
+
   PasswordViewModel password = context
       .watch<PasswordListViewModel>()
       .getPasswordById(context.watch<ViewState>().selectedPassword);
@@ -26,46 +27,83 @@ Widget passwordDetailScreen(BuildContext context) {
       : DefaultTabController(
           length: 4, // length of tabs
           initialIndex: 0,
-          child: Column(
+          child: 
+          
+          Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.max,
-            children: <Widget>[
+            children: 
+            
+            <Widget>[
               generalPasswordInformationRow(context, password),
+            
               SizedBox(
                 height: 30,
-                child: TabBar(
+                child: 
+                
+                TabBar(
                   labelColor: Colors.green,
                   unselectedLabelColor: Colors.black,
                   tabs: [
+                   
                     Tab(text: AppLocalizations.of(context)!.detailsColumn),
+                   
                     Tab(text: AppLocalizations.of(context)!.notesColumn),
+                   
                     Tab(text: AppLocalizations.of(context)!.share),
+                   
                     Tab(text: AppLocalizations.of(context)!.revisionColumn),
                   ],
+
                 ),
+
               ),
+
               Expanded(
-                child: Container(
-                  decoration: const BoxDecoration(
-                      border: Border(
+                child: 
+                
+                Container(
+                  
+                  decoration: const
+                   BoxDecoration(
+
+                      border: 
+                      Border(
                           top: BorderSide(color: Colors.grey, width: 0.5))),
-                  child: TabBarView(
-                    children: <Widget>[
+                  
+                  child: 
+                  
+                  TabBarView(
+                    children: 
+                    
+                    <Widget>[
+                    
                       Container(child: getPasswordDetailTab(context, password)),
+                    
                       Container(
                         child: getPasswordNotesTab(context, password),
                       ),
+                    
                       Container(
                         child: getPasswordShareTab(context, password),
                       ),
+                    
                       Container(
                         child: getPasswordRevisionTab(context, password),
                       ),
+
                     ],
+
                   ),
+
                 ),
+
               )
+
             ],
+
           ),
+
         );
+        
 }

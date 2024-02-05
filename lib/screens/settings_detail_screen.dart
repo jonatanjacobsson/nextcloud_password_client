@@ -16,34 +16,47 @@ import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 
 Widget settingsDetailScreen(
-    BuildContext context, SettingsItems selectedSetting) {
+    BuildContext context, 
+    SettingsItems selectedSetting) {
+
   switch (selectedSetting) {
+    
     case SettingsItems.login:
+    
       return TextButton(
         onPressed: () {
           context.read<ViewState>().handleLogout(context);
         },
         child: Text(AppLocalizations.of(context)!.logout),
       );
+
     case SettingsItems.system:
+      
       return Container(
         alignment: Alignment.center,
         child: Expanded(
-          child: Column(
+          child: 
+          
+          Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,
             children: [
+
               LocaleSwitcher.menu(
                   title: AppLocalizations.of(context)!.languageSelection),
+              
               const Divider(height: 2, color: Colors.black),
+              
               Text(AppLocalizations.of(context)!.syncRate),
+              
               TextField(
                 controller: TextFieldController.refreshRateController,
                 keyboardType: TextInputType.number,
                 showCursor: true,
                 inputFormatters: [FilteringTextInputFormatter.digitsOnly],
               ),
+              
               TextButton(
                   onPressed: () {
                     context.read<ConfigViewModel>().refreshRateInSeconds =
@@ -54,15 +67,25 @@ Widget settingsDetailScreen(
                         int.parse(
                             TextFieldController.refreshRateController.text));
                   },
-                  child: Text(AppLocalizations.of(context)!.save))
+
+                  child: 
+                  Text(AppLocalizations.of(context)!.save))
             ],
+
           ),
+
         ),
+
       );
+
     case SettingsItems.themes:
+  
       return const ThemeSelectionDropDown();
 
     case SettingsItems.about:
+  
       return Text(AppLocalizations.of(context)!.about);
+  
   }
+
 }

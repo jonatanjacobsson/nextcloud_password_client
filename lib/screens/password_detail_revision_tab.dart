@@ -13,32 +13,58 @@ import 'package:nextcloud_password_client/widgets/dialogues/password_revision_di
 import 'package:nextcloud_password_client/widgets/formatted_date.dart';
 
 Widget getPasswordRevisionTab(
-    BuildContext context, PasswordViewModel password) {
+    BuildContext context, 
+    PasswordViewModel password) {
+
   KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
+  
   return ListView.builder(
+  
     itemCount: password.revisionViewModels.length,
     itemBuilder: (BuildContext context, int index) {
+
       PasswordViewModel passwordRevisionMViewModel =
           password.revisionViewModels.elementAt(index);
+      
       String date = formattedDate(
-          passwordRevisionMViewModel.created.toString().toString());
+        passwordRevisionMViewModel.created.toString().toString()
+      );
 
       return ListTile(
+
         onTap: () async {
+        
           await PasswordRevisionDialouge.showPasswordRevisionDialogue(
               context, passwordRevisionMViewModel);
+        
         },
-        title: Text(keyChain.decrypt(passwordRevisionMViewModel.cseKey,
-            passwordRevisionMViewModel.label)),
-        subtitle: Text(date),
-        trailing: IconButton(
+
+        title: 
+        
+        Text(keyChain.decrypt(
+          passwordRevisionMViewModel.cseKey,
+          passwordRevisionMViewModel.label)
+        ),
+        
+        subtitle: 
+        Text(date),
+        
+        trailing: 
+        IconButton(
           icon: const Icon(Icons.restore),
           onPressed: () => ConfirmPasswordrevisionDialouge
               .showConfirmPasswordrevisionDialouge(
-                  context, passwordRevisionMViewModel.id),
+                context, 
+                passwordRevisionMViewModel.id
+              ),
         ),
+
         leading: const Icon(Icons.eleven_mp),
+  
       );
+
     },
+
   );
+
 }

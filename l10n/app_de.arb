@@ -43,9 +43,9 @@
   "@saveCredentials": {
     "description": "Abfrage, ob der Nutzer seine Anmeldedaten lokal speichern möchte"
   },
-  "continueText": "weiter",
+  "continueText": "Weiter",
   "@continueText": {
-    "description": "Button-Text weiter"
+    "description": "Button-Text Weiter"
   },
   "enterMasterPassword": "Bitte das Masterpasswort eingeben",
   "@enterMasterPassword": {

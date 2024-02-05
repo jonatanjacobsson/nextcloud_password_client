@@ -10,6 +10,7 @@ import 'package:nextcloud_password_client/view_models/password_list_view_model.d
 import 'package:nextcloud_password_client/widgets/folder_tree.dart';
 
 Widget passwordFolderScreen(BuildContext context) {
+  
   return context.watch<PasswordListViewModel>().passwordViewModels.isEmpty ||
           context.watch<ViewState>().hideData
       ? const CircularProgressIndicator()

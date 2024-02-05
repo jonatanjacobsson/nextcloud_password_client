@@ -9,58 +9,58 @@ part 'base_model.g.dart';
 
 @HiveType(typeId: 13)
 class BaseModel extends PasswordObjectsInterface with EquatableMixin {
-  @HiveField(0)
-
   /// The UUID of the object
+  @HiveField(0)
   String id = '';
-  @HiveField(1)
 
   /// User defined label of the object
+  @HiveField(1)
   String label = '';
-  @HiveField(2)
 
   /// UUID of the current revision
+  @HiveField(2)
   String revision = '';
-  @HiveField(3)
-
+  
   /// Type of the used client side encryption
+  @HiveField(3)
   String cseType = '';
-  @HiveField(4)
 
   /// UUID of the key used for client side encryption
+  @HiveField(4)
   String cseKey = '';
-  @HiveField(5)
 
   /// Type of the used server side encryption
+  @HiveField(5)
   String sseType = '';
-  @HiveField(6)
 
   /// Name of the client which created this revision
+  @HiveField(6)
   String client = '';
-  @HiveField(7)
 
   /// Hides the folder in list / find actions
+  @HiveField(7)
   bool hidden = false;
-  @HiveField(8)
 
   /// True if the folder is in the trash
+  @HiveField(8)
   bool trashed = false;
-  @HiveField(9)
 
   /// True if the user has marked the folder as favorite
+  @HiveField(9)
   bool favorite = false;
-  @HiveField(10)
 
   /// Unix timestamp when the folder was created
+  @HiveField(10)
   int created = 0;
-  @HiveField(11)
 
   /// Unix timestamp when the folder was updated
+  @HiveField(11)
   int updated = 0;
-  @HiveField(12)
 
   /// Unix timestamp when the user last changed the folder name
+  @HiveField(12)
   int edited = 0;
+
 
   @override
   List<Object?> get props => [

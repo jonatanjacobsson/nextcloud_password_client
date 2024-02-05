@@ -12,6 +12,7 @@ import 'package:flutter_sodium/flutter_sodium.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:locale_switcher/locale_switcher.dart';
 import 'package:nextcloud_password_client/models/user_model.dart';
+import 'package:nextcloud_password_client/utils/logger.dart';
 import 'package:nextcloud_password_client/view_models/user_list_view_model.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
@@ -58,18 +59,9 @@ void main(List<String> args) async {
       appWindow.show();
     });
   }, (error, stackTrace) async {
-    final directory = await getApplicationDocumentsDirectory();
 
-    final path = '${directory.path}/$npcFolder';
-
-    final file = await File('$path/error.log').create(recursive: true);
-    var sink = file.openWrite(mode: FileMode.append);
-    sink.writeln('Unhandled Exception at ${DateTime.now().toString()}');
-    sink.writeln('-----------------------------------------------------');
-    sink.writeln(error.toString());
-    sink.writeln(stackTrace.toString());
-    await sink.flush();
-    await sink.close();
+    Logger.logError(error, stackTrace);
+    
   });
 }
 
