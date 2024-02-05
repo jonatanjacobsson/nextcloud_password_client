@@ -13,17 +13,21 @@ class ConfigViewModel extends ConfigModel implements ViewModelInterface {
 
   @override
   Future<void> initialize() async {
+
     loadModel();
     refreshViewModels();
+  
   }
 
   ConfigViewModel({DataAccessLayer? dataAccessLayer})
       : dataAccessLayer = dataAccessLayer ?? DataAccessLayer();
 
   int geTemporaryID() {
+  
     $temporaryID += 1;
     persistModel();
     return $temporaryID;
+  
   }
 
   @override
@@ -41,41 +45,62 @@ class ConfigViewModel extends ConfigModel implements ViewModelInterface {
   ConfigModel get configModel => _configModel;
 
   set selectedTheme(Themes theme) {
+
     $selectedTheme = theme;
     notifyListeners();
+
   }
 
   set refreshRateInSeconds(int refreshRate) {
+
     $refreshRateInSeconds = refreshRate;
     notifyListeners();
+  
   }
 
   set saveMasterPassword(saveMasterPassword) {
+  
     $saveMasterPassword = saveMasterPassword;
     notifyListeners();
+  
   }
 
   set useLocalCopy(useLocalCopy) {
+  
     $useLocalCopy = useLocalCopy;
     notifyListeners();
+  
   }
 
   set saveCredentials(saveCredentials) {
+  
     $saveCredentials = saveCredentials;
     notifyListeners();
+  
   }
 
   @override
+  
   void refreshDataModels() {
-    refreshModel(fromModel: this, toModel: _configModel);
+    refreshModel(
+      fromModel: this, 
+      toModel: _configModel
+    );
+  
   }
 
   @override
   void refreshViewModels() {
-    refreshModel(fromModel: _configModel, toModel: this);
+   
+    refreshModel(
+      fromModel: _configModel, 
+      toModel: this
+    );
+  
   }
 
   refreshModel({required ConfigModel fromModel, required ConfigModel toModel}) {
+    
     toModel.serverURL = fromModel.serverURL;
     toModel.$useLocalCopy = fromModel.$useLocalCopy;
     toModel.masterPasswordRequired = fromModel.masterPasswordRequired;
@@ -86,23 +111,32 @@ class ConfigViewModel extends ConfigModel implements ViewModelInterface {
     toModel.keyChain = fromModel.keyChain;
     toModel.$selectedTheme = fromModel.$selectedTheme;
     toModel.$refreshRateInSeconds = fromModel.$refreshRateInSeconds;
+  
     notifyListeners();
+  
   }
 
   @override
   void persistModel([bool firstBool = false, bool secondBool = false]) async {
+
     refreshDataModels();
     dataAccessLayer.persistConfig(_configModel);
+  
   }
 
   @override
+
   void loadModel() {
     _configModel = dataAccessLayer.loadConfig()!;
+
   }
 
   @override
+
   void handleLogout() {
     _configModel = ConfigModel();
     refreshViewModels();
+
   }
+
 }

@@ -3,26 +3,42 @@ import 'package:nextcloud_password_client/models/server_config_model.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 
 class ServerConfigViewModel extends ServerConfigModel {
+
   ServerConfigModel _serverConfigModel = ServerConfigModel();
   DataAccessLayer dataAccessLayer;
   ServerConfigModel get serverConfigModel => _serverConfigModel;
+  
   set serverConfigModel(ServerConfigModel serverConfigModel) {
+  
     _serverConfigModel = serverConfigModel;
-    refreshModel(fromModel: _serverConfigModel, toModel: this);
+    
+    refreshModel(
+      fromModel: _serverConfigModel, 
+      toModel: this
+    );
+    
     notifyListeners();
+  
   }
 
   Future<void> initialize() async {
+    
     loadServerConfig();
-    refreshModel(fromModel: _serverConfigModel, toModel: this);
+  
+    refreshModel(
+      fromModel: _serverConfigModel, 
+      toModel: this
+    );
+  
   }
 
   ServerConfigViewModel({DataAccessLayer? dataAccessLayer})
       : dataAccessLayer = dataAccessLayer ?? DataAccessLayer();
 
   void refreshModel(
-      {required ServerConfigModel fromModel,
-      required ServerConfigModel toModel}) {
+    {required ServerConfigModel fromModel,
+    required ServerConfigModel toModel}) {
+  
     toModel.userPasswordGeneratorStrength =
         fromModel.userPasswordGeneratorStrength;
     toModel.userPasswordGeneratorNumbers =
@@ -62,27 +78,46 @@ class ServerConfigViewModel extends ServerConfigModel {
     toModel.serverThemeFolderIcon = fromModel.serverThemeFolderIcon;
     toModel.serverHandbookUrl = fromModel.serverHandbookUrl;
     toModel.serverPerformance = fromModel.serverPerformance;
+   
     notifyListeners();
+  
   }
 
   void persistConfig() async {
-    refreshModel(fromModel: this, toModel: _serverConfigModel);
+  
+    refreshModel(
+      fromModel: this, 
+      toModel: _serverConfigModel
+    );
+  
     dataAccessLayer.persistServerConfig(_serverConfigModel);
+  
   }
 
   void loadServerConfig() {
+
     _serverConfigModel = dataAccessLayer.loadServerConfig()!;
+  
   }
 
   void handleLogout() {
+  
     _serverConfigModel = ServerConfigModel();
-    refreshModel(fromModel: _serverConfigModel, toModel: this);
+  
+    refreshModel(
+      fromModel: _serverConfigModel, 
+      toModel: this
+    );
+  
   }
 
-  ServerConfigViewModel.fromMap(Map<String, dynamic> serverConfig,
-      {DataAccessLayer? dataAccessLayer})
-      : dataAccessLayer = dataAccessLayer ?? DataAccessLayer() {
+  ServerConfigViewModel.fromMap(
+    Map<String, dynamic> serverConfig,
+    {DataAccessLayer? dataAccessLayer})
+    : dataAccessLayer = dataAccessLayer ?? DataAccessLayer() {
+    
     _serverConfigModel = ServerConfigModel();
+
     _serverConfigModel.userPasswordGeneratorStrength =
         userPasswordGeneratorStrength =
             serverConfig['user.password.generator.strength'] ??
@@ -142,9 +177,13 @@ class ServerConfigViewModel extends ServerConfigModel {
     _serverConfigModel.serverSharingAutocomplete = serverSharingAutocomplete =
         serverConfig['server.sharing.autocomplete'] ??
             serverSharingAutocomplete;
+
     for (dynamic item in serverConfig['server.sharing.types']) {
+      
       _serverConfigModel.serverSharingTypes.add(item);
+   
     }
+
     _serverConfigModel.serverThemeColorPrimary = serverThemeColorPrimary =
         serverConfig['server.theme.color.primary'] ?? serverThemeColorPrimary;
     _serverConfigModel.serverThemeColorText = serverThemeColorText =
@@ -166,5 +205,7 @@ class ServerConfigViewModel extends ServerConfigModel {
         serverConfig['server.handbook.url'] ?? serverHandbookUrl;
     _serverConfigModel.serverPerformance = serverPerformance =
         serverConfig['server.performance'] ?? serverPerformance;
+ 
   }
+
 }
