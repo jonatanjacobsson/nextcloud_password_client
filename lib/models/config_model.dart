@@ -30,7 +30,7 @@ class ConfigModel extends ChangeNotifier with EquatableMixin {
   @HiveField(7)
   KeyChain keyChain = KeyChain.none();
   @HiveField(8)
-  Themes $selectedTheme = Themes.system;
+  Themes $selectedTheme = Themes.light;
   @HiveField(9)
   int $refreshRateInSeconds = 10;
   @HiveField(10)
