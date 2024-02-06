@@ -165,10 +165,8 @@ class PasswordRouterDelegate extends RouterDelegate<PageConfiguration>
 
   void _addPage(PageConfiguration? pageConfig) {
 
-    PageConfiguration page = _pages.last.arguments as PageConfiguration;
-    
     final shouldAddPage = _pages.isEmpty ||
-          page.uiPage != pageConfig!.uiPage;
+          (_pages.last.arguments as PageConfiguration).uiPage != pageConfig!.uiPage;
 
     if (shouldAddPage) {
 
@@ -278,10 +276,8 @@ class PasswordRouterDelegate extends RouterDelegate<PageConfiguration>
   @override
   Future<void> setNewRoutePath(PageConfiguration? configuration) {
 
-    PageConfiguration page = _pages.last.arguments as PageConfiguration;
-
     final shouldAddPage = _pages.isEmpty ||
-          page.uiPage != configuration!.uiPage;
+          (_pages.last.arguments as PageConfiguration).uiPage != configuration!.uiPage;
 
     if (shouldAddPage) {
       
