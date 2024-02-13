@@ -14,8 +14,10 @@ import 'package:nextcloud_password_client/utils/view_state.dart';
 Widget getSettings(BuildContext context) {
   SettingsItems selectedSetting =
       context.watch<ViewState>().selectedSettingsItem;
+
   MultiSplitViewController settingsSplitController =
       MultiSplitViewController(areas: [Area(weight: 0.3), Area(weight: 0.3)]);
+
   MultiSplitView settingsSplitView = MultiSplitView(
     initialAreas: [Area(minimalWeight: 0.1)],
     axis: Axis.horizontal,

@@ -28,6 +28,7 @@ Widget _localCopyText(BuildContext context) {
 
 Widget _localCopyCheckBox(BuildContext context) {
   bool useLocalCopy = context.watch<ConfigViewModel>().useLocalCopy;
+
   return Checkbox(
     checkColor: Colors.white,
     value: useLocalCopy,

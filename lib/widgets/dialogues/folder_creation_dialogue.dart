@@ -21,6 +21,7 @@ import 'package:provider/provider.dart';
 class FolderCreationDialogue {
   static Future<void> showFolderCreationDialogue(BuildContext context) async {
     var folderSelectionDropdown = FolderSelectionDropDown();
+
     return showDialog<void>(
       context: context,
       barrierDismissible: false, // user must tap button!

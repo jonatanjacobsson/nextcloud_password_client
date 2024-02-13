@@ -20,6 +20,7 @@ List<PlutoColumn> getPasswordHeader(
       type: PlutoColumnType.text(),
       renderer: (rendererContext) {
         List<String> values = rendererContext.cell.value.toString().split('~');
+
         return Row(
           mainAxisSize: MainAxisSize.max,
           children: [
@@ -69,10 +70,13 @@ List<PlutoColumn> getPasswordHeader(
           switch (rendererContext.cell.value) {
             case 0:
               return Icon(MdiIcons.shieldHalfFull, color: Colors.green);
+
             case 1:
               return Icon(MdiIcons.shieldHalfFull, color: Colors.amber);
+
             case 2:
               return Icon(MdiIcons.shieldHalfFull, color: Colors.red);
+
             default:
               return Icon(MdiIcons.shieldHalfFull);
           }

@@ -21,14 +21,18 @@ import 'package:nextcloud_password_client/widgets/single_elements/password_input
 Widget generalPasswordDetails(
     BuildContext context, PasswordViewModel password) {
   ConfigViewModel configViewModel = context.read<ConfigViewModel>();
+
   TextEditingController passwordController =
       TextFieldController.passwordController;
+
   passwordController.text =
       configViewModel.keyChain.decrypt(password.cseKey, password.password);
+
   List<Widget> customFields = _getCustomFields(
       password,
       configViewModel.keyChain,
       context.read<ServerConfigViewModel>().serverBaseUrlWebdav);
+
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [

@@ -52,6 +52,7 @@ void main(List<String> args) async {
     bool initError = await initializeApp();
 
     runApp(await myApp(initError)); // starting point of app
+
     doWhenWindowReady(() {
       appWindow.minSize = const Size(500, 500);
       appWindow.size = const Size(1500, 1000);
@@ -59,9 +60,7 @@ void main(List<String> args) async {
       appWindow.show();
     });
   }, (error, stackTrace) async {
-
     Logger.logError(error, stackTrace);
-    
   });
 }
 
@@ -72,6 +71,7 @@ Future<bool> initializeApp() async {
   } catch (e) {
     return true;
   }
+
   Hive.registerAdapter(ConfigModelAdapter());
   Hive.registerAdapter(FolderModelAdapter());
   Hive.registerAdapter(PasswordModelAdapter());
@@ -85,12 +85,15 @@ Future<bool> initializeApp() async {
   Hive.registerAdapter(SecurityAdapter());
   Hive.registerAdapter(UserModelAdapter());
   Hive.registerAdapter(NodesAdapter());
+
   await DataAccessLayer().openBoxes();
+
   return false;
 }
 
 Future<StatelessWidget> myApp(bool initError) async {
   ViewState viewState = ViewState();
+
   final parser = PasswordRouteParser();
 
   if (!initError) {
@@ -101,6 +104,7 @@ Future<StatelessWidget> myApp(bool initError) async {
     TagListViewModel tagListViewModel = TagListViewModel();
     PasswordListViewModel passwordListViewModel = PasswordListViewModel();
     CredentialsViewModel credentialsViewModel = CredentialsViewModel();
+
     await Future.wait([
       configViewModel.initialize(),
       serverConfigViewModel.initialize(),
@@ -111,17 +115,22 @@ Future<StatelessWidget> myApp(bool initError) async {
       tagListViewModel.initialize(),
       userListViewModel.initialize()
     ]);
+
     viewState.isLoggedIn =
         viewState.isURLReachable = configViewModel.loginSucceeded;
+
     final delegate = PasswordRouterDelegate(viewState);
+
     HttpUtils().setLoginData(
         configViewModel.serverURL,
         credentialsViewModel.userName,
         credentialsViewModel.password,
         configViewModel.session);
+
     configViewModel.loginSucceeded
         ? delegate.setInitialRoutePath(passwordScreenPageConfig)
         : delegate.setInitialRoutePath(loginPageConfig);
+
     return MultiProvider(
         providers: [
           ChangeNotifierProvider.value(
@@ -145,7 +154,7 @@ Future<StatelessWidget> myApp(bool initError) async {
           ChangeNotifierProvider.value(
             value: tagListViewModel,
           ),
-           ChangeNotifierProvider.value(
+          ChangeNotifierProvider.value(
             value: userListViewModel,
           ),
         ],
@@ -165,8 +174,11 @@ Future<StatelessWidget> myApp(bool initError) async {
             ));
   } else {
     viewState.initError = initError;
+
     final delegate = PasswordRouterDelegate(viewState);
+
     delegate.setInitialRoutePath(missingDependenciesPageConfig);
+
     return MultiProvider(
         providers: [
           ChangeNotifierProvider.value(

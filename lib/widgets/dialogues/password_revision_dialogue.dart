@@ -20,6 +20,7 @@ class PasswordRevisionDialouge {
       BuildContext context, PasswordViewModel passwordRevision) async {
     context.read<ViewState>().inEditMode = false;
     KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
+
     return showDialog<void>(
       context: context,
       barrierDismissible: false, // user must tap button!
@@ -145,7 +146,9 @@ void _setPasswordReveision(BuildContext context, String revisionID) {
   PasswordViewModel passwordViewModel = context
       .read<PasswordListViewModel>()
       .getPasswordById(context.read<ViewState>().selectedPassword);
+
   passwordViewModel.restorePassword(context, revisionID);
+
   Navigator.of(context).pop();
 }
 

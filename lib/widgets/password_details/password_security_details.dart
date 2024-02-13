@@ -10,7 +10,9 @@ import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 Widget passwordSecurityDetails(
     BuildContext context, PasswordViewModel password) {
   late Text statusText;
+
   late String sseText;
+
   switch (password.statusCode) {
     case 'BREACHED':
       statusText = Text(
@@ -18,20 +20,22 @@ Widget passwordSecurityDetails(
         style: const TextStyle(color: Colors.red),
       );
       break;
+
     case 'OUTDATED':
       statusText = Text(
         AppLocalizations.of(context)!.expired,
         style: const TextStyle(color: Colors.amber),
       );
       break;
+
     case 'DUPLICATE':
       statusText = Text(
         AppLocalizations.of(context)!.duplicate,
         style: const TextStyle(color: Colors.amber),
       );
       break;
-    case 'GOOD':
 
+    case 'GOOD':
     default:
       statusText = Text(
         AppLocalizations.of(context)!.secure,
@@ -39,21 +43,26 @@ Widget passwordSecurityDetails(
       );
       break;
   }
+
   switch (password.sseType) {
     case 'SSEv1r1':
       sseText = AppLocalizations.of(context)!.sse1r1;
       break;
+
     case 'SSEv1r2':
       sseText = AppLocalizations.of(context)!.ssev1r2;
       break;
+
     case 'SSEv2':
       sseText = AppLocalizations.of(context)!.ssev2;
       break;
+
     case 'none':
     default:
       sseText = AppLocalizations.of(context)!.noEncryption;
       break;
   }
+
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [

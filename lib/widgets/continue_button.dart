@@ -13,6 +13,7 @@ import 'package:nextcloud_password_client/view_models/credentials_view_model.dar
 
 Widget continueButton(BuildContext context) {
   ViewState viewState = context.watch<ViewState>();
+
   bool enableContinueButton =
       viewState.isURLReachable && viewState.credentialsProvided;
 
@@ -35,10 +36,13 @@ Widget continueButton(BuildContext context) {
 void _continue(BuildContext context) async {
   CredentialsViewModel credentialsViewModel =
       context.read<CredentialsViewModel>();
+
   credentialsViewModel.userName =
       TextFieldController.userNameFieldController.text;
+
   credentialsViewModel.password =
       TextFieldController.passwordFieldController.text;
+
   credentialsViewModel.clientPassword =
       TextFieldController.clientPasswordFieldController.text;
 

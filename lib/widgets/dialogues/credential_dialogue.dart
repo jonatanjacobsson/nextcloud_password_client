@@ -20,6 +20,7 @@ import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 class CredentialDialogue {
   static Future<void> showCredentialsDialogue(BuildContext context) async {
     context.read<ViewState>().hideData = true;
+
     return showDialog<void>(
       context: context,
       barrierDismissible: false, // user must tap button!

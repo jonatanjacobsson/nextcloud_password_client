@@ -16,10 +16,14 @@ import 'package:nextcloud_password_client/widgets/formatted_date.dart';
 Widget passwordStatisticsDetails(
     BuildContext context, PasswordViewModel password) {
   KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
+
   FolderViewModel folder =
       context.read<FolderListViewModel>().getFolderById(password.folder);
+
   String created = formattedDate(password.created.toString());
+
   String lastEdited = formattedDate(password.edited.toString());
+
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [

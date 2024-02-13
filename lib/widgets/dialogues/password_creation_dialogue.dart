@@ -24,6 +24,7 @@ class PasswordCreationDialogue {
   static Future<void> showPasswordCreationDialogue(BuildContext context) async {
     context.read<ViewState>().inEditMode = true;
     FolderSelectionDropDown folderSelectionDropDown = FolderSelectionDropDown();
+
     return showDialog<void>(
       context: context,
       barrierDismissible: false, // user must tap button!

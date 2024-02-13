@@ -10,6 +10,7 @@ import 'package:nextcloud_password_client/widgets/menu/selection_handler.dart';
 
 class MyPopUpMenu<T> extends PopupMenuButton {
   final BuildContext context;
+
   const MyPopUpMenu(this.context,
       {super.key, required super.itemBuilder, super.tooltip, super.child});
 
@@ -33,6 +34,7 @@ Widget getSystemMenu(BuildContext context) {
     tooltip: AppLocalizations.of(context)!.systemMenuTooltip,
     child: Text(AppLocalizations.of(context)!.systemMenu),
   );
+
   /*return MouseRegion(
       onHover: (event) => mpm.onSelected!('Test'),
       child: SizedBox(child: mpm, width: 20, height: 20));*/

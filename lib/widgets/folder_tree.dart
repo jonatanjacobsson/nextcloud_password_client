@@ -29,6 +29,7 @@ Widget createTree(BuildContext context) {
   final TreeController treeController = TreeController(allNodesExpanded: false);
   final ScrollController detailScrollController = ScrollController();
   final ScrollController detailScrollController2 = ScrollController();
+
   SingleChildScrollView singleChildScrollView = SingleChildScrollView(
     controller: detailScrollController,
     scrollDirection: Axis.vertical,
@@ -46,20 +47,25 @@ Widget createTree(BuildContext context) {
       ),
     ),
   );
+
   ViewState viewState = context.read<ViewState>();
   FolderListViewModel folderListViewModel = context.read<FolderListViewModel>();
   List<String> parentFolders = [];
+
   switch (viewState.selectedNode) {
     case Nodes.folder:
       parentFolders =
           folderListViewModel.getParentFolders(viewState.selectedFolder);
       treeController.expandNode(const ValueKey(apiRootFolder));
+
       for (String folder in parentFolders) {
         treeController.expandNode(ValueKey(folder));
       }
       break;
+
     case Nodes.favorite:
       treeController.expandNode(const ValueKey('favorite'));
+
       if (viewState.selectedFolder.isNotEmpty) {
         parentFolders =
             folderListViewModel.getParentFolders(viewState.selectedFolder);
@@ -68,21 +74,28 @@ Widget createTree(BuildContext context) {
       } else if (viewState.selectedTag.isNotEmpty) {
         treeController.expandNode(ValueKey('${viewState.selectedTag}favorite'));
       }
+
       break;
+
     case Nodes.shared:
       treeController.expandNode(const ValueKey("shares"));
       break;
+
     case Nodes.tag:
       treeController.expandNode(const ValueKey('tags'));
       break;
+
     case Nodes.security:
       treeController.expandNode(const ValueKey('security'));
       break;
+
     case Nodes.all:
       break;
+
     case Nodes.recent:
       break;
   }
+
   return singleChildScrollView;
 }
 
@@ -140,12 +153,16 @@ _nodeMenubutton(BuildContext context, String id, String type) {
         widget = const SizedBox.shrink();
       } else {
         widget = PopupMenuButton<String>(
-           onSelected: (value) => {
-          if (value == 'deleteFolder')
-            {context.read<FolderListViewModel>().delete(context, folderId: id)}
-          else if (value == 'editFolder')
-            {FolderEditingDialogue.showFolderEditingDialogue(context, id)}
-        },
+          onSelected: (value) => {
+            if (value == 'deleteFolder')
+              {
+                context
+                    .read<FolderListViewModel>()
+                    .delete(context, folderId: id)
+              }
+            else if (value == 'editFolder')
+              {FolderEditingDialogue.showFolderEditingDialogue(context, id)}
+          },
           itemBuilder: (context) => <PopupMenuEntry<String>>[
             PopupMenuItem<String>(
               value: 'deleteFolder',
@@ -153,14 +170,13 @@ _nodeMenubutton(BuildContext context, String id, String type) {
                 title: Text(AppLocalizations.of(context)!.deleteFolder),
               ),
             ),
-          PopupMenuItem<String>(
+            PopupMenuItem<String>(
               value: 'editFolder',
               child: ListTile(
                 title: Text(AppLocalizations.of(context)!.editFolder),
               ),
             ),
           ],
-
         );
       }
       break;

@@ -19,17 +19,23 @@ import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 import 'package:provider/provider.dart';
 
 class FolderEditingDialogue {
-  static Future<void> showFolderEditingDialogue(BuildContext context, String id) async {
+  static Future<void> showFolderEditingDialogue(
+      BuildContext context, String id) async {
     KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
+
     FolderListViewModel folderListViewModel =
         context.read<FolderListViewModel>();
-    FolderViewModel folderViewModel = folderListViewModel
-        .getFolderById(id);
+
+    FolderViewModel folderViewModel = folderListViewModel.getFolderById(id);
+
     TextFieldController.folderNameController.text =
         keyChain.decrypt(folderViewModel.cseKey, folderViewModel.label);
+
     var folderSelectionDropdown = FolderSelectionDropDown();
+
     folderSelectionDropdown.folder =
         folderListViewModel.getDirectParent(context, folderViewModel.parent);
+
     return showDialog<void>(
       context: context,
       barrierDismissible: false, // user must tap button!

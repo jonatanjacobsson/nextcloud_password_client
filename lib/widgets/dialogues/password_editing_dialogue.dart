@@ -23,21 +23,30 @@ class PasswordEditingDialogue {
     context.read<ViewState>().inEditMode = true;
 
     KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
+
     PasswordViewModel passwordViewModel = context
         .read<PasswordListViewModel>()
         .getPasswordById(context.read<ViewState>().selectedPassword);
+
     String originalFolderID = passwordViewModel.folder;
+
     TextFieldController.passwordEditingFieldController.text =
         keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.password);
+
     TextFieldController.userNameEditingFieldController.text =
         keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.username);
+
     TextFieldController.urlEditingTextFieldController.text =
         keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.url);
+
     TextFieldController.passwordNameEditingFieldController.text =
         keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.label);
+
     TextFieldController.notesEditingFieldController.text =
         keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.notes);
+
     FolderSelectionDropDown folderSelectionDropDown = FolderSelectionDropDown();
+
     return showDialog<void>(
       context: context,
       barrierDismissible: false, // user must tap button!
@@ -164,8 +173,11 @@ void _save(BuildContext context, PasswordViewModel passwordViewModel,
     String originalFolderID) {
   PasswordViewModel passwordRevision =
       PasswordViewModel.fromModel(passwordViewModel);
+
   passwordRevision.folder = originalFolderID;
+
   KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
+
   passwordViewModel.label = keyChain.encrypt(
       TextFieldController.passwordNameEditingFieldController.text,
       passwordViewModel.cseType,
@@ -190,8 +202,10 @@ void _save(BuildContext context, PasswordViewModel passwordViewModel,
       TextFieldController.notesEditingFieldController.text,
       passwordViewModel.cseType,
       passwordViewModel.cseKey);
+
   passwordViewModel.revisionViewModels.add(passwordRevision);
   passwordViewModel.refreshDataModel(passwordViewModel);
   passwordViewModel.updatePassword(context);
+
   _closePopUp(context);
 }

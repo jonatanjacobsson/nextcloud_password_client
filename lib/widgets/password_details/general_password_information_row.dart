@@ -23,6 +23,7 @@ import 'package:nextcloud_password_client/widgets/tag_widget.dart';
 Widget generalPasswordInformationRow(
     BuildContext context, PasswordViewModel password) {
   String updated = formattedDate(password.updated.toString());
+
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [

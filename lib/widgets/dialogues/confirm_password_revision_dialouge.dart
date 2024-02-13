@@ -56,6 +56,7 @@ void _setPasswordRevision(BuildContext context, String revisionID) {
   PasswordViewModel passwordViewModel = context
       .read<PasswordListViewModel>()
       .getPasswordById(context.read<ViewState>().selectedPassword);
+
   passwordViewModel.restorePassword(context, revisionID);
   Navigator.of(context).pop();
 }

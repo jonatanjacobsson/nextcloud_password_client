@@ -74,6 +74,7 @@ void _closePopUp(BuildContext context, bool answer) {
 void _accept(BuildContext context) {
   context.read<CredentialsViewModel>().masterPassword =
       TextFieldController.masterPasswordFieldController.text;
+
   _closePopUp(context, true);
 }
 
@@ -87,6 +88,7 @@ class _SaveCredentialCheckBoxState extends State<_SaveCredentialCheckBox> {
   Widget build(BuildContext context) {
     bool saveMasterPassword =
         context.watch<ConfigViewModel>().saveMasterPassword;
+
     return Checkbox(
       checkColor: Colors.white,
       value: saveMasterPassword,

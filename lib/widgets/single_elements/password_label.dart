@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 
 class PasswordLabel extends StatefulWidget {
   const PasswordLabel(String text, {super.key});
+
   @override
   PasswordLabelState createState() => PasswordLabelState();
 }
@@ -17,6 +18,7 @@ class PasswordLabelState extends State<PasswordLabel> {
     PasswordViewModel pw = context
         .read<PasswordListViewModel>()
         .getPasswordById(context.read<ViewState>().selectedPassword);
+
     return PasswordLabel(pw.label.toString());
   }
 }

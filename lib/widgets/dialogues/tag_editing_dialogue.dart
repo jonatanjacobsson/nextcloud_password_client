@@ -21,8 +21,11 @@ class TagEditingDialogue {
   static Future<void> showTagEditingDialogue(
       BuildContext context, String id) async {
     context.read<ViewState>().inEditMode = true;
+
     TagViewModel tag = context.read<TagListViewModel>().getTagById(id);
+
     KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
+
     TextFieldController.tagTextController.text =
         keyChain.decrypt(tag.cseKey, tag.label);
 
@@ -100,19 +103,27 @@ class TagEditingDialogue {
 
 void _createTag(BuildContext context, TagViewModel tag) {
   KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
+
   tag.label = keyChain.encrypt(TextFieldController.tagTextController.text,
       keyChain.type, keyChain.current);
+
   TextFieldController.tagTextController.clear();
+
   tag.refreshModel(fromModel: tag, toModel: tag.tagModel);
+
   TagListViewModel tagListViewModel = context.read<TagListViewModel>();
+
   tagListViewModel.deleteTag(tag);
   tagListViewModel.addTag(tag);
   tagListViewModel.updateTag(tag);
+
   _closePopUp(context);
 }
 
 void _closePopUp(BuildContext context) {
   context.read<ViewState>().inEditMode = false;
+
   TextFieldController.tagTextController.clear();
+
   Navigator.of(context).pop();
 }

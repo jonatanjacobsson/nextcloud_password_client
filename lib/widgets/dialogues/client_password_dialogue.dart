@@ -55,6 +55,7 @@ class ClientPasswordDialogue {
 
 void _accept(BuildContext context) {
   ViewState viewState = context.read<ViewState>();
+
   if (context.read<CredentialsViewModel>().clientPassword ==
       TextFieldController.clientPasswordFieldController.text) {
     viewState.clientPasswordInputError = false;

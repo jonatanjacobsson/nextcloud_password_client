@@ -19,9 +19,11 @@ class ThemeSelectionDropDown extends StatefulWidget {
 
 class _ThemeSelectionDropDownState extends State<ThemeSelectionDropDown> {
   Themes selectedTheme = Themes.nextcloud;
+
   @override
   Widget build(BuildContext context) {
     selectedTheme = context.read<ConfigViewModel>().selectedTheme;
+
     return DropdownButton(
         value: selectedTheme,
         items: [
@@ -37,6 +39,7 @@ class _ThemeSelectionDropDownState extends State<ThemeSelectionDropDown> {
             value: Themes.nextcloud,
             child: Text("Nextcloud"),
           ),
+
           /*DropdownMenuItem(
             child: Text("System"),
             value: Themes.system,

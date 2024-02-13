@@ -18,10 +18,13 @@ Widget passwordTags(PasswordViewModel password) {
     itemCount: password.tags.length,
     itemBuilder: (BuildContext context, int index) {
       KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
+
       TagViewModel tagViewModel = context
           .read<TagListViewModel>()
           .getTagById(password.tags.elementAt(index));
+
       String label = keyChain.decrypt(tagViewModel.cseKey, tagViewModel.label);
+
       return ListTile(
 //onTap: () => context.read<ViewState>().selectedSettingsItem =
 //passwordViewModel.revisions.elementAt(index),

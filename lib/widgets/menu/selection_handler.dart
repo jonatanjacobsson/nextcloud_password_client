@@ -28,63 +28,86 @@ Future<void> handleMenuItemSelection(BuildContext context, String value) async {
     case settings:
       context.read<ViewState>().showSettings();
       break;
+
     case onlineHelp:
       HttpUtils().openUrl(
           'https://gitlab.com/j0chn/nextcloud-password-client/-/wikis/home');
       break;
+
     case donate:
       HttpUtils().openUrl('https://www.ko-fi.com/j0chn');
       break;
+
     case reportBug:
       HttpUtils().openUrl(
           'https://gitlab.com/j0chn/nextcloud-password-client/-/issues');
       break;
+
     case editPassword:
       await PasswordEditingDialogue.showPasswordEditDialogue(context);
       break;
+
     case deletePassword:
       PasswordListViewModel passwordListViewModel =
           context.read<PasswordListViewModel>();
       passwordListViewModel.delete(context,
           passwordId: context.read<ViewState>().selectedPassword);
       break;
+
     case createFolder:
       await FolderCreationDialogue.showFolderCreationDialogue(context);
       break;
+
     case editFolder:
-    String folderId = context.read<ViewState>().selectedFolder;
-    if(folderId == apiRootFolder){
-      showToast(AppLocalizations.of(context)!.folderNotEditable, context: context);
-    }else{
-      await FolderEditingDialogue.showFolderEditingDialogue(context, folderId);
-    }
+      String folderId = context.read<ViewState>().selectedFolder;
+
+      if (folderId == apiRootFolder) {
+        showToast(AppLocalizations.of(context)!.folderNotEditable,
+            context: context);
+      } else {
+        await FolderEditingDialogue.showFolderEditingDialogue(
+            context, folderId);
+      }
+
       break;
+
     case deleteFolder:
-    String folderId = context.read<ViewState>().selectedFolder;
-       if(folderId == apiRootFolder){
-      showToast(AppLocalizations.of(context)!.folderNotDeletable, context: context);
-    }else{
-      FolderListViewModel folderListViewModel =
-          context.read<FolderListViewModel>();
-      folderListViewModel.delete(context,
-          folderId: folderId);
-    }
+      String folderId = context.read<ViewState>().selectedFolder;
+      if (folderId == apiRootFolder) {
+        showToast(AppLocalizations.of(context)!.folderNotDeletable,
+            context: context);
+      } else {
+        FolderListViewModel folderListViewModel =
+            context.read<FolderListViewModel>();
+
+        folderListViewModel.delete(context, folderId: folderId);
+      }
+
       break;
+
     case deleteTag:
       TagListViewModel tagListViewModel = context.read<TagListViewModel>();
+
       tagListViewModel.delete(context,
           tagId: context.read<ViewState>().selectedTag);
+
       break;
+
     case editTag:
-      TagEditingDialogue.showTagEditingDialogue(context, context.read<ViewState>().selectedTag);
+      TagEditingDialogue.showTagEditingDialogue(
+          context, context.read<ViewState>().selectedTag);
       break;
+
     case createTag:
       TagCreationDialogue.showTagCreationDialogue(context);
       break;
+
     case createPassword:
       PasswordCreationDialogue.showPasswordCreationDialogue(context);
       break;
+
     default:
-      showToast(AppLocalizations.of(context)!.notYetImplemented, context: context);
+      showToast(AppLocalizations.of(context)!.notYetImplemented,
+          context: context);
   }
 }

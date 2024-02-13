@@ -33,6 +33,7 @@ class _FolderSelectionDropDownState extends State<FolderSelectionDropDown> {
             .read<FolderListViewModel>()
             .getFolderById(context.read<ViewState>().selectedFolder)
         : widget.folder;
+
     if (widget.folder.id.isEmpty) {
       widget.folder.id = apiRootFolder;
       widget.folder.label = AppLocalizations.of(context)!.all;
@@ -52,12 +53,16 @@ class _FolderSelectionDropDownState extends State<FolderSelectionDropDown> {
 List<DropdownMenuItem<FolderViewModel>> createFolderItems(
     BuildContext context) {
   List<DropdownMenuItem<FolderViewModel>> dropdDownItems = [];
+
   KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
+
   FolderViewModel rootFolder = FolderViewModel();
+
   rootFolder.id = apiRootFolder;
   rootFolder.label = AppLocalizations.of(context)!.all;
   dropdDownItems
       .add(DropdownMenuItem(value: rootFolder, child: Text(rootFolder.label)));
+
   for (List<FolderViewModel> folderViewModels
       in context.read<FolderListViewModel>().folderViewModels.values) {
     for (FolderViewModel folderViewModel in folderViewModels) {
@@ -68,5 +73,6 @@ List<DropdownMenuItem<FolderViewModel>> createFolderItems(
       ));
     }
   }
+
   return dropdDownItems;
 }

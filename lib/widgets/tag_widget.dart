@@ -15,9 +15,13 @@ import 'package:nextcloud_password_client/view_models/tag_view_model.dart';
 
 Widget tagWidget(PasswordViewModel password, BuildContext context, String tag) {
   KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
+
   TagViewModel tagViewModel = context.read<TagListViewModel>().getTagById(tag);
+
   String label = keyChain.decrypt(tagViewModel.cseKey, tagViewModel.label);
+
   String color = keyChain.decrypt(tagViewModel.cseKey, tagViewModel.color);
+
   return Container(
     decoration: BoxDecoration(
       color: Color(int.parse(
