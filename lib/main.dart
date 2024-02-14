@@ -1,6 +1,5 @@
 // Dart imports:
 import 'dart:async';
-import 'dart:io';
 
 // Flutter imports:
 import 'package:bitsdojo_window_v3/bitsdojo_window_v3.dart';
@@ -14,7 +13,6 @@ import 'package:locale_switcher/locale_switcher.dart';
 import 'package:nextcloud_password_client/models/user_model.dart';
 import 'package:nextcloud_password_client/utils/logger.dart';
 import 'package:nextcloud_password_client/view_models/user_list_view_model.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 
 // Project imports:

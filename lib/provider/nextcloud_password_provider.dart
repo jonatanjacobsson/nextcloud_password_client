@@ -12,24 +12,20 @@ import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 
 class NextcloudPasswordProvider {
-
   static Future<Map<String, List<PasswordViewModel>>> retrievePasswords(
       BuildContext context) async {
-
     /*CredentialsViewModel credentialsViewModel =
         context.read<CredentialsViewModel>();
     KeyChain keyChain = context.read<ConfigViewModel>().keyChain;*/
     http.Response passwordSessionResponse = await HttpUtils().httpPost(
         apiGetPasswordList,
-        body: jsonEncode({'details': apiGetPasswordDetail})
-      );
+        body: jsonEncode({'details': apiGetPasswordDetail}));
 
     var body = json.decode(passwordSessionResponse.body);
 
     Map<String, List<PasswordViewModel>> models = {};
 
     for (Map<String, dynamic> password in body) {
-
       PasswordViewModel pvm = PasswordViewModel.fromMap(password);
       // if (pvm.url.isNotEmpty) {
       //   String favIconUrl = apiGetFavIcon.replaceAll(
@@ -44,17 +40,46 @@ class NextcloudPasswordProvider {
       //   }
       // }
       if (!models.containsKey(pvm.folder)) {
-
         models[pvm.folder] = [];
-        
       }
-      
-      models[pvm.folder]!.add(pvm);
 
+      models[pvm.folder]!.add(pvm);
     }
 
     return models;
-
   }
-  
+
+  static Future<PasswordViewModel> updatePassword(String passwordBody) async {
+    PasswordViewModel passwordViewModel = PasswordViewModel();
+
+    http.Response passwordUpdateResponse = await HttpUtils()
+        .httpUpdate(apiPatchPasswordUpdate, body: passwordBody);
+
+    if (passwordUpdateResponse.statusCode == 200) {
+      var body = json.decode(passwordUpdateResponse.body);
+
+      passwordViewModel = PasswordViewModel.fromModel(body);
+    }
+
+    return passwordViewModel;
+  }
+
+  static Future<PasswordViewModel> createPassword(String passwordBody) async {
+    PasswordViewModel passwordViewModel = PasswordViewModel();
+
+    http.Response passwordUpdateResponse =
+        await HttpUtils().httpPost(apiPatchPasswordUpdate, body: passwordBody);
+
+    if (passwordUpdateResponse.statusCode == 201) {
+      var body = json.decode(passwordUpdateResponse.body);
+
+      passwordViewModel = PasswordViewModel.fromModel(body);
+    }
+
+    return passwordViewModel;
+  }
+
+  static Future<void> deletePassword(String passwordBody) async {
+    await HttpUtils().httpDelete(apiPatchPasswordUpdate, body: passwordBody);
+  }
 }
