@@ -88,8 +88,7 @@ Future<void> handleMenuItemSelection(BuildContext context, String value) async {
     case deleteTag:
       TagListViewModel tagListViewModel = context.read<TagListViewModel>();
 
-      tagListViewModel.delete(context,
-          tagId: context.read<ViewState>().selectedTag);
+      tagListViewModel.deleteTag(tagId: context.read<ViewState>().selectedTag);
 
       break;
 

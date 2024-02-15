@@ -91,7 +91,7 @@ class TagEditingDialogue {
             TextButton(
               child: Text(AppLocalizations.of(context)!.save),
               onPressed: () {
-                _createTag(context, tag);
+                _updateTag(context, tag);
               },
             )
           ],
@@ -101,7 +101,7 @@ class TagEditingDialogue {
   }
 }
 
-void _createTag(BuildContext context, TagViewModel tag) {
+void _updateTag(BuildContext context, TagViewModel tag) {
   KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
 
   tag.label = keyChain.encrypt(TextFieldController.tagTextController.text,
@@ -113,8 +113,6 @@ void _createTag(BuildContext context, TagViewModel tag) {
 
   TagListViewModel tagListViewModel = context.read<TagListViewModel>();
 
-  tagListViewModel.deleteTag(tag);
-  tagListViewModel.addTag(tag);
   tagListViewModel.updateTag(tag);
 
   _closePopUp(context);

@@ -296,10 +296,10 @@ class PasswordViewModel extends PasswordModel
 
       dataAccessLayer.savePassword(_passwordModel);
 
-      tagListViewModel.createTag(tag).then((answerTag) {
+      tag.createTag(context).then((answerTag) {
         tags.remove(tag.id);
         tags.add(answerTag.id);
-        tagListViewModel.deleteTag(tag);
+        tagListViewModel.deleteTag(tag: tag);
         tagListViewModel.addTag(answerTag);
         updatePassword(context);
         notifyListeners();

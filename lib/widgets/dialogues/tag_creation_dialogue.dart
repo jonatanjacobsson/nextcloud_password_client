@@ -103,8 +103,8 @@ void _createTag(BuildContext context, Color color) {
   tag.refreshModel(fromModel: tag, toModel: tag.tagModel);
   TagListViewModel tagListViewModel = context.read<TagListViewModel>();
   tagListViewModel.addTag(tag);
-  tagListViewModel.createTag(tag).then((answerTag) {
-    tagListViewModel.deleteTag(tag);
+  tag.createTag(context).then((answerTag) {
+    tagListViewModel.deleteTag();
     tagListViewModel.addTag(answerTag);
   });
 
