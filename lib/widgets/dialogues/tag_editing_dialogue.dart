@@ -113,7 +113,7 @@ void _updateTag(BuildContext context, TagViewModel tag) {
 
   TagListViewModel tagListViewModel = context.read<TagListViewModel>();
 
-  tagListViewModel.updateTag(tag);
+  tagListViewModel.updateTag(context, tag);
 
   _closePopUp(context);
 }
