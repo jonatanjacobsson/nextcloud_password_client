@@ -277,10 +277,11 @@ class PasswordViewModel extends PasswordModel
     TagViewModel tag = tagListViewModel.getTagByLabel(keyChain, newTag);
 
     if (tag.id.isNotEmpty) {
-      tags.add(tag.id);
-      passwordList.notifyListeners();
-      notifyListeners();
-      updatePassword(context);
+      if (!tags.contains(tag.id)) {
+        tags.add(tag.id);
+        updatePassword(context);
+        passwordList.notifyListeners();
+      }
     } else {
       tag.label = encryptedTag;
       tag.cseType = keyChain.type;
@@ -290,6 +291,7 @@ class PasswordViewModel extends PasswordModel
       tag.refreshModel(fromModel: tag, toModel: tag.tagModel);
       tagListViewModel.addTag(tag);
       tags.add(tag.id);
+      refreshDataModel(this);
       passwordList.notifyListeners();
 
       notifyListeners();

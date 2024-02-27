@@ -181,10 +181,17 @@ _nodeMenubutton(BuildContext context, String id, String type) {
       }
       break;
     case tags:
+      TagListViewModel tagListViewModel;
+      TagViewModel tagViewModel;
       widget = PopupMenuButton<String>(
         onSelected: (value) => {
           if (value == 'deleteTag')
-            {context.read<TagListViewModel>().deleteTag(tagId: id)}
+            {
+              tagListViewModel = context.read<TagListViewModel>(),
+              tagViewModel = tagListViewModel.getTagById(id),
+              context.read<TagListViewModel>().removeTag(tagViewModel),
+              context.read<PasswordListViewModel>().removeTag(tagViewModel)
+            }
           else if (value == 'editTag')
             {TagEditingDialogue.showTagEditingDialogue(context, id)}
         },
