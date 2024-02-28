@@ -51,7 +51,7 @@
   "@saveCredentials": {
     "description": "checkbox if the user wants to save the credentials on local hard drive"
   },
-  "continueText": "devam et",
+  "continueText": "Devam et",
   "@continueText": {},
   "enterMasterPassword": "Lütfen ana parolanızı girin",
   "@enterMasterPassword": {
@@ -291,7 +291,7 @@
   "@share": {
     "description": "manage password shares"
   },
-  "passwordRemoteUpdateError": "Parola uzaktan güncellenemedi. Değişiklikler yerel olarak kaydedildi ve bir süre sonra sunucudan yeniden üzerine yazılabilir!",
+  "passwordRemoteUpdateError": "Parola uzaktan güncellenemedi.",
   "@passwordRemoteUpdateError": {
     "description": "the password could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
   },
@@ -443,7 +443,7 @@
   "@languageSelection": {
     "description": "Title for language selection"
   },
-  "folderRemoteUpdateError": "Klasör uzaktan güncellenemedi. Değişiklikler yerel olarak kaydedildi ve bir süre sonra sunucudan tekrar üzerine yazılabilir!",
+  "folderRemoteUpdateError": "Klasör uzaktan güncellenemedi.",
   "@folderRemoteUpdateError": {
     "description": "the folder could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
   },
@@ -454,5 +454,17 @@
   "folderNotEditable": "Kök klasör düzenlenemez.",
   "@folderNotEditable": {
     "description": "Notification if the user wants to edit the root folde"
+  },
+  "localChangesOverwriteHint": "Değişiklikler yerel olarak kaydedildi ve bir süre sonra sunucudan tekrar üzerine yazılabilir!",
+  "@localChangesOverwriteHint": {
+    "description": "the change could not be processed by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+  },
+  "rootFolderDeletionError": "Kök klasör silinemez.",
+  "@rootFolderDeletionError": {
+    "description": "The root folder can and may not be deleted!"
+  },
+  "folderRemoteDeletionError": "Klasör uzaktan silinemedi. ",
+  "@folderRemoteDeletionError": {
+    "description": "The folder could not be deleted by the API."
   }
 }
