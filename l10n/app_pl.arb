@@ -103,7 +103,7 @@
   "@addFolder": {
     "description": "menu entry for adding a folder"
   },
-  "continueText": "dalej",
+  "continueText": "Dalej",
   "@continueText": {},
   "enterMasterPassword": "Wpisz swoje hasło główne",
   "@enterMasterPassword": {
@@ -275,7 +275,7 @@
   "@share": {
     "description": "manage password shares"
   },
-  "passwordRemoteUpdateError": "Nie udało się zaktualizować hasła na serwerze. Zmiany są zapisywane lokalnie i mogą w pewnym momencie zostać ponownie nadpisane danymi z serwera!",
+  "passwordRemoteUpdateError": "Nie udało się zaktualizować hasła na serwerze.",
   "@passwordRemoteUpdateError": {
     "description": "the password could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
   },
@@ -383,7 +383,7 @@
   "@subfolder": {
     "description": "subfolder"
   },
-  "folderRemoteUpdateError": "Nie udało się zdalnie zaktualizować folderu. Zmiany są zapisywane lokalnie i po pewnym czasie mogą zostać ponownie nadpisane przez serwer!",
+  "folderRemoteUpdateError": "Nie udało się zdalnie zaktualizować folderu.",
   "@folderRemoteUpdateError": {
     "description": "the folder could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
   },
@@ -444,5 +444,17 @@
   "folderNotEditable": "Folderu głównego nie można edytować.",
   "@folderNotEditable": {
     "description": "Notification if the user wants to edit the root folde"
+  },
+  "folderRemoteDeletionError": "Nie udało się zdalnie usunąć folderu. ",
+  "@folderRemoteDeletionError": {
+    "description": "The folder could not be deleted by the API."
+  },
+  "rootFolderDeletionError": "Nie można usunąć folderu głównego.",
+  "@rootFolderDeletionError": {
+    "description": "The root folder can and may not be deleted!"
+  },
+  "localChangesOverwriteHint": "Zmiany są zapisywane lokalnie i po pewnym czasie mogą zostać ponownie nadpisane z serwera!",
+  "@localChangesOverwriteHint": {
+    "description": "the change could not be processed by the api. Eventually the local changes will be overwritten when data is received from server in background process"
   }
 }
