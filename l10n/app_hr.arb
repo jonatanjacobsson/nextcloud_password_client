@@ -65,7 +65,7 @@
   "@saveCredentials": {
     "description": "checkbox if the user wants to save the credentials on local hard drive"
   },
-  "continueText": "nastavi",
+  "continueText": "Nastavi",
   "@continueText": {},
   "enterMasterPassword": "Upiši svoju glavnu lozinku",
   "@enterMasterPassword": {
@@ -444,5 +444,13 @@
   "folderNotEditable": "Osnovna mapa se ne može urediti.",
   "@folderNotEditable": {
     "description": "Notification if the user wants to edit the root folde"
+  },
+  "localChangesOverwriteHint": "Promjene se spremaju lokalno i možda će se u nekom trenutku prebrisati sa servera!",
+  "@localChangesOverwriteHint": {
+    "description": "the change could not be processed by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+  },
+  "rootFolderDeletionError": "Korijenska mapa se ne može izbrisati.",
+  "@rootFolderDeletionError": {
+    "description": "The root folder can and may not be deleted!"
   }
 }
