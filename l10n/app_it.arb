@@ -213,7 +213,7 @@
   "@saveMasterPassword": {
     "description": "label for the checkbox if the master password shall be saved"
   },
-  "continueText": "continua",
+  "continueText": "Continua",
   "@continueText": {},
   "enterCredentials": "Inserisci le tue credenziali",
   "@enterCredentials": {
@@ -327,7 +327,7 @@
   "@addTag": {
     "description": "add tag to password"
   },
-  "passwordRemoteUpdateError": "La password non può essere aggiornata da remoto. Le modifiche vengono salvate localmente e potrebbero essere nuovamente sovrascritte dal server prima o poi!",
+  "passwordRemoteUpdateError": "Impossibile aggiornare la password da remoto.",
   "@passwordRemoteUpdateError": {
     "description": "the password could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
   },
@@ -435,7 +435,7 @@
   "@languageSelection": {
     "description": "Title for language selection"
   },
-  "folderRemoteUpdateError": "Impossibile aggiornare la cartella in remoto. Le modifiche vengono salvate localmente e potrebbero essere sovrascritte nuovamente dal server in qualche momento!",
+  "folderRemoteUpdateError": "Impossibile aggiornare la cartella in remoto.",
   "@folderRemoteUpdateError": {
     "description": "the folder could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
   },
@@ -446,5 +446,17 @@
   "folderNotEditable": "La cartella di root non può essere modificata.",
   "@folderNotEditable": {
     "description": "Notification if the user wants to edit the root folde"
+  },
+  "folderRemoteDeletionError": "Impossibile eliminare la cartella da remoto. ",
+  "@folderRemoteDeletionError": {
+    "description": "The folder could not be deleted by the API."
+  },
+  "rootFolderDeletionError": "La cartella principale non può essere eliminata.",
+  "@rootFolderDeletionError": {
+    "description": "The root folder can and may not be deleted!"
+  },
+  "localChangesOverwriteHint": "Le modifiche vengono salvate localmente e potrebbero essere nuovamente sovrascritte dal server in qualsiasi momento!",
+  "@localChangesOverwriteHint": {
+    "description": "the change could not be processed by the api. Eventually the local changes will be overwritten when data is received from server in background process"
   }
 }
