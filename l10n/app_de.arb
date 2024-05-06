@@ -11,11 +11,11 @@
   "@serverNotReached": {
     "description": "Statusmeldung, wenn die eingegebene URL nicht erreichbar ist."
   },
-  "checkURLReachability": "Prüfe, ob der Server erreichbar ist.",
+  "checkURLReachability": "Prüfen, ob der Server erreichbar ist.",
   "@checkURLReachability": {
     "description": "Tooltip für den Button zur Prüfung der Server erreichbarkeit."
   },
-  "enterURL": "Serveradresse eingeben!",
+  "enterURL": "Gebe die Serveradresse ein!",
   "@enterURL": {
     "description": "Aufforderung an den Benutzer, die Server URL einzutragen."
   },
@@ -59,7 +59,7 @@
   "@masterPasswordException": {
     "description": "Meldung, dass das eingegebene Masterpassword falsch ist"
   },
-  "credentialInputException": "Eingegebene Anmeldedaten sind ungültig",
+  "credentialInputException": "Die eingegebenen Anmeldedaten sind nicht korrekt",
   "@credentialInputException": {
     "description": "Meldung, dass die eingegebenen Anmeldedaten inkorret sind"
   },
@@ -315,7 +315,7 @@
   "@localChangesOverwriteHint": {
     "description": "Die Änderng konnte nicht von der API verarbeitet werden. Die lokalen Änderungen werden eventuell überschrieben, wenn der Hintergrundprozess die Daten vom Server abruft"
   },
-  "passwordRemoteUpdateError": "Das Password konnte auf dem Server nicht aktualisiert werden. ",
+  "passwordRemoteUpdateError": "Das Password konnte auf dem Server nicht aktualisiert werden.",
   "@passwordRemoteUpdateError": {
     "description": "Das Passwort konnte durch die API nicht geändert werden."
   },
@@ -395,7 +395,7 @@
   "@installationInstructionMacOS": {
     "description": "Install libsodium"
   },
-  "confirmRevisionTitle": "Mersion wiederherstellen?",
+  "confirmRevisionTitle": "Version wiederherstellen?",
   "@confirmRevisionTitle": {
     "description": "Titel für den Dialog, um das Password auf eine Revision zurückzusetzen"
   },
@@ -439,11 +439,11 @@
   "@parentFolder": {
     "description": "Text für die selektion des übergeordneten Ordners"
   },
-  "folderNotEditable": "Der Wurzelordner kann nicht bearbeitet werden",
+  "folderNotEditable": "Der Stammverzeichnis kann nicht bearbeitet werden.",
   "@folderNotEditable": {
     "description": "Hinweis, falls der User den Wurzelordner bearbeiten möchte"
   },
-  "folderNotDeletable": "Der Wurzelordner kann nicht gelöscht werden",
+  "folderNotDeletable": "Der Stammverzeichnis kann nicht gelöscht werden.",
   "@folderNotDeletable": {
     "description": "Hinweis, falls der User den Wurzelordner löschen möchte"
   },
