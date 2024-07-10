@@ -303,7 +303,7 @@
   "@share": {
     "description": "manage password shares"
   },
-  "passwordRemoteUpdateError": "Nije bilo moguće eksterno aktualizirati lozinku.",
+  "passwordRemoteUpdateError": "Nije bilo moguće aktualizirati lozinku na serveru.",
   "@passwordRemoteUpdateError": {
     "description": "the password could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
   },
@@ -383,7 +383,7 @@
   "@subfolder": {
     "description": "subfolder"
   },
-  "folderRemoteUpdateError": "Nije bilo moguće aktualizirati mapu. PromjNije bilo moguće eksterno aktualizirati mapu.ene se spremaju lokalno i server će ih u nekom trenutku možda prepisati!",
+  "folderRemoteUpdateError": "Nije bilo moguće aktualizirati mapu na serveru.",
   "@folderRemoteUpdateError": {
     "description": "the folder could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
   },
