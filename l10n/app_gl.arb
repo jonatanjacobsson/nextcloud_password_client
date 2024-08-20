@@ -1,1 +1,64 @@
-{}
+{
+  "enterURL": "Introduza o enderezo do servidor!",
+  "@enterURL": {
+    "description": "prompt that the user hast to enter the server URL."
+  },
+  "serverNotReached": "Non foi posíbel acceder ao servidor.",
+  "@serverNotReached": {
+    "description": "status message when the given URL could not be reached."
+  },
+  "createLocalCopy": "Gardar os contrasinais localmente?",
+  "@createLocalCopy": {
+    "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
+  },
+  "serverReached": "Foi posíbel acceder ao servidor.",
+  "@serverReached": {
+    "description": "status message when the given URL could be reached."
+  },
+  "checkURLReachability": "Comprobar se o servidor é accesíbel.",
+  "@checkURLReachability": {
+    "description": "check wether the server can be reached or not."
+  },
+  "saveCredentials": "Gardar as credenciais localmente?",
+  "@saveCredentials": {
+    "description": "checkbox if the user wants to save the credentials on local hard drive"
+  },
+  "continueText": "Continuar",
+  "@continueText": {},
+  "enterMasterPassword": "Introduza o seu contrasinal principal",
+  "@enterMasterPassword": {
+    "description": "title for popup to enter the masterpassword"
+  },
+  "saveMasterPassword": "Gardar o contrasinal principal?",
+  "@saveMasterPassword": {
+    "description": "label for the checkbox if the master password shall be saved"
+  },
+  "password": "Contrasinal",
+  "@password": {
+    "description": "password"
+  },
+  "masterPasswordException": "O contrasinal principal é incorrecto",
+  "@masterPasswordException": {
+    "description": "the entered masterpassword is not valid"
+  },
+  "enterUserName": "Introduza o seu nome de usuario",
+  "@enterUserName": {
+    "description": "prompt to enter the username"
+  },
+  "userName": "Nome de usuario",
+  "@userName": {
+    "description": "name of the login user"
+  },
+  "checkLogin": "Comprobar se as credenciais son válidas",
+  "@checkLogin": {
+    "description": "check wether the given credentials are valid or not"
+  },
+  "enterPassword": "Introduza o seu contrasinal",
+  "@enterPassword": {
+    "description": "prompt to enter the password"
+  },
+  "credentialInputException": "As credenciais introducidas son incorrectas",
+  "@credentialInputException": {
+    "description": "the entered credentials are not valid"
+  }
+}
