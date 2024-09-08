@@ -1,1 +1,454 @@
-{}
+{
+  "createLocalCopy": "зберегти паролі локально?",
+  "@createLocalCopy": {
+    "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
+  },
+  "serverReached": "неможливо дістатися сервера.",
+  "@serverReached": {
+    "description": "status message when the given URL could be reached."
+  },
+  "serverNotReached": "до сервера не вдалося дістатися.",
+  "@serverNotReached": {
+    "description": "status message when the given URL could not be reached."
+  },
+  "enterURL": "Ввести адресу сервера!",
+  "@enterURL": {
+    "description": "prompt that the user hast to enter the server URL."
+  },
+  "userName": "ім'я користувача",
+  "@userName": {
+    "description": "name of the login user"
+  },
+  "password": "пароль",
+  "@password": {
+    "description": "password"
+  },
+  "enterPassword": "введіть ваш пароль",
+  "@enterPassword": {
+    "description": "prompt to enter the password"
+  },
+  "checkLogin": "перевірити, чи дійсні облікові дані",
+  "@checkLogin": {
+    "description": "check wether the given credentials are valid or not"
+  },
+  "saveCredentials": "зберегти облікові дані локально?",
+  "@saveCredentials": {
+    "description": "checkbox if the user wants to save the credentials on local hard drive"
+  },
+  "continueText": "Продовжити",
+  "@continueText": {},
+  "enterMasterPassword": "Будь ласка, введіть ваш майстерпароль",
+  "@enterMasterPassword": {
+    "description": "title for popup to enter the masterpassword"
+  },
+  "masterPasswordException": "Майстерпароль невірний",
+  "@masterPasswordException": {
+    "description": "the entered masterpassword is not valid"
+  },
+  "credentialInputException": "Введені облікові дані невірні",
+  "@credentialInputException": {
+    "description": "the entered credentials are not valid"
+  },
+  "enterClientPassword": "Будь ласка, введіть ваш пароль клієнта",
+  "@enterClientPassword": {
+    "description": "title for popup to enter the client password"
+  },
+  "clientPasswordException": "Пароль клієнта невірний",
+  "@clientPasswordException": {
+    "description": "the entered client password is not valid"
+  },
+  "enterCredentials": "Будь ласка, введіть ваші облікові дані",
+  "@enterCredentials": {
+    "description": "title for popup to enter the credentials"
+  },
+  "nameColumn": "Ім'я",
+  "@nameColumn": {},
+  "usernameColumn": "Користувач",
+  "@usernameColumn": {
+    "description": "User for the password"
+  },
+  "passwordColumn": "Пароль",
+  "@passwordColumn": {
+    "description": "the password itself"
+  },
+  "urlColumn": "URL",
+  "@urlColumn": {
+    "description": "Url to the website of the password"
+  },
+  "detailsColumn": "Деталі",
+  "@detailsColumn": {
+    "description": "Details to the password"
+  },
+  "notesColumn": "Примітки",
+  "@notesColumn": {
+    "description": "Notes to the password"
+  },
+  "revisionColumn": "Правки",
+  "@revisionColumn": {
+    "description": "Revisions to the password"
+  },
+  "sharedColumn": "Поширено",
+  "@sharedColumn": {
+    "description": "Is the password shared with other users"
+  },
+  "statusColumn": "Статус",
+  "@statusColumn": {
+    "description": "The passwords security status (secure, unsecure...)"
+  },
+  "systemMenu": "Система",
+  "@systemMenu": {
+    "description": "String for the menu bar to display system"
+  },
+  "systemMenuTooltip": "Меню для системно пов'язаних тем",
+  "@systemMenuTooltip": {
+    "description": "Tooltip for menuButton for system related topics"
+  },
+  "settingsMenuItem": "Налаштування",
+  "@settingsMenuItem": {
+    "description": "String for the menu item to display settings"
+  },
+  "helpMenu": "Допомога",
+  "@helpMenu": {},
+  "helpMenuTooltip": "Отримати допомогу та подальшу інформацію",
+  "@helpMenuTooltip": {
+    "description": "Tooltip for menuButton for help and further information"
+  },
+  "onlineHelpMenuItem": "Онлайн-допомога",
+  "@onlineHelpMenuItem": {
+    "description": "String for the menu item to display Online-Help"
+  },
+  "donationMenuItem": "Пожертвувати",
+  "@donationMenuItem": {
+    "description": "String for the menu item to display Donate"
+  },
+  "reportIssueMenuItem": "Звіт про помилку",
+  "@reportIssueMenuItem": {
+    "description": "String for the menu item to display Report an issue"
+  },
+  "aboutMenuItem": "Про",
+  "@aboutMenuItem": {
+    "description": "String for the menu item to display About"
+  },
+  "accept": "прийняти",
+  "@accept": {
+    "description": "accept"
+  },
+  "syncRate": "інтервал синхронізації",
+  "@syncRate": {
+    "description": "time between object retrieval from server"
+  },
+  "save": "зберегти",
+  "@save": {
+    "description": "save"
+  },
+  "about": "про",
+  "@about": {
+    "description": "about the app"
+  },
+  "recent": "нещодавно використано",
+  "@recent": {
+    "description": "recently used passwords"
+  },
+  "all": "все",
+  "@all": {
+    "description": "all passwords"
+  },
+  "favorites": "обрані",
+  "@favorites": {
+    "description": "favorites passwords"
+  },
+  "shared": "поширено",
+  "@shared": {
+    "description": "shared passwords"
+  },
+  "tags": "теґи",
+  "@tags": {
+    "description": "tags of passwords"
+  },
+  "security": "безпека",
+  "@security": {
+    "description": "security level of passwords"
+  },
+  "secure": "безпечний",
+  "@secure": {
+    "description": "security level 'secure' of passwords"
+  },
+  "weak": "слабкий",
+  "@weak": {
+    "description": "security level 'weak' of passwords"
+  },
+  "breached": "зламано",
+  "@breached": {
+    "description": "security level 'breached' of passwords"
+  },
+  "sharedWithYou": "поділилися з вами",
+  "@sharedWithYou": {
+    "description": "passwords someone shared with you"
+  },
+  "sharedByYou": "поширено вами",
+  "@sharedByYou": {
+    "description": "passwords you shared with someone"
+  },
+  "passwords": "паролі",
+  "@passwords": {
+    "description": "passwords"
+  },
+  "folder": "папка",
+  "@folder": {
+    "description": "folder"
+  },
+  "subfolder": "підпапка",
+  "@subfolder": {
+    "description": "subfolder"
+  },
+  "dark": "Темний",
+  "@dark": {
+    "description": "dark theme"
+  },
+  "light": "Світлий",
+  "@light": {
+    "description": "light theme"
+  },
+  "custom": "Користувацький",
+  "@custom": {
+    "description": "custom theme"
+  },
+  "addTag": "додати теґ",
+  "@addTag": {
+    "description": "add tag to password"
+  },
+  "expired": "незахищений (прострочений)",
+  "@expired": {
+    "description": "the password is unsecure because it has not been changed in a long time"
+  },
+  "duplicate": "незахищений (дублікат)",
+  "@duplicate": {
+    "description": "the password is unsecure because it already use elsewhere"
+  },
+  "sse1r1": "SSEv1r1 Просте шифрування (Пок. 1)",
+  "@sse1r1": {
+    "description": "SSEv1r1 Simple encryption (Gen. 1)"
+  },
+  "ssev1r2": "SSEv1r2 Просте шифрування (Пок. 2)",
+  "@ssev1r2": {
+    "description": "SSEv1r2 Simple encryption (Gen. 2)"
+  },
+  "ssev2": "SSEv2 Просунуте шифрування (SSE V2)",
+  "@ssev2": {
+    "description": "SSEv2 Advanced encryption (SSE V2)"
+  },
+  "noEncryption": "Без шифрування",
+  "@noEncryption": {},
+  "clientEncryption": "шифрування клієнта",
+  "@clientEncryption": {
+    "description": "client encryption"
+  },
+  "serverEncryption": "шифрування сервера",
+  "@serverEncryption": {
+    "description": "server encryption"
+  },
+  "id": "ID",
+  "@id": {
+    "description": "ID"
+  },
+  "lastEdited": "востаннє редаговано",
+  "@lastEdited": {
+    "description": "last edited"
+  },
+  "created": "створено",
+  "@created": {
+    "description": "created"
+  },
+  "statistics": "статистика",
+  "@statistics": {
+    "description": "statistical password details"
+  },
+  "themes": "Теми",
+  "@themes": {
+    "description": "themes"
+  },
+  "login": "Вхід",
+  "@login": {
+    "description": "login"
+  },
+  "general": "Основний",
+  "@general": {
+    "description": "general password details"
+  },
+  "share": "Поширити",
+  "@share": {
+    "description": "manage password shares"
+  },
+  "passwordRemoteUpdateError": "Пароль не може бути оновлений дистанційно.",
+  "@passwordRemoteUpdateError": {
+    "description": "the password could not be updated by the api."
+  },
+  "passwordMenu": "Налаштування пароля",
+  "@passwordMenu": {
+    "description": "menu for password options"
+  },
+  "folderMenu": "Налаштування папки",
+  "@folderMenu": {
+    "description": "menu for folder options"
+  },
+  "tagMenu": "Налаштування теґа",
+  "@tagMenu": {
+    "description": "menu for tag options"
+  },
+  "editPassword": "редагувати пароль",
+  "@editPassword": {
+    "description": "menu entry for editing a password"
+  },
+  "deleteTag": "видалити теґ",
+  "@deleteTag": {
+    "description": "menu entry for deleting a tag"
+  },
+  "editTag": "редагувати теґ",
+  "@editTag": {
+    "description": "menu entry for editing a tag"
+  },
+  "createTag": "створити теґ",
+  "@createTag": {
+    "description": "menu entry for creating a tag"
+  },
+  "restore": "відновити",
+  "@restore": {
+    "description": "button for dialouge to restore password to revision"
+  },
+  "confirmRevisionTitle": "Відновити версію?",
+  "@confirmRevisionTitle": {
+    "description": "Title for dialogue to confirm restoring password to chosen revision"
+  },
+  "confirmRevisionText": "Чи бажаєте ви відновити дану версію?",
+  "@confirmRevisionText": {
+    "description": "Main text for dialogue to confirm restoring password to chosen revision"
+  },
+  "cancel": "скасувати",
+  "@cancel": {
+    "description": "cancel"
+  },
+  "create": "створити",
+  "@create": {
+    "description": "create"
+  },
+  "folderName": "назва папки",
+  "@folderName": {
+    "description": "name of the folder"
+  },
+  "languageSelection": "Обрати мову",
+  "@languageSelection": {
+    "description": "Title for language selection"
+  },
+  "searchPassword": "пошук пароля",
+  "@searchPassword": {
+    "description": "Label for password search input field"
+  },
+  "parentFolder": "батьківська папка",
+  "@parentFolder": {
+    "description": "text for the selection of the parent folder"
+  },
+  "searchUser": "пошук користувача",
+  "@searchUser": {
+    "description": "Label for the user search field"
+  },
+  "passwordSharedWithYou": "поділилися даним паролем з вами",
+  "@passwordSharedWithYou": {
+    "description": "text for the password share information"
+  },
+  "folderNotEditable": "Коренева папка не може бути редагована.",
+  "@folderNotEditable": {
+    "description": "Notification if the user wants to edit the root folde"
+  },
+  "checkURLReachability": "Перевірити, чи можна дістатися сервера.",
+  "@checkURLReachability": {
+    "description": "check wether the server can be reached or not."
+  },
+  "enterUserName": "введіть ваше ім'я користувача",
+  "@enterUserName": {
+    "description": "prompt to enter the username"
+  },
+  "saveMasterPassword": "зберегти майстер пароль?",
+  "@saveMasterPassword": {
+    "description": "label for the checkbox if the master password shall be saved"
+  },
+  "clientPassword": "пароль клієнта",
+  "@clientPassword": {
+    "description": "password to secure the client itself"
+  },
+  "ignoreMissingCredentials": "Не показувати дане повідомлення знову?",
+  "@ignoreMissingCredentials": {
+    "description": "ignore missing credentials and work with local data if available"
+  },
+  "logout": "вихід",
+  "@logout": {
+    "description": "logout from server"
+  },
+  "localChangesOverwriteHint": "Зміни зберігаються локально і можуть бути перезаписані з сервера через деякий час!",
+  "@localChangesOverwriteHint": {
+    "description": "the change could not be processed by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+  },
+  "folderRemoteUpdateError": "Папка не може бути оновлена дистанційно.",
+  "@folderRemoteUpdateError": {
+    "description": "the folder could not be updated by the api."
+  },
+  "createPassword": "створити пароль",
+  "@createPassword": {
+    "description": "menu entry for creating a password"
+  },
+  "deletePassword": "видалити пароль",
+  "@deletePassword": {
+    "description": "menu entry for deleting a password"
+  },
+  "createFolder": "створити папку",
+  "@createFolder": {
+    "description": "menu entry for creating a folder"
+  },
+  "editFolder": "редагувати папку",
+  "@editFolder": {
+    "description": "menu entry for editing a folder"
+  },
+  "deleteFolder": "видалити папку",
+  "@deleteFolder": {
+    "description": "menu entry for deleting a folder"
+  },
+  "tag": "теґ",
+  "@tag": {
+    "description": "tag"
+  },
+  "initError": "Виникла помилка ініціалізації додатка!",
+  "@initError": {
+    "description": "There was an error initializing the app. Mostly because of missing dependencies."
+  },
+  "installationInstructionGeneral": "Будь ласка, дотримуйтесь інструкції зі встановлення!",
+  "@installationInstructionGeneral": {
+    "description": "Follow installation instruction to get the app running"
+  },
+  "installationInstructionWindows": "Встановити libsodium in C:\\Windows\\System32",
+  "@installationInstructionWindows": {
+    "description": "Install libsodium in C:\\Windows\\System32"
+  },
+  "installationInstructionLinux": "Встановити libsodium, libsecret, libjsoncpp та asecret-service!",
+  "@installationInstructionLinux": {
+    "description": "Install libsodium, libsecret, libjsoncpp and a secret-service"
+  },
+  "installationInstructionMacOS": "Встановити libsodium!",
+  "@installationInstructionMacOS": {
+    "description": "Install libsodium"
+  },
+  "folderNotDeletable": "Коренева папка не може бути видалена.",
+  "@folderNotDeletable": {
+    "description": "Notification if the user wants to edit the root folde"
+  },
+  "notYetImplemented": "ще не впроваджено.",
+  "@notYetImplemented": {
+    "description": "Notification if some logic is not yet implemented."
+  },
+  "folderRemoteDeletionError": "Папка не може бути видалена дистанційно. ",
+  "@folderRemoteDeletionError": {
+    "description": "The folder could not be deleted by the API."
+  },
+  "rootFolderDeletionError": "Кореневу папку не можна видалити.",
+  "@rootFolderDeletionError": {
+    "description": "The root folder can and may not be deleted!"
+  }
+}
