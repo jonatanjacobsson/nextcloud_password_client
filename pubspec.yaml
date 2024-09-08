@@ -15,7 +15,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # In iOS, build-name is used as CFBundleShortVersionString while build-number used as CFBundleVersion.
 # Read more about iOS versioning at
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
-version: 24.02.27
+version: 24.09.08
 
 environment:
   sdk: ">=3.3.4 <4.0.0"
@@ -125,6 +125,6 @@ msix_config:
   publisher_display_name: j0chn
   identity_name: 29167j0chn.NextcloudPasswordClient
   publisher: CN=D03256FB-147F-47A1-AE1F-9BB84B511E87
-  msix_version: 24.2.27.0
+  msix_version: 24.09.08.0
   logo_path: C:\Projekte\Flutter\nextcloud_password_client\desktop_files\npc_logo.png
   capabilities: "documentsLibrary,internetClient,privateNetworkClientServer"
