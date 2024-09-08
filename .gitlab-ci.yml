@@ -1,6 +1,6 @@
 variables:
   GIT_SUBMODULE_STRATEGY: recursive
-  FLUTTER_VERSION: 3.16.5
+  FLUTTER_VERSION: 3.24.2
 
 image: ghcr.io/cirruslabs/flutter:${FLUTTER_VERSION}
 
