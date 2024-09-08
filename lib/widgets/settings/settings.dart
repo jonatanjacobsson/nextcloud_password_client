@@ -16,16 +16,16 @@ Widget getSettings(BuildContext context) {
       context.watch<ViewState>().selectedSettingsItem;
 
   MultiSplitViewController settingsSplitController =
-      MultiSplitViewController(areas: [Area(weight: 0.3), Area(weight: 0.3)]);
+      MultiSplitViewController(areas: [Area(size: 0.3), Area(size: 0.3)]);
 
   MultiSplitView settingsSplitView = MultiSplitView(
-    initialAreas: [Area(minimalWeight: 0.1)],
+    initialAreas: [Area(min: 0.1, 
+                        data: [
+                              settingsTopicList(context),
+                              settingsDetailScreen(context, selectedSetting)
+                              ])],
     axis: Axis.horizontal,
     controller: settingsSplitController,
-    children: [
-      settingsTopicList(context),
-      settingsDetailScreen(context, selectedSetting),
-    ],
   );
 
   MultiSplitViewTheme settingsSplitTheme = MultiSplitViewTheme(
