@@ -179,7 +179,7 @@ upload-linux-arm64:
 release:
   needs: 
     - upload-linux-x64
-#    - upload-linux-arm64
+    - upload-linux-arm64
   extends: .release
   image: registry.gitlab.com/gitlab-org/release-cli:latest
   script:
