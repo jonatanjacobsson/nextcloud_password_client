@@ -137,6 +137,7 @@ build_linux_arm64:
      - arm64
   before_script:
      # Workaround from https://github.com/flutter/flutter/issues/116703#issuecomment-1403956612
+      - sudo DEBIAN_FRONTEND=noninteractive TZ=Europe/Berlin apt-get install curl clang cmake ninja-build pkg-config libgtk-3-dev libblkid-dev liblzma-dev libjsoncpp-dev cmake-data  libsecret-1-dev libsecret-1-0 librhash0 -y
       - rm -rf workaround116703
       - mkdir workaround116703
       - cd workaround116703
