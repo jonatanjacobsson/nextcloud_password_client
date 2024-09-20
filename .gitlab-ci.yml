@@ -149,6 +149,8 @@ build_linux_arm64:
       - rm -rf flutter flutter_linux_${FLUTTER_VERSION}-stable.tar.xz
       - cd ..
   script: 
+    - flutter config --enable-linux-desktop
+    - flutter clean
     - flutter pub upgrade --major-versions
     - flutter pub get
     - flutter build linux --release -v
