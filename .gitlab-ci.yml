@@ -1,6 +1,6 @@
 variables:
   GIT_SUBMODULE_STRATEGY: recursive
-  FLUTTER_VERSION: 3.16.5
+  FLUTTER_VERSION: 3.24.2
 
 image: ghcr.io/cirruslabs/flutter:${FLUTTER_VERSION}
 
@@ -130,35 +130,39 @@ build_linux_x64:
     paths: 
       - build/linux/x64/release/bundle/
 
-#build_linux_arm64:
-#  stage: build
+build_linux_arm64:
+  stage: build
 #   needs: [test]
-#  tags: 
-#     - arm64
-#  before_script:
-#     # Workaround from https://github.com/flutter/flutter/issues/116703#issuecomment-1403956612
-#      - rm -rf workaround116703
-#      - mkdir workaround116703
-#      - cd workaround116703
-#      - curl -O https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${FLUTTER_VERSION}-stable.tar.xz
-#      - tar -xvf flutter_linux_${FLUTTER_VERSION}-stable.tar.xz flutter/bin/cache/artifacts/engine/linux-x64/shader_lib
-#      - mkdir -p /opt/flutter/bin/cache/artifacts/engine/linux-arm64
-#      - cp -R flutter/bin/cache/artifacts/engine/linux-x64/shader_lib /opt/flutter/bin/cache/artifacts/engine/linux-arm64
-#      - rm -rf flutter flutter_linux_${FLUTTER_VERSION}-stable.tar.xz
-#      - cd ..
-#  script: 
-#    - flutter pub upgrade --major-versions
-#    - flutter pub get
-#    - flutter build linux --release -v
+  tags: 
+     - arm64
+  before_script:
+     # Workaround from https://github.com/flutter/flutter/issues/116703#issuecomment-1403956612
+      - sudo DEBIAN_FRONTEND=noninteractive TZ=Europe/Berlin apt-get install curl clang cmake ninja-build pkg-config libgtk-3-dev libblkid-dev liblzma-dev libjsoncpp-dev cmake-data  libsecret-1-dev libsecret-1-0 librhash0 libsodium-dev -y
+      - rm -rf workaround116703
+      - mkdir workaround116703
+      - cd workaround116703
+      - curl -O https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${FLUTTER_VERSION}-stable.tar.xz
+      - tar -xvf flutter_linux_${FLUTTER_VERSION}-stable.tar.xz flutter/bin/cache/artifacts/engine/linux-x64/shader_lib
+      - sudo mkdir -p /opt/flutter/bin/cache/artifacts/engine/linux-arm64
+      - sudo chmod -R 777 /opt/flutter/bin/cache/artifacts/engine/linux-arm64
+      - cp -R flutter/bin/cache/artifacts/engine/linux-x64/shader_lib /opt/flutter/bin/cache/artifacts/engine/linux-arm64
+      - rm -rf flutter flutter_linux_${FLUTTER_VERSION}-stable.tar.xz
+      - cd ..
+  script: 
+    - flutter config --enable-linux-desktop
+    - flutter clean
+    - flutter pub upgrade --major-versions
+    - flutter pub get
+    - flutter build linux --release -v
 
-#  only:
-#    - main
-#    - tags
-#  allow_failure: true
-#  artifacts:
-#    when: on_success
-#    paths:
-#        - build/linux/arm64/release/bundle/
+  only:
+    - main
+    - tags
+  allow_failure: true
+  artifacts:
+    when: on_success
+    paths:
+        - build/linux/arm64/release/bundle/
 
 upload-linux-x64:
   extends: .release
@@ -168,22 +172,22 @@ upload-linux-x64:
     - |
       curl --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file package.tar.gz ${PACKAGE_REGISTRY_URL}/nextcloud_password_client-linux-x86.tar.gz
 
-#upload-linux-arm64:
-#  extends: .release
-#  needs: [build_linux_arm64]
-#  script:
-#    - tar czf package.tar.gz -C build/linux/arm64/release/bundle/ .
-#    - |
-#      curl --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file package.tar.gz ${PACKAGE_REGISTRY_URL}/nextcloud_password_client-linux-arm64.#tar.gz
+upload-linux-arm64:
+  extends: .release
+  needs: [build_linux_arm64]
+  script:
+    - tar czf package.tar.gz -C build/linux/arm64/release/bundle/ .
+    - |
+      curl --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file package.tar.gz ${PACKAGE_REGISTRY_URL}/nextcloud_password_client-linux-arm64.#tar.gz
 
 release:
   needs: 
     - upload-linux-x64
-#    - upload-linux-arm64
+    - upload-linux-arm64
   extends: .release
   image: registry.gitlab.com/gitlab-org/release-cli:latest
   script:
     - |
       release-cli create --name "Release ${CI_COMMIT_TAG}" --tag-name $CI_COMMIT_TAG \
         --assets-link "{\"name\":\"nextcloud_password_client-linux-x86.tar.gz\",\"url\":\"${PACKAGE_REGISTRY_URL}/nextcloud_password_client-linux-x86.tar.gz\"}" \
-        #--assets-link "{\"name\":\"nextcloud_password_client-linux-arm64.tar.gz\",\"url\":\"${PACKAGE_REGISTRY_URL}/#nextcloud_password_client-linux-arm64.tar.gz\"}"
+        --assets-link "{\"name\":\"nextcloud_password_client-linux-arm64.tar.gz\",\"url\":\"${PACKAGE_REGISTRY_URL}/nextcloud_password_client-linux-arm64.tar.gz\"}"

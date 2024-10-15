@@ -77,42 +77,35 @@ class _PasswordScreenState extends State<PasswordScreen> {
 
     if (folderSplitController == null) {
     
-      folderSplitController = MultiSplitViewController(areas: [
-        Area(weight: context.read<ViewState>().folderSplitWeights[0]),
-        Area(weight: context.read<ViewState>().folderSplitWeights[1])
-      ]);
-
       passwordSplitController = MultiSplitViewController(areas: [
-        Area(weight: context.read<ViewState>().passwordSplitWeights[0]),
-        Area(weight: context.read<ViewState>().passwordSplitWeights[1])
+        Area(flex: context.read<ViewState>().passwordSplitWeights[0], min:0.2,  builder: (context, area) {
+           return passwordGridScreen(context);
+        }),
+        Area(flex: context.read<ViewState>().passwordSplitWeights[1], min:0.2,builder: (context, area) {
+            return passwordDetailScreen(context);
+          })
       ]);
-
-    }
 
     MultiSplitView passwordSplitView = MultiSplitView(
-      onWeightChange: () => _savePasswordSplitWeights(context),
-      initialAreas: [Area(minimalWeight: 0.1)],
+      onDividerDragEnd: (int i) => _savePasswordSplitWeights(context),
       axis: Axis.vertical,
       controller: passwordSplitController,
-      children: [
-      
-        Center(
-          child: passwordGridScreen(context),
-        ),
-      
-        Center(
-          child: passwordDetailScreen(context),
-        ),
-
-      ],
-
     );
 
-    MultiSplitView folderSplit = MultiSplitView(
+      folderSplitController = MultiSplitViewController(areas: [
+        Area(flex: context.read<ViewState>().folderSplitWeights[0],  min:0.1, builder: (context, area) {
+            return passwordFolderScreen(context);
+          }),
+        Area(flex: context.read<ViewState>().folderSplitWeights[1],min:0.5, builder: (context, area) {
+            return passwordSplitView;
+        })
+      ]);
+    }
+
+    MultiSplitView folderSplitView = MultiSplitView(
       controller: folderSplitController,
-      initialAreas: [Area(minimalWeight: 0.1)],
-      onWeightChange: () => _saveFolderSplitWeights(context),
-      children: [passwordFolderScreen(context), passwordSplitView],
+      onDividerDragEnd: ( int i ) => _saveFolderSplitWeights(context),
+      axis: Axis.horizontal,
     );
 
     Column content = Column(
@@ -145,7 +138,7 @@ class _PasswordScreenState extends State<PasswordScreen> {
                     dividerPainter:
                         DividerPainters.background(color: Colors.white)
                       ),
-                child: folderSplit),
+                child: folderSplitView),
           )
 
         ]
@@ -235,8 +228,8 @@ class _PasswordScreenState extends State<PasswordScreen> {
   void _savePasswordSplitWeights(BuildContext context) {
   
     context.read<ViewState>().passwordSplitWeights = [
-      passwordSplitController!.areas[0].weight!.toDouble(),
-      passwordSplitController!.areas[1].weight!.toDouble()
+      passwordSplitController!.areas[0].flex!.toDouble(),
+      passwordSplitController!.areas[1].flex!.toDouble()
     ];
   
   }
@@ -244,8 +237,8 @@ class _PasswordScreenState extends State<PasswordScreen> {
   void _saveFolderSplitWeights(BuildContext context) {
   
     context.read<ViewState>().folderSplitWeights = [
-      folderSplitController!.areas[0].weight!.toDouble(),
-      folderSplitController!.areas[1].weight!.toDouble()
+      folderSplitController!.areas[0].flex!.toDouble(),
+      folderSplitController!.areas[1].flex!.toDouble()
     ];
   
   }
