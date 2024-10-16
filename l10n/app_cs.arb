@@ -27,7 +27,7 @@
   "@saveCredentials": {
     "description": "checkbox if the user wants to save the credentials on local hard drive"
   },
-  "continueText": "pokračovat",
+  "continueText": "Pokračovat",
   "@continueText": {},
   "enterMasterPassword": "Zadejte hlavní heslo",
   "@enterMasterPassword": {
@@ -245,7 +245,7 @@
   "@passwordMenu": {
     "description": "menu for password options"
   },
-  "passwordRemoteUpdateError": "Heslo se nepodařilo aktualizovat na serveru. Změny byly uloženy lokálně a v budoucnu může být přepsáno tím uloženým na serveru!",
+  "passwordRemoteUpdateError": "Heslo se nepodařilo aktualizovat na serveru.",
   "@passwordRemoteUpdateError": {
     "description": "the password could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
   },
@@ -370,5 +370,93 @@
   "serverEncryption": "šifrování na straně serveru",
   "@serverEncryption": {
     "description": "server encryption"
+  },
+  "folderRemoteDeletionError": "Složku není možné smazat na dálku. ",
+  "@folderRemoteDeletionError": {
+    "description": "The folder could not be deleted by the API."
+  },
+  "localChangesOverwriteHint": "Změny jsou ukládány lokálně a mohou být někdy přepsány ze serveru!",
+  "@localChangesOverwriteHint": {
+    "description": "the change could not be processed by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+  },
+  "folderRemoteUpdateError": "Složku nebylo možné zaktualizovat na dálku.",
+  "@folderRemoteUpdateError": {
+    "description": "the folder could not be updated by the api."
+  },
+  "tagMenu": "Předvolby štítků",
+  "@tagMenu": {
+    "description": "menu for tag options"
+  },
+  "createPassword": "vytvořit heslo",
+  "@createPassword": {
+    "description": "menu entry for creating a password"
+  },
+  "tag": "štítek",
+  "@tag": {
+    "description": "tag"
+  },
+  "deleteTag": "smazat štítek",
+  "@deleteTag": {
+    "description": "menu entry for deleting a tag"
+  },
+  "editTag": "upravit štítek",
+  "@editTag": {
+    "description": "menu entry for editing a tag"
+  },
+  "createTag": "vytvořit štítek",
+  "@createTag": {
+    "description": "menu entry for creating a tag"
+  },
+  "create": "vytvořit",
+  "@create": {
+    "description": "create"
+  },
+  "folderName": "název složky",
+  "@folderName": {
+    "description": "name of the folder"
+  },
+  "languageSelection": "Zvolte jazyk",
+  "@languageSelection": {
+    "description": "Title for language selection"
+  },
+  "searchPassword": "hledat heslo",
+  "@searchPassword": {
+    "description": "Label for password search input field"
+  },
+  "searchUser": "hledat uživatele",
+  "@searchUser": {
+    "description": "Label for the user search field"
+  },
+  "passwordSharedWithYou": "vám nasdíle(a) toto heslo",
+  "@passwordSharedWithYou": {
+    "description": "text for the password share information"
+  },
+  "parentFolder": "nadřazená složka",
+  "@parentFolder": {
+    "description": "text for the selection of the parent folder"
+  },
+  "folderNotEditable": "Kořenovou složku není možné upravit.",
+  "@folderNotEditable": {
+    "description": "Notification if the user wants to edit the root folde"
+  },
+  "folderNotDeletable": "Kořenovou složku není možné smazat.",
+  "@folderNotDeletable": {
+    "description": "Notification if the user wants to edit the root folde"
+  },
+  "rootFolderDeletionError": "Kořenovou složku není možné smazat.",
+  "@rootFolderDeletionError": {
+    "description": "The root folder can and may not be deleted!"
+  },
+  "createFolder": "vytvořit složku",
+  "@createFolder": {
+    "description": "menu entry for creating a folder"
+  },
+  "subfolder": "podsložka",
+  "@subfolder": {
+    "description": "subfolder"
+  },
+  "notYetImplemented": "zatím neimplementováno.",
+  "@notYetImplemented": {
+    "description": "Notification if some logic is not yet implemented."
   }
 }
