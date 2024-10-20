@@ -59,7 +59,7 @@ class PasswordShareViewModel extends PasswordShareModel {
   }
 
   updateExpiration({int? timestamp}) async {
-    NextcloudShareProvider.updateShare(jsonEncode({'id': id}));
+    NextcloudShareProvider.updateShare(jsonEncode({'id': id, 'expires': expires}));
   }
 
   deleteShare() async {

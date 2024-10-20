@@ -111,7 +111,7 @@
   "@revisionColumn": {
     "description": "Bezeichnung für die Spalte für die Revisionen des Passwortes"
   },
-  "sharedColumn": "Geteilt",
+  "sharedColumn": "Freigegeben",
   "@sharedColumn": {
     "description": "Bezeichnung für die Spalte, ob das Passwort geteilt wurde"
   },
@@ -187,7 +187,7 @@
   "@favorites": {
     "description": "Text für favorisierte Passwörter"
   },
-  "shared": "geteilt",
+  "shared": "freigegeben",
   "@shared": {
     "description": "Text für geteilte Passwörter"
   },
@@ -211,11 +211,11 @@
   "@breached": {
     "description": "Text für das Sicherheitslevel 'kompromittiert' bei Passwörtern"
   },
-  "sharedWithYou": "mit Dir geteilt",
+  "sharedWithYou": "Dir freigegeben",
   "@sharedWithYou": {
     "description": "Text für das Passwörter, die mit Dir geteilt wurden"
   },
-  "sharedByYou": "von Dir geteilt",
+  "sharedByYou": "von Dir freigegeben",
   "@sharedByYou": {
     "description": "Text für das Passwörter, die du geteilt hast"
   },
@@ -307,7 +307,7 @@
   "@general": {
     "description": "general password details"
   },
-  "share": "Teilen",
+  "share": "Freigaben (nur Online)",
   "@share": {
     "description": "manage password shares"
   },
@@ -431,7 +431,7 @@
   "@searchUser": {
     "description": "Label für das Benutzersuchfeld"
   },
-  "passwordSharedWithYou": "hat dieses Password mit Dir geteilt",
+  "passwordSharedWithYou": "hat dieses Dir Password freigegeben",
   "@passwordSharedWithYou": {
     "description": "Text für die geteilten Password Informationen"
   },
@@ -458,5 +458,29 @@
   "rootFolderDeletionError": "Der Hauptordner kann nicht gelöscht werden.",
   "@rootFolderDeletionError": {
     "description": "Der Hauptordner kann und darf nicht gelöscht werden!"
-  }
+  },
+ "passwordShareAllowEditing": "Erlaube dem Empfänger das Password zu bearbeiten..",
+  "@passwordShareAllowEditing": {
+    "description": "Das password kann derzeit nicht bearbeitet werden, kann es aber, nachdem der Button gedrückt wurde."
+  },
+   "passwordShareDenyEditing": "Verbiete dem Empfänger das Password zu bearbeiten.",
+  "@passwordShareDenyEditing": {
+    "description": "Das password kann derzeit nicht bearbeitet werden, kann es aber, nachdem der Button gedrückt wurde."
+  },
+ "passwordShareAllowSharing": "Erlaube dem Empfänger das Password freizugeben.",
+  "@passwordShareAllowSharing": {
+    "description": "Das password kann derzeit nicht geteilt werden, kann es aber, nachdem der Button gedrückt wurde."
+  },
+   "passwordShareDenySharing": "Verbiete dem Empfänger das Password freizugeben.",
+  "@passwordShareDenySharing": {
+    "description": "Das password kann derzeit nicht geteilt werden, kann es aber, nachdem der Button gedrückt wurde."
+  },
+   "deletePasswordShare": "Freigabe löschen",
+  "@deletePasswordShare": {
+    "description": "Das Passwort nicht mehr freigeben"
+  },
+   "passwordShareExpiration": "Ablaufdatm setzen",
+  "@passwordShareExpiration": {
+    "description": "Das Ablaufdatum der Freigabe setzen"
+  } 
 }
