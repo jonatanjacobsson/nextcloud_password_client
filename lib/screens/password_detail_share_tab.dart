@@ -1,4 +1,5 @@
 // Flutter imports:
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -122,17 +123,33 @@ Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
 
                         IconButton(
                             onPressed: () {passwordShareViewModel.updateEditable(); },
-                            icon: const Icon(Icons.create_rounded)),
+                            icon: Icon(Icons.create_rounded, color: passwordShareViewModel.editable ? Colors.green: Colors.red ),
+                            tooltip: passwordShareViewModel.editable ? AppLocalizations.of(context)!.passwordShareDenyEditing : AppLocalizations.of(context)!.passwordShareAllowEditing,),
                         
                         IconButton(
-                            onPressed: () {passwordShareViewModel.updateShareable();}, icon: const Icon(Icons.share)),
+                            onPressed: () {passwordShareViewModel.updateShareable();}, 
+                            icon: Icon(Icons.share, color: passwordShareViewModel.shareable ? Colors.green: Colors.red ),
+                            tooltip: passwordShareViewModel.editable ? AppLocalizations.of(context)!.passwordShareDenySharing : AppLocalizations.of(context)!.passwordShareAllowSharing),
                         
                         IconButton(
-                            onPressed: () {},
-                            icon: const Icon(Icons.calendar_today)),
+                            onPressed: () async {
+                              bool expirationDateNotSet = passwordShareViewModel.expires == 000000000000000;
+                              DateTime expirationDate = DateTime.fromMillisecondsSinceEpoch(passwordShareViewModel.expires * 1000);
+                              DateTime? pickedDate = await showDatePicker(context: context, firstDate: expirationDateNotSet ? DateTime.now() : expirationDate,
+                              lastDate: DateTime(9999,12,31),
+                              initialDate: expirationDateNotSet ? DateTime.now() : expirationDate);
+                              
+                              if(pickedDate != null){
+                                passwordShareViewModel.expires = pickedDate.millisecondsSinceEpoch * 1000;
+                                passwordShareViewModel.updateExpiration();
+                              }
+                              },
+                            icon: const Icon(Icons.calendar_today),
+                            tooltip: AppLocalizations.of(context)!.passwordShareExpiration),
                         
                         IconButton(
-                            onPressed: () {passwordShareViewModel.deleteShare();}, icon: const Icon(Icons.delete))
+                            onPressed: () {passwordShareViewModel.deleteShare();}, icon: const Icon(Icons.delete),
+                            tooltip: AppLocalizations.of(context)!.deletePasswordShare)
                       ],
 
                     ),

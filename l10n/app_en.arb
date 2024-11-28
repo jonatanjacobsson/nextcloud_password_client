@@ -299,7 +299,7 @@
   "@general": {
     "description": "general password details"
   },
-  "share": "Share",
+  "share": "Share (only online)",
   "@share": {
     "description": "manage password shares"
   },
@@ -454,6 +454,31 @@
   "rootFolderDeletionError": "The root folder can not be deletet.",
   "@rootFolderDeletionError": {
     "description": "The root folder can and may not be deleted!"
-  }
-  
+  },
+ "passwordShareAllowEditing": "Allow the receiving user to edit the password (currently denied).",
+  "@passwordShareAllowEditing": {
+    "description": "The password is currenly not editable and will be, after the button is pressed"
+  },
+   "passwordShareDenyEditing": "Deny the receiving user to edit the password (currently allowed).",
+  "@passwordShareDenyEditing": {
+    "description": "The password is currenly editable and won't be, after the button is pressed"
+  },
+ "passwordShareAllowSharing": "Allow the receiving user to share the password (currently denied).",
+  "@passwordShareAllowSharing": {
+    "description": "The password is currenly not shareable and will be, after the button is pressed"
+  },
+   "passwordShareDenySharing": "Deny the receiving user to share the password (currently allowed).",
+  "@passwordShareDenySharing": {
+    "description": "The password is currenly shareable and won't be, after the button is pressed"
+  },
+   "deletePasswordShare": "Delete the share",
+  "@deletePasswordShare": {
+    "description": "Stop sharing the password"
+  },
+   "passwordShareExpiration": "Set expiration date",
+  "@passwordShareExpiration": {
+    "description": "Set expiration date of a share"
+  } 
+    
+    
 }
