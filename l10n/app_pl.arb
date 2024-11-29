@@ -271,7 +271,7 @@
   "@general": {
     "description": "general password details"
   },
-  "share": "Udostępnij",
+  "share": "Udostępnij (tylko online)",
   "@share": {
     "description": "manage password shares"
   },
@@ -456,5 +456,29 @@
   "localChangesOverwriteHint": "Zmiany są zapisywane lokalnie i po pewnym czasie mogą zostać ponownie nadpisane z serwera!",
   "@localChangesOverwriteHint": {
     "description": "the change could not be processed by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+  },
+  "passwordShareAllowEditing": "Zezwól użytkownikowi odbierającemu na edycję hasła (aktualnie zabronione).",
+  "@passwordShareAllowEditing": {
+    "description": "The password is currenly not editable and will be, after the button is pressed"
+  },
+  "passwordShareDenyEditing": "Zabroń użytkownikowi odbierającemu edycji hasła (obecnie dozwolone).",
+  "@passwordShareDenyEditing": {
+    "description": "The password is currenly editable and won't be, after the button is pressed"
+  },
+  "passwordShareAllowSharing": "Zezwól użytkownikowi odbierającemu na udostępnianie hasła (aktualnie zabronione).",
+  "@passwordShareAllowSharing": {
+    "description": "The password is currenly not shareable and will be, after the button is pressed"
+  },
+  "passwordShareDenySharing": "Zabroń użytkownikowi odbierającemu udostępniania hasła (obecnie dozwolone).",
+  "@passwordShareDenySharing": {
+    "description": "The password is currenly shareable and won't be, after the button is pressed"
+  },
+  "passwordShareExpiration": "Ustaw datę ważności",
+  "@passwordShareExpiration": {
+    "description": "Set expiration date of a share"
+  },
+  "deletePasswordShare": "Usuń udostępnienie",
+  "@deletePasswordShare": {
+    "description": "Stop sharing the password"
   }
 }
