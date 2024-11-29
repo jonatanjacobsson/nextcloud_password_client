@@ -403,7 +403,7 @@
   "@general": {
     "description": "general password details"
   },
-  "share": "Compartir",
+  "share": "Compartir (só en liña)",
   "@share": {
     "description": "manage password shares"
   },
@@ -450,5 +450,29 @@
   "folderRemoteDeletionError": "Non foi posíbel eliminar o cartafol de forma remota. ",
   "@folderRemoteDeletionError": {
     "description": "The folder could not be deleted by the API."
+  },
+  "passwordShareAllowSharing": "Permitir que o usuario receptor comparta o contrasinal (actualmente denegado).",
+  "@passwordShareAllowSharing": {
+    "description": "The password is currenly not shareable and will be, after the button is pressed"
+  },
+  "passwordShareDenySharing": "Denegar ao usuario receptor que comparta o contrasinal (actualmente permitido).",
+  "@passwordShareDenySharing": {
+    "description": "The password is currenly shareable and won't be, after the button is pressed"
+  },
+  "passwordShareExpiration": "Definir a data de caducidade",
+  "@passwordShareExpiration": {
+    "description": "Set expiration date of a share"
+  },
+  "passwordShareAllowEditing": "Permitir que o usuario receptor edite o contrasinal (actualmente denegado).",
+  "@passwordShareAllowEditing": {
+    "description": "The password is currenly not editable and will be, after the button is pressed"
+  },
+  "passwordShareDenyEditing": "Denegar ao usuario receptor editar o contrasinal (permitido actualmente).",
+  "@passwordShareDenyEditing": {
+    "description": "The password is currenly editable and won't be, after the button is pressed"
+  },
+  "deletePasswordShare": "Eliminar a compartición",
+  "@deletePasswordShare": {
+    "description": "Stop sharing the password"
   }
 }
