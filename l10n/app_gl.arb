@@ -259,7 +259,7 @@
   "@login": {
     "description": "login"
   },
-  "localChangesOverwriteHint": "Os cambios gárdanse localmente e é posíbel que nalgún momento se sobrescriban dende o servidor!",
+  "localChangesOverwriteHint": "Os cambios gárdanse localmente e é posíbel que nalgún momento se sobrescriban desde o servidor!",
   "@localChangesOverwriteHint": {
     "description": "the change could not be processed by the api. Eventually the local changes will be overwritten when data is received from server in background process"
   },
