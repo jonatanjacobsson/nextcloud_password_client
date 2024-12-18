@@ -7,11 +7,11 @@
   "@clientPassword": {
     "description": "password to secure the client itseld"
   },
-  "enterClientPassword": "Veuillez saisir le mot de passe de votre client",
+  "enterClientPassword": "Veuillez saisir le mot de passe du client",
   "@enterClientPassword": {
     "description": "title for popup to enter the client password"
   },
-  "ignoreMissingCredentials": "Ne plus afficher ce message ?",
+  "ignoreMissingCredentials": "Ne plus afficher ce message ?",
   "@ignoreMissingCredentials": {
     "description": "ignore missing credentials and work with local data if available"
   },
@@ -47,7 +47,7 @@
   },
   "helpMenu": "Aide",
   "@helpMenu": {},
-  "createLocalCopy": "Sauvegarder le mot de passe localement ?",
+  "createLocalCopy": "Sauvegarder le mot de passe localement ?",
   "@createLocalCopy": {
     "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
   },
@@ -63,7 +63,7 @@
   "@checkURLReachability": {
     "description": "check wether the server can be reached or not."
   },
-  "enterURL": "Saisissez l'adresse du serveur !",
+  "enterURL": "Saisissez l'adresse du serveur !",
   "@enterURL": {
     "description": "prompt that the user hast to enter the server URL."
   },
@@ -87,11 +87,11 @@
   "@enterPassword": {
     "description": "prompt to enter the password"
   },
-  "checkLogin": "Vérifier si les identifiants sont valides",
+  "checkLogin": "Vérifier si les identifiants sont corrects",
   "@checkLogin": {
     "description": "check wether the given credentials are valid or not"
   },
-  "saveCredentials": "Sauvegarder les identifiants localement ?",
+  "saveCredentials": "Sauvegarder les identifiants localement ?",
   "@saveCredentials": {
     "description": "checkbox if the user wants to save the credentials on local hard drive"
   },
@@ -149,7 +149,7 @@
   "@weak": {
     "description": "security level 'weak' of passwords"
   },
-  "breached": "Faillible",
+  "breached": "Compromis",
   "@breached": {
     "description": "security level 'breached' of passwords"
   },
@@ -231,7 +231,7 @@
   "@login": {
     "description": "login"
   },
-  "share": "Partager",
+  "share": "Partager (seulement en ligne)",
   "@share": {
     "description": "manage password shares"
   },
@@ -271,7 +271,7 @@
   "@passwordColumn": {
     "description": "the password itself"
   },
-  "saveMasterPassword": "Sauvegarder le mot de passe maître ?",
+  "saveMasterPassword": "Sauvegarder le mot de passe maître ?",
   "@saveMasterPassword": {
     "description": "label for the checkbox if the master password shall be saved"
   },
@@ -315,7 +315,7 @@
   "@favorites": {
     "description": "favorites passwords"
   },
-  "passwordRemoteUpdateError": "Le mot de passe n'a pas pu être mis à jour sur le serveur distant. Les modifications sont sauvegardées localement et peuvent être écrasées par le serveur ultérieurement !",
+  "passwordRemoteUpdateError": "Le mot de passe n'a pas pu être mis à jour sur le serveur distant.",
   "@passwordRemoteUpdateError": {
     "description": "the password could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
   },
@@ -343,31 +343,31 @@
   "@shared": {
     "description": "shared passwords"
   },
-  "initError": "Une erreur s'est produite lors de l'initialisation de l'application !",
+  "initError": "Une erreur s'est produite lors de l'initialisation de l'application !",
   "@initError": {
     "description": "There was an error initializing the app. Mostly because of missing dependencies."
   },
-  "installationInstructionGeneral": "Veuillez suivre les instructions d'installation !",
+  "installationInstructionGeneral": "Veuillez suivre les instructions d'installation !",
   "@installationInstructionGeneral": {
     "description": "Follow installation instruction to get the app running"
   },
-  "installationInstructionMacOS": "Installez libsodium !",
+  "installationInstructionMacOS": "Installer libsodium !",
   "@installationInstructionMacOS": {
     "description": "Install libsodium"
   },
-  "installationInstructionLinux": "Installez libsodium, libsecret, libjsoncpp et asecret-service !",
+  "installationInstructionLinux": "Installer libsodium, libsecret, libjsoncpp et asecret-service !",
   "@installationInstructionLinux": {
     "description": "Install libsodium, libsecret, libjsoncpp and a secret-service"
   },
-  "installationInstructionWindows": "Installez libsodium dans C:\\Windows\\System32",
+  "installationInstructionWindows": "Installer libsodium dans C:\\Windows\\System32",
   "@installationInstructionWindows": {
     "description": "Install libsodium in C:\\Windows\\System32"
   },
-  "confirmRevisionTitle": "Restaurer la version ?",
+  "confirmRevisionTitle": "Restaurer la version ?",
   "@confirmRevisionTitle": {
     "description": "Title for dialogue to confirm restoring password to chosen revision"
   },
-  "confirmRevisionText": "Voulez-vous restaurer cette révision ?",
+  "confirmRevisionText": "Voulez-vous restaurer cette révision ?",
   "@confirmRevisionText": {
     "description": "Main text for dialogue to confirm restoring password to chosen revision"
   },
@@ -378,5 +378,117 @@
   "cancel": "Annuler",
   "@cancel": {
     "description": "cancel"
+  },
+  "passwordShareDenyEditing": "Refuser à l'utilisateur destinataire de modifier le mot de passe (actuellement autorisé).",
+  "@passwordShareDenyEditing": {
+    "description": "The password is currenly editable and won't be, after the button is pressed"
+  },
+  "passwordShareDenySharing": "Refuser à l'utilisateur destinataire de partager le mot de passe (actuellement autorisé).",
+  "@passwordShareDenySharing": {
+    "description": "The password is currenly shareable and won't be, after the button is pressed"
+  },
+  "deletePasswordShare": "Supprimer le partage",
+  "@deletePasswordShare": {
+    "description": "Stop sharing the password"
+  },
+  "passwordShareExpiration": "Définir la data d'expiration",
+  "@passwordShareExpiration": {
+    "description": "Set expiration date of a share"
+  },
+  "passwordShareAllowEditing": "Autoriser l'utilisateur destinataire à modifier le mot de passe (actuellement refusé).",
+  "@passwordShareAllowEditing": {
+    "description": "The password is currenly not editable and will be, after the button is pressed"
+  },
+  "passwordShareAllowSharing": "Autoriser l'utilisateur destinataire à partager le mot de passe (actuellement refusé).",
+  "@passwordShareAllowSharing": {
+    "description": "The password is currenly not shareable and will be, after the button is pressed"
+  },
+  "localChangesOverwriteHint": "Les modifications sont enregistrées localement et peuvent être à nouveau écrasées par le serveur à un moment ou à un autre !",
+  "@localChangesOverwriteHint": {
+    "description": "the change could not be processed by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+  },
+  "notYetImplemented": "Pas encore implémenté.",
+  "@notYetImplemented": {
+    "description": "Notification if some logic is not yet implemented."
+  },
+  "folderRemoteDeletionError": "Le dossier ne peut pas être supprimé à distance. ",
+  "@folderRemoteDeletionError": {
+    "description": "The folder could not be deleted by the API."
+  },
+  "rootFolderDeletionError": "Le dossier parent ne peut pas être supprimé.",
+  "@rootFolderDeletionError": {
+    "description": "The root folder can and may not be deleted!"
+  },
+  "createFolder": "Créer un dossier",
+  "@createFolder": {
+    "description": "menu entry for creating a folder"
+  },
+  "subfolder": "Sous-dossier",
+  "@subfolder": {
+    "description": "subfolder"
+  },
+  "folderRemoteUpdateError": "Le dossier n'a pas pu être mis à jour à distance.",
+  "@folderRemoteUpdateError": {
+    "description": "the folder could not be updated by the api."
+  },
+  "tagMenu": "Options de l'étiquette",
+  "@tagMenu": {
+    "description": "menu for tag options"
+  },
+  "createPassword": "Créer un mot de passe",
+  "@createPassword": {
+    "description": "menu entry for creating a password"
+  },
+  "tag": "Etiquette",
+  "@tag": {
+    "description": "tag"
+  },
+  "deleteTag": "Supprimer l'étiquette",
+  "@deleteTag": {
+    "description": "menu entry for deleting a tag"
+  },
+  "editTag": "Modifier l'étiquette",
+  "@editTag": {
+    "description": "menu entry for editing a tag"
+  },
+  "createTag": "Créer une étiquette",
+  "@createTag": {
+    "description": "menu entry for creating a tag"
+  },
+  "create": "Créer",
+  "@create": {
+    "description": "create"
+  },
+  "folderName": "Nom du dossier",
+  "@folderName": {
+    "description": "name of the folder"
+  },
+  "languageSelection": "Choisissez une langue",
+  "@languageSelection": {
+    "description": "Title for language selection"
+  },
+  "searchPassword": "Rechercher un mot de passe",
+  "@searchPassword": {
+    "description": "Label for password search input field"
+  },
+  "searchUser": "Rechercher un utilisateur",
+  "@searchUser": {
+    "description": "Label for the user search field"
+  },
+  "passwordSharedWithYou": "Partagé ce mot de passe avec vous",
+  "@passwordSharedWithYou": {
+    "description": "text for the password share information"
+  },
+  "parentFolder": "Dossier-parent",
+  "@parentFolder": {
+    "description": "text for the selection of the parent folder"
+  },
+  "folderNotEditable": "Le dossier parent ne peut pas être édité.",
+  "@folderNotEditable": {
+    "description": "Notification if the user wants to edit the root folde"
+  },
+  "folderNotDeletable": "Le dossier parent ne peut pas être supprimé.",
+  "@folderNotDeletable": {
+    "description": "Notification if the user wants to edit the root folde"
   }
 }
