@@ -15,11 +15,11 @@
   "@serverNotReached": {
     "description": "status message when the given URL could not be reached."
   },
-  "userName": "uporabniško ime",
+  "userName": "Uporabniško ime",
   "@userName": {
     "description": "name of the login user"
   },
-  "enterPassword": "vnesite geslo",
+  "enterPassword": "Vnesite geslo",
   "@enterPassword": {
     "description": "prompt to enter the password"
   },
@@ -27,7 +27,7 @@
   "@enterURL": {
     "description": "prompt that the user hast to enter the server URL."
   },
-  "enterUserName": "vnesite uporabniško ime",
+  "enterUserName": "Vnesite uporabniško ime",
   "@enterUserName": {
     "description": "prompt to enter the username"
   },
@@ -35,7 +35,7 @@
   "@password": {
     "description": "password"
   },
-  "continueText": "nadaljuj",
+  "continueText": "Nadaljuj",
   "@continueText": {},
   "systemMenuTooltip": "Meni za teme, povezane s sistemom",
   "@systemMenuTooltip": {
@@ -89,7 +89,7 @@
   "@enterMasterPassword": {
     "description": "title for popup to enter the masterpassword"
   },
-  "saveMasterPassword": "shrani glavno geslo?",
+  "saveMasterPassword": "Shrani glavno geslo?",
   "@saveMasterPassword": {
     "description": "label for the checkbox if the master password shall be saved"
   },
@@ -97,7 +97,7 @@
   "@masterPasswordException": {
     "description": "the entered masterpassword is not valid"
   },
-  "clientPassword": "geslo odjemalca",
+  "clientPassword": "Geslo odjemalca",
   "@clientPassword": {
     "description": "password to secure the client itself"
   },
@@ -125,39 +125,39 @@
   "@onlineHelpMenuItem": {
     "description": "String for the menu item to display Online-Help"
   },
-  "aboutMenuItem": "O aplikaciji",
+  "aboutMenuItem": "About",
   "@aboutMenuItem": {
     "description": "String for the menu item to display About"
   },
-  "accept": "sprejmi",
+  "accept": "Sprejmi",
   "@accept": {
     "description": "accept"
   },
-  "favorites": "priljubljene",
+  "favorites": "Priljubljene",
   "@favorites": {
     "description": "favorites passwords"
   },
-  "save": "shrani",
+  "save": "Shrani",
   "@save": {
     "description": "save"
   },
-  "logout": "odjava",
+  "logout": "Odjava",
   "@logout": {
     "description": "logout from server"
   },
-  "syncRate": "sinhronizacijski interval",
+  "syncRate": "Sinhronizacijski interval",
   "@syncRate": {
     "description": "time between object retrieval from server"
   },
-  "about": "O aplikaciji",
+  "about": "o spletni strani",
   "@about": {
     "description": "about the app"
   },
-  "recent": "nedavno uporabljeno",
+  "recent": "Nedavno uporabljeno",
   "@recent": {
     "description": "recently used passwords"
   },
-  "all": "vse",
+  "all": "Vse",
   "@all": {
     "description": "all passwords"
   },
@@ -165,11 +165,11 @@
   "@custom": {
     "description": "custom theme"
   },
-  "passwords": "gesla",
+  "passwords": "Gesla",
   "@passwords": {
     "description": "passwords"
   },
-  "folder": "mapa",
+  "folder": "Mapa",
   "@folder": {
     "description": "folder"
   },
@@ -181,15 +181,15 @@
   "@light": {
     "description": "light theme"
   },
-  "addTag": "dodaj oznako",
+  "addTag": "Dodaj oznako",
   "@addTag": {
     "description": "add tag to password"
   },
-  "duplicate": "geslo ni varno (podvojeno)",
+  "duplicate": "Geslo ni varno (podvojeno)",
   "@duplicate": {
     "description": "the password is unsecure because it already use elsewhere"
   },
-  "expired": "geslo ni varno (poteklo)",
+  "expired": "Geslo ni varno (poteklo)",
   "@expired": {
     "description": "the password is unsecure because it has not been changed in a long time"
   },
@@ -207,11 +207,11 @@
   "@ssev2": {
     "description": "SSEv2 Advanced encryption (SSE V2)"
   },
-  "serverEncryption": "strežniško šifriranje",
+  "serverEncryption": "Strežniško šifriranje",
   "@serverEncryption": {
     "description": "server encryption"
   },
-  "statistics": "statistika",
+  "statistics": "Statistika",
   "@statistics": {
     "description": "statistical password details"
   },
@@ -223,7 +223,7 @@
   "@login": {
     "description": "login"
   },
-  "clientEncryption": "odjemalsko šifriranje",
+  "clientEncryption": "Odjemalsko šifriranje",
   "@clientEncryption": {
     "description": "client encryption"
   },
@@ -231,23 +231,23 @@
   "@id": {
     "description": "ID"
   },
-  "lastEdited": "nazadnje urejeno",
+  "lastEdited": "Nazadnje urejeno",
   "@lastEdited": {
     "description": "last edited"
   },
-  "created": "ustvarjeno",
+  "created": "Ustvarjeno",
   "@created": {
     "description": "created"
   },
-  "shared": "gesla v skupni rabi",
+  "shared": "Gesla v skupni rabi",
   "@shared": {
     "description": "shared passwords"
   },
-  "tags": "oznake",
+  "tags": "Oznake",
   "@tags": {
     "description": "tags of passwords"
   },
-  "security": "varnost gesla",
+  "security": "Varnost gesla",
   "@security": {
     "description": "security level of passwords"
   },
@@ -263,11 +263,11 @@
   "@breached": {
     "description": "security level 'breached' of passwords"
   },
-  "sharedWithYou": "gesla, ki jih je nekdo delil s tabo",
+  "sharedWithYou": "Gesla, ki jih je nekdo delil s tabo",
   "@sharedWithYou": {
     "description": "passwords someone shared with you"
   },
-  "sharedByYou": "gesla, ki si jih delil",
+  "sharedByYou": "Gesla, ki si jih delil",
   "@sharedByYou": {
     "description": "passwords you shared with someone"
   },
@@ -283,7 +283,7 @@
   "@general": {
     "description": "general password details"
   },
-  "share": "Deljenja gesel",
+  "share": "Deljenje gesel",
   "@share": {
     "description": "manage password shares"
   },
@@ -307,7 +307,7 @@
   "@restore": {
     "description": "button for dialouge to restore password to revision"
   },
-  "passwordRemoteUpdateError": "Gesla ni bilo mogoče posodobiti na daljavo. Spremembe so shranjene lokalno in se lahko čez čas prepišejo s podatki iz strežnika!",
+  "passwordRemoteUpdateError": "Gesla ni bilo mogoče posodobiti na daljavo.",
   "@passwordRemoteUpdateError": {
     "description": "the password could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
   },
@@ -370,5 +370,117 @@
   "saveCredentials": "Shrani poverilnice lokalno?",
   "@saveCredentials": {
     "description": "checkbox if the user wants to save the credentials on local hard drive"
+  },
+  "passwordShareAllowEditing": "Dovoli prejemniku, da ureja geslo (trenutno zavrnjeno).",
+  "@passwordShareAllowEditing": {
+    "description": "The password is currenly not editable and will be, after the button is pressed"
+  },
+  "passwordShareDenyEditing": "Zavrni prejemniku, da ureja geslo (trenutno dovoljeno).",
+  "@passwordShareDenyEditing": {
+    "description": "The password is currenly editable and won't be, after the button is pressed"
+  },
+  "passwordShareAllowSharing": "Dovoli prejemniku, da deli geslo (trenutno zavrnjeno).",
+  "@passwordShareAllowSharing": {
+    "description": "The password is currenly not shareable and will be, after the button is pressed"
+  },
+  "subfolder": "Podmapa",
+  "@subfolder": {
+    "description": "subfolder"
+  },
+  "deleteTag": "Izbriši oznako",
+  "@deleteTag": {
+    "description": "menu entry for deleting a tag"
+  },
+  "editTag": "Uredi oznako",
+  "@editTag": {
+    "description": "menu entry for editing a tag"
+  },
+  "createTag": "Ustvari oznako",
+  "@createTag": {
+    "description": "menu entry for creating a tag"
+  },
+  "folderNotEditable": "Glavna mapa se ne more urejati.",
+  "@folderNotEditable": {
+    "description": "Notification if the user wants to edit the root folde"
+  },
+  "folderNotDeletable": "Glavno mapa ni mogoče izbrisati.",
+  "@folderNotDeletable": {
+    "description": "Notification if the user wants to edit the root folde"
+  },
+  "passwordShareDenySharing": "Zavrni prejemniku, da deli geslo (trenutno dovoljeno).",
+  "@passwordShareDenySharing": {
+    "description": "The password is currenly shareable and won't be, after the button is pressed"
+  },
+  "deletePasswordShare": "Izbriši delitev",
+  "@deletePasswordShare": {
+    "description": "Stop sharing the password"
+  },
+  "passwordShareExpiration": "Nastavi datum poteka",
+  "@passwordShareExpiration": {
+    "description": "Set expiration date of a share"
+  },
+  "localChangesOverwriteHint": "Spremembe so shranjene lokalno in se lahko čez čas prepišejo s podatki iz strežnika!",
+  "@localChangesOverwriteHint": {
+    "description": "the change could not be processed by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+  },
+  "notYetImplemented": "Še ni implementirano.",
+  "@notYetImplemented": {
+    "description": "Notification if some logic is not yet implemented."
+  },
+  "folderRemoteDeletionError": "mape ni bilo mogoče izbrisati na daljavo. ",
+  "@folderRemoteDeletionError": {
+    "description": "The folder could not be deleted by the API."
+  },
+  "rootFolderDeletionError": "Korenske mape ni mogoče izbrisati.",
+  "@rootFolderDeletionError": {
+    "description": "The root folder can and may not be deleted!"
+  },
+  "createFolder": "Ustvari mapo",
+  "@createFolder": {
+    "description": "menu entry for creating a folder"
+  },
+  "folderRemoteUpdateError": "Mapa ni bilo mogoče posodobiti na daljavo.",
+  "@folderRemoteUpdateError": {
+    "description": "the folder could not be updated by the api."
+  },
+  "tagMenu": "Možnosti oznak",
+  "@tagMenu": {
+    "description": "menu for tag options"
+  },
+  "createPassword": "Ustvari geslo",
+  "@createPassword": {
+    "description": "menu entry for creating a password"
+  },
+  "tag": "Oznaka",
+  "@tag": {
+    "description": "tag"
+  },
+  "create": "Ustvari",
+  "@create": {
+    "description": "create"
+  },
+  "folderName": "Ime mape",
+  "@folderName": {
+    "description": "name of the folder"
+  },
+  "languageSelection": "Izberite jezik",
+  "@languageSelection": {
+    "description": "Title for language selection"
+  },
+  "searchPassword": "Išči geslo",
+  "@searchPassword": {
+    "description": "Label for password search input field"
+  },
+  "searchUser": "Išči uporabnika",
+  "@searchUser": {
+    "description": "Label for the user search field"
+  },
+  "passwordSharedWithYou": "Delil vam je to geslo",
+  "@passwordSharedWithYou": {
+    "description": "text for the password share information"
+  },
+  "parentFolder": "Nadrejena mapa",
+  "@parentFolder": {
+    "description": "text for the selection of the parent folder"
   }
 }
