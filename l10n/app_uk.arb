@@ -275,7 +275,7 @@
   "@general": {
     "description": "general password details"
   },
-  "share": "Поширити",
+  "share": "Поділіться (тільки онлайн)",
   "@share": {
     "description": "manage password shares"
   },
@@ -450,5 +450,29 @@
   "rootFolderDeletionError": "Кореневу папку не можна видалити.",
   "@rootFolderDeletionError": {
     "description": "The root folder can and may not be deleted!"
+  },
+  "passwordShareAllowEditing": "Дозволити користувачеві, який отримує пароль, редагувати його (наразі заборонено).",
+  "@passwordShareAllowEditing": {
+    "description": "The password is currenly not editable and will be, after the button is pressed"
+  },
+  "passwordShareDenyEditing": "Заборонити користувачеві, який отримує пароль, змінювати його (наразі дозволено).",
+  "@passwordShareDenyEditing": {
+    "description": "The password is currenly editable and won't be, after the button is pressed"
+  },
+  "passwordShareDenySharing": "Заборонити користувачеві, який отримує пароль, ділитися ним (наразі дозволено).",
+  "@passwordShareDenySharing": {
+    "description": "The password is currenly shareable and won't be, after the button is pressed"
+  },
+  "deletePasswordShare": "Видалення ресурсу",
+  "@deletePasswordShare": {
+    "description": "Stop sharing the password"
+  },
+  "passwordShareExpiration": "Встановити термін придатності",
+  "@passwordShareExpiration": {
+    "description": "Set expiration date of a share"
+  },
+  "passwordShareAllowSharing": "Дозволити користувачеві, який отримує пароль, поділитися ним (наразі заборонено).",
+  "@passwordShareAllowSharing": {
+    "description": "The password is currenly not shareable and will be, after the button is pressed"
   }
 }
