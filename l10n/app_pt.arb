@@ -1,13 +1,13 @@
 {
-  "serverNotReached": "o servidor não foi encontrado.",
+  "serverNotReached": "o servidor não pôde ser acessado.",
   "@serverNotReached": {
     "description": "status message when the given URL could not be reached."
   },
-  "checkURLReachability": "Verifica se o servidor está acessível.",
+  "checkURLReachability": "Verifique se o servidor está acessível.",
   "@checkURLReachability": {
     "description": "check wether the server can be reached or not."
   },
-  "userName": "usuário",
+  "userName": "nome de usuário",
   "@userName": {
     "description": "name of the login user"
   },
@@ -15,7 +15,7 @@
   "@enterUserName": {
     "description": "prompt to enter the username"
   },
-  "enterURL": "Insira o endereço do servidor!",
+  "enterURL": "Digite o endereço do servidor!",
   "@enterURL": {
     "description": "prompt that the user hast to enter the server URL."
   },
@@ -23,7 +23,7 @@
   "@createLocalCopy": {
     "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
   },
-  "serverReached": "o servidor foi encontrado.",
+  "serverReached": "o servidor pode ser acessado.",
   "@serverReached": {
     "description": "status message when the given URL could be reached."
   },
@@ -31,13 +31,13 @@
   "@password": {
     "description": "password"
   },
-  "checkLogin": "confira se suas credenciais são válidas",
+  "checkLogin": "verificar se as credenciais são válidas",
   "@checkLogin": {
     "description": "check wether the given credentials are valid or not"
   },
-  "continueText": "continuar",
+  "continueText": "Continuar",
   "@continueText": {},
-  "enterMasterPassword": "Por favor, digite sua senha mestra",
+  "enterMasterPassword": "Por favor, insira sua senha mestre",
   "@enterMasterPassword": {
     "description": "title for popup to enter the masterpassword"
   },
@@ -49,11 +49,11 @@
   "@about": {
     "description": "about the app"
   },
-  "recent": "usado recentemente",
+  "recent": "recentemente usadas",
   "@recent": {
     "description": "recently used passwords"
   },
-  "all": "todos",
+  "all": "todas",
   "@all": {
     "description": "all passwords"
   },
@@ -77,11 +77,11 @@
   "@secure": {
     "description": "security level 'secure' of passwords"
   },
-  "weak": "fraca",
+  "weak": "fraco",
   "@weak": {
     "description": "security level 'weak' of passwords"
   },
-  "breached": "violada",
+  "breached": "comprometida",
   "@breached": {
     "description": "security level 'breached' of passwords"
   },
@@ -109,11 +109,11 @@
   "@light": {
     "description": "light theme"
   },
-  "ssev1r2": "Criptografia simples SSEv1r2 (Gen. 2)",
+  "ssev1r2": "SSEv1r2 Criptografia simples (Gen. 2)",
   "@ssev1r2": {
     "description": "SSEv1r2 Simple encryption (Gen. 2)"
   },
-  "ssev2": "Criptografia avançada SSEv2 (SSE V2)",
+  "ssev2": "SSEv2 Criptografia avançada (SSE V2)",
   "@ssev2": {
     "description": "SSEv2 Advanced encryption (SSE V2)"
   },
@@ -121,7 +121,7 @@
   "@clientEncryption": {
     "description": "client encryption"
   },
-  "sse1r1": "Criptografia simples SSEv1r1 (Gen. 1)",
+  "sse1r1": "SSEv1r1 Criptografia simples (Gen. 1)",
   "@sse1r1": {
     "description": "SSEv1r1 Simple encryption (Gen. 1)"
   },
@@ -133,7 +133,7 @@
   "@lastEdited": {
     "description": "last edited"
   },
-  "statistics": "estatisticas",
+  "statistics": "estatísticas",
   "@statistics": {
     "description": "statistical password details"
   },
@@ -141,15 +141,15 @@
   "@themes": {
     "description": "themes"
   },
-  "login": "Login",
+  "login": "Entrar",
   "@login": {
     "description": "login"
   },
-  "general": "Em geral",
+  "general": "Geral",
   "@general": {
     "description": "general password details"
   },
-  "share": "Compartilhar",
+  "share": "Compartilhar (apenas online)",
   "@share": {
     "description": "manage password shares"
   },
@@ -181,7 +181,7 @@
   "@editFolder": {
     "description": "menu entry for editing a folder"
   },
-  "deleteFolder": "apagar pasta",
+  "deleteFolder": "excluir pasta",
   "@deleteFolder": {
     "description": "menu entry for deleting a folder"
   },
@@ -189,7 +189,7 @@
   "@initError": {
     "description": "There was an error initializing the app. Mostly because of missing dependencies."
   },
-  "installationInstructionGeneral": "Siga as instruções de instalação!",
+  "installationInstructionGeneral": "Por favor, siga as instruções de instalação!",
   "@installationInstructionGeneral": {
     "description": "Follow installation instruction to get the app running"
   },
@@ -221,7 +221,7 @@
   "@cancel": {
     "description": "cancel"
   },
-  "helpMenuTooltip": "Obtenha ajuda e mais informações",
+  "helpMenuTooltip": "Obter ajuda e mais informações",
   "@helpMenuTooltip": {
     "description": "Tooltip for menuButton for help and further information"
   },
@@ -239,7 +239,7 @@
   "@systemMenu": {
     "description": "String for the menu bar to display system"
   },
-  "duplicate": "inseguro (duplicado)",
+  "duplicate": "não seguro (duplicado)",
   "@duplicate": {
     "description": "the password is unsecure because it already use elsewhere"
   },
@@ -251,7 +251,7 @@
   "@addTag": {
     "description": "add tag to password"
   },
-  "reportIssueMenuItem": "Informar um problema",
+  "reportIssueMenuItem": "Reportar um problema",
   "@reportIssueMenuItem": {
     "description": "String for the menu item to display Report an issue"
   },
@@ -263,7 +263,7 @@
   "@sharedColumn": {
     "description": "Is the password shared with other users"
   },
-  "passwordRemoteUpdateError": "A senha não pôde ser atualizada remotamente. As alterações são salvas localmente e podem ser substituídas do servidor novamente em algum momento!",
+  "passwordRemoteUpdateError": "A senha não pôde ser atualizada remotamente.",
   "@passwordRemoteUpdateError": {
     "description": "the password could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
   },
@@ -271,7 +271,7 @@
   "@custom": {
     "description": "custom theme"
   },
-  "onlineHelpMenuItem": "Ajuda online",
+  "onlineHelpMenuItem": "Ajuda Online",
   "@onlineHelpMenuItem": {
     "description": "String for the menu item to display Online-Help"
   },
@@ -281,7 +281,7 @@
   "@created": {
     "description": "created"
   },
-  "masterPasswordException": "A senha mestra está incorreta",
+  "masterPasswordException": "A senha mestre está incorreta",
   "@masterPasswordException": {
     "description": "the entered masterpassword is not valid"
   },
@@ -305,7 +305,7 @@
   "@settingsMenuItem": {
     "description": "String for the menu item to display settings"
   },
-  "enterClientPassword": "Por favor, digite sua senha de cliente",
+  "enterClientPassword": "Por favor, insira sua senha de cliente",
   "@enterClientPassword": {
     "description": "title for popup to enter the client password"
   },
@@ -325,11 +325,11 @@
   "@clientPasswordException": {
     "description": "the entered client password is not valid"
   },
-  "expired": "inseguro (expirado)",
+  "expired": "não seguro (expirado)",
   "@expired": {
     "description": "the password is unsecure because it has not been changed in a long time"
   },
-  "accept": "aceito",
+  "accept": "aceitar",
   "@accept": {
     "description": "accept"
   },
@@ -339,7 +339,7 @@
   },
   "nameColumn": "Nome",
   "@nameColumn": {},
-  "enterPassword": "insira a sua senha",
+  "enterPassword": "insira sua senha",
   "@enterPassword": {
     "description": "prompt to enter the password"
   },
@@ -347,7 +347,7 @@
   "@revisionColumn": {
     "description": "Revisions to the password"
   },
-  "saveMasterPassword": "salvar senha mestra?",
+  "saveMasterPassword": "salvar senha mestre?",
   "@saveMasterPassword": {
     "description": "label for the checkbox if the master password shall be saved"
   },
@@ -370,5 +370,117 @@
   "save": "salvar",
   "@save": {
     "description": "save"
+  },
+  "passwordShareAllowEditing": "Permitir que o usuário receptor edite a senha (atualmente negado).",
+  "@passwordShareAllowEditing": {
+    "description": "The password is currenly not editable and will be, after the button is pressed"
+  },
+  "passwordShareExpiration": "Definir data de expiração",
+  "@passwordShareExpiration": {
+    "description": "Set expiration date of a share"
+  },
+  "passwordShareAllowSharing": "Permitir que o usuário receptor compartilhe a senha (atualmente negado).",
+  "@passwordShareAllowSharing": {
+    "description": "The password is currenly not shareable and will be, after the button is pressed"
+  },
+  "deletePasswordShare": "Excluir o compartilhamento",
+  "@deletePasswordShare": {
+    "description": "Stop sharing the password"
+  },
+  "passwordShareDenySharing": "Negar ao usuário receptor o compartilhamento da senha (atualmente permitido).",
+  "@passwordShareDenySharing": {
+    "description": "The password is currenly shareable and won't be, after the button is pressed"
+  },
+  "folderRemoteUpdateError": "A pasta não pôde ser atualizada remotamente.",
+  "@folderRemoteUpdateError": {
+    "description": "the folder could not be updated by the api."
+  },
+  "passwordShareDenyEditing": "Negar ao usuário receptor a edição da senha (atualmente permitido).",
+  "@passwordShareDenyEditing": {
+    "description": "The password is currenly editable and won't be, after the button is pressed"
+  },
+  "deleteTag": "excluir tag",
+  "@deleteTag": {
+    "description": "menu entry for deleting a tag"
+  },
+  "editTag": "editar tag",
+  "@editTag": {
+    "description": "menu entry for editing a tag"
+  },
+  "tag": "tag",
+  "@tag": {
+    "description": "tag"
+  },
+  "folderName": "nome da pasta",
+  "@folderName": {
+    "description": "name of the folder"
+  },
+  "tagMenu": "Opções de tag",
+  "@tagMenu": {
+    "description": "menu for tag options"
+  },
+  "localChangesOverwriteHint": "As alterações são salvas localmente e podem ser sobrescritas pelo servidor novamente em algum momento!",
+  "@localChangesOverwriteHint": {
+    "description": "the change could not be processed by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+  },
+  "createPassword": "criar senha",
+  "@createPassword": {
+    "description": "menu entry for creating a password"
+  },
+  "createTag": "criar tag",
+  "@createTag": {
+    "description": "menu entry for creating a tag"
+  },
+  "languageSelection": "Escolha um idioma",
+  "@languageSelection": {
+    "description": "Title for language selection"
+  },
+  "folderNotDeletable": "A pasta raiz não pode ser excluída.",
+  "@folderNotDeletable": {
+    "description": "Notification if the user wants to edit the root folde"
+  },
+  "folderNotEditable": "A pasta raiz não pode ser editada.",
+  "@folderNotEditable": {
+    "description": "Notification if the user wants to edit the root folde"
+  },
+  "create": "criar",
+  "@create": {
+    "description": "create"
+  },
+  "parentFolder": "pasta pai",
+  "@parentFolder": {
+    "description": "text for the selection of the parent folder"
+  },
+  "searchPassword": "pesquisar senha",
+  "@searchPassword": {
+    "description": "Label for password search input field"
+  },
+  "searchUser": "pesquisar usuário",
+  "@searchUser": {
+    "description": "Label for the user search field"
+  },
+  "passwordSharedWithYou": "compartilhou esta senha com você",
+  "@passwordSharedWithYou": {
+    "description": "text for the password share information"
+  },
+  "notYetImplemented": "ainda não implementado.",
+  "@notYetImplemented": {
+    "description": "Notification if some logic is not yet implemented."
+  },
+  "folderRemoteDeletionError": "A pasta não pôde ser eliminada remotamente. ",
+  "@folderRemoteDeletionError": {
+    "description": "The folder could not be deleted by the API."
+  },
+  "rootFolderDeletionError": "A pasta raiz não pode ser deletada.",
+  "@rootFolderDeletionError": {
+    "description": "The root folder can and may not be deleted!"
+  },
+  "createFolder": "criar pasta",
+  "@createFolder": {
+    "description": "menu entry for creating a folder"
+  },
+  "subfolder": "subpasta",
+  "@subfolder": {
+    "description": "subfolder"
   }
 }
