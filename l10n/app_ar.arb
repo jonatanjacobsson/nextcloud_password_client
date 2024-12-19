@@ -1,1 +1,150 @@
-{}
+{
+  "passwordShareAllowEditing": "السماح للمستخدم المستلم بتعديل كلمة المرور (مرفوض حاليًا).",
+  "@passwordShareAllowEditing": {
+    "description": "The password is currenly not editable and will be, after the button is pressed"
+  },
+  "passwordShareDenyEditing": "رفض المستخدم المستلم لتعديل كلمة المرور (مسموح حاليًا).",
+  "@passwordShareDenyEditing": {
+    "description": "The password is currenly editable and won't be, after the button is pressed"
+  },
+  "deletePasswordShare": "حذف المشاركة",
+  "@deletePasswordShare": {
+    "description": "Stop sharing the password"
+  },
+  "passwordShareExpiration": "تعيين تاريخ الانتهاء",
+  "@passwordShareExpiration": {
+    "description": "Set expiration date of a share"
+  },
+  "deleteFolder": "حذف المجلد",
+  "@deleteFolder": {
+    "description": "menu entry for deleting a folder"
+  },
+  "deleteTag": "حذف الوسم",
+  "@deleteTag": {
+    "description": "menu entry for deleting a tag"
+  },
+  "editTag": "تعديل الوسم",
+  "@editTag": {
+    "description": "menu entry for editing a tag"
+  },
+  "createTag": "إنشاء وسم",
+  "@createTag": {
+    "description": "menu entry for creating a tag"
+  },
+  "initError": "حدث خطأ أثناء تهيئة التطبيق!",
+  "@initError": {
+    "description": "There was an error initializing the app. Mostly because of missing dependencies."
+  },
+  "installationInstructionGeneral": "يرجى اتباع تعليمات التثبيت!",
+  "@installationInstructionGeneral": {
+    "description": "Follow installation instruction to get the app running"
+  },
+  "installationInstructionLinux": "قم بتثبيت libsodium، libsecret، libjsoncpp و asecret-service!",
+  "@installationInstructionLinux": {
+    "description": "Install libsodium, libsecret, libjsoncpp and a secret-service"
+  },
+  "confirmRevisionTitle": "هل تريد استعادة النسخة؟",
+  "@confirmRevisionTitle": {
+    "description": "Title for dialogue to confirm restoring password to chosen revision"
+  },
+  "create": "إنشاء",
+  "@create": {
+    "description": "create"
+  },
+  "folderName": "اسم المجلد",
+  "@folderName": {
+    "description": "name of the folder"
+  },
+  "languageSelection": "اختر اللغة",
+  "@languageSelection": {
+    "description": "Title for language selection"
+  },
+  "parentFolder": "المجلد الرئيسي",
+  "@parentFolder": {
+    "description": "text for the selection of the parent folder"
+  },
+  "folderNotDeletable": "لا يمكن حذف المجلد الجذري.",
+  "@folderNotDeletable": {
+    "description": "Notification if the user wants to edit the root folde"
+  },
+  "notYetImplemented": "لم يتم تنفيذ ذلك بعد.",
+  "@notYetImplemented": {
+    "description": "Notification if some logic is not yet implemented."
+  },
+  "rootFolderDeletionError": "لا يمكن حذف المجلد الجذري.",
+  "@rootFolderDeletionError": {
+    "description": "The root folder can and may not be deleted!"
+  },
+  "passwordShareAllowSharing": "السماح للمستخدم المستلم بمشاركة كلمة المرور (مرفوض حاليًا).",
+  "@passwordShareAllowSharing": {
+    "description": "The password is currenly not shareable and will be, after the button is pressed"
+  },
+  "passwordShareDenySharing": "رفض المستخدم المستلم لمشاركة كلمة المرور (مسموح حاليًا).",
+  "@passwordShareDenySharing": {
+    "description": "The password is currenly shareable and won't be, after the button is pressed"
+  },
+  "folderMenu": "خيارات المجلد",
+  "@folderMenu": {
+    "description": "menu for folder options"
+  },
+  "tagMenu": "خيارات الوسم",
+  "@tagMenu": {
+    "description": "menu for tag options"
+  },
+  "createPassword": "إنشاء كلمة مرور",
+  "@createPassword": {
+    "description": "menu entry for creating a password"
+  },
+  "editPassword": "تعديل كلمة المرور",
+  "@editPassword": {
+    "description": "menu entry for editing a password"
+  },
+  "deletePassword": "حذف كلمة المرور",
+  "@deletePassword": {
+    "description": "menu entry for deleting a password"
+  },
+  "createFolder": "إنشاء مجلد",
+  "@createFolder": {
+    "description": "menu entry for creating a folder"
+  },
+  "editFolder": "تعديل المجلد",
+  "@editFolder": {
+    "description": "menu entry for editing a folder"
+  },
+  "tag": "وسم",
+  "@tag": {
+    "description": "tag"
+  },
+  "installationInstructionMacOS": "قم بتثبيت libsodium!",
+  "@installationInstructionMacOS": {
+    "description": "Install libsodium"
+  },
+  "confirmRevisionText": "هل تريد استعادة هذه النسخة؟",
+  "@confirmRevisionText": {
+    "description": "Main text for dialogue to confirm restoring password to chosen revision"
+  },
+  "restore": "استعادة",
+  "@restore": {
+    "description": "button for dialouge to restore password to revision"
+  },
+  "cancel": "إلغاء",
+  "@cancel": {
+    "description": "cancel"
+  },
+  "searchPassword": "بحث عن كلمة المرور",
+  "@searchPassword": {
+    "description": "Label for password search input field"
+  },
+  "searchUser": "بحث عن المستخدم",
+  "@searchUser": {
+    "description": "Label for the user search field"
+  },
+  "passwordSharedWithYou": "تمت مشاركة هذه الكلمة المرور معك",
+  "@passwordSharedWithYou": {
+    "description": "text for the password share information"
+  },
+  "folderNotEditable": "لا يمكن تعديل المجلد الجذري.",
+  "@folderNotEditable": {
+    "description": "Notification if the user wants to edit the root folde"
+  }
+}
