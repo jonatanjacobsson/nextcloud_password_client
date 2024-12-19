@@ -1,9 +1,9 @@
 {
-  "checkURLReachability": "sjekk om tjeneren er tilgjengelig",
+  "checkURLReachability": "Sjekk om serveren kan nås.",
   "@checkURLReachability": {
     "description": "check wether the server can be reached or not."
   },
-  "enterURL": "skriv inn tjeneradresse!",
+  "enterURL": "Skriv inn serveradresse!",
   "@enterURL": {
     "description": "prompt that the user hast to enter the server URL."
   },
@@ -27,7 +27,7 @@
   "@filepath": {
     "description": "filepath of local copy"
   },
-  "continueText": "fortsett",
+  "continueText": "Fortsett",
   "@continueText": {},
   "enterMasterPassword": "Skriv inn hovedpassordet ditt",
   "@enterMasterPassword": {
@@ -175,7 +175,7 @@
   },
   "nameColumn": "Navn",
   "@nameColumn": {},
-  "share": "Del",
+  "share": "Del (kun på nett)",
   "@share": {
     "description": "manage password shares"
   },
@@ -195,7 +195,7 @@
   "@enterUserName": {
     "description": "prompt to enter the username"
   },
-  "credentialInputException": "Hovedpassordet er feil",
+  "credentialInputException": "Oppgitt legitimasjon er feil",
   "@credentialInputException": {
     "description": "the entered masterpassword is not valid"
   },
@@ -227,7 +227,7 @@
   "@clientPasswordException": {
     "description": "the entered client password is not valid"
   },
-  "logout": "logg ut",
+  "logout": "utlogging",
   "@logout": {
     "description": "logout from server"
   },
@@ -291,7 +291,7 @@
   "@dark": {
     "description": "dark theme"
   },
-  "login": "Logg inn",
+  "login": "innlogging",
   "@login": {
     "description": "login"
   },
@@ -307,19 +307,19 @@
   "@ssev2": {
     "description": "SSEv2 Advanced encryption (SSE V2)"
   },
-  "passwordRemoteUpdateError": "Passordet kunne ikke oppdateres annensteds fra. Endringene blir lagret lokalt og blir kanskje overskrevet fra tjeneren igjen en eller annen gang",
+  "passwordRemoteUpdateError": "Passordet kunne ikke oppdateres eksternt.",
   "@passwordRemoteUpdateError": {
     "description": "the password could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
   },
-  "confirmRevisionTitle": "Gjenopprett versjonen?",
+  "confirmRevisionTitle": "Gjenopprette versjonen?",
   "@confirmRevisionTitle": {
     "description": "Title for dialogue to confirm restoring password to chosen revision"
   },
-  "confirmRevisionText": "Gjenopprett denne versjonen?",
+  "confirmRevisionText": "Vil du gjenopprette denne revisjonen?",
   "@confirmRevisionText": {
     "description": "Main text for dialogue to confirm restoring password to chosen revision"
   },
-  "installationInstructionGeneral": "Følg installasjonsinstruksen.",
+  "installationInstructionGeneral": "Vennligst følg installasjonsinstruksjonene!",
   "@installationInstructionGeneral": {
     "description": "Follow installation instruction to get the app running"
   },
@@ -327,7 +327,7 @@
   "@restore": {
     "description": "button for dialouge to restore password to revision"
   },
-  "installationInstructionLinux": "Installer libsodium, libsecret, libjsoncpp og asecret-service først.",
+  "installationInstructionLinux": "Installer libsodium, libsecret, libjsoncpp og asecret-service!",
   "@installationInstructionLinux": {
     "description": "Install libsodium, libsecret, libjsoncpp and a secret-service"
   },
@@ -367,7 +367,7 @@
   "@deleteFolder": {
     "description": "menu entry for deleting a folder"
   },
-  "initError": "Kunne ikke igangsette programmet.",
+  "initError": "Det oppsto en feil ved initialisering av appen!",
   "@initError": {
     "description": "There was an error initializing the app. Mostly because of missing dependencies."
   },
@@ -378,5 +378,117 @@
   "installationInstructionMacOS": "Installer libsodium først.",
   "@installationInstructionMacOS": {
     "description": "Install libsodium"
+  },
+  "passwordShareAllowEditing": "Tillat mottakende bruker å redigere passordet (for øyeblikket avslått).",
+  "@passwordShareAllowEditing": {
+    "description": "The password is currenly not editable and will be, after the button is pressed"
+  },
+  "passwordShareDenyEditing": "Nekter mottakende bruker å redigere passordet (for øyeblikket tillatt).",
+  "@passwordShareDenyEditing": {
+    "description": "The password is currenly editable and won't be, after the button is pressed"
+  },
+  "passwordShareAllowSharing": "Tillat mottakende bruker å dele passordet (for øyeblikket avslått).",
+  "@passwordShareAllowSharing": {
+    "description": "The password is currenly not shareable and will be, after the button is pressed"
+  },
+  "passwordShareDenySharing": "Nekter mottakende bruker å dele passordet (for øyeblikket tillatt).",
+  "@passwordShareDenySharing": {
+    "description": "The password is currenly shareable and won't be, after the button is pressed"
+  },
+  "deletePasswordShare": "Slett delingen",
+  "@deletePasswordShare": {
+    "description": "Stop sharing the password"
+  },
+  "passwordShareExpiration": "Angi utløpsdato",
+  "@passwordShareExpiration": {
+    "description": "Set expiration date of a share"
+  },
+  "localChangesOverwriteHint": "Endringene lagres lokalt og kan bli overskrevet fra serveren igjen på et eller annet tidspunkt!",
+  "@localChangesOverwriteHint": {
+    "description": "the change could not be processed by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+  },
+  "create": "Opprett",
+  "@create": {
+    "description": "create"
+  },
+  "folderName": "mappenavn",
+  "@folderName": {
+    "description": "name of the folder"
+  },
+  "notYetImplemented": "ennå ikke implementert.",
+  "@notYetImplemented": {
+    "description": "Notification if some logic is not yet implemented."
+  },
+  "folderRemoteDeletionError": "Mappen kunne ikke slettes eksternt. ",
+  "@folderRemoteDeletionError": {
+    "description": "The folder could not be deleted by the API."
+  },
+  "rootFolderDeletionError": "Rotmappen kan ikke slettes.",
+  "@rootFolderDeletionError": {
+    "description": "The root folder can and may not be deleted!"
+  },
+  "tag": "merke",
+  "@tag": {
+    "description": "tag"
+  },
+  "deleteTag": "slette taggen",
+  "@deleteTag": {
+    "description": "menu entry for deleting a tag"
+  },
+  "editTag": "redigeringsmerke",
+  "@editTag": {
+    "description": "menu entry for editing a tag"
+  },
+  "createTag": "opprette tagg",
+  "@createTag": {
+    "description": "menu entry for creating a tag"
+  },
+  "createFolder": "opprette mappe",
+  "@createFolder": {
+    "description": "menu entry for creating a folder"
+  },
+  "subfolder": "undermappe",
+  "@subfolder": {
+    "description": "subfolder"
+  },
+  "folderRemoteUpdateError": "Mappen kunne ikke fjernoppdateres.",
+  "@folderRemoteUpdateError": {
+    "description": "the folder could not be updated by the api."
+  },
+  "tagMenu": "Alternativer for tagger",
+  "@tagMenu": {
+    "description": "menu for tag options"
+  },
+  "createPassword": "opprette passord",
+  "@createPassword": {
+    "description": "menu entry for creating a password"
+  },
+  "languageSelection": "Velg et språk",
+  "@languageSelection": {
+    "description": "Title for language selection"
+  },
+  "searchPassword": "søkepassord",
+  "@searchPassword": {
+    "description": "Label for password search input field"
+  },
+  "searchUser": "søkebruker",
+  "@searchUser": {
+    "description": "Label for the user search field"
+  },
+  "passwordSharedWithYou": "delte dette passordet med deg",
+  "@passwordSharedWithYou": {
+    "description": "text for the password share information"
+  },
+  "parentFolder": "overordnet mappe",
+  "@parentFolder": {
+    "description": "text for the selection of the parent folder"
+  },
+  "folderNotEditable": "Rotmappen kan ikke redigeres.",
+  "@folderNotEditable": {
+    "description": "Notification if the user wants to edit the root folde"
+  },
+  "folderNotDeletable": "Rotmappen kan ikke slettes.",
+  "@folderNotDeletable": {
+    "description": "Notification if the user wants to edit the root folde"
   }
 }
