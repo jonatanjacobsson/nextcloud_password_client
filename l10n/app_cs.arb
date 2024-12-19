@@ -249,7 +249,7 @@
   "@passwordRemoteUpdateError": {
     "description": "the password could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
   },
-  "share": "Nasdílet",
+  "share": "Sdílet (pouze online)",
   "@share": {
     "description": "manage password shares"
   },
@@ -458,5 +458,29 @@
   "notYetImplemented": "zatím neimplementováno.",
   "@notYetImplemented": {
     "description": "Notification if some logic is not yet implemented."
+  },
+  "passwordShareDenyEditing": "Zakázat přijímajícímu uživateli upravovat heslo (v současné době povoleno).",
+  "@passwordShareDenyEditing": {
+    "description": "The password is currenly editable and won't be, after the button is pressed"
+  },
+  "passwordShareAllowSharing": "Povolit přijímajícímu uživateli sdílení hesla (v současné době zakázáno).",
+  "@passwordShareAllowSharing": {
+    "description": "The password is currenly not shareable and will be, after the button is pressed"
+  },
+  "deletePasswordShare": "Odstranění podílu",
+  "@deletePasswordShare": {
+    "description": "Stop sharing the password"
+  },
+  "passwordShareDenySharing": "Zakázat přijímajícímu uživateli sdílení hesla (v současné době povoleno).",
+  "@passwordShareDenySharing": {
+    "description": "The password is currenly shareable and won't be, after the button is pressed"
+  },
+  "passwordShareExpiration": "Nastavení data vypršení platnosti",
+  "@passwordShareExpiration": {
+    "description": "Set expiration date of a share"
+  },
+  "passwordShareAllowEditing": "Povolit přijímajícímu uživateli upravovat heslo (v současné době zakázáno).",
+  "@passwordShareAllowEditing": {
+    "description": "The password is currenly not editable and will be, after the button is pressed"
   }
 }
