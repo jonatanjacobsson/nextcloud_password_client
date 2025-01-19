@@ -1,1 +1,478 @@
-{}
+{
+  "createLocalCopy": "கடவுச்சொற்களை உள்ளூரில் சேமிக்கவா?",
+  "@createLocalCopy": {
+    "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
+  },
+  "continueText": "தொடரவும்",
+  "@continueText": {},
+  "aboutMenuItem": "பற்றி",
+  "@aboutMenuItem": {
+    "description": "String for the menu item to display About"
+  },
+  "accept": "ஏற்றுக்கொள்",
+  "@accept": {
+    "description": "accept"
+  },
+  "logout": "வெளியேற்றம்",
+  "@logout": {
+    "description": "logout from server"
+  },
+  "syncRate": "ஒத்திசைவு இடைவெளி",
+  "@syncRate": {
+    "description": "time between object retrieval from server"
+  },
+  "save": "சேமி",
+  "@save": {
+    "description": "save"
+  },
+  "about": "பற்றி",
+  "@about": {
+    "description": "about the app"
+  },
+  "recent": "அண்மைக் காலத்தில் பயன்படுத்தப்பட்டது",
+  "@recent": {
+    "description": "recently used passwords"
+  },
+  "passwordShareAllowEditing": "கடவுச்சொல்லைத் திருத்த பெறும் பயனரை அனுமதிக்கவும் (தற்போது மறுக்கப்பட்டுள்ளது).",
+  "@passwordShareAllowEditing": {
+    "description": "The password is currenly not editable and will be, after the button is pressed"
+  },
+  "passwordShareDenyEditing": "கடவுச்சொல்லைத் திருத்த பெறும் பயனரை மறுக்கவும் (தற்போது அனுமதிக்கப்படுகிறது).",
+  "@passwordShareDenyEditing": {
+    "description": "The password is currenly editable and won't be, after the button is pressed"
+  },
+  "passwordShareAllowSharing": "பெறும் பயனரை கடவுச்சொல்லைப் பகிர அனுமதிக்கவும் (தற்போது மறுக்கப்பட்டுள்ளது).",
+  "@passwordShareAllowSharing": {
+    "description": "The password is currenly not shareable and will be, after the button is pressed"
+  },
+  "passwordShareDenySharing": "கடவுச்சொல்லைப் பகிர பெறும் பயனரை மறுக்கவும் (தற்போது அனுமதிக்கப்படுகிறது).",
+  "@passwordShareDenySharing": {
+    "description": "The password is currenly shareable and won't be, after the button is pressed"
+  },
+  "deletePasswordShare": "பங்கை நீக்கு",
+  "@deletePasswordShare": {
+    "description": "Stop sharing the password"
+  },
+  "passwordShareExpiration": "காலாவதி தேதியை அமைக்கவும்",
+  "@passwordShareExpiration": {
+    "description": "Set expiration date of a share"
+  },
+  "serverReached": "சேவையகத்தை அடையலாம்.",
+  "@serverReached": {
+    "description": "status message when the given URL could be reached."
+  },
+  "serverNotReached": "சேவையகத்தை அடைய முடியவில்லை.",
+  "@serverNotReached": {
+    "description": "status message when the given URL could not be reached."
+  },
+  "checkURLReachability": "சேவையகம் அடைய முடியுமா என்று சரிபார்க்கவும்.",
+  "@checkURLReachability": {
+    "description": "check wether the server can be reached or not."
+  },
+  "enterURL": "சேவையக முகவரியை உள்ளிடவும்!",
+  "@enterURL": {
+    "description": "prompt that the user hast to enter the server URL."
+  },
+  "userName": "பயனர்பெயர்",
+  "@userName": {
+    "description": "name of the login user"
+  },
+  "enterUserName": "உங்கள் பயனர்பெயரை உள்ளிடவும்",
+  "@enterUserName": {
+    "description": "prompt to enter the username"
+  },
+  "password": "கடவுச்சொல்",
+  "@password": {
+    "description": "password"
+  },
+  "enterPassword": "உங்கள் கடவுச்சொல்லை உள்ளிடவும்",
+  "@enterPassword": {
+    "description": "prompt to enter the password"
+  },
+  "checkLogin": "நற்சான்றிதழ்கள் செல்லுபடியாகும் என்பதை சரிபார்க்கவும்",
+  "@checkLogin": {
+    "description": "check wether the given credentials are valid or not"
+  },
+  "saveCredentials": "உள்நாட்டில் நற்சான்றிதழ்களைச் சேமிக்கவா?",
+  "@saveCredentials": {
+    "description": "checkbox if the user wants to save the credentials on local hard drive"
+  },
+  "enterMasterPassword": "உங்கள் முதன்மை கடவுச்சொல்லை உள்ளிடவும்",
+  "@enterMasterPassword": {
+    "description": "title for popup to enter the masterpassword"
+  },
+  "saveMasterPassword": "முதன்மை கடவுச்சொல்லைச் சேமிக்கவா?",
+  "@saveMasterPassword": {
+    "description": "label for the checkbox if the master password shall be saved"
+  },
+  "masterPasswordException": "மாச்டர் பாச் வேர்ட் தவறு",
+  "@masterPasswordException": {
+    "description": "the entered masterpassword is not valid"
+  },
+  "credentialInputException": "உள்ளிடப்பட்ட நற்சான்றிதழ்கள் தவறானவை",
+  "@credentialInputException": {
+    "description": "the entered credentials are not valid"
+  },
+  "clientPassword": "வாங்கி கடவுச்சொல்",
+  "@clientPassword": {
+    "description": "password to secure the client itself"
+  },
+  "enterClientPassword": "உங்கள் கிளையன்ட் கடவுச்சொல்லை உள்ளிடவும்",
+  "@enterClientPassword": {
+    "description": "title for popup to enter the client password"
+  },
+  "clientPasswordException": "கிளையன்ட் கடவுச்சொல் தவறு",
+  "@clientPasswordException": {
+    "description": "the entered client password is not valid"
+  },
+  "ignoreMissingCredentials": "இந்த செய்தியை மீண்டும் காட்டவில்லையா?",
+  "@ignoreMissingCredentials": {
+    "description": "ignore missing credentials and work with local data if available"
+  },
+  "enterCredentials": "உங்கள் சான்றுகளை உள்ளிடவும்",
+  "@enterCredentials": {
+    "description": "title for popup to enter the credentials"
+  },
+  "nameColumn": "பெயர்",
+  "@nameColumn": {},
+  "usernameColumn": "பயனர்",
+  "@usernameColumn": {
+    "description": "User for the password"
+  },
+  "passwordColumn": "கடவுச்சொல்",
+  "@passwordColumn": {
+    "description": "the password itself"
+  },
+  "urlColumn": "முகவரி",
+  "@urlColumn": {
+    "description": "Url to the website of the password"
+  },
+  "detailsColumn": "விவரங்கள்",
+  "@detailsColumn": {
+    "description": "Details to the password"
+  },
+  "notesColumn": "குறிப்புகள்",
+  "@notesColumn": {
+    "description": "Notes to the password"
+  },
+  "revisionColumn": "திருத்தங்கள்",
+  "@revisionColumn": {
+    "description": "Revisions to the password"
+  },
+  "sharedColumn": "பகிரப்பட்டது",
+  "@sharedColumn": {
+    "description": "Is the password shared with other users"
+  },
+  "statusColumn": "நிலை",
+  "@statusColumn": {
+    "description": "The passwords security status (secure, unsecure...)"
+  },
+  "sharedWithYou": "உங்களுடன் பகிரப்பட்டது",
+  "@sharedWithYou": {
+    "description": "passwords someone shared with you"
+  },
+  "sharedByYou": "நீங்கள் பகிர்ந்து கொண்டார்",
+  "@sharedByYou": {
+    "description": "passwords you shared with someone"
+  },
+  "passwords": "கடவுச்சொற்கள்",
+  "@passwords": {
+    "description": "passwords"
+  },
+  "systemMenu": "மண்டலம்",
+  "@systemMenu": {
+    "description": "String for the menu bar to display system"
+  },
+  "systemMenuTooltip": "கணினி தொடர்பான தலைப்புகளுக்கான பட்டியல்",
+  "@systemMenuTooltip": {
+    "description": "Tooltip for menuButton for system related topics"
+  },
+  "settingsMenuItem": "அமைப்புகள்",
+  "@settingsMenuItem": {
+    "description": "String for the menu item to display settings"
+  },
+  "helpMenu": "உதவி",
+  "@helpMenu": {},
+  "helpMenuTooltip": "உதவி மற்றும் மேலதிக தகவல்களைப் பெறுங்கள்",
+  "@helpMenuTooltip": {
+    "description": "Tooltip for menuButton for help and further information"
+  },
+  "onlineHelpMenuItem": "நிகழ்நிலை உதவி",
+  "@onlineHelpMenuItem": {
+    "description": "String for the menu item to display Online-Help"
+  },
+  "donationMenuItem": "நன்கொடை",
+  "@donationMenuItem": {
+    "description": "String for the menu item to display Donate"
+  },
+  "reportIssueMenuItem": "ஒரு சிக்கலைப் புகாரளிக்கவும்",
+  "@reportIssueMenuItem": {
+    "description": "String for the menu item to display Report an issue"
+  },
+  "all": "அனைத்தும்",
+  "@all": {
+    "description": "all passwords"
+  },
+  "favorites": "பிடித்தவை",
+  "@favorites": {
+    "description": "favorites passwords"
+  },
+  "shared": "பகிரப்பட்டது",
+  "@shared": {
+    "description": "shared passwords"
+  },
+  "tags": "குறிச்சொற்கள்",
+  "@tags": {
+    "description": "tags of passwords"
+  },
+  "security": "பாதுகாப்பு",
+  "@security": {
+    "description": "security level of passwords"
+  },
+  "secure": "பாதுகாப்பானது",
+  "@secure": {
+    "description": "security level 'secure' of passwords"
+  },
+  "weak": "மென்",
+  "@weak": {
+    "description": "security level 'weak' of passwords"
+  },
+  "breached": "மீறப்பட்டது",
+  "@breached": {
+    "description": "security level 'breached' of passwords"
+  },
+  "folder": "கோப்புறை",
+  "@folder": {
+    "description": "folder"
+  },
+  "subfolder": "துணை பொய்த்தர்",
+  "@subfolder": {
+    "description": "subfolder"
+  },
+  "dark": "இருண்ட",
+  "@dark": {
+    "description": "dark theme"
+  },
+  "light": "ஒளி",
+  "@light": {
+    "description": "light theme"
+  },
+  "custom": "தனிப்பயன்",
+  "@custom": {
+    "description": "custom theme"
+  },
+  "addTag": "குறிச்சொல்லைச் சேர்க்கவும்",
+  "@addTag": {
+    "description": "add tag to password"
+  },
+  "expired": "பாதுகாப்பற்ற (காலாவதியான)",
+  "@expired": {
+    "description": "the password is unsecure because it has not been changed in a long time"
+  },
+  "duplicate": "பாதுகாப்பற்ற (நகல்)",
+  "@duplicate": {
+    "description": "the password is unsecure because it already use elsewhere"
+  },
+  "sse1r1": "SSEV1R1 எளிய குறியாக்கம் (செனரல் 1)",
+  "@sse1r1": {
+    "description": "SSEv1r1 Simple encryption (Gen. 1)"
+  },
+  "ssev1r2": "SSEV1R2 எளிய குறியாக்கம் (செனரல் 2)",
+  "@ssev1r2": {
+    "description": "SSEv1r2 Simple encryption (Gen. 2)"
+  },
+  "ssev2": "SSEV2 மேம்பட்ட குறியாக்கம் (SSE V2)",
+  "@ssev2": {
+    "description": "SSEv2 Advanced encryption (SSE V2)"
+  },
+  "initError": "பயன்பாட்டைத் தொடங்குவதில் பிழை இருந்தது!",
+  "@initError": {
+    "description": "There was an error initializing the app. Mostly because of missing dependencies."
+  },
+  "noEncryption": "குறியாக்கம் இல்லை",
+  "@noEncryption": {},
+  "serverEncryption": "சேவையக குறியாக்கம்",
+  "@serverEncryption": {
+    "description": "server encryption"
+  },
+  "clientEncryption": "கிளையன்ட் குறியாக்கம்",
+  "@clientEncryption": {
+    "description": "client encryption"
+  },
+  "id": "ஐடி",
+  "@id": {
+    "description": "ID"
+  },
+  "lastEdited": "கடைசியாக திருத்தப்பட்டது",
+  "@lastEdited": {
+    "description": "last edited"
+  },
+  "created": "உருவாக்கப்பட்டது",
+  "@created": {
+    "description": "created"
+  },
+  "statistics": "புள்ளிவிவரங்கள்",
+  "@statistics": {
+    "description": "statistical password details"
+  },
+  "themes": "கருப்பொருள்கள்",
+  "@themes": {
+    "description": "themes"
+  },
+  "login": "புகுபதிவு",
+  "@login": {
+    "description": "login"
+  },
+  "general": "பொது",
+  "@general": {
+    "description": "general password details"
+  },
+  "share": "பகிர்வு (ஆன்லைனில் மட்டும்)",
+  "@share": {
+    "description": "manage password shares"
+  },
+  "localChangesOverwriteHint": "மாற்றங்கள் உள்நாட்டில் சேமிக்கப்படுகின்றன, மேலும் சில நேரங்களில் மீண்டும் சேவையகத்திலிருந்து மேலெழுதப்படலாம்!",
+  "@localChangesOverwriteHint": {
+    "description": "the change could not be processed by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+  },
+  "passwordRemoteUpdateError": "கடவுச்சொல்லை தொலைவிலிருந்து புதுப்பிக்க முடியவில்லை.",
+  "@passwordRemoteUpdateError": {
+    "description": "the password could not be updated by the api."
+  },
+  "folderRemoteUpdateError": "கோப்புறையை தொலைவிலிருந்து புதுப்பிக்க முடியவில்லை.",
+  "@folderRemoteUpdateError": {
+    "description": "the folder could not be updated by the api."
+  },
+  "passwordMenu": "கடவுச்சொல் விருப்பங்கள்",
+  "@passwordMenu": {
+    "description": "menu for password options"
+  },
+  "folderMenu": "கோப்புறை விருப்பங்கள்",
+  "@folderMenu": {
+    "description": "menu for folder options"
+  },
+  "tagMenu": "குறிச்சொல் விருப்பங்கள்",
+  "@tagMenu": {
+    "description": "menu for tag options"
+  },
+  "createPassword": "கடவுச்சொல்லை உருவாக்கவும்",
+  "@createPassword": {
+    "description": "menu entry for creating a password"
+  },
+  "editPassword": "கடவுச்சொல்லைத் திருத்தவும்",
+  "@editPassword": {
+    "description": "menu entry for editing a password"
+  },
+  "deletePassword": "கடவுச்சொல்லை நீக்கு",
+  "@deletePassword": {
+    "description": "menu entry for deleting a password"
+  },
+  "createFolder": "கோப்புறையை உருவாக்கவும்",
+  "@createFolder": {
+    "description": "menu entry for creating a folder"
+  },
+  "editFolder": "கோப்புறையைத் திருத்து",
+  "@editFolder": {
+    "description": "menu entry for editing a folder"
+  },
+  "deleteFolder": "கோப்புறையை நீக்கு",
+  "@deleteFolder": {
+    "description": "menu entry for deleting a folder"
+  },
+  "tag": "குறிச்சொல்",
+  "@tag": {
+    "description": "tag"
+  },
+  "deleteTag": "குறிச்சொல்லை நீக்கு",
+  "@deleteTag": {
+    "description": "menu entry for deleting a tag"
+  },
+  "editTag": "குறிச்சொல்லைத் திருத்து",
+  "@editTag": {
+    "description": "menu entry for editing a tag"
+  },
+  "createTag": "டி.சி.",
+  "@createTag": {
+    "description": "menu entry for creating a tag"
+  },
+  "installationInstructionGeneral": "நிறுவல் வழிமுறையைப் பின்பற்றவும்!",
+  "@installationInstructionGeneral": {
+    "description": "Follow installation instruction to get the app running"
+  },
+  "installationInstructionWindows": "சி: \\ சாளரங்கள் \\ சிச்டம் 32 இல் லிப்சோடியத்தை நிறுவவும்",
+  "@installationInstructionWindows": {
+    "description": "Install libsodium in C:\\Windows\\System32"
+  },
+  "restore": "மீட்டமை",
+  "@restore": {
+    "description": "button for dialouge to restore password to revision"
+  },
+  "cancel": "ரத்துசெய்",
+  "@cancel": {
+    "description": "cancel"
+  },
+  "installationInstructionLinux": "லிப்சோடியம், லிப்செக்ரெட், லிப்சோன்கிபிபி மற்றும் அசெக்ரெட்-சேவையை நிறுவவும்!",
+  "@installationInstructionLinux": {
+    "description": "Install libsodium, libsecret, libjsoncpp and a secret-service"
+  },
+  "installationInstructionMacOS": "லிப்சோடியத்தை நிறுவவும்!",
+  "@installationInstructionMacOS": {
+    "description": "Install libsodium"
+  },
+  "confirmRevisionTitle": "பதிப்பை மீட்டமை?",
+  "@confirmRevisionTitle": {
+    "description": "Title for dialogue to confirm restoring password to chosen revision"
+  },
+  "confirmRevisionText": "இந்த திருத்தத்தை மீட்டெடுக்க விரும்புகிறீர்களா?",
+  "@confirmRevisionText": {
+    "description": "Main text for dialogue to confirm restoring password to chosen revision"
+  },
+  "create": "உருவாக்கு",
+  "@create": {
+    "description": "create"
+  },
+  "folderName": "கோப்புறை பெயர்",
+  "@folderName": {
+    "description": "name of the folder"
+  },
+  "languageSelection": "ஒரு மொழியைத் தேர்வுசெய்க",
+  "@languageSelection": {
+    "description": "Title for language selection"
+  },
+  "searchPassword": "கடவுச்சொல்லைத் தேடுங்கள்",
+  "@searchPassword": {
+    "description": "Label for password search input field"
+  },
+  "searchUser": "பயனரைத் தேடுங்கள்",
+  "@searchUser": {
+    "description": "Label for the user search field"
+  },
+  "passwordSharedWithYou": "இந்த கடவுச்சொல்லை உங்களுடன் பகிர்ந்து கொண்டார்",
+  "@passwordSharedWithYou": {
+    "description": "text for the password share information"
+  },
+  "parentFolder": "பெற்றோர் கோப்புறை",
+  "@parentFolder": {
+    "description": "text for the selection of the parent folder"
+  },
+  "folderNotEditable": "ரூட் கோப்புறையை திருத்த முடியாது.",
+  "@folderNotEditable": {
+    "description": "Notification if the user wants to edit the root folde"
+  },
+  "folderNotDeletable": "ரூட் கோப்புறையை நீக்க முடியாது.",
+  "@folderNotDeletable": {
+    "description": "Notification if the user wants to edit the root folde"
+  },
+  "notYetImplemented": "இன்னும் செயல்படுத்தப்படவில்லை.",
+  "@notYetImplemented": {
+    "description": "Notification if some logic is not yet implemented."
+  },
+  "folderRemoteDeletionError": "கோப்புறையை தொலைவிலிருந்து நீக்க முடியவில்லை. ",
+  "@folderRemoteDeletionError": {
+    "description": "The folder could not be deleted by the API."
+  },
+  "rootFolderDeletionError": "ரூட் கோப்புறையை நீக்க முடியாது.",
+  "@rootFolderDeletionError": {
+    "description": "The root folder can and may not be deleted!"
+  }
+}
