@@ -66,3 +66,7 @@ Thank you.
 * Marius David Wieschollek helping me with API problems
 * My colleague providing the logo
 * Flathub team fixing my config!
+
+##Contact
+[Contact me via xmpp](xmpp:nextcloud-password-client@chat.disroot.org?join)   
+[Contact me via Issue Tracker](https://gitlab.com/j0chn/nextcloud_password_client/-/issues)
