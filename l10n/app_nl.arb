@@ -1,21 +1,21 @@
 {
-  "checkLogin": "kijk na of de aanmeldgegevens geldig zijn",
+  "checkLogin": "controleren of de referenties geldig zijn",
   "@checkLogin": {
     "description": "check wether the given credentials are valid or not"
   },
-  "createLocalCopy": "wachtwoorden op eigen toestel opslaan?",
+  "createLocalCopy": "wachtwoorden lokaal opslaan?",
   "@createLocalCopy": {
     "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
   },
-  "serverNotReached": "kon server niet bereiken.",
+  "serverNotReached": "de server kon niet worden bereikt.",
   "@serverNotReached": {
     "description": "status message when the given URL could not be reached."
   },
-  "checkURLReachability": "Kijk na of de server bereikbaar is.",
+  "checkURLReachability": "Controleer of de server bereikbaar is.",
   "@checkURLReachability": {
     "description": "check wether the server can be reached or not."
   },
-  "enterURL": "Voer server adres in!",
+  "enterURL": "Serveradres invoeren!",
   "@enterURL": {
     "description": "prompt that the user hast to enter the server URL."
   },
@@ -27,11 +27,11 @@
   "@logout": {
     "description": "logout from server"
   },
-  "serverReached": "kon server niet bereiken.",
+  "serverReached": "de server kon worden bereikt.",
   "@serverReached": {
     "description": "status message when the given URL could be reached."
   },
-  "continueText": "verder",
+  "continueText": "Verder",
   "@continueText": {},
   "usernameColumn": "Gebruiker",
   "@usernameColumn": {
@@ -45,19 +45,19 @@
   "@password": {
     "description": "password"
   },
-  "credentialInputException": "Ingevoerde aanmeldgegevens zijn onjuist",
+  "credentialInputException": "De ingevoerde gegevens zijn onjuist",
   "@credentialInputException": {
     "description": "the entered credentials are not valid"
   },
-  "clientPassword": "cliëntwachtwoord",
+  "clientPassword": "cliënt wachtwoord",
   "@clientPassword": {
     "description": "password to secure the client itself"
   },
-  "clientPasswordException": "Het cliëntwachtwoord is onjuist",
+  "clientPasswordException": "Het cliënt wachtwoord is onjuist",
   "@clientPasswordException": {
     "description": "the entered client password is not valid"
   },
-  "ignoreMissingCredentials": "Dit bericht niet meer laten zien?",
+  "ignoreMissingCredentials": "Dit bericht niet meer tonen?",
   "@ignoreMissingCredentials": {
     "description": "ignore missing credentials and work with local data if available"
   },
@@ -67,7 +67,7 @@
   "@urlColumn": {
     "description": "Url to the website of the password"
   },
-  "notesColumn": "Aantekeningen",
+  "notesColumn": "Opmerkingen",
   "@notesColumn": {
     "description": "Notes to the password"
   },
@@ -181,7 +181,7 @@
   "@enterUserName": {
     "description": "prompt to enter the username"
   },
-  "enterClientPassword": "Voer a.u.b. uw cliëntwachtwoord in",
+  "enterClientPassword": "Voer je client wachtwoord in",
   "@enterClientPassword": {
     "description": "title for popup to enter the client password"
   },
@@ -197,19 +197,19 @@
   "@userName": {
     "description": "name of the login user"
   },
-  "saveCredentials": "aanmeldgegevens op eigen toestel opslaan?",
+  "saveCredentials": "referenties lokaal opslaan?",
   "@saveCredentials": {
     "description": "checkbox if the user wants to save the credentials on local hard drive"
   },
-  "enterMasterPassword": "Voer a.u.b. uw meesterwachtwoord in",
+  "enterMasterPassword": "Voer uw hoofdwachtwoord in",
   "@enterMasterPassword": {
     "description": "title for popup to enter the masterpassword"
   },
-  "saveMasterPassword": "meesterwachtwoord opslaan?",
+  "saveMasterPassword": "hoofdwachtwoord opslaan?",
   "@saveMasterPassword": {
     "description": "label for the checkbox if the master password shall be saved"
   },
-  "detailsColumn": "Eigenschappen",
+  "detailsColumn": "Meer informatie",
   "@detailsColumn": {
     "description": "Details to the password"
   },
@@ -221,11 +221,11 @@
   "@about": {
     "description": "about the app"
   },
-  "masterPasswordException": "Het meesterwachtwoord is onjuist",
+  "masterPasswordException": "Het hoofdwachtwoord is verkeerd",
   "@masterPasswordException": {
     "description": "the entered masterpassword is not valid"
   },
-  "enterCredentials": "Voer a.u.b. uw aanmeldgegevens in",
+  "enterCredentials": "Voer uw referenties in",
   "@enterCredentials": {
     "description": "title for popup to enter the credentials"
   },
@@ -343,7 +343,7 @@
   "@id": {
     "description": "ID"
   },
-  "passwordRemoteUpdateError": "Het wachtwoord kon niet op afstand worden bijgewerkt. De veranderingen worden op eigen toestel opgeslagen en zouden nog eens vanaf de server kunnen worden overschreven!",
+  "passwordRemoteUpdateError": "Het wachtwoord kon niet op afstand worden bijgewerkt.",
   "@passwordRemoteUpdateError": {
     "description": "the password could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
   },
@@ -359,7 +359,7 @@
   "@general": {
     "description": "general password details"
   },
-  "share": "Delen",
+  "share": "Delen (alleen online)",
   "@share": {
     "description": "manage password shares"
   },
@@ -370,5 +370,117 @@
   "confirmRevisionTitle": "Versie herstellen?",
   "@confirmRevisionTitle": {
     "description": "Title for dialogue to confirm restoring password to chosen revision"
+  },
+  "passwordShareAllowEditing": "De ontvangende gebruiker toestaan het wachtwoord te bewerken (momenteel geweigerd).",
+  "@passwordShareAllowEditing": {
+    "description": "The password is currenly not editable and will be, after the button is pressed"
+  },
+  "passwordShareDenyEditing": "De ontvangende gebruiker het bewerken van het wachtwoord ontzeggen (momenteel toegestaan).",
+  "@passwordShareDenyEditing": {
+    "description": "The password is currenly editable and won't be, after the button is pressed"
+  },
+  "passwordShareAllowSharing": "De ontvangende gebruiker toestaan het wachtwoord te delen (momenteel geweigerd).",
+  "@passwordShareAllowSharing": {
+    "description": "The password is currenly not shareable and will be, after the button is pressed"
+  },
+  "passwordShareDenySharing": "De ontvangende gebruiker weigeren om het wachtwoord te delen (momenteel toegestaan).",
+  "@passwordShareDenySharing": {
+    "description": "The password is currenly shareable and won't be, after the button is pressed"
+  },
+  "deletePasswordShare": "Het aandeel verwijderen",
+  "@deletePasswordShare": {
+    "description": "Stop sharing the password"
+  },
+  "passwordShareExpiration": "Stel vervaldatum in",
+  "@passwordShareExpiration": {
+    "description": "Set expiration date of a share"
+  },
+  "folderRemoteDeletionError": "De map kon niet op afstand worden verwijderd. ",
+  "@folderRemoteDeletionError": {
+    "description": "The folder could not be deleted by the API."
+  },
+  "create": "aanmaken",
+  "@create": {
+    "description": "create"
+  },
+  "localChangesOverwriteHint": "De wijzigingen worden lokaal opgeslagen en kunnen op een bepaald moment weer van de server worden overschreven!",
+  "@localChangesOverwriteHint": {
+    "description": "the change could not be processed by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+  },
+  "createPassword": "wachtwoord aanmaken",
+  "@createPassword": {
+    "description": "menu entry for creating a password"
+  },
+  "tag": "label",
+  "@tag": {
+    "description": "tag"
+  },
+  "editTag": "label bewerken",
+  "@editTag": {
+    "description": "menu entry for editing a tag"
+  },
+  "deleteTag": "label verwijderen",
+  "@deleteTag": {
+    "description": "menu entry for deleting a tag"
+  },
+  "createTag": "label aanmaken",
+  "@createTag": {
+    "description": "menu entry for creating a tag"
+  },
+  "folderName": "mapnaam",
+  "@folderName": {
+    "description": "name of the folder"
+  },
+  "languageSelection": "Kies een taal",
+  "@languageSelection": {
+    "description": "Title for language selection"
+  },
+  "searchPassword": "wachtwoord zoeken",
+  "@searchPassword": {
+    "description": "Label for password search input field"
+  },
+  "searchUser": "gebruiler zoeken",
+  "@searchUser": {
+    "description": "Label for the user search field"
+  },
+  "passwordSharedWithYou": "dit wachtwoord met u gedeeld",
+  "@passwordSharedWithYou": {
+    "description": "text for the password share information"
+  },
+  "parentFolder": "hoofdmap",
+  "@parentFolder": {
+    "description": "text for the selection of the parent folder"
+  },
+  "folderNotEditable": "De hoofdmap kan niet worden bewerkt.",
+  "@folderNotEditable": {
+    "description": "Notification if the user wants to edit the root folde"
+  },
+  "folderNotDeletable": "De hoofdmap kan niet worden verwijderd.",
+  "@folderNotDeletable": {
+    "description": "Notification if the user wants to edit the root folde"
+  },
+  "notYetImplemented": "nog niet geïmplementeerd",
+  "@notYetImplemented": {
+    "description": "Notification if some logic is not yet implemented."
+  },
+  "rootFolderDeletionError": "De hoofdmap kan niet worden verwijderd.",
+  "@rootFolderDeletionError": {
+    "description": "The root folder can and may not be deleted!"
+  },
+  "createFolder": "map aanmaken",
+  "@createFolder": {
+    "description": "menu entry for creating a folder"
+  },
+  "subfolder": "submap",
+  "@subfolder": {
+    "description": "subfolder"
+  },
+  "folderRemoteUpdateError": "De map kon niet op afstand worden bijgewerkt.",
+  "@folderRemoteUpdateError": {
+    "description": "the folder could not be updated by the api."
+  },
+  "tagMenu": "Labelopties",
+  "@tagMenu": {
+    "description": "menu for tag options"
   }
 }

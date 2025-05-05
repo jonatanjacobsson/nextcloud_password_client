@@ -287,7 +287,7 @@
   "@general": {
     "description": "general password details"
   },
-  "share": "Paylaş",
+  "share": "Paylaş (sadece çevrimiçi)",
   "@share": {
     "description": "manage password shares"
   },
@@ -466,5 +466,29 @@
   "folderRemoteDeletionError": "Klasör uzaktan silinemedi. ",
   "@folderRemoteDeletionError": {
     "description": "The folder could not be deleted by the API."
+  },
+  "passwordShareDenyEditing": "Alıcı kullanıcının parolayı düzenlemesini engelleyin (şu anda izin verilmektedir).",
+  "@passwordShareDenyEditing": {
+    "description": "The password is currenly editable and won't be, after the button is pressed"
+  },
+  "passwordShareDenySharing": "Alıcı kullanıcının parolayı paylaşmasını reddetme (şu anda izin verilmektedir).",
+  "@passwordShareDenySharing": {
+    "description": "The password is currenly shareable and won't be, after the button is pressed"
+  },
+  "deletePasswordShare": "Paylaşımı sil",
+  "@deletePasswordShare": {
+    "description": "Stop sharing the password"
+  },
+  "passwordShareExpiration": "Son kullanma tarihini ayarlayın",
+  "@passwordShareExpiration": {
+    "description": "Set expiration date of a share"
+  },
+  "passwordShareAllowEditing": "Alıcı kullanıcının parolayı düzenlemesine izin verin (şu anda reddedildi).",
+  "@passwordShareAllowEditing": {
+    "description": "The password is currenly not editable and will be, after the button is pressed"
+  },
+  "passwordShareAllowSharing": "Alıcı kullanıcının parolayı paylaşmasına izin verin (şu anda reddedildi).",
+  "@passwordShareAllowSharing": {
+    "description": "The password is currenly not shareable and will be, after the button is pressed"
   }
 }

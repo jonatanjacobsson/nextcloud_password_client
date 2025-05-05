@@ -299,7 +299,7 @@
   "@general": {
     "description": "general password details"
   },
-  "share": "Dijeli",
+  "share": "Dijeli (samo online)",
   "@share": {
     "description": "manage password shares"
   },
@@ -456,5 +456,29 @@
   "folderRemoteDeletionError": "Nije bilo moguće eksterno izbrisati mapu. ",
   "@folderRemoteDeletionError": {
     "description": "The folder could not be deleted by the API."
+  },
+  "passwordShareAllowEditing": "Dozvoli primatelju da uredi lozinku (trenutačno odbijeno).",
+  "@passwordShareAllowEditing": {
+    "description": "The password is currenly not editable and will be, after the button is pressed"
+  },
+  "passwordShareDenyEditing": "Odbij primatelju da uredi lozinku (trenutačno dozvoljeno).",
+  "@passwordShareDenyEditing": {
+    "description": "The password is currenly editable and won't be, after the button is pressed"
+  },
+  "passwordShareAllowSharing": "Dozvoli primatelju da dijeli lozinku (trenutačno odbijeno).",
+  "@passwordShareAllowSharing": {
+    "description": "The password is currenly not shareable and will be, after the button is pressed"
+  },
+  "passwordShareDenySharing": "Odbij primatelju da dijeli lozinku (trenutačno odbijeno).",
+  "@passwordShareDenySharing": {
+    "description": "The password is currenly shareable and won't be, after the button is pressed"
+  },
+  "passwordShareExpiration": "Postavi datum isteka",
+  "@passwordShareExpiration": {
+    "description": "Set expiration date of a share"
+  },
+  "deletePasswordShare": "Izbriši dijeljenje",
+  "@deletePasswordShare": {
+    "description": "Stop sharing the password"
   }
 }

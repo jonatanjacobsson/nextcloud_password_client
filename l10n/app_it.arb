@@ -165,7 +165,7 @@
   "@general": {
     "description": "general password details"
   },
-  "share": "Condivisione",
+  "share": "Condividi (solo online)",
   "@share": {
     "description": "manage password shares"
   },
@@ -458,5 +458,29 @@
   "localChangesOverwriteHint": "Le modifiche vengono salvate localmente e potrebbero essere nuovamente sovrascritte dal server in qualsiasi momento!",
   "@localChangesOverwriteHint": {
     "description": "the change could not be processed by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+  },
+  "passwordShareDenyEditing": "Impedisce all'utente ricevente di modificare la password (attualmente consentito).",
+  "@passwordShareDenyEditing": {
+    "description": "The password is currenly editable and won't be, after the button is pressed"
+  },
+  "deletePasswordShare": "Elimina la condivisione",
+  "@deletePasswordShare": {
+    "description": "Stop sharing the password"
+  },
+  "passwordShareExpiration": "Imposta la data di scadenza",
+  "@passwordShareExpiration": {
+    "description": "Set expiration date of a share"
+  },
+  "passwordShareAllowSharing": "Consenti all'utente ricevente di condividere la password (attualmente negato).",
+  "@passwordShareAllowSharing": {
+    "description": "The password is currenly not shareable and will be, after the button is pressed"
+  },
+  "passwordShareDenySharing": "Nega all'utente ricevente di condividere la password (attualmente consentita).",
+  "@passwordShareDenySharing": {
+    "description": "The password is currenly shareable and won't be, after the button is pressed"
+  },
+  "passwordShareAllowEditing": "Consenti all'utente ricevente di modificare la password (attualmente negato).",
+  "@passwordShareAllowEditing": {
+    "description": "The password is currenly not editable and will be, after the button is pressed"
   }
 }
