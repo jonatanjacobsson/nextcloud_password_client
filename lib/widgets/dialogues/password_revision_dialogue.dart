@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 
 // Package imports:
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:nextcloud_password_client/l10n/app_localizations.dart';
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:provider/provider.dart';
 import 'package:simple_markdown_editor/simple_markdown_editor.dart';

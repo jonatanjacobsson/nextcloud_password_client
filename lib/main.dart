@@ -6,7 +6,7 @@ import 'package:bitsdojo_window_v3/bitsdojo_window_v3.dart';
 import 'package:flutter/material.dart';
 
 // Package imports:
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:nextcloud_password_client/l10n/app_localizations.dart';
 import 'package:flutter_sodium/flutter_sodium.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:locale_switcher/locale_switcher.dart';

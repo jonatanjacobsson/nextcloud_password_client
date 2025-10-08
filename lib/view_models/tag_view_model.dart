@@ -6,7 +6,7 @@ import 'package:nextcloud_password_client/models/tag_model.dart';
 import 'package:nextcloud_password_client/provider/nextcloud_tag_provider.dart';
 
 // Package imports:
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:nextcloud_password_client/l10n/app_localizations.dart';
 import 'package:flutter_styled_toast/flutter_styled_toast.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';

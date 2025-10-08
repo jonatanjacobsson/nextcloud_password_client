@@ -1,7 +1,7 @@
 // Project imports:
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:nextcloud_password_client/l10n/app_localizations.dart';
 import 'package:nextcloud_password_client/models/folder_model.dart';
 import 'package:nextcloud_password_client/provider/nextcloud_folder_provider.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';

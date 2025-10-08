@@ -1,7 +1,7 @@
 // Flutter imports:
 import 'package:flutter/material.dart';
 import 'package:nextcloud_password_client/constants/api_constants.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:nextcloud_password_client/l10n/app_localizations.dart';
 
 // Package imports:
 import 'package:nextcloud_password_client/utils/key_chain.dart';

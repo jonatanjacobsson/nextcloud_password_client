@@ -14,7 +14,7 @@ import 'package:nextcloud_password_client/widgets/dialogues/password_editing_dia
 import 'package:nextcloud_password_client/widgets/dialogues/tag_creation_dialogue.dart';
 import 'package:nextcloud_password_client/widgets/dialogues/tag_editing_dialogue.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:nextcloud_password_client/l10n/app_localizations.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/constants/menu_constants.dart';
