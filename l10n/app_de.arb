@@ -11,7 +11,7 @@
   "@serverNotReached": {
     "description": "Statusmeldung, wenn die eingegebene URL nicht erreichbar ist."
   },
-  "checkURLReachability": "Prüfen, ob der Server erreichbar ist.",
+  "checkURLReachability": "Prüfen Sie, ob der Server erreichbar ist.",
   "@checkURLReachability": {
     "description": "Tooltip für den Button zur Prüfung der Server erreichbarkeit."
   },
@@ -459,28 +459,28 @@
   "@rootFolderDeletionError": {
     "description": "Der Hauptordner kann und darf nicht gelöscht werden!"
   },
- "passwordShareAllowEditing": "Erlaube dem Empfänger das Password zu bearbeiten..",
+  "passwordShareAllowEditing": "Erlaube dem Empfänger das Password zu bearbeiten..",
   "@passwordShareAllowEditing": {
     "description": "Das password kann derzeit nicht bearbeitet werden, kann es aber, nachdem der Button gedrückt wurde."
   },
-   "passwordShareDenyEditing": "Verbiete dem Empfänger das Password zu bearbeiten.",
+  "passwordShareDenyEditing": "Verbiete dem Empfänger das Password zu bearbeiten.",
   "@passwordShareDenyEditing": {
     "description": "Das password kann derzeit nicht bearbeitet werden, kann es aber, nachdem der Button gedrückt wurde."
   },
- "passwordShareAllowSharing": "Erlaube dem Empfänger das Password freizugeben.",
+  "passwordShareAllowSharing": "Erlaube dem Empfänger das Password freizugeben.",
   "@passwordShareAllowSharing": {
     "description": "Das password kann derzeit nicht geteilt werden, kann es aber, nachdem der Button gedrückt wurde."
   },
-   "passwordShareDenySharing": "Verbiete dem Empfänger das Password freizugeben.",
+  "passwordShareDenySharing": "Verbiete dem Empfänger das Password freizugeben.",
   "@passwordShareDenySharing": {
     "description": "Das password kann derzeit nicht geteilt werden, kann es aber, nachdem der Button gedrückt wurde."
   },
-   "deletePasswordShare": "Freigabe löschen",
+  "deletePasswordShare": "Freigabe löschen",
   "@deletePasswordShare": {
     "description": "Das Passwort nicht mehr freigeben"
   },
-   "passwordShareExpiration": "Ablaufdatm setzen",
+  "passwordShareExpiration": "Ablaufdatm setzen",
   "@passwordShareExpiration": {
     "description": "Das Ablaufdatum der Freigabe setzen"
-  } 
+  }
 }

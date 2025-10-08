@@ -1,1 +1,478 @@
-{}
+{
+  "favorites": "お気に入り",
+  "@favorites": {
+    "description": "favorites passwords"
+  },
+  "folder": "フォルダ",
+  "@folder": {
+    "description": "folder"
+  },
+  "folderNotDeletable": "ルートフォルダは削除できません.",
+  "@folderNotDeletable": {
+    "description": "Notification if the user wants to edit the root folde"
+  },
+  "deleteTag": "タグの削除",
+  "@deleteTag": {
+    "description": "menu entry for deleting a tag"
+  },
+  "detailsColumn": "詳細",
+  "@detailsColumn": {
+    "description": "Details to the password"
+  },
+  "serverNotReached": "サーバーに接続できませんでした。",
+  "@serverNotReached": {
+    "description": "status message when the given URL could not be reached."
+  },
+  "checkURLReachability": "サーバに接続可能かどうかを確認します。",
+  "@checkURLReachability": {
+    "description": "check wether the server can be reached or not."
+  },
+  "userName": "パスワード",
+  "@userName": {
+    "description": "name of the login user"
+  },
+  "enterUserName": "ユーザー名を入力してください",
+  "@enterUserName": {
+    "description": "prompt to enter the username"
+  },
+  "password": "パスワード",
+  "@password": {
+    "description": "password"
+  },
+  "enterPassword": "パスワードを入力してください",
+  "@enterPassword": {
+    "description": "prompt to enter the password"
+  },
+  "checkLogin": "資格情報が有効なかどうかを確認してください",
+  "@checkLogin": {
+    "description": "check wether the given credentials are valid or not"
+  },
+  "saveCredentials": "ローカルで認証情報を保存しますか?",
+  "@saveCredentials": {
+    "description": "checkbox if the user wants to save the credentials on local hard drive"
+  },
+  "continueText": "お問い合わせ",
+  "@continueText": {},
+  "enterMasterPassword": "マスターパスワードを入力してください",
+  "@enterMasterPassword": {
+    "description": "title for popup to enter the masterpassword"
+  },
+  "saveMasterPassword": "マスターパスワードを保存しますか?",
+  "@saveMasterPassword": {
+    "description": "label for the checkbox if the master password shall be saved"
+  },
+  "credentialInputException": "資格情報を入力してください",
+  "@credentialInputException": {
+    "description": "the entered credentials are not valid"
+  },
+  "enterClientPassword": "クライアントのパスワードを入力してください",
+  "@enterClientPassword": {
+    "description": "title for popup to enter the client password"
+  },
+  "clientPasswordException": "クライアントパスワードが間違っています",
+  "@clientPasswordException": {
+    "description": "the entered client password is not valid"
+  },
+  "ignoreMissingCredentials": "このメッセージを再び表示させないようにしますか？",
+  "@ignoreMissingCredentials": {
+    "description": "ignore missing credentials and work with local data if available"
+  },
+  "enterCredentials": "資格情報を入力してください",
+  "@enterCredentials": {
+    "description": "title for popup to enter the credentials"
+  },
+  "nameColumn": "お名前 (必須)",
+  "@nameColumn": {},
+  "usernameColumn": "ユーザー",
+  "@usernameColumn": {
+    "description": "User for the password"
+  },
+  "passwordColumn": "パスワード",
+  "@passwordColumn": {
+    "description": "the password itself"
+  },
+  "masterPasswordException": "マスターパスワードが間違っています",
+  "@masterPasswordException": {
+    "description": "the entered masterpassword is not valid"
+  },
+  "revisionColumn": "修正",
+  "@revisionColumn": {
+    "description": "Revisions to the password"
+  },
+  "sharedColumn": "共有する",
+  "@sharedColumn": {
+    "description": "Is the password shared with other users"
+  },
+  "statusColumn": "ステータス",
+  "@statusColumn": {
+    "description": "The passwords security status (secure, unsecure...)"
+  },
+  "systemMenu": "システム",
+  "@systemMenu": {
+    "description": "String for the menu bar to display system"
+  },
+  "systemMenuTooltip": "システム関連メニュー",
+  "@systemMenuTooltip": {
+    "description": "Tooltip for menuButton for system related topics"
+  },
+  "settingsMenuItem": "設定",
+  "@settingsMenuItem": {
+    "description": "String for the menu item to display settings"
+  },
+  "accept": "承認する",
+  "@accept": {
+    "description": "accept"
+  },
+  "syncRate": "同期の間隔",
+  "@syncRate": {
+    "description": "time between object retrieval from server"
+  },
+  "save": "保存",
+  "@save": {
+    "description": "save"
+  },
+  "about": "お問い合わせ",
+  "@about": {
+    "description": "about the app"
+  },
+  "recent": "最近使用された",
+  "@recent": {
+    "description": "recently used passwords"
+  },
+  "security": "セキュリティ",
+  "@security": {
+    "description": "security level of passwords"
+  },
+  "secure": "安全",
+  "@secure": {
+    "description": "security level 'secure' of passwords"
+  },
+  "weak": "弱い",
+  "@weak": {
+    "description": "security level 'weak' of passwords"
+  },
+  "breached": "侵害された",
+  "@breached": {
+    "description": "security level 'breached' of passwords"
+  },
+  "dark": "ダーク",
+  "@dark": {
+    "description": "dark theme"
+  },
+  "serverEncryption": "サーバの暗号化",
+  "@serverEncryption": {
+    "description": "server encryption"
+  },
+  "id": "ID",
+  "@id": {
+    "description": "ID"
+  },
+  "statistics": "統計データ",
+  "@statistics": {
+    "description": "statistical password details"
+  },
+  "login": "ログイン",
+  "@login": {
+    "description": "login"
+  },
+  "general": "一般",
+  "@general": {
+    "description": "general password details"
+  },
+  "passwordRemoteUpdateError": "パスワードはリモートで更新できません.",
+  "@passwordRemoteUpdateError": {
+    "description": "the password could not be updated by the api."
+  },
+  "folderRemoteUpdateError": "フォルダはリモートで更新することはできません.",
+  "@folderRemoteUpdateError": {
+    "description": "the folder could not be updated by the api."
+  },
+  "passwordMenu": "パスワードオプション",
+  "@passwordMenu": {
+    "description": "menu for password options"
+  },
+  "folderMenu": "フォルダオプション",
+  "@folderMenu": {
+    "description": "menu for folder options"
+  },
+  "tagMenu": "タグのオプション",
+  "@tagMenu": {
+    "description": "menu for tag options"
+  },
+  "createPassword": "パスワードを作成する",
+  "@createPassword": {
+    "description": "menu entry for creating a password"
+  },
+  "editPassword": "パスワードの編集",
+  "@editPassword": {
+    "description": "menu entry for editing a password"
+  },
+  "editFolder": "編集フォルダ",
+  "@editFolder": {
+    "description": "menu entry for editing a folder"
+  },
+  "deleteFolder": "削除フォルダ",
+  "@deleteFolder": {
+    "description": "menu entry for deleting a folder"
+  },
+  "tag": "タグ",
+  "@tag": {
+    "description": "tag"
+  },
+  "editTag": "編集タグ",
+  "@editTag": {
+    "description": "menu entry for editing a tag"
+  },
+  "installationInstructionGeneral": "インストール指示に従ってください!",
+  "@installationInstructionGeneral": {
+    "description": "Follow installation instruction to get the app running"
+  },
+  "installationInstructionWindows": "C:\\Windows\\System32にlibsodiumをインストール",
+  "@installationInstructionWindows": {
+    "description": "Install libsodium in C:\\Windows\\System32"
+  },
+  "installationInstructionLinux": "Libsodium、libsecret、libjsoncpp、asecret-serviceをインストール!",
+  "@installationInstructionLinux": {
+    "description": "Install libsodium, libsecret, libjsoncpp and a secret-service"
+  },
+  "confirmRevisionText": "この修正を復元しますか？",
+  "@confirmRevisionText": {
+    "description": "Main text for dialogue to confirm restoring password to chosen revision"
+  },
+  "restore": "元に戻す",
+  "@restore": {
+    "description": "button for dialouge to restore password to revision"
+  },
+  "create": "作成する",
+  "@create": {
+    "description": "create"
+  },
+  "folderName": "フォルダ名",
+  "@folderName": {
+    "description": "name of the folder"
+  },
+  "languageSelection": "言語を選択",
+  "@languageSelection": {
+    "description": "Title for language selection"
+  },
+  "searchUser": "ユーザ検索",
+  "@searchUser": {
+    "description": "Label for the user search field"
+  },
+  "passwordSharedWithYou": "このパスワードを共有する",
+  "@passwordSharedWithYou": {
+    "description": "text for the password share information"
+  },
+  "parentFolder": "親フォルダ",
+  "@parentFolder": {
+    "description": "text for the selection of the parent folder"
+  },
+  "folderNotEditable": "ルートフォルダは編集できません.",
+  "@folderNotEditable": {
+    "description": "Notification if the user wants to edit the root folde"
+  },
+  "passwordShareAllowEditing": "受信ユーザーにパスワードの編集を許可する（現在は拒否）。",
+  "@passwordShareAllowEditing": {
+    "description": "The password is currenly not editable and will be, after the button is pressed"
+  },
+  "passwordShareDenyEditing": "受信ユーザのパスワード編集を拒否する（現在は許可されている）。",
+  "@passwordShareDenyEditing": {
+    "description": "The password is currenly editable and won't be, after the button is pressed"
+  },
+  "passwordShareAllowSharing": "受信ユーザーにパスワードの共有を許可する（現在は拒否）。",
+  "@passwordShareAllowSharing": {
+    "description": "The password is currenly not shareable and will be, after the button is pressed"
+  },
+  "deletePasswordShare": "シェアを削除",
+  "@deletePasswordShare": {
+    "description": "Stop sharing the password"
+  },
+  "passwordShareExpiration": "有効期限の設定",
+  "@passwordShareExpiration": {
+    "description": "Set expiration date of a share"
+  },
+  "serverReached": "サーバに接続できました。",
+  "@serverReached": {
+    "description": "status message when the given URL could be reached."
+  },
+  "clientPassword": "クライアントパスワード",
+  "@clientPassword": {
+    "description": "password to secure the client itself"
+  },
+  "urlColumn": "URL",
+  "@urlColumn": {
+    "description": "Url to the website of the password"
+  },
+  "notesColumn": "ノート",
+  "@notesColumn": {
+    "description": "Notes to the password"
+  },
+  "share": "シェア(オンラインのみ)",
+  "@share": {
+    "description": "manage password shares"
+  },
+  "installationInstructionMacOS": "Libsodiumをインストール!",
+  "@installationInstructionMacOS": {
+    "description": "Install libsodium"
+  },
+  "donationMenuItem": "寄付する",
+  "@donationMenuItem": {
+    "description": "String for the menu item to display Donate"
+  },
+  "logout": "ログアウト",
+  "@logout": {
+    "description": "logout from server"
+  },
+  "created": "作成",
+  "@created": {
+    "description": "created"
+  },
+  "createFolder": "フォルダを作成する",
+  "@createFolder": {
+    "description": "menu entry for creating a folder"
+  },
+  "confirmRevisionTitle": "バージョンを復元しますか？",
+  "@confirmRevisionTitle": {
+    "description": "Title for dialogue to confirm restoring password to chosen revision"
+  },
+  "passwordShareDenySharing": "受信ユーザのパスワード共有を拒否する（現在は許可されている）。",
+  "@passwordShareDenySharing": {
+    "description": "The password is currenly shareable and won't be, after the button is pressed"
+  },
+  "clientEncryption": "クライアントの暗号化",
+  "@clientEncryption": {
+    "description": "client encryption"
+  },
+  "rootFolderDeletionError": "ルートフォルダは削除できません.",
+  "@rootFolderDeletionError": {
+    "description": "The root folder can and may not be deleted!"
+  },
+  "reportIssueMenuItem": "問題報告",
+  "@reportIssueMenuItem": {
+    "description": "String for the menu item to display Report an issue"
+  },
+  "searchPassword": "パスワードの検索",
+  "@searchPassword": {
+    "description": "Label for password search input field"
+  },
+  "addTag": "タグを追加",
+  "@addTag": {
+    "description": "add tag to password"
+  },
+  "localChangesOverwriteHint": "変更はローカルに保存され、サーバーからしばらくの間、再度上書きされる可能性があります!",
+  "@localChangesOverwriteHint": {
+    "description": "the change could not be processed by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+  },
+  "lastEdited": "最終編集",
+  "@lastEdited": {
+    "description": "last edited"
+  },
+  "all": "すべて",
+  "@all": {
+    "description": "all passwords"
+  },
+  "folderRemoteDeletionError": "フォルダはリモートで削除することはできません. ",
+  "@folderRemoteDeletionError": {
+    "description": "The folder could not be deleted by the API."
+  },
+  "cancel": "キャンセル",
+  "@cancel": {
+    "description": "cancel"
+  },
+  "sharedWithYou": "あなたと共有",
+  "@sharedWithYou": {
+    "description": "passwords someone shared with you"
+  },
+  "ssev2": "SSEv2 高度な暗号化 (SSE V2)",
+  "@ssev2": {
+    "description": "SSEv2 Advanced encryption (SSE V2)"
+  },
+  "noEncryption": "暗号化なし",
+  "@noEncryption": {},
+  "deletePassword": "パスワード削除",
+  "@deletePassword": {
+    "description": "menu entry for deleting a password"
+  },
+  "helpMenu": "ヘルプ",
+  "@helpMenu": {},
+  "shared": "共有する",
+  "@shared": {
+    "description": "shared passwords"
+  },
+  "custom": "カスタム",
+  "@custom": {
+    "description": "custom theme"
+  },
+  "expired": "安全でない(有効期限)",
+  "@expired": {
+    "description": "the password is unsecure because it has not been changed in a long time"
+  },
+  "duplicate": "無担保(複製)",
+  "@duplicate": {
+    "description": "the password is unsecure because it already use elsewhere"
+  },
+  "createLocalCopy": "ローカルでパスワードを保存しますか?",
+  "@createLocalCopy": {
+    "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
+  },
+  "enterURL": "サーバアドレスを入力してください!",
+  "@enterURL": {
+    "description": "prompt that the user hast to enter the server URL."
+  },
+  "sharedByYou": "あなたと共有",
+  "@sharedByYou": {
+    "description": "passwords you shared with someone"
+  },
+  "light": "ライト",
+  "@light": {
+    "description": "light theme"
+  },
+  "createTag": "タグを作成する",
+  "@createTag": {
+    "description": "menu entry for creating a tag"
+  },
+  "helpMenuTooltip": "ヘルプと詳細情報を入手",
+  "@helpMenuTooltip": {
+    "description": "Tooltip for menuButton for help and further information"
+  },
+  "onlineHelpMenuItem": "オンラインヘルプ",
+  "@onlineHelpMenuItem": {
+    "description": "String for the menu item to display Online-Help"
+  },
+  "tags": "タグ",
+  "@tags": {
+    "description": "tags of passwords"
+  },
+  "aboutMenuItem": "お問い合わせ",
+  "@aboutMenuItem": {
+    "description": "String for the menu item to display About"
+  },
+  "passwords": "パスワード",
+  "@passwords": {
+    "description": "passwords"
+  },
+  "sse1r1": "SSEv1r1 シンプルな暗号化(Gen. 1)",
+  "@sse1r1": {
+    "description": "SSEv1r1 Simple encryption (Gen. 1)"
+  },
+  "ssev1r2": "SSEv1r2 シンプルな暗号化(Gen. 2)",
+  "@ssev1r2": {
+    "description": "SSEv1r2 Simple encryption (Gen. 2)"
+  },
+  "themes": "テーマ",
+  "@themes": {
+    "description": "themes"
+  },
+  "subfolder": "サブフォルダ",
+  "@subfolder": {
+    "description": "subfolder"
+  },
+  "initError": "アプリの初期化エラーがありました!",
+  "@initError": {
+    "description": "There was an error initializing the app. Mostly because of missing dependencies."
+  },
+  "notYetImplemented": "未実施。",
+  "@notYetImplemented": {
+    "description": "Notification if some logic is not yet implemented."
+  }
+}

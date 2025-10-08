@@ -129,7 +129,7 @@
   "@logout": {
     "description": "logout from server"
   },
-  "about": "À propos",
+  "about": "à propos",
   "@about": {
     "description": "about the app"
   },

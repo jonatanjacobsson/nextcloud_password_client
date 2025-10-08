@@ -311,7 +311,7 @@
   "@passwordRemoteUpdateError": {
     "description": "the password could not be updated by the api."
   },
-   "folderRemoteUpdateError": "The folder could not be updated remotely.",
+  "folderRemoteUpdateError": "The folder could not be updated remotely.",
   "@folderRemoteUpdateError": {
     "description": "the folder could not be updated by the api."
   },
@@ -387,22 +387,18 @@
   "@installationInstructionMacOS": {
     "description": "Install libsodium"
   },
-  
   "confirmRevisionTitle": "Restore version?",
   "@confirmRevisionTitle": {
     "description": "Title for dialogue to confirm restoring password to chosen revision"
   },
-    
   "confirmRevisionText": "Do you want to restore this revision?",
   "@confirmRevisionText": {
     "description": "Main text for dialogue to confirm restoring password to chosen revision"
   },
-
   "restore": "restore",
   "@restore": {
     "description": "button for dialouge to restore password to revision"
   },
-  
   "cancel": "cancel",
   "@cancel": {
     "description": "cancel"
@@ -451,34 +447,32 @@
   "@folderRemoteDeletionError": {
     "description": "The folder could not be deleted by the API."
   },
-  "rootFolderDeletionError": "The root folder can not be deletet.",
+  "rootFolderDeletionError": "The root folder can't be deleted.",
   "@rootFolderDeletionError": {
     "description": "The root folder can and may not be deleted!"
   },
- "passwordShareAllowEditing": "Allow the receiving user to edit the password (currently denied).",
+  "passwordShareAllowEditing": "Allow the receiving user to edit the password (currently denied).",
   "@passwordShareAllowEditing": {
     "description": "The password is currenly not editable and will be, after the button is pressed"
   },
-   "passwordShareDenyEditing": "Deny the receiving user to edit the password (currently allowed).",
+  "passwordShareDenyEditing": "Deny the receiving user to edit the password (currently allowed).",
   "@passwordShareDenyEditing": {
     "description": "The password is currenly editable and won't be, after the button is pressed"
   },
- "passwordShareAllowSharing": "Allow the receiving user to share the password (currently denied).",
+  "passwordShareAllowSharing": "Allow the receiving user to share the password (currently denied).",
   "@passwordShareAllowSharing": {
     "description": "The password is currenly not shareable and will be, after the button is pressed"
   },
-   "passwordShareDenySharing": "Deny the receiving user to share the password (currently allowed).",
+  "passwordShareDenySharing": "Deny the receiving user to share the password (currently allowed).",
   "@passwordShareDenySharing": {
     "description": "The password is currenly shareable and won't be, after the button is pressed"
   },
-   "deletePasswordShare": "Delete the share",
+  "deletePasswordShare": "Delete the share",
   "@deletePasswordShare": {
     "description": "Stop sharing the password"
   },
-   "passwordShareExpiration": "Set expiration date",
+  "passwordShareExpiration": "Set expiration date",
   "@passwordShareExpiration": {
     "description": "Set expiration date of a share"
-  } 
-    
-    
+  }
 }
