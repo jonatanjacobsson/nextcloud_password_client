@@ -1,1 +1,478 @@
-{}
+{
+  "usernameColumn": "Kasutaja",
+  "@usernameColumn": {
+    "description": "User for the password"
+  },
+  "statusColumn": "Olek",
+  "@statusColumn": {
+    "description": "The passwords security status (secure, unsecure...)"
+  },
+  "onlineHelpMenuItem": "Abiteave võrgus",
+  "@onlineHelpMenuItem": {
+    "description": "String for the menu item to display Online-Help"
+  },
+  "parentFolder": "ülemkaust",
+  "@parentFolder": {
+    "description": "text for the selection of the parent folder"
+  },
+  "languageSelection": "Vali keel",
+  "@languageSelection": {
+    "description": "Title for language selection"
+  },
+  "searchPassword": "otsi salasõna",
+  "@searchPassword": {
+    "description": "Label for password search input field"
+  },
+  "searchUser": "otsi kasutajanime",
+  "@searchUser": {
+    "description": "Label for the user search field"
+  },
+  "passwordSharedWithYou": "jagas seda salasõna sinuga",
+  "@passwordSharedWithYou": {
+    "description": "text for the password share information"
+  },
+  "folderNotEditable": "Juurkausta ei saa muuta.",
+  "@folderNotEditable": {
+    "description": "Notification if the user wants to edit the root folde"
+  },
+  "folderNotDeletable": "Juurkausta ei saa kustutada.",
+  "@folderNotDeletable": {
+    "description": "Notification if the user wants to edit the root folde"
+  },
+  "enterURL": "Palun sisesta serveri aadress!",
+  "@enterURL": {
+    "description": "prompt that the user hast to enter the server URL."
+  },
+  "nameColumn": "Nimi",
+  "@nameColumn": {},
+  "passwordColumn": "Salasõna",
+  "@passwordColumn": {
+    "description": "the password itself"
+  },
+  "urlColumn": "Võrguaadress",
+  "@urlColumn": {
+    "description": "Url to the website of the password"
+  },
+  "detailsColumn": "Üksikasjad",
+  "@detailsColumn": {
+    "description": "Details to the password"
+  },
+  "notesColumn": "Märkused",
+  "@notesColumn": {
+    "description": "Notes to the password"
+  },
+  "revisionColumn": "Versioonid",
+  "@revisionColumn": {
+    "description": "Revisions to the password"
+  },
+  "sharedColumn": "Jagatud",
+  "@sharedColumn": {
+    "description": "Is the password shared with other users"
+  },
+  "systemMenu": "Süsteem",
+  "@systemMenu": {
+    "description": "String for the menu bar to display system"
+  },
+  "systemMenuTooltip": "Menüü süsteemikohase teabe jaoks",
+  "@systemMenuTooltip": {
+    "description": "Tooltip for menuButton for system related topics"
+  },
+  "settingsMenuItem": "Seadistused",
+  "@settingsMenuItem": {
+    "description": "String for the menu item to display settings"
+  },
+  "helpMenu": "Abiteave",
+  "@helpMenu": {},
+  "helpMenuTooltip": "Abiteave ja lisainfo",
+  "@helpMenuTooltip": {
+    "description": "Tooltip for menuButton for help and further information"
+  },
+  "donationMenuItem": "Toeta meid rahaliselt",
+  "@donationMenuItem": {
+    "description": "String for the menu item to display Donate"
+  },
+  "reportIssueMenuItem": "Teata veast või problemist",
+  "@reportIssueMenuItem": {
+    "description": "String for the menu item to display Report an issue"
+  },
+  "aboutMenuItem": "Rakenduse teave",
+  "@aboutMenuItem": {
+    "description": "String for the menu item to display About"
+  },
+  "accept": "Nõustu",
+  "@accept": {
+    "description": "accept"
+  },
+  "createLocalCopy": "Kas salvestame salasõnad ka kohalikku arvutisse/seadmesse?",
+  "@createLocalCopy": {
+    "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
+  },
+  "serverNotReached": "Ühenduse loomine serveriga ei õnnestunud.",
+  "@serverNotReached": {
+    "description": "status message when the given URL could not be reached."
+  },
+  "serverReached": "Ühenduse loomine serveriga õnnestus.",
+  "@serverReached": {
+    "description": "status message when the given URL could be reached."
+  },
+  "checkURLReachability": "Palun kontrolli, kas server töötab ja on võrgust leitav.",
+  "@checkURLReachability": {
+    "description": "check wether the server can be reached or not."
+  },
+  "userName": "Kasutajanimi",
+  "@userName": {
+    "description": "name of the login user"
+  },
+  "enterUserName": "Sisesta oma kasutajanimi",
+  "@enterUserName": {
+    "description": "prompt to enter the username"
+  },
+  "password": "Salasõna",
+  "@password": {
+    "description": "password"
+  },
+  "enterPassword": "Sisesta oma salasõna",
+  "@enterPassword": {
+    "description": "prompt to enter the password"
+  },
+  "checkLogin": "Palun kontrolli, kas kasutajanimi ja salasõna on korrektsed",
+  "@checkLogin": {
+    "description": "check wether the given credentials are valid or not"
+  },
+  "saveCredentials": "Kas soovid salvestada kasutajanime ja salasõna kohalikul andmekandjal?",
+  "@saveCredentials": {
+    "description": "checkbox if the user wants to save the credentials on local hard drive"
+  },
+  "logout": "Logi välja",
+  "@logout": {
+    "description": "logout from server"
+  },
+  "syncRate": "Sünkroniseerimise välp",
+  "@syncRate": {
+    "description": "time between object retrieval from server"
+  },
+  "save": "Salvesta",
+  "@save": {
+    "description": "save"
+  },
+  "sharedWithYou": "Jagatud sinuga",
+  "@sharedWithYou": {
+    "description": "passwords someone shared with you"
+  },
+  "sharedByYou": "Jagatud sinu poolt",
+  "@sharedByYou": {
+    "description": "passwords you shared with someone"
+  },
+  "custom": "Kohandatud",
+  "@custom": {
+    "description": "custom theme"
+  },
+  "addTag": "Lisa silt",
+  "@addTag": {
+    "description": "add tag to password"
+  },
+  "expired": "Ebaturvaline (aegunud)",
+  "@expired": {
+    "description": "the password is unsecure because it has not been changed in a long time"
+  },
+  "duplicate": "Ebaturvaline (leidub mitmes kohas)",
+  "@duplicate": {
+    "description": "the password is unsecure because it already use elsewhere"
+  },
+  "about": "Rakenduse teave",
+  "@about": {
+    "description": "about the app"
+  },
+  "recent": "Hiljuti kasutatud",
+  "@recent": {
+    "description": "recently used passwords"
+  },
+  "favorites": "Lemmikud",
+  "@favorites": {
+    "description": "favorites passwords"
+  },
+  "tags": "Sildid",
+  "@tags": {
+    "description": "tags of passwords"
+  },
+  "enterMasterPassword": "Palun sisesta üldsalasõna",
+  "@enterMasterPassword": {
+    "description": "title for popup to enter the masterpassword"
+  },
+  "subfolder": "Alamkaust",
+  "@subfolder": {
+    "description": "subfolder"
+  },
+  "light": "Hele kujundus",
+  "@light": {
+    "description": "light theme"
+  },
+  "secure": "Turvaline",
+  "@secure": {
+    "description": "security level 'secure' of passwords"
+  },
+  "folder": "Kaust",
+  "@folder": {
+    "description": "folder"
+  },
+  "continueText": "Jätka",
+  "@continueText": {},
+  "all": "Kõik",
+  "@all": {
+    "description": "all passwords"
+  },
+  "shared": "Jagatud",
+  "@shared": {
+    "description": "shared passwords"
+  },
+  "security": "Turvalisus",
+  "@security": {
+    "description": "security level of passwords"
+  },
+  "weak": "Nõrk",
+  "@weak": {
+    "description": "security level 'weak' of passwords"
+  },
+  "breached": "Rääderdatud",
+  "@breached": {
+    "description": "security level 'breached' of passwords"
+  },
+  "passwords": "Salasõnad",
+  "@passwords": {
+    "description": "passwords"
+  },
+  "dark": "Tume kujundus",
+  "@dark": {
+    "description": "dark theme"
+  },
+  "restore": "Taasta",
+  "@restore": {
+    "description": "button for dialouge to restore password to revision"
+  },
+  "cancel": "Katkesta",
+  "@cancel": {
+    "description": "cancel"
+  },
+  "create": "Loo",
+  "@create": {
+    "description": "create"
+  },
+  "folderName": "Kausta nimi",
+  "@folderName": {
+    "description": "name of the folder"
+  },
+  "saveMasterPassword": "Kas salvestame üldsalasõna?",
+  "@saveMasterPassword": {
+    "description": "label for the checkbox if the master password shall be saved"
+  },
+  "masterPasswordException": "Üldsalasõna on vale",
+  "@masterPasswordException": {
+    "description": "the entered masterpassword is not valid"
+  },
+  "sse1r1": "SSEv1r1 lihtkrüptimine (Gen. 1)",
+  "@sse1r1": {
+    "description": "SSEv1r1 Simple encryption (Gen. 1)"
+  },
+  "ssev1r2": "SSEv1r2 lihtkrüptimine (Gen. 2)",
+  "@ssev1r2": {
+    "description": "SSEv1r2 Simple encryption (Gen. 2)"
+  },
+  "ssev2": "SSEv2 täiustatud krüptimine (SSE V2)",
+  "@ssev2": {
+    "description": "SSEv2 Advanced encryption (SSE V2)"
+  },
+  "noEncryption": "Krüptimata",
+  "@noEncryption": {},
+  "serverEncryption": "Serveripoolne krüptimine",
+  "@serverEncryption": {
+    "description": "server encryption"
+  },
+  "clientEncryption": "Kliendipoolne krüptimine",
+  "@clientEncryption": {
+    "description": "client encryption"
+  },
+  "id": "Tunnus",
+  "@id": {
+    "description": "ID"
+  },
+  "lastEdited": "Viimati muudetud",
+  "@lastEdited": {
+    "description": "last edited"
+  },
+  "created": "Loodud",
+  "@created": {
+    "description": "created"
+  },
+  "statistics": "Statistika",
+  "@statistics": {
+    "description": "statistical password details"
+  },
+  "themes": "Kujundused",
+  "@themes": {
+    "description": "themes"
+  },
+  "login": "Logi sisse",
+  "@login": {
+    "description": "login"
+  },
+  "general": "Üldist",
+  "@general": {
+    "description": "general password details"
+  },
+  "share": "Jaga (võrguühenduse olemasolul)",
+  "@share": {
+    "description": "manage password shares"
+  },
+  "rootFolderDeletionError": "Juurkausta ei saa kustutada.",
+  "@rootFolderDeletionError": {
+    "description": "The root folder can and may not be deleted!"
+  },
+  "localChangesOverwriteHint": "Andmed salvestatakse kohalikus andmekogus, mida võidakse serveris leiduvade andmetega vahetevahel üle kirjutada!",
+  "@localChangesOverwriteHint": {
+    "description": "the change could not be processed by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+  },
+  "createFolder": "Loo kaust",
+  "@createFolder": {
+    "description": "menu entry for creating a folder"
+  },
+  "enterCredentials": "Palun sisesta oma kasutajanimi ja salasõna",
+  "@enterCredentials": {
+    "description": "title for popup to enter the credentials"
+  },
+  "createPassword": "Loo salasõna",
+  "@createPassword": {
+    "description": "menu entry for creating a password"
+  },
+  "passwordRemoteUpdateError": "Salasõna uuendamine eemalt ei õnnestunud.",
+  "@passwordRemoteUpdateError": {
+    "description": "the password could not be updated by the api."
+  },
+  "folderRemoteUpdateError": "Kausta uuendamine eemalt ei õnnestunud.",
+  "@folderRemoteUpdateError": {
+    "description": "the folder could not be updated by the api."
+  },
+  "passwordMenu": "Salasõna eelistused",
+  "@passwordMenu": {
+    "description": "menu for password options"
+  },
+  "folderMenu": "Kausta valikud",
+  "@folderMenu": {
+    "description": "menu for folder options"
+  },
+  "tagMenu": "Sildi valikud",
+  "@tagMenu": {
+    "description": "menu for tag options"
+  },
+  "editPassword": "Muuda salasõna",
+  "@editPassword": {
+    "description": "menu entry for editing a password"
+  },
+  "deletePassword": "Kustuta salasõna",
+  "@deletePassword": {
+    "description": "menu entry for deleting a password"
+  },
+  "editFolder": "Muuda kausta",
+  "@editFolder": {
+    "description": "menu entry for editing a folder"
+  },
+  "deleteFolder": "Kustuta kaust",
+  "@deleteFolder": {
+    "description": "menu entry for deleting a folder"
+  },
+  "tag": "Silt",
+  "@tag": {
+    "description": "tag"
+  },
+  "deleteTag": "Kustuta silt",
+  "@deleteTag": {
+    "description": "menu entry for deleting a tag"
+  },
+  "editTag": "Muuda silti",
+  "@editTag": {
+    "description": "menu entry for editing a tag"
+  },
+  "createTag": "Lisa silt",
+  "@createTag": {
+    "description": "menu entry for creating a tag"
+  },
+  "initError": "Rakenduse ettevalmistamisel käivitamiseks tekkis viga!",
+  "@initError": {
+    "description": "There was an error initializing the app. Mostly because of missing dependencies."
+  },
+  "installationInstructionWindows": "Windowsis palun paigalda libsodium teek C:\\Windows\\System32 kausta",
+  "@installationInstructionWindows": {
+    "description": "Install libsodium in C:\\Windows\\System32"
+  },
+  "installationInstructionGeneral": "Palun järgi paigaldusjuhendit!",
+  "@installationInstructionGeneral": {
+    "description": "Follow installation instruction to get the app running"
+  },
+  "installationInstructionLinux": "Linuxis palun paigalda libsodium, libsecret, libjsoncpp ja asecret-service teegid!",
+  "@installationInstructionLinux": {
+    "description": "Install libsodium, libsecret, libjsoncpp and a secret-service"
+  },
+  "installationInstructionMacOS": "MacOS-is palun paigalda libsodium teek!",
+  "@installationInstructionMacOS": {
+    "description": "Install libsodium"
+  },
+  "confirmRevisionTitle": "Kas taastame selle versiooni?",
+  "@confirmRevisionTitle": {
+    "description": "Title for dialogue to confirm restoring password to chosen revision"
+  },
+  "confirmRevisionText": "Kas sa soovid selle versiooni taastada?",
+  "@confirmRevisionText": {
+    "description": "Main text for dialogue to confirm restoring password to chosen revision"
+  },
+  "notYetImplemented": "Pole veel implementeeritud.",
+  "@notYetImplemented": {
+    "description": "Notification if some logic is not yet implemented."
+  },
+  "folderRemoteDeletionError": "Kausta eemalt kustutamine ei õnnestunud. ",
+  "@folderRemoteDeletionError": {
+    "description": "The folder could not be deleted by the API."
+  },
+  "passwordShareAllowEditing": "Luba salasõna saajal seda muuta (hetkel pole lubatud).",
+  "@passwordShareAllowEditing": {
+    "description": "The password is currenly not editable and will be, after the button is pressed"
+  },
+  "passwordShareDenyEditing": "Keela salasõna saajal seda muuta (hetkel on lubatud).",
+  "@passwordShareDenyEditing": {
+    "description": "The password is currenly editable and won't be, after the button is pressed"
+  },
+  "passwordShareAllowSharing": "Luba salasõna saajal seda jagada (hetkel pole lubatud).",
+  "@passwordShareAllowSharing": {
+    "description": "The password is currenly not shareable and will be, after the button is pressed"
+  },
+  "passwordShareDenySharing": "Keela salasõna saajal seda jagada (hetkel on lubatud).",
+  "@passwordShareDenySharing": {
+    "description": "The password is currenly shareable and won't be, after the button is pressed"
+  },
+  "deletePasswordShare": "Lõpeta jagamine",
+  "@deletePasswordShare": {
+    "description": "Stop sharing the password"
+  },
+  "passwordShareExpiration": "Määra aegumiskuupäev",
+  "@passwordShareExpiration": {
+    "description": "Set expiration date of a share"
+  },
+  "credentialInputException": "Sisestatud kasutajanimi või salasõna on vigane",
+  "@credentialInputException": {
+    "description": "the entered credentials are not valid"
+  },
+  "clientPassword": "Kliendi salasõna",
+  "@clientPassword": {
+    "description": "password to secure the client itself"
+  },
+  "enterClientPassword": "Palun sisesta oma kliendi salasõna",
+  "@enterClientPassword": {
+    "description": "title for popup to enter the client password"
+  },
+  "clientPasswordException": "Kliendi salasõna on vale",
+  "@clientPasswordException": {
+    "description": "the entered client password is not valid"
+  },
+  "ignoreMissingCredentials": "Kas enam ei näita seda sõnumit uuesti?",
+  "@ignoreMissingCredentials": {
+    "description": "ignore missing credentials and work with local data if available"
+  }
+}

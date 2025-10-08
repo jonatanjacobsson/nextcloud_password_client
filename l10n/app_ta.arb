@@ -391,7 +391,7 @@
   "@editTag": {
     "description": "menu entry for editing a tag"
   },
-  "createTag": "டி.சி.",
+  "createTag": "டி.சி உருவாக்கு",
   "@createTag": {
     "description": "menu entry for creating a tag"
   },
