@@ -92,7 +92,7 @@ build_macos:
    extends:
     - .macos_saas_runners
    stage: build
-   needs: [test]
+   #needs: [test]
    before_script: 
     - gem install cocoapods
    script:
