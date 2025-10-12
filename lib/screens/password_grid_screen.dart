@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 
 // Package imports:
-import 'package:pluto_grid_plus/pluto_grid_plus.dart';
+import 'package:trina_grid/trina_grid.dart';
 import 'package:provider/provider.dart';
 
 // Project imports:
@@ -18,23 +18,23 @@ Widget passwordGridScreen(BuildContext context) {
   return context.watch<PasswordListViewModel>().passwordViewModels.isEmpty ||
           context.watch<ViewState>().hideData
       ? const CircularProgressIndicator()
-      : PlutoGrid(
+      : TrinaGrid(
           onRowChecked: (event) => context.read<ViewState>().selectedPassword =
               event.row!.key.toString(),
-          onSelected: (PlutoGridOnSelectedEvent event) {
+          onSelected: (TrinaGridOnSelectedEvent event) {
             ValueKey<String> key = event.row!.key as ValueKey<String>;
             context.read<ViewState>().selectedPassword = key.value;
           },
 
-          onLoaded: (PlutoGridOnLoadedEvent event) {
+          onLoaded: (TrinaGridOnLoadedEvent event) {
 
             ViewState viewState = context.read<ViewState>();
             //Nodes lastSelectedNode = viewState.selectedNode;
             if (viewState.sortedColumn.isNotEmpty) {
               
-              PlutoColumn? sortColumn;
+              TrinaColumn? sortColumn;
               
-              for (PlutoColumn column in event.stateManager.columns) {
+              for (TrinaColumn column in event.stateManager.columns) {
               
                 if (column.title == viewState.sortedColumn) {
               
@@ -71,7 +71,7 @@ Widget passwordGridScreen(BuildContext context) {
 
             }
 
-            event.stateManager.setSelectingMode(PlutoGridSelectingMode.none);
+            event.stateManager.setSelectingMode(TrinaGridSelectingMode.none);
 
             PasswordListViewModel passwordListViewModel =
                 context.read<PasswordListViewModel>();
@@ -80,7 +80,7 @@ Widget passwordGridScreen(BuildContext context) {
             
             passwordListViewModel.setPasswordsInitially(context);
             
-            PlutoRow? plutoRow = passwordListViewModel
+            TrinaRow? plutoRow = passwordListViewModel
                 .getRowByPassword(context.read<ViewState>().selectedPassword);
             
             if (plutoRow != null) {
@@ -103,7 +103,7 @@ Widget passwordGridScreen(BuildContext context) {
                 
                 switch (event.stateManager.getSortedColumn?.sort) {
                 
-                  case PlutoColumnSort.none:
+                  case TrinaColumnSort.none:
                 
                   case null:
                 
@@ -111,13 +111,13 @@ Widget passwordGridScreen(BuildContext context) {
                 
                     break;
                 
-                  case PlutoColumnSort.ascending:
+                  case TrinaColumnSort.ascending:
                 
                     viewState.columnSort = 'ascending';
                 
                     break;
                 
-                  case PlutoColumnSort.descending:
+                  case TrinaColumnSort.descending:
                 
                     viewState.columnSort = 'descending';
                 
@@ -134,10 +134,10 @@ Widget passwordGridScreen(BuildContext context) {
 
           columns: getPasswordHeader(context, obscurePassword),
           rows: getPasswordRows(context),
-          mode: PlutoGridMode.select,
+          mode: TrinaGridMode.select,
           /*configuration:  
               context.read<ConfigViewModel>().selectedTheme == Themes.dark
-                  ? const PlutoGridConfiguration.dark()
-                  : const PlutoGridConfiguration.dark(),*/
+                  ? const TrinaGridConfiguration.dark()
+                  : const TrinaGridConfiguration.dark(),*/
       );
 }

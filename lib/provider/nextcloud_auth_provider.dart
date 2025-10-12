@@ -190,7 +190,6 @@ class NextcloudAuthProvider {
   
   }
 
-
   void _handleCSEv1r1(String csev1r1) {
 
     final p = utf8.encoder.convert(_masterPassword);

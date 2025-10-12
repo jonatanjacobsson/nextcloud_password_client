@@ -212,7 +212,6 @@ class _PasswordScreenState extends State<PasswordScreen> {
     }
   }
 
-
   Future<void> relogin(BuildContext context) async {
 
     await NextcloudProvider.handleRelogin(context);

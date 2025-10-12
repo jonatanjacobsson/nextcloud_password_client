@@ -8,7 +8,7 @@ import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/view_models/tag_view_model.dart';
 
 // Package imports:
-import 'package:pluto_grid_plus/pluto_grid_plus.dart';
+import 'package:trina_grid/trina_grid.dart';
 import 'package:provider/provider.dart';
 
 // Project imports:
@@ -29,12 +29,12 @@ import 'config_view_model.dart';
 class PasswordListViewModel extends ChangeNotifier
     implements ViewModelInterface {
   DataAccessLayer dataAccessLayer;
-  late PlutoGridStateManager plutoStateManager;
+  late TrinaGridStateManager plutoStateManager;
   Map<String, List<PasswordViewModel>> _passwordViewModels = {};
   List<PasswordViewModel> _filteredPasswordViewModels = [];
   List<PasswordViewModel> _filteredPasswordsBeforeSearch = [];
-  List<PlutoRow> _passwordRows = [];
-  List<PlutoRow> _passwordRowsBeforeSearch = [];
+  List<TrinaRow> _passwordRows = [];
+  List<TrinaRow> _passwordRowsBeforeSearch = [];
   bool _isSearching = false;
   int numberOfSecurePasswords = 0;
   int numberOfWeakPasswords = 0;
@@ -74,7 +74,7 @@ class PasswordListViewModel extends ChangeNotifier
     }
 
     _passwordRows.addAll(getPasswordRows(context, _filteredPasswordViewModels));
-    resetPlutoGrid(context);
+    resetTrinaGrid(context);
   }
 
   void setPasswordsByFolder(BuildContext context, String folderID) {
@@ -95,7 +95,7 @@ class PasswordListViewModel extends ChangeNotifier
       }
     }
 
-    resetPlutoGrid(context);
+    resetTrinaGrid(context);
   }
 
   void searchPasswords(BuildContext context, String searchString) {
@@ -136,7 +136,7 @@ class PasswordListViewModel extends ChangeNotifier
           .addAll(getPasswordRows(context, _filteredPasswordViewModels));
     }
 
-    resetPlutoGrid(context);
+    resetTrinaGrid(context);
   }
 
   @override
@@ -224,7 +224,7 @@ class PasswordListViewModel extends ChangeNotifier
     }
 
     _passwordRows.addAll(getPasswordRows(context, _filteredPasswordViewModels));
-    resetPlutoGrid(context);
+    resetTrinaGrid(context);
   }
 
   void setPasswordsByShare(BuildContext context, bool sharedByYou) {
@@ -256,7 +256,7 @@ class PasswordListViewModel extends ChangeNotifier
     }
 
     _passwordRows.addAll(getPasswordRows(context, _filteredPasswordViewModels));
-    resetPlutoGrid(context);
+    resetTrinaGrid(context);
   }
 
   void setSecurePasswords(BuildContext context, Security security) {
@@ -292,23 +292,23 @@ class PasswordListViewModel extends ChangeNotifier
     }
 
     _passwordRows.addAll(getPasswordRows(context, _filteredPasswordViewModels));
-    resetPlutoGrid(context);
+    resetTrinaGrid(context);
   }
 
-  void resetPlutoGrid(BuildContext context) {
+  void resetTrinaGrid(BuildContext context) {
     plutoStateManager.appendRows(_passwordRows);
 
     if (plutoStateManager.getSortedColumn != null) {
       switch (plutoStateManager.getSortedColumn!.sort) {
-        case PlutoColumnSort.none:
+        case TrinaColumnSort.none:
           break;
 
-        case PlutoColumnSort.ascending:
+        case TrinaColumnSort.ascending:
           plutoStateManager.sortAscending(plutoStateManager.getSortedColumn!);
 
           break;
 
-        case PlutoColumnSort.descending:
+        case TrinaColumnSort.descending:
           plutoStateManager.sortDescending(plutoStateManager.getSortedColumn!);
 
           break;
@@ -336,7 +336,7 @@ class PasswordListViewModel extends ChangeNotifier
     }
 
     _passwordRows.addAll(getPasswordRows(context, _filteredPasswordViewModels));
-    resetPlutoGrid(context);
+    resetTrinaGrid(context);
   }
 
   void setPasswordsInitially(BuildContext context) {
@@ -388,10 +388,10 @@ class PasswordListViewModel extends ChangeNotifier
     }
   }
 
-  PlutoRow? getRowByPassword(String selectedPassword) {
-    PlutoRow? plutoRow;
+  TrinaRow? getRowByPassword(String selectedPassword) {
+    TrinaRow? plutoRow;
 
-    for (PlutoRow row in _passwordRows) {
+    for (TrinaRow row in _passwordRows) {
       if (row.key.toString() == selectedPassword) {
         plutoRow = row;
       }
@@ -452,7 +452,7 @@ class PasswordListViewModel extends ChangeNotifier
     _passwordRows.clear();
     _passwordRows.addAll(getPasswordRows(context, _filteredPasswordViewModels));
 
-    resetPlutoGrid(context);
+    resetTrinaGrid(context);
     notifyListeners();
   }
 

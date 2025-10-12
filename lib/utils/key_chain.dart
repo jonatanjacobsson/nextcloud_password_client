@@ -4,7 +4,7 @@ import 'dart:typed_data';
 
 // Package imports:
 import 'package:flutter_sodium/flutter_sodium.dart';
-import 'package:hive_flutter/hive_flutter.dart';
+import 'package:hive_ce_flutter/hive_flutter.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/constants/exception_constants.dart';
@@ -62,7 +62,6 @@ class KeyChain {
     
     return utf8.decode(decryptedValue);
   }
-
 
   String encrypt(
     String decryptedValue, 

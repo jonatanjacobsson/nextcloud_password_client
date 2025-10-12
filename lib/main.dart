@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 // Package imports:
 import 'package:nextcloud_password_client/l10n/app_localizations.dart';
 import 'package:flutter_sodium/flutter_sodium.dart';
-import 'package:hive_flutter/hive_flutter.dart';
+import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:locale_switcher/locale_switcher.dart';
 import 'package:nextcloud_password_client/models/user_model.dart';
 import 'package:nextcloud_password_client/utils/logger.dart';

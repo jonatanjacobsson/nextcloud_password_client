@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 // Package imports:
 import 'package:nextcloud_password_client/l10n/app_localizations.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
-import 'package:pluto_grid_plus/pluto_grid_plus.dart';
+import 'package:trina_grid/trina_grid.dart';
 import 'package:provider/provider.dart';
 
 // Project imports:
@@ -11,13 +11,13 @@ import 'package:nextcloud_password_client/constants/password_grid_header_constan
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 
-List<PlutoColumn> getPasswordHeader(
+List<TrinaColumn> getPasswordHeader(
     BuildContext context, bool obscurePassword) {
   return [
-    PlutoColumn(
+    TrinaColumn(
       title: AppLocalizations.of(context)!.nameColumn,
       field: label,
-      type: PlutoColumnType.text(),
+      type: TrinaColumnType.text(),
       renderer: (rendererContext) {
         List<String> values = rendererContext.cell.value.toString().split('~');
 
@@ -34,27 +34,27 @@ List<PlutoColumn> getPasswordHeader(
         );
       },
     ),
-    PlutoColumn(
+    TrinaColumn(
       title: AppLocalizations.of(context)!.usernameColumn,
       field: userName,
-      type: PlutoColumnType.text(),
+      type: TrinaColumnType.text(),
     ),
-    PlutoColumn(
+    TrinaColumn(
       title: AppLocalizations.of(context)!.passwordColumn,
       field: password,
-      type: PlutoColumnType.text(),
+      type: TrinaColumnType.text(),
       enableEditingMode: false,
       formatter: (value) => obscurePassword ? '*****' : value,
     ),
-    PlutoColumn(
+    TrinaColumn(
       title: AppLocalizations.of(context)!.urlColumn,
       field: url,
-      type: PlutoColumnType.text(),
+      type: TrinaColumnType.text(),
     ),
-    PlutoColumn(
+    TrinaColumn(
       title: AppLocalizations.of(context)!.sharedColumn,
       field: shared,
-      type: PlutoColumnType.text(),
+      type: TrinaColumnType.text(),
       renderer: (rendererContext) {
         bool value = rendererContext.cell.value;
         return value
@@ -62,10 +62,10 @@ List<PlutoColumn> getPasswordHeader(
             : const Icon(Icons.highlight_off, color: Colors.red);
       },
     ),
-    PlutoColumn(
+    TrinaColumn(
         title: AppLocalizations.of(context)!.statusColumn,
         field: status,
-        type: PlutoColumnType.text(),
+        type: TrinaColumnType.text(),
         renderer: (rendererContext) {
           switch (rendererContext.cell.value) {
             case 0:
@@ -81,10 +81,10 @@ List<PlutoColumn> getPasswordHeader(
               return Icon(MdiIcons.shieldHalfFull);
           }
         }),
-    PlutoColumn(
+    TrinaColumn(
       title: AppLocalizations.of(context)!.passwordMenu,
       field: options,
-      type: PlutoColumnType.text(),
+      type: TrinaColumnType.text(),
       renderer: (rendererContext) {
         return PopupMenuButton<String>(
           onSelected: (value) {
