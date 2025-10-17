@@ -8,7 +8,6 @@ image: ghcr.io/cirruslabs/flutter:${FLUTTER_VERSION}
 .macos_saas_runners:
   tags:
     - saas-macos-medium-m1
-  image: macos-14-xcode-15
 
 .shared_windows_runners:
   tags:
@@ -136,16 +135,16 @@ build_linux_arm64:
   before_script:
      # Workaround from https://github.com/flutter/flutter/issues/116703#issuecomment-1403956612
       - sudo DEBIAN_FRONTEND=noninteractive TZ=Europe/Berlin apt-get install curl clang cmake ninja-build pkg-config libgtk-3-dev libblkid-dev liblzma-dev libjsoncpp-dev cmake-data  libsecret-1-dev libsecret-1-0 librhash0 libsodium-dev -y
-      - rm -rf workaround116703
-      - mkdir workaround116703
-      - cd workaround116703
-      - curl -O https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${FLUTTER_VERSION}-stable.tar.xz
-      - tar -xvf flutter_linux_${FLUTTER_VERSION}-stable.tar.xz flutter/bin/cache/artifacts/engine/linux-x64/shader_lib
-      - sudo mkdir -p /opt/flutter/bin/cache/artifacts/engine/linux-arm64
-      - sudo chmod -R 777 /opt/flutter/bin/cache/artifacts/engine/linux-arm64
-      - cp -R flutter/bin/cache/artifacts/engine/linux-x64/shader_lib /opt/flutter/bin/cache/artifacts/engine/linux-arm64
-      - rm -rf flutter flutter_linux_${FLUTTER_VERSION}-stable.tar.xz
-      - cd ..
+     # - rm -rf workaround116703
+     # - mkdir workaround116703
+     # - cd workaround116703
+     # - curl -O https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${FLUTTER_VERSION}-stable.tar.xz
+     # - tar -xvf flutter_linux_${FLUTTER_VERSION}-stable.tar.xz flutter/bin/cache/artifacts/engine/linux-x64/shader_lib
+     # - sudo mkdir -p /opt/flutter/bin/cache/artifacts/engine/linux-arm64
+     # - sudo chmod -R 777 /opt/flutter/bin/cache/artifacts/engine/linux-arm64
+     # - cp -R flutter/bin/cache/artifacts/engine/linux-x64/shader_lib /opt/flutter/bin/cache/artifacts/engine/linux-arm64
+     # - rm -rf flutter flutter_linux_${FLUTTER_VERSION}-stable.tar.xz
+     # - cd ..
   script: 
     - flutter config --enable-linux-desktop
     - flutter clean
