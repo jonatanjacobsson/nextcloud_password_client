@@ -55,59 +55,59 @@ stages:
 #    paths:
 #      - coverage
 
-build_windows:
-   extends:
-    - .shared_windows_runners
-  # needs: [test]
-   stage: build
-   before_script: 
-     - choco install flutter cmake --installargs 'ADD_CMAKE_TO_PATH=System' -y
-     - Import-Module "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"
-     - refreshenv
+#build_windows:
+#   extends:
+#    - .shared_windows_runners
+#  # needs: [test]
+#   stage: build
+#   before_script: 
+#     - choco install flutter cmake --installargs 'ADD_CMAKE_TO_PATH=System' -y
+#     - Import-Module "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"
+#     - refreshenv
 
-     - flutter config --no-analytics
-    # workarounding artifacts download being broken
-     - $response = Invoke-WebRequest -Uri "$CI_API_V4_URL/projects/$CI_PROJECT_ID/pipelines/$CI_PIPELINE_ID/jobs" -UseBasicParsing
-     - $jobs = $response | ConvertFrom-Json
-     - $job = $jobs | where { $_.name -eq "build_windows" }
-     - $jobId = $job.id
-     - Invoke-WebRequest -Uri "$CI_API_V4_URL/projects/$CI_PROJECT_ID/jobs/$jobId/artifacts/libolm.dll" -UseBasicParsing -OutFile libolm.dll
+#     - flutter config --no-analytics
+#    # workarounding artifacts download being broken
+#     - $response = Invoke-WebRequest -Uri "$CI_API_V4_URL/projects/$CI_PROJECT_ID/pipelines/$CI_PIPELINE_ID/jobs" -UseBasicParsing
+#     - $jobs = $response | ConvertFrom-Json
+#     - $job = $jobs | where { $_.name -eq "build_windows" }
+#     - $jobId = $job.id
+#     - Invoke-WebRequest -Uri "$CI_API_V4_URL/projects/$CI_PROJECT_ID/jobs/$jobId/artifacts/libolm.dll" -UseBasicParsing -OutFile libolm.dll#
 
    
-   script:
-     - flutter doctor
-     - flutter config --enable-windows-desktop
-     - flutter clean
-     - flutter pub upgrade --major-versions
-     - flutter pub get
-     - flutter build windows --release -v
-     - Copy-Item -Path "libolm.dll" -Destination "build/windows/runner/Release"
-   artifacts:
-     paths:
-       - build/windows/runner/Release
-   allow_failure: true
+#   script:
+#     - flutter doctor
+#     - flutter config --enable-windows-desktop
+#     - flutter clean
+#     - flutter pub upgrade --major-versions
+#     - flutter pub get
+#     - flutter build windows --release -v
+#     - Copy-Item -Path "libolm.dll" -Destination "build/windows/runner/Release"
+#   artifacts:
+#     paths:
+#       - build/windows/runner/Release
+#   allow_failure: true
 
-build_macos:
-   extends:
-    - .macos_saas_runners
-   stage: build
-   #needs: [test]
-   before_script: 
-    - gem install cocoapods
-   script:
-    - flutter doctor
-    - flutter config --enable-macos-desktop
-    - flutter clean
-    - flutter pub get
-    - cd macos
-    - pod install
-    - pod update
-    - cd ..
-    - flutter build macos --release -v
-   artifacts:
-    paths:
-       - build/macos/runner/Release
-   allow_failure: true
+#build_macos:
+#   extends:
+#    - .macos_saas_runners
+#   stage: build
+#   #needs: [test]
+#   before_script: 
+#    - gem install cocoapods
+#   script:
+#    - flutter doctor
+#    - flutter config --enable-macos-desktop
+#    - flutter clean
+#    - flutter pub get
+#    - cd macos
+#    - pod install
+#    - pod update
+#    - cd ..
+#    - flutter build macos --release -v
+#   artifacts:
+#    paths:
+#       - build/macos/runner/Release
+#   allow_failure: true
 
 build_linux_x64:
   stage: build
@@ -119,7 +119,7 @@ build_linux_x64:
   script: 
     - flutter config --enable-linux-desktop
     - flutter clean
-    - flutter pub upgrade --major-versions
+    - flutter pub upgrade
     - flutter pub get
     - flutter build linux --release -v
   artifacts:
@@ -133,20 +133,10 @@ build_linux_arm64:
   tags: 
      - arm64
   before_script:
-     # Workaround from https://github.com/flutter/flutter/issues/116703#issuecomment-1403956612
-     # - sudo DEBIAN_FRONTEND=noninteractive TZ=Europe/Berlin apt-get install curl clang cmake ninja-build pkg-config libgtk-3-dev libblkid-dev liblzma-dev libjsoncpp-dev cmake-data  libsecret-1-dev libsecret-1-0 librhash0 libsodium-dev -y
     - git config --global --add safe.directory /etc/flutter
-     # - rm -rf workaround116703
-     # - mkdir workaround116703
-     # - cd workaround116703
-     # - curl -O https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${FLUTTER_VERSION}-stable.tar.xz
-     # - tar -xvf flutter_linux_${FLUTTER_VERSION}-stable.tar.xz flutter/bin/cache/artifacts/engine/linux-x64/shader_lib
-     # - sudo mkdir -p /opt/flutter/bin/cache/artifacts/engine/linux-arm64
-     # - sudo chmod -R 777 /opt/flutter/bin/cache/artifacts/engine/linux-arm64
-     # - cp -R flutter/bin/cache/artifacts/engine/linux-x64/shader_lib /opt/flutter/bin/cache/artifacts/engine/linux-arm64
-     # - rm -rf flutter flutter_linux_${FLUTTER_VERSION}-stable.tar.xz
-     # - cd ..
+
   script: 
+    - flutter upgrade
     - flutter config --enable-linux-desktop
     - flutter clean
     - flutter pub upgrade --major-versions
