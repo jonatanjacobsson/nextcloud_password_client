@@ -3,12 +3,13 @@ import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 
 // Package imports:
 import 'package:nextcloud_password_client/l10n/app_localizations.dart';
+import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:nextcloud_password_client/widgets/dropdowns/folder_selection_dropdown.dart';
 import 'package:provider/provider.dart';
-import 'package:simple_markdown_editor/simple_markdown_editor.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
@@ -99,13 +100,9 @@ class PasswordCreationDialogue {
                                 border: Border.all(color: Colors.black),
                                 borderRadius: BorderRadius.circular(20),
                               ),
-                              child: MarkdownFormField(
-                                controller: TextFieldController
-                                    .notesEditingFieldController,
-                                enableToolBar: true,
-                                emojiConvert: true,
-                                autoCloseAfterSelectEmoji: false,
-                              ),
+                              child: MarkdownBody(
+                                onTapLink: (text, href, title) => HttpUtils().openUrl(href!),
+                                data:TextFieldController.notesEditingFieldController.text)
                             ),
                           ),
                         ),

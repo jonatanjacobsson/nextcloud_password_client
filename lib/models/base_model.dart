@@ -1,6 +1,6 @@
 // Package imports:
 import 'package:equatable/equatable.dart';
-import 'package:hive_flutter/hive_flutter.dart';
+import 'package:hive_ce_flutter/hive_flutter.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/interfaces/password_objects_interface.dart';
@@ -60,7 +60,6 @@ class BaseModel extends PasswordObjectsInterface with EquatableMixin {
   /// Unix timestamp when the user last changed the folder name
   @HiveField(12)
   int edited = 0;
-
 
   @override
   List<Object?> get props => [

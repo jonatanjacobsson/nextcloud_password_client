@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 
 // Package imports:
-import 'package:pluto_grid_plus/pluto_grid_plus.dart';
+import 'package:trina_grid/trina_grid.dart';
 import 'package:provider/provider.dart';
 
 // Project imports:
@@ -11,32 +11,32 @@ import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 
-Map<String, PlutoCell> getPasswordCells(
+Map<String, TrinaCell> getPasswordCells(
     BuildContext context, PasswordViewModel passwordViewModel) {
   KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
 
-  Map<String, PlutoCell> cells = {};
+  Map<String, TrinaCell> cells = {};
 
-  cells[label] = PlutoCell(
+  cells[label] = TrinaCell(
       value:
           '${passwordViewModel.favIconString}~${keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.label)}');
 
-  cells[userName] = PlutoCell(
+  cells[userName] = TrinaCell(
       value: keyChain.decrypt(
           passwordViewModel.cseKey, passwordViewModel.username));
 
-  cells[password] = PlutoCell(
+  cells[password] = TrinaCell(
       value: keyChain.decrypt(
           passwordViewModel.cseKey, passwordViewModel.password));
 
-  cells[url] = PlutoCell(
+  cells[url] = TrinaCell(
       value: keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.url));
 
-  cells[shared] = PlutoCell(value: passwordViewModel.shared);
+  cells[shared] = TrinaCell(value: passwordViewModel.shared);
 
-  cells[status] = PlutoCell(value: passwordViewModel.status);
+  cells[status] = TrinaCell(value: passwordViewModel.status);
 
-  cells[options] = PlutoCell(value: '');
+  cells[options] = TrinaCell(value: '');
 
   return cells;
 }
