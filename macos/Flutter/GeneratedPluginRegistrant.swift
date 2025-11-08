@@ -5,7 +5,7 @@
 import FlutterMacOS
 import Foundation
 
-import bitsdojo_window_macos_v3
+import bitsdojo_window_macos
 import flutter_inappwebview_macos
 import flutter_secure_storage_darwin
 import path_provider_foundation

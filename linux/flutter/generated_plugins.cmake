@@ -3,7 +3,7 @@
 #
 
 list(APPEND FLUTTER_PLUGIN_LIST
-  bitsdojo_window_linux_v3
+  bitsdojo_window_linux
   flutter_secure_storage_linux
   url_launcher_linux
 )
