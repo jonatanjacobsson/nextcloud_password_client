@@ -67,6 +67,7 @@ Thank you.
 * My colleague providing the logo
 * Flathub team fixing my config!
 
-##Contact
+## Contact
 [Contact me via xmpp](xmpp:nextcloud-password-client@chat.disroot.org?join)   
+[Contact me via signal](https://signal.group/#CjQKIFyX0UNfnIZuMrGFyN0ypG05wohlp7_4vMJjKwTwCbs9EhAgF31_5H7eGOGPgyVH5IjH)   
 [Contact me via Issue Tracker](https://gitlab.com/j0chn/nextcloud_password_client/-/issues)
