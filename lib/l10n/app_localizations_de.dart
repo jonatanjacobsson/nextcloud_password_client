@@ -387,4 +387,8 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get passwordShareExpiration => 'Ablaufdatm setzen';
+
+  @override
+  String get loginFlowTimeout =>
+      'Der Login hat zu lange gedauert und ist abgelaufen';
 }

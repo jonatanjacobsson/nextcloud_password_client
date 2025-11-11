@@ -19,16 +19,16 @@ Widget credentialInput(BuildContext context) {
     mainAxisAlignment: MainAxisAlignment.center,
     crossAxisAlignment: CrossAxisAlignment.start,
     children: <Widget>[
-      Container(
+/*      Container(
           margin: const EdgeInsets.symmetric(vertical: 10),
           child: _userNameRow(context)),
       Container(
           margin: const EdgeInsets.symmetric(vertical: 10),
-          child: _passwordRow(context)),
+          child: _passwordRow(context)),*/
       Container(
           margin: const EdgeInsets.symmetric(vertical: 10),
           child: _saveCredentialsRow(context))
-    ],
+    ], 
   );
 }
 
@@ -73,11 +73,11 @@ Widget _saveCredentialCheckBox(BuildContext context) {
     checkColor: Colors.white,
     value: saveCredentials,
     onChanged: (value) {
-      credentialsViewModel.userName =
+    /*  credentialsViewModel.userName =
           TextFieldController.userNameFieldController.text;
 
       credentialsViewModel.password =
-          TextFieldController.passwordFieldController.text;
+          TextFieldController.passwordFieldController.text;*/
 
       context.read<ConfigViewModel>().saveCredentials = !saveCredentials;
     },

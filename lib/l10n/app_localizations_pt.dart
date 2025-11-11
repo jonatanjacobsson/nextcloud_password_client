@@ -382,4 +382,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get passwordShareExpiration => 'Definir data de expiração';
+
+  @override
+  String get loginFlowTimeout => 'The login took too long and is expired';
 }

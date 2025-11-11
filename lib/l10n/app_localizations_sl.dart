@@ -381,4 +381,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get passwordShareExpiration => 'Nastavi datum poteka';
+
+  @override
+  String get loginFlowTimeout => 'The login took too long and is expired';
 }

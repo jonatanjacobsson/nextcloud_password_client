@@ -7,6 +7,8 @@ import 'dart:async';
 // Flutter imports:
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_styled_toast/flutter_styled_toast.dart';
+import 'package:nextcloud_password_client/l10n/app_localizations.dart';
 import 'package:nextcloud_password_client/provider/nextcloud_user_provider.dart';
 import 'package:nextcloud_password_client/view_models/folder_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
@@ -204,12 +206,24 @@ class NextcloudProvider {
       LoadingOverlay.of(context).show();
     
     }
+
+    NextcloudAuthProvider().context = context;
+
+    try {
+      await NextcloudAuthProvider().loginIntoNextcloud();  
+    } catch (loginException) {
+        showToast(AppLocalizations.of(context)!.loginFlowTimeout,
+          duration: const Duration(seconds: 5), context: context);
     
+      return;
+    }
+    
+
     while (true) {
     
       try {
     
-        await NextcloudAuthProvider().handleLogin(context);
+        await NextcloudAuthProvider().handleAppLogin(context);
 
         handleSuccessfulLogin(context);
 
@@ -249,7 +263,7 @@ class NextcloudProvider {
             
             }
             
-            if (viewState.masterPasswordInputAnswer) {
+            if (!viewState.masterPasswordInputAnswer) {
             
               if (displayLoadingOverlay) {
             
@@ -285,22 +299,23 @@ class NextcloudProvider {
   static void handleSuccessfulLogin(BuildContext context) {
 
     ConfigViewModel configViewModel = context.read<ConfigViewModel>();
-    
-    ViewState viewState = context.read<ViewState>();
-    
     configViewModel.loginSucceeded = true;
-    viewState.credentialInputError = false;
-    viewState.masterPasswordInputError = false;
-    viewState.clientPasswordInputError = false;
     configViewModel.persistModel();
     
+
     context.read<CredentialsViewModel>().persistModel(
         configViewModel.saveCredentials, 
         configViewModel.saveMasterPassword
       );
-
+    
+    ViewState viewState = context.read<ViewState>();
+    viewState.credentialInputError = false;
+    viewState.masterPasswordInputError = false;
+    viewState.clientPasswordInputError = false;
     viewState.isLoggedIn = true;
     viewState.clientAuthenticated = true;
+    viewState.persistViewState();
+
   }
   
 }

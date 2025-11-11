@@ -383,4 +383,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get passwordShareExpiration => 'Nastavení data vypršení platnosti';
+
+  @override
+  String get loginFlowTimeout => 'The login took too long and is expired';
 }

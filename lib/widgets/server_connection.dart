@@ -2,11 +2,16 @@
 // ignore_for_file: library_private_types_in_public_api, use_build_context_synchronously
 
 // Flutter imports:
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 
 // Package imports:
 import 'package:nextcloud_password_client/l10n/app_localizations.dart';
+import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/constants/api_constants.dart';
@@ -47,7 +52,7 @@ class ConnectionCheckButton extends StatefulWidget {
   @override
   // ignore: no_logic_in_create_state
   _ConnectionCheckButtonState createState() => state;
-  resetState() => state.resetState();
+  void resetState() => state.resetState();
 }
 
 class _ConnectionCheckButtonState extends State<ConnectionCheckButton> {
@@ -68,33 +73,14 @@ class _ConnectionCheckButtonState extends State<ConnectionCheckButton> {
           );
   }
 
-  resetState() {
+  void resetState() {
     _toolTip = '';
     _icon = const Icon(Icons.offline_bolt);
     setState(() {});
   }
 
-  _checkConnection() async {
-/*    final directory = await getApplicationDocumentsDirectory();
-    final path = directory.path + '/' + npcFolder + '/webview';
+  Future<void> _checkConnection() async {
 
-    final webview = await WebviewWindow.create(
-      configuration: CreateConfiguration(
-        windowHeight: 880,
-        userDataFolderWindows: path,
-        windowWidth: 720,
-        title: "Nextcloud Login",
-      ),
-    );
-    webview
-      ..setApplicationNameForUserAgent(" Nextcloud_Password_Client")
-      ..launch(apiProtocol +
-          TextFieldController.urlTextFieldController.text +
-          '/index.php/login/v2/flow?OCS-APIREQUEST=true')
-      ..addOnUrlRequestCallback((url) {
-        print(url);
-      });
-*/
 
     ConnectionCheckButton._loading = true;
     ConfigViewModel configViewModel = context.read<ConfigViewModel>();
@@ -113,6 +99,7 @@ class _ConnectionCheckButtonState extends State<ConnectionCheckButton> {
     if (result) {
       _toolTip = AppLocalizations.of(context)!.serverReached;
       _icon = const Icon(Icons.bolt, color: Colors.green);
+     
     } else {
       _toolTip = AppLocalizations.of(context)!.serverNotReached;
       _icon = const Icon(Icons.bolt, color: Colors.red);

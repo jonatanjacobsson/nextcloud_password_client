@@ -41,7 +41,7 @@ class CredentialsViewModel extends CredentialsModel
   
   }
 
-  refreshModel(
+  void refreshModel(
     {required CredentialsModel fromModel,
     required CredentialsModel toModel}) {
     

@@ -386,4 +386,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get passwordShareExpiration => 'Imposta la data di scadenza';
+
+  @override
+  String get loginFlowTimeout => 'The login took too long and is expired';
 }

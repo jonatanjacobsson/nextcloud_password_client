@@ -372,4 +372,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get passwordShareExpiration => '设置到期日期';
+
+  @override
+  String get loginFlowTimeout => 'The login took too long and is expired';
 }

@@ -380,4 +380,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get passwordShareExpiration => 'Angi utløpsdato';
+
+  @override
+  String get loginFlowTimeout => 'The login took too long and is expired';
 }

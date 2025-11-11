@@ -482,5 +482,9 @@
   "passwordShareExpiration": "Ablaufdatm setzen",
   "@passwordShareExpiration": {
     "description": "Das Ablaufdatum der Freigabe setzen"
+  },
+  "loginFlowTimeout": "Der Login hat zu lange gedauert und ist abgelaufen",
+  "@loginFlowTimeout": {
+    "description": "Wenn der Login mit dem Nextcloud Flow mehr als 20 Minuten dauert"
   }
 }

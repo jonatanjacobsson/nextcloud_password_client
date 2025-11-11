@@ -382,4 +382,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get passwordShareExpiration => 'Встановити термін придатності';
+
+  @override
+  String get loginFlowTimeout => 'The login took too long and is expired';
 }

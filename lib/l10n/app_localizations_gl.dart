@@ -356,7 +356,7 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get folderRemoteDeletionError =>
-      'Non foi posíbel eliminar o cartafol de forma remota. ';
+      'Non foi posíbel eliminar o cartafol de xeito remoto. ';
 
   @override
   String get rootFolderDeletionError =>
@@ -364,7 +364,7 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get passwordShareAllowEditing =>
-      'Permitir que o usuario receptor edite o contrasinal (actualmente denegado).';
+      'Permitir que o usuario receptor edite o contrasinal (denegado actualmente).';
 
   @override
   String get passwordShareDenyEditing =>
@@ -372,15 +372,18 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get passwordShareAllowSharing =>
-      'Permitir que o usuario receptor comparta o contrasinal (actualmente denegado).';
+      'Permitir que o usuario receptor comparta o contrasinal (denegado actualmente).';
 
   @override
   String get passwordShareDenySharing =>
-      'Denegar ao usuario receptor que comparta o contrasinal (actualmente permitido).';
+      'Denegar ao usuario receptor que comparta o contrasinal (permitido actualmente).';
 
   @override
   String get deletePasswordShare => 'Eliminar a compartición';
 
   @override
   String get passwordShareExpiration => 'Definir a data de caducidade';
+
+  @override
+  String get loginFlowTimeout => 'The login took too long and is expired';
 }

@@ -859,6 +859,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Set expiration date'**
   String get passwordShareExpiration;
+
+  /// If the login via nextcloud flow takes more than 20 minutes
+  ///
+  /// In en, this message translates to:
+  /// **'The login took too long and is expired'**
+  String get loginFlowTimeout;
 }
 
 class _AppLocalizationsDelegate

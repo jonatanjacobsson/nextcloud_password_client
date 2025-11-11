@@ -383,4 +383,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get passwordShareExpiration => 'Stel vervaldatum in';
+
+  @override
+  String get loginFlowTimeout => 'The login took too long and is expired';
 }

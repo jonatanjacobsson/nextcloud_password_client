@@ -380,4 +380,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get passwordShareExpiration => 'Son kullanma tarihini ayarlayın';
+
+  @override
+  String get loginFlowTimeout => 'The login took too long and is expired';
 }

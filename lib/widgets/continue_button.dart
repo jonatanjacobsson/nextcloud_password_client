@@ -15,18 +15,18 @@ Widget continueButton(BuildContext context) {
   ViewState viewState = context.watch<ViewState>();
 
   bool enableContinueButton =
-      viewState.isURLReachable && viewState.credentialsProvided;
+      viewState.isURLReachable;
 
   return viewState.isLoading
       ? const CircularProgressIndicator()
       : TextButton(
           style: ButtonStyle(
             foregroundColor: enableContinueButton
-                ? MaterialStateProperty.all(Colors.white)
-                : MaterialStateProperty.all(Colors.black),
+                ? WidgetStateProperty.all(Colors.white)
+                : WidgetStateProperty.all(Colors.black),
             backgroundColor: enableContinueButton
-                ? MaterialStateProperty.all(Colors.blue)
-                : MaterialStateProperty.all(Colors.grey),
+                ? WidgetStateProperty.all(Colors.blue)
+                : WidgetStateProperty.all(Colors.grey),
           ),
           onPressed: enableContinueButton ? () => _continue(context) : null,
           child: Text(AppLocalizations.of(context)!.continueText),
@@ -37,14 +37,14 @@ void _continue(BuildContext context) async {
   CredentialsViewModel credentialsViewModel =
       context.read<CredentialsViewModel>();
 
-  credentialsViewModel.userName =
+ /* credentialsViewModel.userName =
       TextFieldController.userNameFieldController.text;
 
   credentialsViewModel.password =
       TextFieldController.passwordFieldController.text;
 
   credentialsViewModel.clientPassword =
-      TextFieldController.clientPasswordFieldController.text;
+      TextFieldController.clientPasswordFieldController.text;*/
 
   await NextcloudProvider.logIntoNextcloud(context, true);
 }

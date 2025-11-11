@@ -373,4 +373,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get passwordShareExpiration => '有効期限の設定';
+
+  @override
+  String get loginFlowTimeout => 'The login took too long and is expired';
 }

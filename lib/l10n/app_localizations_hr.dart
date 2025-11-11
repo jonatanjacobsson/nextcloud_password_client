@@ -381,4 +381,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get passwordShareExpiration => 'Postavi datum isteka';
+
+  @override
+  String get loginFlowTimeout => 'The login took too long and is expired';
 }

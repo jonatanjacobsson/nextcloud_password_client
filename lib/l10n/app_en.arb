@@ -474,5 +474,9 @@
   "passwordShareExpiration": "Set expiration date",
   "@passwordShareExpiration": {
     "description": "Set expiration date of a share"
+  },
+  "loginFlowTimeout": "The login took too long and is expired",
+  "@loginFlowTimeout": {
+    "description": "If the login via nextcloud flow takes more than 20 minutes"
   }
 }
