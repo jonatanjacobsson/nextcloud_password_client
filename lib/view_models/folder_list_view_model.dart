@@ -347,4 +347,10 @@ class FolderListViewModel extends ChangeNotifier implements ViewModelInterface {
             }
         });
   }
+
+  void handleAppClose(bool useLocalCopy) {
+    if(!useLocalCopy){
+      dataAccessLayer.deleteFolder();
+    }
+  }
 }

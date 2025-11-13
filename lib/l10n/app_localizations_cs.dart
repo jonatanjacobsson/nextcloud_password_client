@@ -9,7 +9,16 @@ class AppLocalizationsCs extends AppLocalizations {
   AppLocalizationsCs([String locale = 'cs']) : super(locale);
 
   @override
-  String get createLocalCopy => 'ukládat hesla lokálně?';
+  String get saveLocalCopy => 'ukládat hesla lokálně?';
+
+  @override
+  String get userName => 'uživatelské jméno';
+
+  @override
+  String get enterCredentials => 'Zadejte své přihlašovací údaje';
+
+  @override
+  String get password => 'heslo';
 
   @override
   String get serverReached => 'server je dosažitelný.';
@@ -22,21 +31,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get enterURL => 'Zadejte adresu serveru!';
-
-  @override
-  String get userName => 'uživatelské jméno';
-
-  @override
-  String get enterUserName => 'zadejte své uživatelské jméno';
-
-  @override
-  String get password => 'heslo';
-
-  @override
-  String get enterPassword => 'zadejte své heslo';
-
-  @override
-  String get checkLogin => 'zkontrolujte, zda jsou přihlašovací údaje platné';
 
   @override
   String get saveCredentials => 'uložit přihlašovací údaje lokálně?';
@@ -54,10 +48,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get masterPasswordException => 'Hlavní heslo není správně';
 
   @override
-  String get credentialInputException =>
-      'Zadané přihlašovací údaje nejsou správné';
-
-  @override
   String get clientPassword => 'heslo pro klienta';
 
   @override
@@ -68,9 +58,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get ignoreMissingCredentials => 'Tuto zprávu už příště nezobrazovat?';
-
-  @override
-  String get enterCredentials => 'Zadejte své přihlašovací údaje';
 
   @override
   String get nameColumn => 'Název';

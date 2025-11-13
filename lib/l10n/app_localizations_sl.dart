@@ -9,7 +9,16 @@ class AppLocalizationsSl extends AppLocalizations {
   AppLocalizationsSl([String locale = 'sl']) : super(locale);
 
   @override
-  String get createLocalCopy => 'Želite gesla shraniti lokalno?';
+  String get saveLocalCopy => 'Želite gesla shraniti lokalno?';
+
+  @override
+  String get userName => 'Uporabniško ime';
+
+  @override
+  String get enterCredentials => 'Prosimo, vnesite svoje poverilnice';
+
+  @override
+  String get password => 'geslo';
 
   @override
   String get serverReached => 'Strežnik je dosegljiv.';
@@ -22,21 +31,6 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get enterURL => 'Vnesite URL naslov strežnika!';
-
-  @override
-  String get userName => 'Uporabniško ime';
-
-  @override
-  String get enterUserName => 'Vnesite uporabniško ime';
-
-  @override
-  String get password => 'geslo';
-
-  @override
-  String get enterPassword => 'Vnesite geslo';
-
-  @override
-  String get checkLogin => 'Preverite, ali so poverilnice veljavne';
 
   @override
   String get saveCredentials => 'Shrani poverilnice lokalno?';
@@ -54,9 +48,6 @@ class AppLocalizationsSl extends AppLocalizations {
   String get masterPasswordException => 'Glavno geslo je napačno';
 
   @override
-  String get credentialInputException => 'Vnesene poverilnice so napačne';
-
-  @override
   String get clientPassword => 'Geslo odjemalca';
 
   @override
@@ -67,9 +58,6 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get ignoreMissingCredentials => 'Ne prikaži več tega sporočila?';
-
-  @override
-  String get enterCredentials => 'Prosimo, vnesite svoje poverilnice';
 
   @override
   String get nameColumn => 'Ime';

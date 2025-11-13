@@ -1,7 +1,19 @@
 {
-  "createLocalCopy": "save passwords locally?",
-  "@createLocalCopy": {
+  "saveLocalCopy": "save passwords locally?",
+  "@saveLocalCopy": {
     "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
+  },
+   "userName": "username",
+  "@userName": {
+    "description": "name of the login user"
+  },
+  "enterCredentials": "Please enter your credentials",
+  "@enterCredentials": {
+    "description": "title for popup to enter the credentials"
+  },
+  "password": "password",
+  "@password": {
+    "description": "password"
   },
   "serverReached": "the server could be reached.",
   "@serverReached": {
@@ -18,26 +30,6 @@
   "enterURL": "Enter server address!",
   "@enterURL": {
     "description": "prompt that the user hast to enter the server URL."
-  },
-  "userName": "username",
-  "@userName": {
-    "description": "name of the login user"
-  },
-  "enterUserName": "enter your username",
-  "@enterUserName": {
-    "description": "prompt to enter the username"
-  },
-  "password": "password",
-  "@password": {
-    "description": "password"
-  },
-  "enterPassword": "enter your password",
-  "@enterPassword": {
-    "description": "prompt to enter the password"
-  },
-  "checkLogin": "check if the credentials are valid",
-  "@checkLogin": {
-    "description": "check wether the given credentials are valid or not"
   },
   "saveCredentials": "save credentials locally?",
   "@saveCredentials": {
@@ -57,10 +49,6 @@
   "@masterPasswordException": {
     "description": "the entered masterpassword is not valid"
   },
-  "credentialInputException": "Entered credentials are wrong",
-  "@credentialInputException": {
-    "description": "the entered credentials are not valid"
-  },
   "clientPassword": "client password",
   "@clientPassword": {
     "description": "password to secure the client itself"
@@ -76,10 +64,6 @@
   "ignoreMissingCredentials": "Do not show this message again?",
   "@ignoreMissingCredentials": {
     "description": "ignore missing credentials and work with local data if available"
-  },
-  "enterCredentials": "Please enter your credentials",
-  "@enterCredentials": {
-    "description": "title for popup to enter the credentials"
   },
   "nameColumn": "Name",
   "@nameColumn": {},

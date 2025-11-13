@@ -114,7 +114,7 @@ Future<StatelessWidget> myApp(bool initError) async {
       userListViewModel.initialize()
     ]);
 
-    viewState.isLoggedIn =
+    viewState.isLoggedInInApp = viewState.isLoggedInInNextcloud = 
         viewState.isURLReachable = configViewModel.loginSucceeded;
 
     final delegate = PasswordRouterDelegate(viewState);

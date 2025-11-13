@@ -28,7 +28,8 @@ class ViewState extends ChangeNotifier with EquatableMixin {
   bool _isURLReachable = false;
   bool _masterPasswordInputAnswer = false;
   bool _isLoading = false;
-  bool _isLoggedIn = false;
+  bool _isLoggedInInApp = false;
+  bool _isLoggedInInNextcloud = false;
   bool _clientAuthenticated = false;
   PageAction _currentAction = PageAction(widget: null);
   bool _masterPasswordInputError = false;
@@ -93,7 +94,8 @@ class ViewState extends ChangeNotifier with EquatableMixin {
   bool get credentialInputError => _credentialInputError;
   bool get isLoading => _isLoading;
   bool get sharedByYou => _sharedByYou;
-  bool get isLoggedIn => _isLoggedIn;
+  bool get isLoggedInInApp => _isLoggedInInApp;
+  bool get isLoggedInInNextcloud => _isLoggedInInNextcloud;
   bool get masterPasswordInputAnswer => _masterPasswordInputAnswer;
   String get selectedFolder => _selectedFolder;
   String get selectedPassword => _selectedPassword;
@@ -261,7 +263,7 @@ class ViewState extends ChangeNotifier with EquatableMixin {
   
   }
 
-  set masterPasswordInputAnswer(okCode) {
+  set masterPasswordInputAnswer(dynamic okCode) {
   
     _masterPasswordInputAnswer = okCode;
     notifyListeners();
@@ -275,9 +277,16 @@ class ViewState extends ChangeNotifier with EquatableMixin {
   
   }
 
-  set isLoggedIn(bool loggedIn) {
+   set isLoggedInInNextcloud(bool loggedIn) {
   
-    _isLoggedIn = loggedIn;
+    _isLoggedInInNextcloud= loggedIn;
+  
+  
+  }
+
+  set isLoggedInInApp(bool loggedIn) {
+  
+    _isLoggedInInApp = loggedIn;
   
     if (loggedIn) {
   
@@ -345,8 +354,12 @@ class ViewState extends ChangeNotifier with EquatableMixin {
   
   }
 
-  Future<void> handleAppClosing() async {
-  
+  Future<void> handleAppClosing(BuildContext context) async {
+    ConfigViewModel configModel = context.read<ConfigViewModel>();
+    context.read<CredentialsViewModel>().handleAppClose(configModel.saveCredentials, configModel.saveMasterPassword);
+    context.read<FolderListViewModel>().handleAppClose(configModel.useLocalCopy);
+    context.read<PasswordListViewModel>().handleAppClose(configModel.useLocalCopy);
+    handleAppClose(configModel.saveViewState);
     persistViewState();
     dataAccessLayer.closeBoxes();
   
@@ -397,7 +410,8 @@ class ViewState extends ChangeNotifier with EquatableMixin {
     _obscurePassword = true;
     folderSplitWeights = [0.3, 0.7];
     passwordSplitWeights = [0.7, 0.3];
-    isLoggedIn = false;
+    isLoggedInInApp = false;
+    isLoggedInInNextcloud = false;
   
   }
 
@@ -406,7 +420,8 @@ class ViewState extends ChangeNotifier with EquatableMixin {
         isURLReachable,
         _masterPasswordInputAnswer,
         _isLoading,
-        _isLoggedIn,
+        _isLoggedInInApp,
+        _isLoggedInInNextcloud,
         _clientAuthenticated,
         _currentAction,
         _masterPasswordInputError,
@@ -429,5 +444,13 @@ class ViewState extends ChangeNotifier with EquatableMixin {
         columnSort,
         inEditMode
       ];
+      
 
+      void handleAppClose(bool saveViewState) {
+        if(saveViewState){
+          persistViewState();
+        }else{
+          dataAccessLayer.deleteViewState();
+        }
+      }
 }

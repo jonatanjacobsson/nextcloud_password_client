@@ -147,17 +147,13 @@
   "@folderNotEditable": {
     "description": "Notification if the user wants to edit the root folde"
   },
-  "createLocalCopy": "هل ترغب في حفظ كلمات المرور محليًا؟",
-  "@createLocalCopy": {
+  "saveLocalCopy": "هل ترغب في حفظ كلمات المرور محليًا؟",
+  "@saveLocalCopy": {
     "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
   },
   "checkURLReachability": "تحقق مما إذا كان الخادم قابل للوصول.",
   "@checkURLReachability": {
     "description": "check wether the server can be reached or not."
-  },
-  "enterUserName": "أدخل اسم المستخدم الخاص بك",
-  "@enterUserName": {
-    "description": "prompt to enter the username"
   },
   "saveCredentials": "هل ترغب في حفظ بيانات الاعتماد محليًا؟",
   "@saveCredentials": {
@@ -174,10 +170,6 @@
   "saveMasterPassword": "هل ترغب في حفظ كلمة المرور الرئيسية؟",
   "@saveMasterPassword": {
     "description": "label for the checkbox if the master password shall be saved"
-  },
-  "credentialInputException": "بيانات الاعتماد المدخلة غير صحيحة",
-  "@credentialInputException": {
-    "description": "the entered credentials are not valid"
   },
   "clientPassword": "كلمة مرور العميل",
   "@clientPassword": {

@@ -1,10 +1,7 @@
-{
-  "checkLogin": "controleren of de referenties geldig zijn",
-  "@checkLogin": {
-    "description": "check wether the given credentials are valid or not"
-  },
-  "createLocalCopy": "wachtwoorden lokaal opslaan?",
-  "@createLocalCopy": {
+
+  {
+  "saveLocalCopy": "wachtwoorden lokaal opslaan?",
+  "@saveLocalCopy": {
     "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
   },
   "serverNotReached": "de server kon niet worden bereikt.",
@@ -18,10 +15,6 @@
   "enterURL": "Serveradres invoeren!",
   "@enterURL": {
     "description": "prompt that the user hast to enter the server URL."
-  },
-  "enterPassword": "voer uw wachtwoord in",
-  "@enterPassword": {
-    "description": "prompt to enter the password"
   },
   "logout": "afmelden",
   "@logout": {
@@ -44,10 +37,6 @@
   "password": "wachtwoord",
   "@password": {
     "description": "password"
-  },
-  "credentialInputException": "De ingevoerde gegevens zijn onjuist",
-  "@credentialInputException": {
-    "description": "the entered credentials are not valid"
   },
   "clientPassword": "cliënt wachtwoord",
   "@clientPassword": {
@@ -176,10 +165,6 @@
   "installationInstructionLinux": "Installeer libsodium, libsecret, libjsoncpp en asecret-service!",
   "@installationInstructionLinux": {
     "description": "Install libsodium, libsecret, libjsoncpp and a secret-service"
-  },
-  "enterUserName": "voer uw gebruikersnaam in",
-  "@enterUserName": {
-    "description": "prompt to enter the username"
   },
   "enterClientPassword": "Voer je client wachtwoord in",
   "@enterClientPassword": {

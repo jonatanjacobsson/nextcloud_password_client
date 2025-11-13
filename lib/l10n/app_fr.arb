@@ -47,8 +47,8 @@
   },
   "helpMenu": "Aide",
   "@helpMenu": {},
-  "createLocalCopy": "Sauvegarder le mot de passe localement ?",
-  "@createLocalCopy": {
+  "saveLocalCopy": "Sauvegarder le mot de passe localement ?",
+  "@saveLocalCopy": {
     "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
   },
   "serverReached": "Le serveur est joignable.",
@@ -75,17 +75,9 @@
   "@userName": {
     "description": "name of the login user"
   },
-  "enterUserName": "Saisissez votre nom d'utilisateur",
-  "@enterUserName": {
-    "description": "prompt to enter the username"
-  },
   "password": "Mot de passe",
   "@password": {
     "description": "password"
-  },
-  "enterPassword": "Saisissez votre mot de passe",
-  "@enterPassword": {
-    "description": "prompt to enter the password"
   },
   "checkLogin": "Vérifier si les identifiants sont corrects",
   "@checkLogin": {
@@ -278,10 +270,6 @@
   "enterMasterPassword": "Veuillez saisir votre mot de passe maître",
   "@enterMasterPassword": {
     "description": "title for popup to enter the masterpassword"
-  },
-  "credentialInputException": "Les identifiants saisis sont incorrects",
-  "@credentialInputException": {
-    "description": "the entered masterpassword is not valid"
   },
   "clientPasswordException": "Le mot de passe du client est incorrect",
   "@clientPasswordException": {

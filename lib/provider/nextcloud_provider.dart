@@ -109,7 +109,7 @@ class NextcloudProvider {
             configViewModel.loginSucceeded = false;
 
             await handleRelogin(context);
-            await logIntoNextcloud(context, false);
+            await logIn(context, false);
 
             ViewState viewState = context.read<ViewState>();
           
@@ -178,9 +178,11 @@ class NextcloudProvider {
     ViewState viewState = context.read<ViewState>();
 
     url = apiProtocol + configViewModel.serverURL;
-    userName = credentialsViewModel.userName;
-    password = credentialsViewModel.password;
-    session = configViewModel.session;
+    userName = '';
+    password = '';
+    session = '';
+    viewState.isLoggedInInNextcloud = false;
+    viewState.isLoggedInInApp = false;
     bool ignoreMessage = viewState.ignoreMissingCredentials;
     
     while ((userName.isEmpty || password.isEmpty) && ignoreMessage == false) {
@@ -195,7 +197,7 @@ class NextcloudProvider {
 
   }
 
-  static Future<void> logIntoNextcloud(
+  static Future<void> logIn(
       BuildContext context, 
       bool displayLoadingOverlay) async {
 
@@ -209,15 +211,23 @@ class NextcloudProvider {
 
     NextcloudAuthProvider().context = context;
 
-    try {
-      await NextcloudAuthProvider().loginIntoNextcloud();  
-    } catch (loginException) {
-        showToast(AppLocalizations.of(context)!.loginFlowTimeout,
-          duration: const Duration(seconds: 5), context: context);
+    if(!viewState.isLoggedInInNextcloud){
+
+      try {
+
+        await NextcloudAuthProvider().loginIntoNextcloud(); 
+         
+      } catch (loginException) {
+
+          showToast(AppLocalizations.of(context)!.loginFlowTimeout,
+            duration: const Duration(seconds: 5), context: context);
+      
+        return;
+      }
+     
+      handleSuccessfulNextcloudLogin(context);
     
-      return;
     }
-    
 
     while (true) {
     
@@ -225,7 +235,7 @@ class NextcloudProvider {
     
         await NextcloudAuthProvider().handleAppLogin(context);
 
-        handleSuccessfulLogin(context);
+        handleSuccessfulAppLogin(context);
 
         if (displayLoadingOverlay) {
 
@@ -296,7 +306,7 @@ class NextcloudProvider {
 
   }
 
-  static void handleSuccessfulLogin(BuildContext context) {
+  static void handleSuccessfulAppLogin(BuildContext context) {
 
     ConfigViewModel configViewModel = context.read<ConfigViewModel>();
     configViewModel.loginSucceeded = true;
@@ -312,10 +322,16 @@ class NextcloudProvider {
     viewState.credentialInputError = false;
     viewState.masterPasswordInputError = false;
     viewState.clientPasswordInputError = false;
-    viewState.isLoggedIn = true;
+    viewState.isLoggedInInApp = true;
     viewState.clientAuthenticated = true;
     viewState.persistViewState();
 
+  }
+  
+  static void handleSuccessfulNextcloudLogin(BuildContext context) {
+    ViewState viewState = context.read<ViewState>();
+    viewState.isLoggedInInNextcloud = true;
+    viewState.persistViewState();
   }
   
 }

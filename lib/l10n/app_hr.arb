@@ -1,6 +1,6 @@
 {
-  "createLocalCopy": "spremiti lozinke lokalno?",
-  "@createLocalCopy": {
+  "saveLocalCopy": "spremiti lozinke lokalno?",
+  "@saveLocalCopy": {
     "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
   },
   "serverReached": "poslužitelj je dostupan.",
@@ -49,18 +49,6 @@
   "@cancel": {
     "description": "cancel"
   },
-  "enterUserName": "upiši svoje korisničko ime",
-  "@enterUserName": {
-    "description": "prompt to enter the username"
-  },
-  "enterPassword": "upiši svoju lozinku",
-  "@enterPassword": {
-    "description": "prompt to enter the password"
-  },
-  "checkLogin": "provjeri ispravnost podataka za prijavu",
-  "@checkLogin": {
-    "description": "check wether the given credentials are valid or not"
-  },
   "saveCredentials": "spremiti podatke za prijavu lokalno?",
   "@saveCredentials": {
     "description": "checkbox if the user wants to save the credentials on local hard drive"
@@ -78,10 +66,6 @@
   "masterPasswordException": "Glavna lozinka je neispravna",
   "@masterPasswordException": {
     "description": "the entered masterpassword is not valid"
-  },
-  "credentialInputException": "Upisani podaci za prijavu su neispravni",
-  "@credentialInputException": {
-    "description": "the entered credentials are not valid"
   },
   "enterClientPassword": "Upiši svoju lozinku klijenta",
   "@enterClientPassword": {

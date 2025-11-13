@@ -9,7 +9,16 @@ class AppLocalizationsJa extends AppLocalizations {
   AppLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
-  String get createLocalCopy => 'ローカルでパスワードを保存しますか?';
+  String get saveLocalCopy => 'ローカルでパスワードを保存しますか?';
+
+  @override
+  String get userName => 'パスワード';
+
+  @override
+  String get enterCredentials => '資格情報を入力してください';
+
+  @override
+  String get password => 'パスワード';
 
   @override
   String get serverReached => 'サーバに接続できました。';
@@ -22,21 +31,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get enterURL => 'サーバアドレスを入力してください!';
-
-  @override
-  String get userName => 'パスワード';
-
-  @override
-  String get enterUserName => 'ユーザー名を入力してください';
-
-  @override
-  String get password => 'パスワード';
-
-  @override
-  String get enterPassword => 'パスワードを入力してください';
-
-  @override
-  String get checkLogin => '資格情報が有効なかどうかを確認してください';
 
   @override
   String get saveCredentials => 'ローカルで認証情報を保存しますか?';
@@ -54,9 +48,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get masterPasswordException => 'マスターパスワードが間違っています';
 
   @override
-  String get credentialInputException => '資格情報を入力してください';
-
-  @override
   String get clientPassword => 'クライアントパスワード';
 
   @override
@@ -67,9 +58,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get ignoreMissingCredentials => 'このメッセージを再び表示させないようにしますか？';
-
-  @override
-  String get enterCredentials => '資格情報を入力してください';
 
   @override
   String get nameColumn => 'お名前 (必須)';

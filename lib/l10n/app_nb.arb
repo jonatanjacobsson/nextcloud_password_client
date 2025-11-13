@@ -15,14 +15,6 @@
   "@password": {
     "description": "password"
   },
-  "enterPassword": "skriv inn passordet ditt",
-  "@enterPassword": {
-    "description": "prompt to enter the password"
-  },
-  "checkLogin": "sjekk om identitetsdetaljene er gyldige",
-  "@checkLogin": {
-    "description": "check wether the given credentials are valid or not"
-  },
   "filepath": "filsti",
   "@filepath": {
     "description": "filepath of local copy"
@@ -183,21 +175,13 @@
   "@custom": {
     "description": "custom theme"
   },
-  "createLocalCopy": "lagre passord lokalt?",
-  "@createLocalCopy": {
+  "saveLocalCopy": "lagre passord lokalt?",
+  "@saveLocalCopy": {
     "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
   },
   "filePickerTitle": "velg fil(sti)",
   "@filePickerTitle": {
     "description": "title for the file picker dialog"
-  },
-  "enterUserName": "skriv inn ditt brukernavn",
-  "@enterUserName": {
-    "description": "prompt to enter the username"
-  },
-  "credentialInputException": "Oppgitt legitimasjon er feil",
-  "@credentialInputException": {
-    "description": "the entered masterpassword is not valid"
   },
   "weak": "usikkert",
   "@weak": {

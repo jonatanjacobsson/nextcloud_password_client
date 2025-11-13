@@ -60,9 +60,6 @@ class NextcloudAuthProvider {
 
     ConfigViewModel configViewModel = context.read<ConfigViewModel>();
     
-   
-/*    _username = credentialsViewModel.userName;
-    _password = credentialsViewModel.password;*/
     _keyChain = configViewModel.keyChain;
     _masterPassword = credentialsViewModel.masterPassword;
     _session = configViewModel.session;

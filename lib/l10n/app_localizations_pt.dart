@@ -9,7 +9,16 @@ class AppLocalizationsPt extends AppLocalizations {
   AppLocalizationsPt([String locale = 'pt']) : super(locale);
 
   @override
-  String get createLocalCopy => 'salvar senhas localmente?';
+  String get saveLocalCopy => 'salvar senhas localmente?';
+
+  @override
+  String get userName => 'nome de usuário';
+
+  @override
+  String get enterCredentials => 'Por favor, insira suas credenciais';
+
+  @override
+  String get password => 'senha';
 
   @override
   String get serverReached => 'o servidor pode ser acessado.';
@@ -22,21 +31,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get enterURL => 'Digite o endereço do servidor!';
-
-  @override
-  String get userName => 'nome de usuário';
-
-  @override
-  String get enterUserName => 'insira seu nome de usuário';
-
-  @override
-  String get password => 'senha';
-
-  @override
-  String get enterPassword => 'insira sua senha';
-
-  @override
-  String get checkLogin => 'verificar se as credenciais são válidas';
 
   @override
   String get saveCredentials => 'salvar credenciais localmente?';
@@ -54,10 +48,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get masterPasswordException => 'A senha mestre está incorreta';
 
   @override
-  String get credentialInputException =>
-      'As credenciais inseridas estão incorretas';
-
-  @override
   String get clientPassword => 'senha do cliente';
 
   @override
@@ -68,9 +58,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get ignoreMissingCredentials => 'Não mostrar esta mensagem novamente?';
-
-  @override
-  String get enterCredentials => 'Por favor, insira suas credenciais';
 
   @override
   String get nameColumn => 'Nome';

@@ -9,12 +9,10 @@ import 'package:nextcloud_password_client/l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 
 // Project imports:
-import 'package:nextcloud_password_client/controller/textfield_controller.dart';
 import 'package:nextcloud_password_client/provider/nextcloud_provider.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/credentials_view_model.dart';
-import 'package:nextcloud_password_client/widgets/credential_input.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 
 class CredentialDialogue {
@@ -27,21 +25,13 @@ class CredentialDialogue {
       builder: (BuildContext context) {
         return AlertDialog(
           title: Label(AppLocalizations.of(context)!.enterCredentials),
-          content: SingleChildScrollView(
-            child: ListBody(
+          content: 
+            Row(
               children: <Widget>[
-                Column(children: <Widget>[
-                  credentialInput(context),
-                  Row(
-                    children: <Widget>[
-                      Label(AppLocalizations.of(context)!
-                          .ignoreMissingCredentials),
-                      _IgnoreMissingCredentialsCheckBox(),
-                    ],
-                  )
-                ]),
+                Label(AppLocalizations.of(context)!
+                    .ignoreMissingCredentials),
+                _IgnoreMissingCredentialsCheckBox(),
               ],
-            ),
           ),
           actions: <Widget>[
             TextButton(
@@ -63,16 +53,11 @@ void _handleDialogButtonPress(BuildContext context) async {
   ConfigViewModel configViewModel = context.read<ConfigViewModel>();
   configViewModel.persistModel();
   ViewState viewState = context.read<ViewState>();
-  String userName = TextFieldController.userNameFieldController.text;
-  String password = TextFieldController.passwordFieldController.text;
-  credentialsViewModel.userName = userName;
-  credentialsViewModel.password = password;
-  viewState.ignoreMissingCredentials ||
-          (userName.isNotEmpty && password.isNotEmpty)
+  viewState.ignoreMissingCredentials
       ? viewState.relogin = false
       : viewState.relogin = true;
-  if (userName.isNotEmpty && password.isNotEmpty) {
-    await NextcloudProvider.logIntoNextcloud(context, true);
+  if (viewState.ignoreMissingCredentials) {
+    await NextcloudProvider.logIn(context, true);
     viewState = context.read<ViewState>();
     if (viewState.credentialInputError || viewState.masterPasswordInputError) {
       return;

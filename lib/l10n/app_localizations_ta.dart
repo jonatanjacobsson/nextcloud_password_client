@@ -9,7 +9,16 @@ class AppLocalizationsTa extends AppLocalizations {
   AppLocalizationsTa([String locale = 'ta']) : super(locale);
 
   @override
-  String get createLocalCopy => 'கடவுச்சொற்களை உள்ளூரில் சேமிக்கவா?';
+  String get saveLocalCopy => 'கடவுச்சொற்களை உள்ளூரில் சேமிக்கவா?';
+
+  @override
+  String get userName => 'பயனர்பெயர்';
+
+  @override
+  String get enterCredentials => 'உங்கள் சான்றுகளை உள்ளிடவும்';
+
+  @override
+  String get password => 'கடவுச்சொல்';
 
   @override
   String get serverReached => 'சேவையகத்தை அடையலாம்.';
@@ -23,22 +32,6 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get enterURL => 'சேவையக முகவரியை உள்ளிடவும்!';
-
-  @override
-  String get userName => 'பயனர்பெயர்';
-
-  @override
-  String get enterUserName => 'உங்கள் பயனர்பெயரை உள்ளிடவும்';
-
-  @override
-  String get password => 'கடவுச்சொல்';
-
-  @override
-  String get enterPassword => 'உங்கள் கடவுச்சொல்லை உள்ளிடவும்';
-
-  @override
-  String get checkLogin =>
-      'நற்சான்றிதழ்கள் செல்லுபடியாகும் என்பதை சரிபார்க்கவும்';
 
   @override
   String get saveCredentials => 'உள்நாட்டில் நற்சான்றிதழ்களைச் சேமிக்கவா?';
@@ -56,9 +49,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get masterPasswordException => 'மாச்டர் பாச் வேர்ட் தவறு';
 
   @override
-  String get credentialInputException => 'உள்ளிடப்பட்ட நற்சான்றிதழ்கள் தவறானவை';
-
-  @override
   String get clientPassword => 'வாங்கி கடவுச்சொல்';
 
   @override
@@ -70,9 +60,6 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get ignoreMissingCredentials =>
       'இந்த செய்தியை மீண்டும் காட்டவில்லையா?';
-
-  @override
-  String get enterCredentials => 'உங்கள் சான்றுகளை உள்ளிடவும்';
 
   @override
   String get nameColumn => 'பெயர்';

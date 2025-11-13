@@ -93,4 +93,15 @@ class CredentialsViewModel extends CredentialsModel
   
   }
 
+  void handleAppClose(bool saveCredentials, bool saveMasterPassword) {
+    if(saveCredentials){
+      if(!saveMasterPassword){
+        _credentialsModel.masterPassword = '';
+      }
+      persistModel();
+    }else{
+      dataAccessLayer.deleteCredentials();
+    }
+  }
+
 }

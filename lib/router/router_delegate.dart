@@ -45,7 +45,7 @@ class PasswordRouterDelegate extends RouterDelegate<PageConfiguration>
   @override
   Future<void> setInitialRoutePath(configuration) {
     
-    if (viewState.isLoggedIn) {
+    if (viewState.isLoggedInInApp) {
 
       return setNewRoutePath(passwordScreenPageConfig);
     
@@ -328,7 +328,7 @@ class PasswordRouterDelegate extends RouterDelegate<PageConfiguration>
 
   List<Page> _buildPages() {
 
-    if (!viewState.isLoggedIn) {
+    if (!viewState.isLoggedInInApp) {
     
       if (viewState.initError) {
     

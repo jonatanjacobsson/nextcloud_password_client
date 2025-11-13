@@ -40,6 +40,12 @@ class ConfigViewModel extends ConfigModel implements ViewModelInterface {
   bool get saveMasterPassword => $saveMasterPassword;
 
   @override
+  bool get saveConfig => $saveConfig;
+
+  @override
+  bool get saveViewState => $saveViewState;
+
+  @override
   bool get useLocalCopy => $useLocalCopy;
 
   ConfigModel get configModel => _configModel;
@@ -58,21 +64,35 @@ class ConfigViewModel extends ConfigModel implements ViewModelInterface {
   
   }
 
-  set saveMasterPassword(saveMasterPassword) {
+  set saveMasterPassword(bool saveMasterPassword) {
   
     $saveMasterPassword = saveMasterPassword;
     notifyListeners();
   
   }
 
-  set useLocalCopy(useLocalCopy) {
+  set saveConfig(bool saveConfig) {
+  
+    $saveConfig = saveConfig;
+    notifyListeners();
+  
+  }
+
+  set saveViewState(bool saveViewState) {
+  
+    $saveViewState = saveViewState;
+    notifyListeners();
+  
+  }
+
+  set useLocalCopy(bool useLocalCopy) {
   
     $useLocalCopy = useLocalCopy;
     notifyListeners();
   
   }
 
-  set saveCredentials(saveCredentials) {
+  set saveCredentials(bool saveCredentials) {
   
     $saveCredentials = saveCredentials;
     notifyListeners();
@@ -99,13 +119,15 @@ class ConfigViewModel extends ConfigModel implements ViewModelInterface {
   
   }
 
-  refreshModel({required ConfigModel fromModel, required ConfigModel toModel}) {
+  void refreshModel({required ConfigModel fromModel, required ConfigModel toModel}) {
     
     toModel.serverURL = fromModel.serverURL;
     toModel.$useLocalCopy = fromModel.$useLocalCopy;
     toModel.masterPasswordRequired = fromModel.masterPasswordRequired;
     toModel.$saveCredentials = fromModel.saveCredentials;
     toModel.$saveMasterPassword = fromModel.$saveMasterPassword;
+    toModel.$saveConfig = fromModel.$saveConfig;
+    toModel.$saveViewState = fromModel.$saveViewState;
     toModel.loginSucceeded = fromModel.loginSucceeded;
     toModel.session = fromModel.session;
     toModel.keyChain = fromModel.keyChain;

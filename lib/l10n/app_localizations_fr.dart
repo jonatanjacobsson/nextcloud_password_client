@@ -9,7 +9,16 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
-  String get createLocalCopy => 'Sauvegarder le mot de passe localement ?';
+  String get saveLocalCopy => 'Sauvegarder le mot de passe localement ?';
+
+  @override
+  String get userName => 'Nom d\'utilisateur';
+
+  @override
+  String get enterCredentials => 'Veuillez saisir vos identifiants';
+
+  @override
+  String get password => 'Mot de passe';
 
   @override
   String get serverReached => 'Le serveur est joignable.';
@@ -22,21 +31,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get enterURL => 'Saisissez l\'adresse du serveur !';
-
-  @override
-  String get userName => 'Nom d\'utilisateur';
-
-  @override
-  String get enterUserName => 'Saisissez votre nom d\'utilisateur';
-
-  @override
-  String get password => 'Mot de passe';
-
-  @override
-  String get enterPassword => 'Saisissez votre mot de passe';
-
-  @override
-  String get checkLogin => 'Vérifier si les identifiants sont corrects';
 
   @override
   String get saveCredentials => 'Sauvegarder les identifiants localement ?';
@@ -54,10 +48,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get masterPasswordException => 'Le mot de passe maître est incorrect';
 
   @override
-  String get credentialInputException =>
-      'Les identifiants saisis sont incorrects';
-
-  @override
   String get clientPassword => 'Mot de passe du client';
 
   @override
@@ -69,9 +59,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get ignoreMissingCredentials => 'Ne plus afficher ce message ?';
-
-  @override
-  String get enterCredentials => 'Veuillez saisir vos identifiants';
 
   @override
   String get nameColumn => 'Nom';
