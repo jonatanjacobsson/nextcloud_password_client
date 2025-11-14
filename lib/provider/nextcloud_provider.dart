@@ -188,7 +188,7 @@ class NextcloudProvider {
     viewState.isLoggedInInApp = false;
     bool ignoreMessage = viewState.ignoreMissingCredentials;
     
-    while ( ( password.isEmpty || password.isEmpty ) && ignoreMessage == false ) {
+    while ( !viewState.isLoggedInInApp || ignoreMessage == false ) {
 
       await CredentialDialogue.showCredentialsDialogue(context);
 
@@ -329,6 +329,9 @@ class NextcloudProvider {
   }
   
   static void handleSuccessfulNextcloudLogin(BuildContext context) {
+    NextcloudProvider.userName = context.read<CredentialsViewModel>().userName;
+    NextcloudProvider.password = context.read<CredentialsViewModel>().password;
+    NextcloudProvider.session = context.read<ConfigViewModel>().session;
     context.read<ViewState>().isLoggedInInNextcloud = true;
   }
   

@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 // Package imports:
 import 'package:multi_split_view/multi_split_view.dart';
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
+import 'package:nextcloud_password_client/provider/nextcloud_auth_provider.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/general_text_input.dart';
 import 'package:provider/provider.dart';
 import 'package:nextcloud_password_client/l10n/app_localizations.dart';
@@ -60,7 +61,7 @@ class _PasswordScreenState extends State<PasswordScreen> {
   
       }
   
-      if (viewState.relogin) {
+      if (await NextcloudAuthProvider().checkConnectivity()) {
   
         await relogin(context);
   

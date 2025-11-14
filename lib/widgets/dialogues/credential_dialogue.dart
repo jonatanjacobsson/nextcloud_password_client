@@ -11,8 +11,6 @@ import 'package:provider/provider.dart';
 // Project imports:
 import 'package:nextcloud_password_client/provider/nextcloud_provider.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
-import 'package:nextcloud_password_client/view_models/config_view_model.dart';
-import 'package:nextcloud_password_client/view_models/credentials_view_model.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 
 class CredentialDialogue {

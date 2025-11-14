@@ -235,6 +235,11 @@ class NextcloudAuthProvider {
 
   }
   
+  Future<bool> checkConnectivity() async {
+    http.Response response =  await HttpUtils().httpGet(apiSessionKeepAlive);
+    return response.statusCode != 200;
+  }
+
   Future<void> loginIntoNextcloud() async {
      _serverUrl = _context.read<ConfigViewModel>().serverURL;
      http.Response loginFlowResponse = await HttpUtils().httpPostWithoutHeader(
@@ -282,8 +287,8 @@ class NextcloudAuthProvider {
 
     }
 
-    _username = body['loginName'];
-    _password = body["appPassword"];
+    _username = _context.read<CredentialsViewModel>().userName = body['loginName'];
+    _password = _context.read<CredentialsViewModel>().password = body["appPassword"];
 
   }  
 }
