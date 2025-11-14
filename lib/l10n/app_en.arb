@@ -3,6 +3,22 @@
   "@saveLocalCopy": {
     "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
   },
+   "saveViewState": "Save view state?",
+  "@saveViewState": {
+    "description": "Check if a the view state (selected node, box size) shall be saved."
+  },
+   "ignore": "Ignore",
+  "@ignore": {
+    "description": "ignore"
+  },
+   "relogin": "Relogin",
+  "@relogin": {
+    "description": "Relogin"
+  },
+  "saveConfig": "Save configuration?",
+  "@saveConfig": {
+    "description": "Check if a the configuration shall be saved."
+  },
    "userName": "username",
   "@userName": {
     "description": "name of the login user"

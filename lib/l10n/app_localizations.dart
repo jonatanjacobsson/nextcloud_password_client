@@ -140,6 +140,30 @@ abstract class AppLocalizations {
   /// **'save passwords locally?'**
   String get saveLocalCopy;
 
+  /// Check if a the view state (selected node, box size) shall be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Save view state?'**
+  String get saveViewState;
+
+  /// ignore
+  ///
+  /// In en, this message translates to:
+  /// **'Ignore'**
+  String get ignore;
+
+  /// Relogin
+  ///
+  /// In en, this message translates to:
+  /// **'Relogin'**
+  String get relogin;
+
+  /// Check if a the configuration shall be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Save configuration?'**
+  String get saveConfig;
+
   /// name of the login user
   ///
   /// In en, this message translates to:

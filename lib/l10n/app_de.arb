@@ -3,6 +3,24 @@
   "@saveLocalCopy": {
     "description": "Abfrage, ob eine lokale Kopie erstellt werden soll (als Fallback, falls der Server nicht erreichbar sein soltle)."
   },
+  "saveViewState": "Oberflächenstatus abspeichern?",
+  "@saveViewState": {
+    "description": "Abfrage, ob die aktuelle Ansicht (selektierter Eintrag, Boxengröße...) gespeichert werden soll."
+  },
+
+   "ignore": "Ignorieren",
+  "@ignore": {
+    "description": "Ignorieren"
+  },
+   "relogin": "Erneut anmelden",
+  "@relogin": {
+    "description": "Erneut anmelden"
+  },
+
+  "saveConfig": "Konfiguration abspeichern?",
+  "@saveConfig": {
+    "description": "Abfrage, ob die Einstellungen lokale gespeichert werden sollen."
+  },
   "serverReached": "Der Server konnte erreicht werden.",
   "@serverReached": {
     "description": "Statsumeldung, wenn der Server nicht erreichbar ist."

@@ -12,6 +12,18 @@ class AppLocalizationsUk extends AppLocalizations {
   String get saveLocalCopy => 'зберегти паролі локально?';
 
   @override
+  String get saveViewState => 'Save view state?';
+
+  @override
+  String get ignore => 'Ignore';
+
+  @override
+  String get relogin => 'Relogin';
+
+  @override
+  String get saveConfig => 'Save configuration?';
+
+  @override
   String get userName => 'ім\'я користувача';
 
   @override

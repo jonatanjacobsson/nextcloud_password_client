@@ -30,14 +30,19 @@ class CredentialDialogue {
               children: <Widget>[
                 Label(AppLocalizations.of(context)!
                     .ignoreMissingCredentials),
-                _IgnoreMissingCredentialsCheckBox(),
               ],
           ),
           actions: <Widget>[
             TextButton(
-              child: Text(AppLocalizations.of(context)!.accept),
+              child: Text(AppLocalizations.of(context)!.relogin),
               onPressed: () {
-                _handleDialogButtonPress(context);
+                _relogin(context);
+              },
+            ),
+            TextButton(
+              child: Text(AppLocalizations.of(context)!.ignore),
+              onPressed: () {
+                _ignore(context);
               },
             ),
           ],
@@ -45,48 +50,21 @@ class CredentialDialogue {
       },
     );
   }
+  
+  static void _ignore(BuildContext context) {
+    ViewState viewState = context.read<ViewState>();
+    viewState.ignoreMissingCredentials = true;
+    context.read<ViewState>().hideData = false;
+    Navigator.of(context).pop();
+  }
 }
 
-void _handleDialogButtonPress(BuildContext context) async {
-  CredentialsViewModel credentialsViewModel =
-      context.read<CredentialsViewModel>();
-  ConfigViewModel configViewModel = context.read<ConfigViewModel>();
-  configViewModel.persistModel();
-  ViewState viewState = context.read<ViewState>();
-  viewState.ignoreMissingCredentials
-      ? viewState.relogin = false
-      : viewState.relogin = true;
-  if (viewState.ignoreMissingCredentials) {
+void _relogin(BuildContext context) async {
     await NextcloudProvider.logIn(context, true);
-    viewState = context.read<ViewState>();
-    if (viewState.credentialInputError || viewState.masterPasswordInputError) {
+    ViewState viewState = context.read<ViewState>();
+    if (viewState.masterPasswordInputError) {
       return;
     }
-  }
-  credentialsViewModel.persistModel(
-      configViewModel.saveCredentials, configViewModel.saveMasterPassword);
   context.read<ViewState>().hideData = false;
   Navigator.of(context).pop();
-}
-
-class _IgnoreMissingCredentialsCheckBox extends StatefulWidget {
-  @override
-  _IgnoreMissingCredentialsCheckBoxState createState() =>
-      _IgnoreMissingCredentialsCheckBoxState();
-}
-
-class _IgnoreMissingCredentialsCheckBoxState
-    extends State<_IgnoreMissingCredentialsCheckBox> {
-  @override
-  Widget build(BuildContext context) {
-    ViewState viewState = context.read<ViewState>();
-    bool ignoreMissingCredentials = viewState.ignoreMissingCredentials;
-    return Checkbox(
-      checkColor: Colors.white,
-      value: ignoreMissingCredentials,
-      onChanged: (value) {
-        viewState.ignoreMissingCredentials = !ignoreMissingCredentials;
-      },
-    );
-  }
 }

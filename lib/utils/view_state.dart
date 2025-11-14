@@ -35,7 +35,6 @@ class ViewState extends ChangeNotifier with EquatableMixin {
   bool _masterPasswordInputError = false;
   SettingsItems _selectedSettingsItem = SettingsItems.login;
   bool _clientPasswordInputError = false;
-  bool _credentialInputError = false;
 
   @HiveField(0)
   Nodes _selectedNode = Nodes.all;
@@ -61,7 +60,6 @@ class ViewState extends ChangeNotifier with EquatableMixin {
   bool _ignoreMissingCredentials = false;
   bool _relogin = true;
   bool _obscurePassword = true;
-  bool _credentialsProvided = false;
   
   @HiveField(7)
   List<double> folderSplitWeights = [0.3, 0.7];
@@ -91,7 +89,6 @@ class ViewState extends ChangeNotifier with EquatableMixin {
   bool get masterPasswordInputError => _masterPasswordInputError;
   bool get clientAuthenticated => _clientAuthenticated;
   bool get clientPasswordInputError => _clientPasswordInputError;
-  bool get credentialInputError => _credentialInputError;
   bool get isLoading => _isLoading;
   bool get sharedByYou => _sharedByYou;
   bool get isLoggedInInApp => _isLoggedInInApp;
@@ -103,7 +100,6 @@ class ViewState extends ChangeNotifier with EquatableMixin {
   String get selectedTag => _selectedTag;
   Security get selectedSecurity => _selectedSecurity;
   String get selectedFavorite => _selectedFavorite;
-  bool get credentialsProvided => _credentialsProvided;
   bool get isURLReachable => _isURLReachable;
   bool get hideData => _hideData;
   bool get initError => _initError;
@@ -125,13 +121,6 @@ class ViewState extends ChangeNotifier with EquatableMixin {
   set isURLReachable(bool isUrlReachableNew) {
   
     _isURLReachable = isUrlReachableNew;
-    notifyListeners();
-  
-  }
-
-  set credentialsProvided(bool credentialsProvided) {
-  
-    _credentialsProvided = credentialsProvided;
     notifyListeners();
   
   }
@@ -223,13 +212,6 @@ class ViewState extends ChangeNotifier with EquatableMixin {
   set clientPasswordInputError(bool inputError) {
   
     _masterPasswordInputError = inputError;
-    notifyListeners();
-  
-  }
-
-  set credentialInputError(bool inputError) {
-  
-    _credentialInputError = inputError;
     notifyListeners();
   
   }
@@ -402,7 +384,6 @@ class ViewState extends ChangeNotifier with EquatableMixin {
     _masterPasswordInputError = false;
     _selectedSettingsItem = SettingsItems.login;
     _clientPasswordInputError = false;
-    _credentialInputError = false;
     _selectedFolder = '';
     _selectedPassword = '';
     _ignoreMissingCredentials = false;
@@ -427,7 +408,6 @@ class ViewState extends ChangeNotifier with EquatableMixin {
         _masterPasswordInputError,
         _selectedSettingsItem,
         _clientPasswordInputError,
-        _credentialInputError,
         _selectedNode,
         _selectedFolder,
         _selectedTag,

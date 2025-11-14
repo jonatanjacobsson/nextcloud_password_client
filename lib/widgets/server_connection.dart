@@ -1,17 +1,11 @@
 // Flutter imports:
 // ignore_for_file: library_private_types_in_public_api, use_build_context_synchronously
 
-// Flutter imports:
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 
 // Package imports:
 import 'package:nextcloud_password_client/l10n/app_localizations.dart';
-import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/constants/api_constants.dart';

@@ -12,6 +12,18 @@ class AppLocalizationsHr extends AppLocalizations {
   String get saveLocalCopy => 'spremiti lozinke lokalno?';
 
   @override
+  String get saveViewState => 'Save view state?';
+
+  @override
+  String get ignore => 'Ignore';
+
+  @override
+  String get relogin => 'Relogin';
+
+  @override
+  String get saveConfig => 'Save configuration?';
+
+  @override
   String get userName => 'korisničko ime';
 
   @override

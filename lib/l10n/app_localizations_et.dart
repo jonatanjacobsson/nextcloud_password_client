@@ -13,6 +13,18 @@ class AppLocalizationsEt extends AppLocalizations {
       'Kas salvestame salasõnad ka kohalikku arvutisse/seadmesse?';
 
   @override
+  String get saveViewState => 'Save view state?';
+
+  @override
+  String get ignore => 'Ignore';
+
+  @override
+  String get relogin => 'Relogin';
+
+  @override
+  String get saveConfig => 'Save configuration?';
+
+  @override
   String get userName => 'Kasutajanimi';
 
   @override

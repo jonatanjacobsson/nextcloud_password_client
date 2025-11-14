@@ -237,7 +237,7 @@ class NextcloudAuthProvider {
   
   Future<void> loginIntoNextcloud() async {
      _serverUrl = _context.read<ConfigViewModel>().serverURL;
-     http.Response loginFlowResponse = await HttpUtils().httpPost(
+     http.Response loginFlowResponse = await HttpUtils().httpPostWithoutHeader(
       _serverUrl + apiLoginFlowUrl,
     );
     String token = '';

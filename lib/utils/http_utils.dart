@@ -99,23 +99,10 @@ class HttpUtils {
   
   }
 
-  Future<http.Response> httpPost2(String uri, {String? body}) async {
+  Future<http.Response> httpPostWithoutHeader(String uri, {String? body}) async {
   
-      Map<String, String> headers = {
-      //'OCS-APIRequest': 'true',
-      //'authorization': basicAuth,
-      //if (_session != '') 'x-api-session': _session,
-      'Content-Type': 'application/x-www-form-urlencoded',
-      //'accept': 'application/json'
-  
-    };
-  
-
-  
-
     return _client.post(
       Uri.parse(uri),
-      headers: headers, 
       body: body
     );
   

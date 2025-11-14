@@ -12,6 +12,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get saveLocalCopy => 'salvare le password in locale?';
 
   @override
+  String get saveViewState => 'Save view state?';
+
+  @override
+  String get ignore => 'Ignore';
+
+  @override
+  String get relogin => 'Relogin';
+
+  @override
+  String get saveConfig => 'Save configuration?';
+
+  @override
   String get userName => 'Nome utente';
 
   @override

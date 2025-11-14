@@ -59,7 +59,7 @@ class NextcloudProvider {
       Map<String,List<FolderViewModel>> folderViewModels = context.read<FolderListViewModel>().folderViewModels;
       Map<String, List<PasswordViewModel>> passwordViewModels = context.read<PasswordListViewModel>().passwordViewModels;
       
-      if (((userName.isNotEmpty && password.isNotEmpty) ||
+      if (((userName.isNotEmpty && password.isNotEmpty) &&
            (folderViewModels.isEmpty && passwordViewModels.isEmpty)) &&
           !context.read<ViewState>().inEditMode) {
 
@@ -109,16 +109,19 @@ class NextcloudProvider {
             configViewModel.loginSucceeded = false;
 
             await handleRelogin(context);
-            await logIn(context, false);
 
             ViewState viewState = context.read<ViewState>();
-          
-            if (viewState.credentialInputError ||
-          
-                viewState.masterPasswordInputError) {
-          
-              return;
-          
+            
+            if(!viewState.ignoreMissingCredentials){
+
+              await logIn(context, false);
+
+              if (viewState.masterPasswordInputError) {
+            
+                return;
+            
+              }
+
             }
           
           }
@@ -178,14 +181,14 @@ class NextcloudProvider {
     ViewState viewState = context.read<ViewState>();
 
     url = apiProtocol + configViewModel.serverURL;
-    userName = '';
-    password = '';
-    session = '';
+    userName = credentialsViewModel.userName;
+    password = credentialsViewModel.password;
+    session = configViewModel.session;
     viewState.isLoggedInInNextcloud = false;
     viewState.isLoggedInInApp = false;
     bool ignoreMessage = viewState.ignoreMissingCredentials;
     
-    while ((userName.isEmpty || password.isEmpty) && ignoreMessage == false) {
+    while ( ( password.isEmpty || password.isEmpty ) && ignoreMessage == false ) {
 
       await CredentialDialogue.showCredentialsDialogue(context);
 
@@ -286,8 +289,6 @@ class NextcloudProvider {
             }
 
           } else if (error.runtimeType == CredentialsException) {
-
-            viewState.credentialInputError = true;
             
             if (displayLoadingOverlay) {
             
@@ -319,7 +320,6 @@ class NextcloudProvider {
       );
     
     ViewState viewState = context.read<ViewState>();
-    viewState.credentialInputError = false;
     viewState.masterPasswordInputError = false;
     viewState.clientPasswordInputError = false;
     viewState.isLoggedInInApp = true;
@@ -329,9 +329,7 @@ class NextcloudProvider {
   }
   
   static void handleSuccessfulNextcloudLogin(BuildContext context) {
-    ViewState viewState = context.read<ViewState>();
-    viewState.isLoggedInInNextcloud = true;
-    viewState.persistViewState();
+    context.read<ViewState>().isLoggedInInNextcloud = true;
   }
   
 }

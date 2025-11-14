@@ -12,6 +12,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get saveLocalCopy => 'Passwörter lokal abspeichern?';
 
   @override
+  String get saveViewState => 'Oberflächenstatus abspeichern?';
+
+  @override
+  String get ignore => 'Ignorieren';
+
+  @override
+  String get relogin => 'Erneut anmelden';
+
+  @override
+  String get saveConfig => 'Konfiguration abspeichern?';
+
+  @override
   String get userName => 'username';
 
   @override

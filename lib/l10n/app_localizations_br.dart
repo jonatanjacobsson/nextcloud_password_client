@@ -12,6 +12,18 @@ class AppLocalizationsBr extends AppLocalizations {
   String get saveLocalCopy => 'Enrollañ ar ger-termen ent lec\'hel ?';
 
   @override
+  String get saveViewState => 'Save view state?';
+
+  @override
+  String get ignore => 'Ignore';
+
+  @override
+  String get relogin => 'Relogin';
+
+  @override
+  String get saveConfig => 'Save configuration?';
+
+  @override
   String get userName => 'Anv implijer';
 
   @override

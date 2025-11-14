@@ -22,9 +22,6 @@ Widget savingInput(BuildContext context) {
           child: _saveLocalCopyRow(context)),
       Container(
           margin: const EdgeInsets.symmetric(vertical: 10),
-          child: _saveMasterPasswordRow(context)),
-      Container(
-          margin: const EdgeInsets.symmetric(vertical: 10),
           child: _saveConfigRow(context)),
       Container(
           margin: const EdgeInsets.symmetric(vertical: 10),
@@ -77,32 +74,10 @@ Widget _saveLocalCopyCheckBox(BuildContext context) {
   );
 }
 
-Widget _saveMasterPasswordRow(BuildContext context) {
-  return Row(
-    children: <Widget>[
-      Expanded(child: Label(AppLocalizations.of(context)!.saveCredentials)),
-      _saveMasterPasswordCheckBox(context)
-    ],
-  );
-}
-
-Widget _saveMasterPasswordCheckBox(BuildContext context) {
-
-  bool saveMasterPassword = context.watch<ConfigViewModel>().saveMasterPassword;
-
-  return Checkbox(
-    checkColor: Colors.white,
-    value: saveMasterPassword,
-    onChanged: (value) {
-      context.read<ConfigViewModel>().saveMasterPassword = !saveMasterPassword;
-    },
-  );
-}
-
 Widget _saveConfigRow(BuildContext context) {
   return Row(
     children: <Widget>[
-      Expanded(child: Label(AppLocalizations.of(context)!.saveLocalCopy)),
+      Expanded(child: Label(AppLocalizations.of(context)!.saveConfig)),
       _saveConfigCheckBox(context)
     ],
   );
@@ -124,7 +99,7 @@ Widget _saveConfigCheckBox(BuildContext context) {
 Widget _saveViewStateRow(BuildContext context) {
   return Row(
     children: <Widget>[
-      Expanded(child: Label(AppLocalizations.of(context)!.saveCredentials)),
+      Expanded(child: Label(AppLocalizations.of(context)!.saveViewState)),
       _saveViewStateCheckBox(context)
     ],
   );
@@ -138,7 +113,7 @@ Widget _saveViewStateCheckBox(BuildContext context) {
     checkColor: Colors.white,
     value: saveViewState,
     onChanged: (value) {
-      context.read<ConfigViewModel>().saveMasterPassword = !saveViewState;
+      context.read<ConfigViewModel>().saveViewState = !saveViewState;
     },
   );
 }

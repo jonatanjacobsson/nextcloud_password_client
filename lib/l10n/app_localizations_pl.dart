@@ -12,6 +12,18 @@ class AppLocalizationsPl extends AppLocalizations {
   String get saveLocalCopy => 'zapisywać hasła lokalnie?';
 
   @override
+  String get saveViewState => 'Save view state?';
+
+  @override
+  String get ignore => 'Ignore';
+
+  @override
+  String get relogin => 'Relogin';
+
+  @override
+  String get saveConfig => 'Save configuration?';
+
+  @override
   String get userName => 'nazwa użytkownika';
 
   @override

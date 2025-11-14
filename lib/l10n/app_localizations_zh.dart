@@ -12,6 +12,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get saveLocalCopy => '在本地保存密码？';
 
   @override
+  String get saveViewState => 'Save view state?';
+
+  @override
+  String get ignore => 'Ignore';
+
+  @override
+  String get relogin => 'Relogin';
+
+  @override
+  String get saveConfig => 'Save configuration?';
+
+  @override
   String get userName => '用户名';
 
   @override
