@@ -134,7 +134,6 @@ build_linux_arm64:
      - arm64
   before_script:
     - git config --global --add safe.directory /etc/flutter
-    - rm -R /home/gitlab-runner/*
 
   script: 
     - flutter upgrade
