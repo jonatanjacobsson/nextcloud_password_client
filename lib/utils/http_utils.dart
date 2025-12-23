@@ -22,7 +22,7 @@ class HttpUtils {
 
   HttpUtils._internal();
 
-  setLoginData(String url, String username, String password, String session) {
+  void setLoginData(String url, String username, String password, String session) {
 
     _url = url;
     _userName = username;
@@ -99,6 +99,15 @@ class HttpUtils {
   
   }
 
+  Future<http.Response> httpPostWithoutHeader(String uri, {String? body}) async {
+  
+    return _client.post(
+      Uri.parse(uri),
+      body: body
+    );
+  
+  }
+
   Future<http.Response> httpPost(String uri, {String? body}) async {
   
     return _client.post(
@@ -155,13 +164,10 @@ class HttpUtils {
   
   }
 
-  Future<http.Response> httpGetFavIcon(
-      String uri, 
-      String userName, 
-      String password) async {
+  Future<http.Response> httpGetFavIcon( String uri) async {
     
     String url = _url + uri;
-    url = url.replaceFirst('https://', 'https://$userName:$password@');
+    url = url.replaceFirst('https://', 'https://$_userName:$_password@');
     
     return _client.get(
       Uri.parse(url), 

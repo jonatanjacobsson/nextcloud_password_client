@@ -1,6 +1,6 @@
 {
-  "createLocalCopy": "கடவுச்சொற்களை உள்ளூரில் சேமிக்கவா?",
-  "@createLocalCopy": {
+  "saveLocalCopy": "கடவுச்சொற்களை உள்ளூரில் சேமிக்கவா?",
+  "@saveLocalCopy": {
     "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
   },
   "continueText": "தொடரவும்",
@@ -77,21 +77,9 @@
   "@userName": {
     "description": "name of the login user"
   },
-  "enterUserName": "உங்கள் பயனர்பெயரை உள்ளிடவும்",
-  "@enterUserName": {
-    "description": "prompt to enter the username"
-  },
   "password": "கடவுச்சொல்",
   "@password": {
     "description": "password"
-  },
-  "enterPassword": "உங்கள் கடவுச்சொல்லை உள்ளிடவும்",
-  "@enterPassword": {
-    "description": "prompt to enter the password"
-  },
-  "checkLogin": "நற்சான்றிதழ்கள் செல்லுபடியாகும் என்பதை சரிபார்க்கவும்",
-  "@checkLogin": {
-    "description": "check wether the given credentials are valid or not"
   },
   "saveCredentials": "உள்நாட்டில் நற்சான்றிதழ்களைச் சேமிக்கவா?",
   "@saveCredentials": {
@@ -108,10 +96,6 @@
   "masterPasswordException": "மாச்டர் பாச் வேர்ட் தவறு",
   "@masterPasswordException": {
     "description": "the entered masterpassword is not valid"
-  },
-  "credentialInputException": "உள்ளிடப்பட்ட நற்சான்றிதழ்கள் தவறானவை",
-  "@credentialInputException": {
-    "description": "the entered credentials are not valid"
   },
   "clientPassword": "வாங்கி கடவுச்சொல்",
   "@clientPassword": {

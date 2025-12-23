@@ -57,6 +57,13 @@ class ConfigModel extends ChangeNotifier with EquatableMixin {
   @HiveField(10)
   int $temporaryID = 0;
 
+    ///this is used to determine if the configurations shall be saved 
+  @HiveField(11)
+  bool $saveConfig = false;
+
+    ///this is used to determine if the view settings (selected item, box sizes...) shall be saved
+  @HiveField(12)
+  bool $saveViewState = false;
   ConfigModel();
 
   bool get useLocalCopy => $useLocalCopy;
@@ -64,6 +71,10 @@ class ConfigModel extends ChangeNotifier with EquatableMixin {
   bool get saveCredentials => $saveCredentials;
 
   bool get saveMasterPassword => $saveMasterPassword;
+
+  bool get saveConfig => $saveConfig;
+
+  bool get saveViewState => $saveViewState;
 
   Themes get selectedTheme => $selectedTheme;
 
@@ -79,5 +90,7 @@ class ConfigModel extends ChangeNotifier with EquatableMixin {
         $selectedTheme,
         $refreshRateInSeconds,
         $temporaryID,
+        saveConfig,
+        saveViewState,
       ];
 }

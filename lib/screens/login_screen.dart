@@ -9,8 +9,7 @@ import 'package:nextcloud_password_client/screens/window_border.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/widgets/client_password.dart';
 import 'package:nextcloud_password_client/widgets/continue_button.dart';
-import 'package:nextcloud_password_client/widgets/credential_input.dart';
-import 'package:nextcloud_password_client/widgets/local_copy.dart';
+import 'package:nextcloud_password_client/widgets/saving_input.dart';
 import 'package:nextcloud_password_client/widgets/server_connection.dart';
 
 class LoginScreen extends StatelessWidget {
@@ -47,8 +46,7 @@ class LoginScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    credentialInput(context),
-                    localCopyWidgets(context),
+                    savingInput(context),
                     clientPassword(context),
                   ],
                 ),

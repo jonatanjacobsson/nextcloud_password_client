@@ -23,6 +23,7 @@ import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/credentials_view_model.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class NextcloudAuthProvider {
 
@@ -45,28 +46,27 @@ class NextcloudAuthProvider {
   late String _session;
   late BuildContext _context;
   get keyChain => _keyChain;
+  void set context (BuildContext context) => _context = context;
 
-  Future<void> handleLogin(BuildContext context) async {
+  Future<void> handleAppLogin(BuildContext context) async {
 
     _context = context;
 
     CredentialsViewModel credentialsViewModel =
         context.read<CredentialsViewModel>();
+    
+    credentialsViewModel.password = _password;
+    credentialsViewModel.userName = _username;
 
     ConfigViewModel configViewModel = context.read<ConfigViewModel>();
     
-    _serverUrl = context.read<ConfigViewModel>().serverURL;
-    _username = credentialsViewModel.userName;
-    _password = credentialsViewModel.password;
     _keyChain = configViewModel.keyChain;
     _masterPassword = credentialsViewModel.masterPassword;
     _session = configViewModel.session;
-
     await _requestSession(_serverUrl);
   }
 
   Future<void> _requestSession(String serverUrl) async {
-
     HttpUtils().setLoginData(
       _serverUrl, 
       _username, 
@@ -235,4 +235,60 @@ class NextcloudAuthProvider {
 
   }
   
+  Future<bool> checkConnectivity() async {
+    http.Response response =  await HttpUtils().httpGet(apiSessionKeepAlive);
+    return response.statusCode != 200;
+  }
+
+  Future<void> loginIntoNextcloud() async {
+     _serverUrl = _context.read<ConfigViewModel>().serverURL;
+     http.Response loginFlowResponse = await HttpUtils().httpPostWithoutHeader(
+      _serverUrl + apiLoginFlowUrl,
+    );
+    String token = '';
+    if (loginFlowResponse.statusCode == 200){
+      var body = json.decode(loginFlowResponse.body);
+        String login = body['login'];
+        token = body['poll']['token'];
+        launchUrl(Uri.parse(login));
+    }
+    int code = 0;
+    dynamic body = "";
+    final headers = {
+      'Content-Type': 'application/x-www-form-urlencoded',
+    };
+
+    final data = {
+      'token': token,
+    };
+
+    final url = Uri.parse(_serverUrl + apiLoginFlowPoll);
+
+    DateTime beforeQuery = DateTime.now();
+    while (code != 200){
+      await Future.delayed(Duration(seconds: 1));
+      
+      DateTime afterWait = DateTime.now();
+      Duration waitTime = afterWait.difference(beforeQuery);
+      
+      if (waitTime.inMinutes >= 20){
+        throw CredentialsException(
+          loginWaitTimeError, 
+          loginWaitTimeErrorCode
+        );
+      }
+
+      http.Response loginFlowPollResponse =   await http.post(url, headers: headers, body: data);
+      code = loginFlowPollResponse.statusCode;
+      
+      if (code == 200){
+        body = jsonDecode(loginFlowPollResponse.body);
+      }
+
+    }
+
+    _username = _context.read<CredentialsViewModel>().userName = body['loginName'];
+    _password = _context.read<CredentialsViewModel>().password = body["appPassword"];
+
+  }  
 }

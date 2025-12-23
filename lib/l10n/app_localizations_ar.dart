@@ -9,7 +9,28 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get createLocalCopy => 'هل ترغب في حفظ كلمات المرور محليًا؟';
+  String get saveLocalCopy => 'هل ترغب في حفظ كلمات المرور محليًا؟';
+
+  @override
+  String get saveViewState => 'Save view state?';
+
+  @override
+  String get ignore => 'Ignore';
+
+  @override
+  String get relogin => 'Relogin';
+
+  @override
+  String get saveConfig => 'Save configuration?';
+
+  @override
+  String get userName => 'اسم المستخدم';
+
+  @override
+  String get enterCredentials => 'الرجاء إدخال بيانات الاعتماد الخاصة بك';
+
+  @override
+  String get password => 'كلمة المرور';
 
   @override
   String get serverReached => 'تم الوصول إلى الخادم.';
@@ -22,21 +43,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get enterURL => 'أدخل عنوان الخادم!';
-
-  @override
-  String get userName => 'اسم المستخدم';
-
-  @override
-  String get enterUserName => 'أدخل اسم المستخدم الخاص بك';
-
-  @override
-  String get password => 'كلمة المرور';
-
-  @override
-  String get enterPassword => 'أدخل كلمة المرور الخاصة بك';
-
-  @override
-  String get checkLogin => 'تحقق مما إذا كانت بيانات الاعتماد صالحة';
 
   @override
   String get saveCredentials => 'هل ترغب في حفظ بيانات الاعتماد محليًا؟';
@@ -55,9 +61,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get masterPasswordException => 'كلمة المرور الرئيسية غير صحيحة';
 
   @override
-  String get credentialInputException => 'بيانات الاعتماد المدخلة غير صحيحة';
-
-  @override
   String get clientPassword => 'كلمة مرور العميل';
 
   @override
@@ -68,9 +71,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ignoreMissingCredentials => 'لا تظهر هذه الرسالة مرة أخرى؟';
-
-  @override
-  String get enterCredentials => 'الرجاء إدخال بيانات الاعتماد الخاصة بك';
 
   @override
   String get nameColumn => 'الاسم';
@@ -379,4 +379,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get passwordShareExpiration => 'تعيين تاريخ الانتهاء';
+
+  @override
+  String get loginFlowTimeout => 'The login took too long and is expired';
 }

@@ -9,7 +9,28 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get createLocalCopy => 'save passwords locally?';
+  String get saveLocalCopy => 'save passwords locally?';
+
+  @override
+  String get saveViewState => 'Save view state?';
+
+  @override
+  String get ignore => 'Ignore';
+
+  @override
+  String get relogin => 'Relogin';
+
+  @override
+  String get saveConfig => 'Save configuration?';
+
+  @override
+  String get userName => 'username';
+
+  @override
+  String get enterCredentials => 'Please enter your credentials';
+
+  @override
+  String get password => 'password';
 
   @override
   String get serverReached => 'the server could be reached.';
@@ -22,21 +43,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get enterURL => 'Enter server address!';
-
-  @override
-  String get userName => 'username';
-
-  @override
-  String get enterUserName => 'enter your username';
-
-  @override
-  String get password => 'password';
-
-  @override
-  String get enterPassword => 'enter your password';
-
-  @override
-  String get checkLogin => 'check if the credentials are valid';
 
   @override
   String get saveCredentials => 'save credentials locally?';
@@ -54,9 +60,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get masterPasswordException => 'The masterpassword is wrong';
 
   @override
-  String get credentialInputException => 'Entered credentials are wrong';
-
-  @override
   String get clientPassword => 'client password';
 
   @override
@@ -67,9 +70,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ignoreMissingCredentials => 'Do not show this message again?';
-
-  @override
-  String get enterCredentials => 'Please enter your credentials';
 
   @override
   String get nameColumn => 'Name';
@@ -381,4 +381,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get passwordShareExpiration => 'Set expiration date';
+
+  @override
+  String get loginFlowTimeout => 'The login took too long and is expired';
 }

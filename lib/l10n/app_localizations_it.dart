@@ -9,7 +9,28 @@ class AppLocalizationsIt extends AppLocalizations {
   AppLocalizationsIt([String locale = 'it']) : super(locale);
 
   @override
-  String get createLocalCopy => 'salvare le password in locale?';
+  String get saveLocalCopy => 'salvare le password in locale?';
+
+  @override
+  String get saveViewState => 'Save view state?';
+
+  @override
+  String get ignore => 'Ignore';
+
+  @override
+  String get relogin => 'Relogin';
+
+  @override
+  String get saveConfig => 'Save configuration?';
+
+  @override
+  String get userName => 'Nome utente';
+
+  @override
+  String get enterCredentials => 'Inserisci le tue credenziali';
+
+  @override
+  String get password => 'parola chiave';
 
   @override
   String get serverReached => 'il server potrebbe essere raggiunto.';
@@ -22,21 +43,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get enterURL => 'Inserisci l\'indirizzo del server!';
-
-  @override
-  String get userName => 'Nome utente';
-
-  @override
-  String get enterUserName => 'Inserisci il tuo nome utente';
-
-  @override
-  String get password => 'parola chiave';
-
-  @override
-  String get enterPassword => 'Inserisci la tua password';
-
-  @override
-  String get checkLogin => 'verificare se le credenziali sono valide';
 
   @override
   String get saveCredentials => 'salvare le credenziali in locale?';
@@ -54,10 +60,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get masterPasswordException => 'La password principale è sbagliata';
 
   @override
-  String get credentialInputException =>
-      'Le credenziali inserite sono sbagliate';
-
-  @override
   String get clientPassword => 'password client';
 
   @override
@@ -68,9 +70,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get ignoreMissingCredentials => 'Non mostrare più questo messaggio?';
-
-  @override
-  String get enterCredentials => 'Inserisci le tue credenziali';
 
   @override
   String get nameColumn => 'Nome';
@@ -386,4 +385,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get passwordShareExpiration => 'Imposta la data di scadenza';
+
+  @override
+  String get loginFlowTimeout => 'The login took too long and is expired';
 }

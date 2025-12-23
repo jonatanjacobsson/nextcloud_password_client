@@ -1,6 +1,6 @@
 {
-  "createLocalCopy": "зберегти паролі локально?",
-  "@createLocalCopy": {
+  "saveLocalCopy": "зберегти паролі локально?",
+  "@saveLocalCopy": {
     "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
   },
   "serverReached": "неможливо дістатися сервера.",
@@ -23,14 +23,6 @@
   "@password": {
     "description": "password"
   },
-  "enterPassword": "введіть ваш пароль",
-  "@enterPassword": {
-    "description": "prompt to enter the password"
-  },
-  "checkLogin": "перевірити, чи дійсні облікові дані",
-  "@checkLogin": {
-    "description": "check wether the given credentials are valid or not"
-  },
   "saveCredentials": "зберегти облікові дані локально?",
   "@saveCredentials": {
     "description": "checkbox if the user wants to save the credentials on local hard drive"
@@ -44,10 +36,6 @@
   "masterPasswordException": "Майстерпароль невірний",
   "@masterPasswordException": {
     "description": "the entered masterpassword is not valid"
-  },
-  "credentialInputException": "Введені облікові дані невірні",
-  "@credentialInputException": {
-    "description": "the entered credentials are not valid"
   },
   "enterClientPassword": "Будь ласка, введіть ваш пароль клієнта",
   "@enterClientPassword": {
@@ -362,10 +350,6 @@
   "checkURLReachability": "Перевірити, чи можна дістатися сервера.",
   "@checkURLReachability": {
     "description": "check wether the server can be reached or not."
-  },
-  "enterUserName": "введіть ваше ім'я користувача",
-  "@enterUserName": {
-    "description": "prompt to enter the username"
   },
   "saveMasterPassword": "зберегти майстер пароль?",
   "@saveMasterPassword": {

@@ -517,4 +517,10 @@ class PasswordListViewModel extends ChangeNotifier
       }
     }
   }
+
+  void handleAppClose(bool useLocalCopy) {
+    if(!useLocalCopy){
+      dataAccessLayer.deletePasswords();
+    }
+  }
 }

@@ -9,7 +9,28 @@ class AppLocalizationsTr extends AppLocalizations {
   AppLocalizationsTr([String locale = 'tr']) : super(locale);
 
   @override
-  String get createLocalCopy => 'parolalar yerel olarak kaydedilsin mi?';
+  String get saveLocalCopy => 'parolalar yerel olarak kaydedilsin mi?';
+
+  @override
+  String get saveViewState => 'Save view state?';
+
+  @override
+  String get ignore => 'Ignore';
+
+  @override
+  String get relogin => 'Relogin';
+
+  @override
+  String get saveConfig => 'Save configuration?';
+
+  @override
+  String get userName => 'kullanıcı adı';
+
+  @override
+  String get enterCredentials => 'Lütfen kimlik bilgilerinizi girin';
+
+  @override
+  String get password => 'parola';
 
   @override
   String get serverReached => 'sunucuya ulaşılabiliyor.';
@@ -23,22 +44,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get enterURL => 'Sunucu adresini girin!';
-
-  @override
-  String get userName => 'kullanıcı adı';
-
-  @override
-  String get enterUserName => 'kullanıcı adınızı girin';
-
-  @override
-  String get password => 'parola';
-
-  @override
-  String get enterPassword => 'parolanızı girin';
-
-  @override
-  String get checkLogin =>
-      'kimlik bilgilerinin geçerli olup olmadığını denetle';
 
   @override
   String get saveCredentials => 'kimlik bilgileri yerel olarak kaydedilsin mi?';
@@ -56,9 +61,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get masterPasswordException => 'Ana parola yanlış';
 
   @override
-  String get credentialInputException => 'Girilen kimlik bilgileri yanlış';
-
-  @override
   String get clientPassword => 'istemci parolası';
 
   @override
@@ -69,9 +71,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get ignoreMissingCredentials => 'Bu mesaj bir daha gösterilmesin mi?';
-
-  @override
-  String get enterCredentials => 'Lütfen kimlik bilgilerinizi girin';
 
   @override
   String get nameColumn => 'Ad';
@@ -380,4 +379,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get passwordShareExpiration => 'Son kullanma tarihini ayarlayın';
+
+  @override
+  String get loginFlowTimeout => 'The login took too long and is expired';
 }

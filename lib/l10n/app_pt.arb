@@ -11,16 +11,12 @@
   "@userName": {
     "description": "name of the login user"
   },
-  "enterUserName": "insira seu nome de usuário",
-  "@enterUserName": {
-    "description": "prompt to enter the username"
-  },
   "enterURL": "Digite o endereço do servidor!",
   "@enterURL": {
     "description": "prompt that the user hast to enter the server URL."
   },
-  "createLocalCopy": "salvar senhas localmente?",
-  "@createLocalCopy": {
+  "saveLocalCopy": "salvar senhas localmente?",
+  "@saveLocalCopy": {
     "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
   },
   "serverReached": "o servidor pode ser acessado.",
@@ -30,10 +26,6 @@
   "password": "senha",
   "@password": {
     "description": "password"
-  },
-  "checkLogin": "verificar se as credenciais são válidas",
-  "@checkLogin": {
-    "description": "check wether the given credentials are valid or not"
   },
   "continueText": "Continuar",
   "@continueText": {},
@@ -339,10 +331,6 @@
   },
   "nameColumn": "Nome",
   "@nameColumn": {},
-  "enterPassword": "insira sua senha",
-  "@enterPassword": {
-    "description": "prompt to enter the password"
-  },
   "revisionColumn": "Revisões",
   "@revisionColumn": {
     "description": "Revisions to the password"

@@ -9,7 +9,28 @@ class AppLocalizationsHr extends AppLocalizations {
   AppLocalizationsHr([String locale = 'hr']) : super(locale);
 
   @override
-  String get createLocalCopy => 'spremiti lozinke lokalno?';
+  String get saveLocalCopy => 'spremiti lozinke lokalno?';
+
+  @override
+  String get saveViewState => 'Save view state?';
+
+  @override
+  String get ignore => 'Ignore';
+
+  @override
+  String get relogin => 'Relogin';
+
+  @override
+  String get saveConfig => 'Save configuration?';
+
+  @override
+  String get userName => 'korisničko ime';
+
+  @override
+  String get enterCredentials => 'Upiši svoje podatke za prijavu';
+
+  @override
+  String get password => 'lozinka';
 
   @override
   String get serverReached => 'poslužitelj je dostupan.';
@@ -22,21 +43,6 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get enterURL => 'Upiši adresu poslužitelja!';
-
-  @override
-  String get userName => 'korisničko ime';
-
-  @override
-  String get enterUserName => 'upiši svoje korisničko ime';
-
-  @override
-  String get password => 'lozinka';
-
-  @override
-  String get enterPassword => 'upiši svoju lozinku';
-
-  @override
-  String get checkLogin => 'provjeri ispravnost podataka za prijavu';
 
   @override
   String get saveCredentials => 'spremiti podatke za prijavu lokalno?';
@@ -54,10 +60,6 @@ class AppLocalizationsHr extends AppLocalizations {
   String get masterPasswordException => 'Glavna lozinka je neispravna';
 
   @override
-  String get credentialInputException =>
-      'Upisani podaci za prijavu su neispravni';
-
-  @override
   String get clientPassword => 'lozinka klijenta';
 
   @override
@@ -68,9 +70,6 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get ignoreMissingCredentials => 'Ne prikazivati ovu poruku ponovo?';
-
-  @override
-  String get enterCredentials => 'Upiši svoje podatke za prijavu';
 
   @override
   String get nameColumn => 'Ime';
@@ -381,4 +380,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get passwordShareExpiration => 'Postavi datum isteka';
+
+  @override
+  String get loginFlowTimeout => 'The login took too long and is expired';
 }

@@ -9,7 +9,28 @@ class AppLocalizationsGl extends AppLocalizations {
   AppLocalizationsGl([String locale = 'gl']) : super(locale);
 
   @override
-  String get createLocalCopy => 'gardar os contrasinais localmente?';
+  String get saveLocalCopy => 'gardar os contrasinais localmente?';
+
+  @override
+  String get saveViewState => 'Save view state?';
+
+  @override
+  String get ignore => 'Ignore';
+
+  @override
+  String get relogin => 'Relogin';
+
+  @override
+  String get saveConfig => 'Save configuration?';
+
+  @override
+  String get userName => 'nome de usuario';
+
+  @override
+  String get enterCredentials => 'Introduza as súas credenciais';
+
+  @override
+  String get password => 'contrasinal';
 
   @override
   String get serverReached => 'foi posíbel acceder ao servidor.';
@@ -22,21 +43,6 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get enterURL => 'Introduza o enderezo do servidor!';
-
-  @override
-  String get userName => 'nome de usuario';
-
-  @override
-  String get enterUserName => 'introduza o seu nome de usuario';
-
-  @override
-  String get password => 'contrasinal';
-
-  @override
-  String get enterPassword => 'introduza o seu contrasinal';
-
-  @override
-  String get checkLogin => 'comprobar se as credenciais son válidas';
 
   @override
   String get saveCredentials => 'gardar as credenciais localmente?';
@@ -54,10 +60,6 @@ class AppLocalizationsGl extends AppLocalizations {
   String get masterPasswordException => 'O contrasinal principal é incorrecto';
 
   @override
-  String get credentialInputException =>
-      'As credenciais introducidas son incorrectas';
-
-  @override
   String get clientPassword => 'contrasinal do cliente';
 
   @override
@@ -68,9 +70,6 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get ignoreMissingCredentials => 'Non volver amosar esta mensaxe?';
-
-  @override
-  String get enterCredentials => 'Introduza as súas credenciais';
 
   @override
   String get nameColumn => 'Nome';
@@ -356,7 +355,7 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get folderRemoteDeletionError =>
-      'Non foi posíbel eliminar o cartafol de forma remota. ';
+      'Non foi posíbel eliminar o cartafol de xeito remoto. ';
 
   @override
   String get rootFolderDeletionError =>
@@ -364,7 +363,7 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get passwordShareAllowEditing =>
-      'Permitir que o usuario receptor edite o contrasinal (actualmente denegado).';
+      'Permitir que o usuario receptor edite o contrasinal (denegado actualmente).';
 
   @override
   String get passwordShareDenyEditing =>
@@ -372,15 +371,18 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get passwordShareAllowSharing =>
-      'Permitir que o usuario receptor comparta o contrasinal (actualmente denegado).';
+      'Permitir que o usuario receptor comparta o contrasinal (denegado actualmente).';
 
   @override
   String get passwordShareDenySharing =>
-      'Denegar ao usuario receptor que comparta o contrasinal (actualmente permitido).';
+      'Denegar ao usuario receptor que comparta o contrasinal (permitido actualmente).';
 
   @override
   String get deletePasswordShare => 'Eliminar a compartición';
 
   @override
   String get passwordShareExpiration => 'Definir a data de caducidade';
+
+  @override
+  String get loginFlowTimeout => 'The login took too long and is expired';
 }

@@ -15,10 +15,6 @@
   "@password": {
     "description": "password"
   },
-  "enterPassword": "merkit ho ker-tremen",
-  "@enterPassword": {
-    "description": "prompt to enter the password"
-  },
   "saveCredentials": "enrollañ an anaouderioù ent lec'hel ?",
   "@saveCredentials": {
     "description": "checkbox if the user wants to save the credentials on local hard drive"
@@ -151,8 +147,8 @@
   "@rootFolderDeletionError": {
     "description": "The root folder can and may not be deleted!"
   },
-  "createLocalCopy": "Enrollañ ar ger-termen ent lec'hel ?",
-  "@createLocalCopy": {
+  "saveLocalCopy": "Enrollañ ar ger-termen ent lec'hel ?",
+  "@saveLocalCopy": {
     "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
   },
   "serverReached": "Diraezus eo ar servijer.",
@@ -162,14 +158,6 @@
   "checkURLReachability": "Gwiriañ ha diraezus eo ar servijer.",
   "@checkURLReachability": {
     "description": "check wether the server can be reached or not."
-  },
-  "enterUserName": "Merkit hoc'h anv implijer",
-  "@enterUserName": {
-    "description": "prompt to enter the username"
-  },
-  "checkLogin": "gwiriañ ha reizh eo an anaouderioù",
-  "@checkLogin": {
-    "description": "check wether the given credentials are valid or not"
   },
   "masterPasswordException": "Fall eo ar ger-tremen pennañ",
   "@masterPasswordException": {

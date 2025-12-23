@@ -40,6 +40,8 @@ const apiGetTagDetail = 'model+revisions';
 
 const apiGetServerSettingsList =
     '/index.php/apps/passwords/api/1.0/settings/list';
+const apiLoginFlowUrl = '/index.php/login/v2';
+const apiLoginFlowPoll = '/index.php/login/v2/poll';
 const apiChallenge = 'challenge';
 const apiType = 'type';
 const apiPWDv1r1 = 'PWDv1r1';

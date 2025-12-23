@@ -9,7 +9,28 @@ class AppLocalizationsNb extends AppLocalizations {
   AppLocalizationsNb([String locale = 'nb']) : super(locale);
 
   @override
-  String get createLocalCopy => 'lagre passord lokalt?';
+  String get saveLocalCopy => 'lagre passord lokalt?';
+
+  @override
+  String get saveViewState => 'Save view state?';
+
+  @override
+  String get ignore => 'Ignore';
+
+  @override
+  String get relogin => 'Relogin';
+
+  @override
+  String get saveConfig => 'Save configuration?';
+
+  @override
+  String get userName => 'brukernavn';
+
+  @override
+  String get enterCredentials => 'Skriv inn identitetsdetaljene dine';
+
+  @override
+  String get password => 'passord';
 
   @override
   String get serverReached => 'fikk ikke kontakt med tjeneren.';
@@ -22,21 +43,6 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get enterURL => 'Skriv inn serveradresse!';
-
-  @override
-  String get userName => 'brukernavn';
-
-  @override
-  String get enterUserName => 'skriv inn ditt brukernavn';
-
-  @override
-  String get password => 'passord';
-
-  @override
-  String get enterPassword => 'skriv inn passordet ditt';
-
-  @override
-  String get checkLogin => 'sjekk om identitetsdetaljene er gyldige';
 
   @override
   String get saveCredentials => 'lagre identitetsdetaljer lokalt?';
@@ -54,9 +60,6 @@ class AppLocalizationsNb extends AppLocalizations {
   String get masterPasswordException => 'Hovedpassordet er feil';
 
   @override
-  String get credentialInputException => 'Oppgitt legitimasjon er feil';
-
-  @override
   String get clientPassword => 'klientpassord';
 
   @override
@@ -67,9 +70,6 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get ignoreMissingCredentials => 'Ikke vis denne meldingen igjen?';
-
-  @override
-  String get enterCredentials => 'Skriv inn identitetsdetaljene dine';
 
   @override
   String get nameColumn => 'Navn';
@@ -380,4 +380,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get passwordShareExpiration => 'Angi utløpsdato';
+
+  @override
+  String get loginFlowTimeout => 'The login took too long and is expired';
 }

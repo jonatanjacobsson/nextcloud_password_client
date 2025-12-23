@@ -1,6 +1,5 @@
 // Flutter imports:
 import 'package:flutter/material.dart';
-import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 
 // Package imports:
 import 'package:nextcloud_password_client/l10n/app_localizations.dart';
@@ -18,6 +17,7 @@ import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/general_text_input.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/password_input.dart';
+import 'package:simple_markdown_editor/widgets/markdown_form_field.dart';
 
 class PasswordEditingDialogue {
   static Future<void> showPasswordEditDialogue(BuildContext context) async {
@@ -122,10 +122,11 @@ class PasswordEditingDialogue {
                                 border: Border.all(color: Colors.black),
                                 borderRadius: BorderRadius.circular(20),
                               ),
-                              child: MarkdownBody(
-                                onTapLink: (text, href, title) => HttpUtils().openUrl(href!),
-                                data: TextFieldController
-                                    .notesEditingFieldController.text,
+                              child: MarkdownFormField(
+                                controller: TextFieldController
+                                    .notesEditingFieldController,
+                                emojiConvert: true,
+                                autoCloseAfterSelectEmoji: false,
                               ),
                             ),
                           ),

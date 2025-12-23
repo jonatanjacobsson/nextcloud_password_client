@@ -31,21 +31,9 @@
   "@userName": {
     "description": "name of the login user"
   },
-  "enterUserName": "ユーザー名を入力してください",
-  "@enterUserName": {
-    "description": "prompt to enter the username"
-  },
   "password": "パスワード",
   "@password": {
     "description": "password"
-  },
-  "enterPassword": "パスワードを入力してください",
-  "@enterPassword": {
-    "description": "prompt to enter the password"
-  },
-  "checkLogin": "資格情報が有効なかどうかを確認してください",
-  "@checkLogin": {
-    "description": "check wether the given credentials are valid or not"
   },
   "saveCredentials": "ローカルで認証情報を保存しますか?",
   "@saveCredentials": {
@@ -60,10 +48,6 @@
   "saveMasterPassword": "マスターパスワードを保存しますか?",
   "@saveMasterPassword": {
     "description": "label for the checkbox if the master password shall be saved"
-  },
-  "credentialInputException": "資格情報を入力してください",
-  "@credentialInputException": {
-    "description": "the entered credentials are not valid"
   },
   "enterClientPassword": "クライアントのパスワードを入力してください",
   "@enterClientPassword": {
@@ -411,8 +395,8 @@
   "@duplicate": {
     "description": "the password is unsecure because it already use elsewhere"
   },
-  "createLocalCopy": "ローカルでパスワードを保存しますか?",
-  "@createLocalCopy": {
+  "saveLocalCopy": "ローカルでパスワードを保存しますか?",
+  "@saveLocalCopy": {
     "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
   },
   "enterURL": "サーバアドレスを入力してください!",

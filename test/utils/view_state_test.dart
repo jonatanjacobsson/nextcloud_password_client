@@ -30,7 +30,8 @@ void main() {
     viewState.isURLReachable = true;
     viewState.masterPasswordInputAnswer = true;
     viewState.isLoading = true;
-    viewState.isLoggedIn = true;
+    viewState.isLoggedInInApp = true;
+    viewState.isLoggedInInNextcloud = true;
     viewState.masterPasswordInputError = true;
     viewState.selectedSettingsItem = SettingsItems.about;
     viewState.clientPasswordInputError = true;

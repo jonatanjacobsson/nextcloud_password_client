@@ -1,6 +1,6 @@
 {
-  "createLocalCopy": "zapisywać hasła lokalnie?",
-  "@createLocalCopy": {
+  "saveLocalCopy": "zapisywać hasła lokalnie?",
+  "@saveLocalCopy": {
     "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
   },
   "serverReached": "serwer jest osiągalny.",
@@ -23,21 +23,9 @@
   "@userName": {
     "description": "name of the login user"
   },
-  "enterUserName": "wpisz swoją nazwę użytkownika",
-  "@enterUserName": {
-    "description": "prompt to enter the username"
-  },
-  "checkLogin": "sprawdź, czy podane dane są poprawne",
-  "@checkLogin": {
-    "description": "check wether the given credentials are valid or not"
-  },
   "password": "hasło",
   "@password": {
     "description": "password"
-  },
-  "enterPassword": "wpisz swoje hasło",
-  "@enterPassword": {
-    "description": "prompt to enter the password"
   },
   "tags": "tagi",
   "@tags": {
@@ -116,10 +104,6 @@
   "masterPasswordException": "Hasło główne nieprawidłowe",
   "@masterPasswordException": {
     "description": "the entered masterpassword is not valid"
-  },
-  "credentialInputException": "Podane dane są nieprawidłowe",
-  "@credentialInputException": {
-    "description": "the entered credentials are not valid"
   },
   "clientPassword": "hasło klienta",
   "@clientPassword": {

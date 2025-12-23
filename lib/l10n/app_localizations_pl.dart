@@ -9,7 +9,28 @@ class AppLocalizationsPl extends AppLocalizations {
   AppLocalizationsPl([String locale = 'pl']) : super(locale);
 
   @override
-  String get createLocalCopy => 'zapisywać hasła lokalnie?';
+  String get saveLocalCopy => 'zapisywać hasła lokalnie?';
+
+  @override
+  String get saveViewState => 'Save view state?';
+
+  @override
+  String get ignore => 'Ignore';
+
+  @override
+  String get relogin => 'Relogin';
+
+  @override
+  String get saveConfig => 'Save configuration?';
+
+  @override
+  String get userName => 'nazwa użytkownika';
+
+  @override
+  String get enterCredentials => 'Wprowadź dane uwierzytelniające';
+
+  @override
+  String get password => 'hasło';
 
   @override
   String get serverReached => 'serwer jest osiągalny.';
@@ -22,21 +43,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get enterURL => 'Podaj adres serwera!';
-
-  @override
-  String get userName => 'nazwa użytkownika';
-
-  @override
-  String get enterUserName => 'wpisz swoją nazwę użytkownika';
-
-  @override
-  String get password => 'hasło';
-
-  @override
-  String get enterPassword => 'wpisz swoje hasło';
-
-  @override
-  String get checkLogin => 'sprawdź, czy podane dane są poprawne';
 
   @override
   String get saveCredentials => 'zapisać dane lokalnie?';
@@ -54,9 +60,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get masterPasswordException => 'Hasło główne nieprawidłowe';
 
   @override
-  String get credentialInputException => 'Podane dane są nieprawidłowe';
-
-  @override
   String get clientPassword => 'hasło klienta';
 
   @override
@@ -67,9 +70,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get ignoreMissingCredentials => 'Nie pokazywać więcej tej wiadomości?';
-
-  @override
-  String get enterCredentials => 'Wprowadź dane uwierzytelniające';
 
   @override
   String get nameColumn => 'Nazwisko';
@@ -381,4 +381,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get passwordShareExpiration => 'Ustaw datę ważności';
+
+  @override
+  String get loginFlowTimeout => 'The login took too long and is expired';
 }

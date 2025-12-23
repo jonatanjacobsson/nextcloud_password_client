@@ -9,7 +9,28 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get createLocalCopy => '在本地保存密码？';
+  String get saveLocalCopy => '在本地保存密码？';
+
+  @override
+  String get saveViewState => 'Save view state?';
+
+  @override
+  String get ignore => 'Ignore';
+
+  @override
+  String get relogin => 'Relogin';
+
+  @override
+  String get saveConfig => 'Save configuration?';
+
+  @override
+  String get userName => '用户名';
+
+  @override
+  String get enterCredentials => '请输入您的凭据';
+
+  @override
+  String get password => '密码';
 
   @override
   String get serverReached => '可以访问服务器。';
@@ -22,21 +43,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get enterURL => '请输入服务器地址！';
-
-  @override
-  String get userName => '用户名';
-
-  @override
-  String get enterUserName => '输入您的用户名';
-
-  @override
-  String get password => '密码';
-
-  @override
-  String get enterPassword => '输入您的密码';
-
-  @override
-  String get checkLogin => '检查凭据是否有效';
 
   @override
   String get saveCredentials => '在本地保存凭据？';
@@ -54,9 +60,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get masterPasswordException => '主密码错误';
 
   @override
-  String get credentialInputException => '输入的凭据错误';
-
-  @override
   String get clientPassword => '客户端密码';
 
   @override
@@ -67,9 +70,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ignoreMissingCredentials => '不再显示此消息？';
-
-  @override
-  String get enterCredentials => '请输入您的凭据';
 
   @override
   String get nameColumn => '名称';
@@ -372,4 +372,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get passwordShareExpiration => '设置到期日期';
+
+  @override
+  String get loginFlowTimeout => 'The login took too long and is expired';
 }

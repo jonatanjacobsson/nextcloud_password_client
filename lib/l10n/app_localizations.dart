@@ -138,7 +138,49 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'save passwords locally?'**
-  String get createLocalCopy;
+  String get saveLocalCopy;
+
+  /// Check if a the view state (selected node, box size) shall be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Save view state?'**
+  String get saveViewState;
+
+  /// ignore
+  ///
+  /// In en, this message translates to:
+  /// **'Ignore'**
+  String get ignore;
+
+  /// Relogin
+  ///
+  /// In en, this message translates to:
+  /// **'Relogin'**
+  String get relogin;
+
+  /// Check if a the configuration shall be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Save configuration?'**
+  String get saveConfig;
+
+  /// name of the login user
+  ///
+  /// In en, this message translates to:
+  /// **'username'**
+  String get userName;
+
+  /// title for popup to enter the credentials
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your credentials'**
+  String get enterCredentials;
+
+  /// password
+  ///
+  /// In en, this message translates to:
+  /// **'password'**
+  String get password;
 
   /// status message when the given URL could be reached.
   ///
@@ -163,36 +205,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter server address!'**
   String get enterURL;
-
-  /// name of the login user
-  ///
-  /// In en, this message translates to:
-  /// **'username'**
-  String get userName;
-
-  /// prompt to enter the username
-  ///
-  /// In en, this message translates to:
-  /// **'enter your username'**
-  String get enterUserName;
-
-  /// password
-  ///
-  /// In en, this message translates to:
-  /// **'password'**
-  String get password;
-
-  /// prompt to enter the password
-  ///
-  /// In en, this message translates to:
-  /// **'enter your password'**
-  String get enterPassword;
-
-  /// check wether the given credentials are valid or not
-  ///
-  /// In en, this message translates to:
-  /// **'check if the credentials are valid'**
-  String get checkLogin;
 
   /// checkbox if the user wants to save the credentials on local hard drive
   ///
@@ -224,12 +236,6 @@ abstract class AppLocalizations {
   /// **'The masterpassword is wrong'**
   String get masterPasswordException;
 
-  /// the entered credentials are not valid
-  ///
-  /// In en, this message translates to:
-  /// **'Entered credentials are wrong'**
-  String get credentialInputException;
-
   /// password to secure the client itself
   ///
   /// In en, this message translates to:
@@ -253,12 +259,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Do not show this message again?'**
   String get ignoreMissingCredentials;
-
-  /// title for popup to enter the credentials
-  ///
-  /// In en, this message translates to:
-  /// **'Please enter your credentials'**
-  String get enterCredentials;
 
   /// No description provided for @nameColumn.
   ///
@@ -859,6 +859,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Set expiration date'**
   String get passwordShareExpiration;
+
+  /// If the login via nextcloud flow takes more than 20 minutes
+  ///
+  /// In en, this message translates to:
+  /// **'The login took too long and is expired'**
+  String get loginFlowTimeout;
 }
 
 class _AppLocalizationsDelegate

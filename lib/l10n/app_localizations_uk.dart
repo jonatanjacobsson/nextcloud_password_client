@@ -9,7 +9,28 @@ class AppLocalizationsUk extends AppLocalizations {
   AppLocalizationsUk([String locale = 'uk']) : super(locale);
 
   @override
-  String get createLocalCopy => 'зберегти паролі локально?';
+  String get saveLocalCopy => 'зберегти паролі локально?';
+
+  @override
+  String get saveViewState => 'Save view state?';
+
+  @override
+  String get ignore => 'Ignore';
+
+  @override
+  String get relogin => 'Relogin';
+
+  @override
+  String get saveConfig => 'Save configuration?';
+
+  @override
+  String get userName => 'ім\'я користувача';
+
+  @override
+  String get enterCredentials => 'Будь ласка, введіть ваші облікові дані';
+
+  @override
+  String get password => 'пароль';
 
   @override
   String get serverReached => 'неможливо дістатися сервера.';
@@ -22,21 +43,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get enterURL => 'Ввести адресу сервера!';
-
-  @override
-  String get userName => 'ім\'я користувача';
-
-  @override
-  String get enterUserName => 'введіть ваше ім\'я користувача';
-
-  @override
-  String get password => 'пароль';
-
-  @override
-  String get enterPassword => 'введіть ваш пароль';
-
-  @override
-  String get checkLogin => 'перевірити, чи дійсні облікові дані';
 
   @override
   String get saveCredentials => 'зберегти облікові дані локально?';
@@ -54,9 +60,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get masterPasswordException => 'Майстерпароль невірний';
 
   @override
-  String get credentialInputException => 'Введені облікові дані невірні';
-
-  @override
   String get clientPassword => 'пароль клієнта';
 
   @override
@@ -68,9 +71,6 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get ignoreMissingCredentials =>
       'Не показувати дане повідомлення знову?';
-
-  @override
-  String get enterCredentials => 'Будь ласка, введіть ваші облікові дані';
 
   @override
   String get nameColumn => 'Ім\'я';
@@ -382,4 +382,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get passwordShareExpiration => 'Встановити термін придатності';
+
+  @override
+  String get loginFlowTimeout => 'The login took too long and is expired';
 }

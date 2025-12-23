@@ -1,7 +1,25 @@
 {
-  "createLocalCopy": "Passwörter lokal abspeichern?",
-  "@createLocalCopy": {
+  "saveLocalCopy": "Passwörter lokal abspeichern?",
+  "@saveLocalCopy": {
     "description": "Abfrage, ob eine lokale Kopie erstellt werden soll (als Fallback, falls der Server nicht erreichbar sein soltle)."
+  },
+  "saveViewState": "Oberflächenstatus abspeichern?",
+  "@saveViewState": {
+    "description": "Abfrage, ob die aktuelle Ansicht (selektierter Eintrag, Boxengröße...) gespeichert werden soll."
+  },
+
+   "ignore": "Ignorieren",
+  "@ignore": {
+    "description": "Ignorieren"
+  },
+   "relogin": "Erneut anmelden",
+  "@relogin": {
+    "description": "Erneut anmelden"
+  },
+
+  "saveConfig": "Konfiguration abspeichern?",
+  "@saveConfig": {
+    "description": "Abfrage, ob die Einstellungen lokale gespeichert werden sollen."
   },
   "serverReached": "Der Server konnte erreicht werden.",
   "@serverReached": {
@@ -18,26 +36,6 @@
   "enterURL": "Gebe die Serveradresse ein!",
   "@enterURL": {
     "description": "Aufforderung an den Benutzer, die Server URL einzutragen."
-  },
-  "userName": "Benutzername",
-  "@userName": {
-    "description": "Name des Anmeldenutzers"
-  },
-  "enterUserName": "Benutzernamen eingeben",
-  "@enterUserName": {
-    "description": "Aufforderung an den Benuter, seinen Benutzernamen einzugeben."
-  },
-  "password": "Passwort",
-  "@password": {
-    "description": "Passwort"
-  },
-  "enterPassword": "Passwort eingeben",
-  "@enterPassword": {
-    "description": "Aufforderung an den Benuter, sein Passwort einzugeben"
-  },
-  "checkLogin": "Prüfe, ob die Anmeldedaten korrekt sind",
-  "@checkLogin": {
-    "description": "Abfrage, ob bereitgestellten Anmeldedaten korrekt sind"
   },
   "saveCredentials": "Anmeldedaten lokal abspeichern?",
   "@saveCredentials": {
@@ -58,10 +56,6 @@
   "masterPasswordException": "Das Masterpasswort ist ungültig",
   "@masterPasswordException": {
     "description": "Meldung, dass das eingegebene Masterpassword falsch ist"
-  },
-  "credentialInputException": "Die eingegebenen Anmeldedaten sind nicht korrekt",
-  "@credentialInputException": {
-    "description": "Meldung, dass die eingegebenen Anmeldedaten inkorret sind"
   },
   "clientPassword": "Client-Passwort (optional)",
   "@clientPassword": {
@@ -482,5 +476,9 @@
   "passwordShareExpiration": "Ablaufdatm setzen",
   "@passwordShareExpiration": {
     "description": "Das Ablaufdatum der Freigabe setzen"
+  },
+  "loginFlowTimeout": "Der Login hat zu lange gedauert und ist abgelaufen",
+  "@loginFlowTimeout": {
+    "description": "Wenn der Login mit dem Nextcloud Flow mehr als 20 Minuten dauert"
   }
 }

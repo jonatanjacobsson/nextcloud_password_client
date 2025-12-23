@@ -9,7 +9,28 @@ class AppLocalizationsNl extends AppLocalizations {
   AppLocalizationsNl([String locale = 'nl']) : super(locale);
 
   @override
-  String get createLocalCopy => 'wachtwoorden lokaal opslaan?';
+  String get saveLocalCopy => 'wachtwoorden lokaal opslaan?';
+
+  @override
+  String get saveViewState => 'Save view state?';
+
+  @override
+  String get ignore => 'Ignore';
+
+  @override
+  String get relogin => 'Relogin';
+
+  @override
+  String get saveConfig => 'Save configuration?';
+
+  @override
+  String get userName => 'gebruikersnaam';
+
+  @override
+  String get enterCredentials => 'Voer uw referenties in';
+
+  @override
+  String get password => 'wachtwoord';
 
   @override
   String get serverReached => 'de server kon worden bereikt.';
@@ -22,21 +43,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get enterURL => 'Serveradres invoeren!';
-
-  @override
-  String get userName => 'gebruikersnaam';
-
-  @override
-  String get enterUserName => 'voer uw gebruikersnaam in';
-
-  @override
-  String get password => 'wachtwoord';
-
-  @override
-  String get enterPassword => 'voer uw wachtwoord in';
-
-  @override
-  String get checkLogin => 'controleren of de referenties geldig zijn';
 
   @override
   String get saveCredentials => 'referenties lokaal opslaan?';
@@ -54,9 +60,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get masterPasswordException => 'Het hoofdwachtwoord is verkeerd';
 
   @override
-  String get credentialInputException => 'De ingevoerde gegevens zijn onjuist';
-
-  @override
   String get clientPassword => 'cliënt wachtwoord';
 
   @override
@@ -67,9 +70,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get ignoreMissingCredentials => 'Dit bericht niet meer tonen?';
-
-  @override
-  String get enterCredentials => 'Voer uw referenties in';
 
   @override
   String get nameColumn => 'Naam';
@@ -383,4 +383,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get passwordShareExpiration => 'Stel vervaldatum in';
+
+  @override
+  String get loginFlowTimeout => 'The login took too long and is expired';
 }

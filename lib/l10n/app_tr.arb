@@ -1,6 +1,6 @@
 {
-  "createLocalCopy": "parolalar yerel olarak kaydedilsin mi?",
-  "@createLocalCopy": {
+  "saveLocalCopy": "parolalar yerel olarak kaydedilsin mi?",
+  "@saveLocalCopy": {
     "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
   },
   "serverReached": "sunucuya ulaşılabiliyor.",
@@ -31,21 +31,9 @@
   "@userName": {
     "description": "name of the login user"
   },
-  "enterUserName": "kullanıcı adınızı girin",
-  "@enterUserName": {
-    "description": "prompt to enter the username"
-  },
   "password": "parola",
   "@password": {
     "description": "password"
-  },
-  "enterPassword": "parolanızı girin",
-  "@enterPassword": {
-    "description": "prompt to enter the password"
-  },
-  "checkLogin": "kimlik bilgilerinin geçerli olup olmadığını denetle",
-  "@checkLogin": {
-    "description": "check wether the given credentials are valid or not"
   },
   "saveCredentials": "kimlik bilgileri yerel olarak kaydedilsin mi?",
   "@saveCredentials": {
@@ -63,10 +51,6 @@
   },
   "masterPasswordException": "Ana parola yanlış",
   "@masterPasswordException": {
-    "description": "the entered masterpassword is not valid"
-  },
-  "credentialInputException": "Girilen kimlik bilgileri yanlış",
-  "@credentialInputException": {
     "description": "the entered masterpassword is not valid"
   },
   "clientPassword": "istemci parolası",

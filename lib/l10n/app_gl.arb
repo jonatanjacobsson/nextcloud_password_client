@@ -7,8 +7,8 @@
     "@serverNotReached": {
         "description": "status message when the given URL could not be reached."
     },
-    "createLocalCopy": "gardar os contrasinais localmente?",
-    "@createLocalCopy": {
+    "saveLocalCopy": "gardar os contrasinais localmente?",
+    "@saveLocalCopy": {
         "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
     },
     "serverReached": "foi posíbel acceder ao servidor.",
@@ -41,25 +41,9 @@
     "@masterPasswordException": {
         "description": "the entered masterpassword is not valid"
     },
-    "enterUserName": "introduza o seu nome de usuario",
-    "@enterUserName": {
-        "description": "prompt to enter the username"
-    },
     "userName": "nome de usuario",
     "@userName": {
         "description": "name of the login user"
-    },
-    "checkLogin": "comprobar se as credenciais son válidas",
-    "@checkLogin": {
-        "description": "check wether the given credentials are valid or not"
-    },
-    "enterPassword": "introduza o seu contrasinal",
-    "@enterPassword": {
-        "description": "prompt to enter the password"
-    },
-    "credentialInputException": "As credenciais introducidas son incorrectas",
-    "@credentialInputException": {
-        "description": "the entered credentials are not valid"
     },
     "enterClientPassword": "Introduza o seu contrasinal do cliente",
     "@enterClientPassword": {

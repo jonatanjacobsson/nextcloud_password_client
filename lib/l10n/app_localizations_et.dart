@@ -9,8 +9,29 @@ class AppLocalizationsEt extends AppLocalizations {
   AppLocalizationsEt([String locale = 'et']) : super(locale);
 
   @override
-  String get createLocalCopy =>
+  String get saveLocalCopy =>
       'Kas salvestame salasõnad ka kohalikku arvutisse/seadmesse?';
+
+  @override
+  String get saveViewState => 'Save view state?';
+
+  @override
+  String get ignore => 'Ignore';
+
+  @override
+  String get relogin => 'Relogin';
+
+  @override
+  String get saveConfig => 'Save configuration?';
+
+  @override
+  String get userName => 'Kasutajanimi';
+
+  @override
+  String get enterCredentials => 'Palun sisesta oma kasutajanimi ja salasõna';
+
+  @override
+  String get password => 'Salasõna';
 
   @override
   String get serverReached => 'Ühenduse loomine serveriga õnnestus.';
@@ -24,22 +45,6 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get enterURL => 'Palun sisesta serveri aadress!';
-
-  @override
-  String get userName => 'Kasutajanimi';
-
-  @override
-  String get enterUserName => 'Sisesta oma kasutajanimi';
-
-  @override
-  String get password => 'Salasõna';
-
-  @override
-  String get enterPassword => 'Sisesta oma salasõna';
-
-  @override
-  String get checkLogin =>
-      'Palun kontrolli, kas kasutajanimi ja salasõna on korrektsed';
 
   @override
   String get saveCredentials =>
@@ -58,10 +63,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String get masterPasswordException => 'Üldsalasõna on vale';
 
   @override
-  String get credentialInputException =>
-      'Sisestatud kasutajanimi või salasõna on vigane';
-
-  @override
   String get clientPassword => 'Kliendi salasõna';
 
   @override
@@ -73,9 +74,6 @@ class AppLocalizationsEt extends AppLocalizations {
   @override
   String get ignoreMissingCredentials =>
       'Kas enam ei näita seda sõnumit uuesti?';
-
-  @override
-  String get enterCredentials => 'Palun sisesta oma kasutajanimi ja salasõna';
 
   @override
   String get nameColumn => 'Nimi';
@@ -388,4 +386,7 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get passwordShareExpiration => 'Määra aegumiskuupäev';
+
+  @override
+  String get loginFlowTimeout => 'The login took too long and is expired';
 }

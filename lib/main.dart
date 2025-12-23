@@ -2,7 +2,7 @@
 import 'dart:async';
 
 // Flutter imports:
-import 'package:bitsdojo_window_v3/bitsdojo_window_v3.dart';
+import 'package:bitsdojo_window/bitsdojo_window.dart';
 import 'package:flutter/material.dart';
 
 // Package imports:
@@ -114,7 +114,7 @@ Future<StatelessWidget> myApp(bool initError) async {
       userListViewModel.initialize()
     ]);
 
-    viewState.isLoggedIn =
+    viewState.isLoggedInInApp = viewState.isLoggedInInNextcloud = 
         viewState.isURLReachable = configViewModel.loginSucceeded;
 
     final delegate = PasswordRouterDelegate(viewState);

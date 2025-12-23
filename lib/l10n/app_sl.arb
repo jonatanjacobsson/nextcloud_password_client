@@ -1,6 +1,6 @@
 {
-  "createLocalCopy": "Želite gesla shraniti lokalno?",
-  "@createLocalCopy": {
+  "saveLocalCopy": "Želite gesla shraniti lokalno?",
+  "@saveLocalCopy": {
     "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
   },
   "serverReached": "Strežnik je dosegljiv.",
@@ -19,17 +19,9 @@
   "@userName": {
     "description": "name of the login user"
   },
-  "enterPassword": "Vnesite geslo",
-  "@enterPassword": {
-    "description": "prompt to enter the password"
-  },
   "enterURL": "Vnesite URL naslov strežnika!",
   "@enterURL": {
     "description": "prompt that the user hast to enter the server URL."
-  },
-  "enterUserName": "Vnesite uporabniško ime",
-  "@enterUserName": {
-    "description": "prompt to enter the username"
   },
   "password": "geslo",
   "@password": {
@@ -354,14 +346,6 @@
   "cancel": "prekliči",
   "@cancel": {
     "description": "cancel"
-  },
-  "credentialInputException": "Vnesene poverilnice so napačne",
-  "@credentialInputException": {
-    "description": "the entered credentials are not valid"
-  },
-  "checkLogin": "Preverite, ali so poverilnice veljavne",
-  "@checkLogin": {
-    "description": "check wether the given credentials are valid or not"
   },
   "enterCredentials": "Prosimo, vnesite svoje poverilnice",
   "@enterCredentials": {

@@ -103,8 +103,8 @@
   "@accept": {
     "description": "accept"
   },
-  "createLocalCopy": "Kas salvestame salasõnad ka kohalikku arvutisse/seadmesse?",
-  "@createLocalCopy": {
+  "saveLocalCopy": "Kas salvestame salasõnad ka kohalikku arvutisse/seadmesse?",
+  "@saveLocalCopy": {
     "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
   },
   "serverNotReached": "Ühenduse loomine serveriga ei õnnestunud.",
@@ -123,21 +123,9 @@
   "@userName": {
     "description": "name of the login user"
   },
-  "enterUserName": "Sisesta oma kasutajanimi",
-  "@enterUserName": {
-    "description": "prompt to enter the username"
-  },
   "password": "Salasõna",
   "@password": {
     "description": "password"
-  },
-  "enterPassword": "Sisesta oma salasõna",
-  "@enterPassword": {
-    "description": "prompt to enter the password"
-  },
-  "checkLogin": "Palun kontrolli, kas kasutajanimi ja salasõna on korrektsed",
-  "@checkLogin": {
-    "description": "check wether the given credentials are valid or not"
   },
   "saveCredentials": "Kas soovid salvestada kasutajanime ja salasõna kohalikul andmekandjal?",
   "@saveCredentials": {
@@ -454,10 +442,6 @@
   "passwordShareExpiration": "Määra aegumiskuupäev",
   "@passwordShareExpiration": {
     "description": "Set expiration date of a share"
-  },
-  "credentialInputException": "Sisestatud kasutajanimi või salasõna on vigane",
-  "@credentialInputException": {
-    "description": "the entered credentials are not valid"
   },
   "clientPassword": "Kliendi salasõna",
   "@clientPassword": {

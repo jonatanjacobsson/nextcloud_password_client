@@ -9,7 +9,28 @@ class AppLocalizationsBr extends AppLocalizations {
   AppLocalizationsBr([String locale = 'br']) : super(locale);
 
   @override
-  String get createLocalCopy => 'Enrollañ ar ger-termen ent lec\'hel ?';
+  String get saveLocalCopy => 'Enrollañ ar ger-termen ent lec\'hel ?';
+
+  @override
+  String get saveViewState => 'Save view state?';
+
+  @override
+  String get ignore => 'Ignore';
+
+  @override
+  String get relogin => 'Relogin';
+
+  @override
+  String get saveConfig => 'Save configuration?';
+
+  @override
+  String get userName => 'Anv implijer';
+
+  @override
+  String get enterCredentials => 'Merkit hoc\'h anaouderioù';
+
+  @override
+  String get password => 'ger-tremen';
 
   @override
   String get serverReached => 'Diraezus eo ar servijer.';
@@ -22,21 +43,6 @@ class AppLocalizationsBr extends AppLocalizations {
 
   @override
   String get enterURL => 'Merkit chomlec\'h ar servijer !';
-
-  @override
-  String get userName => 'Anv implijer';
-
-  @override
-  String get enterUserName => 'Merkit hoc\'h anv implijer';
-
-  @override
-  String get password => 'ger-tremen';
-
-  @override
-  String get enterPassword => 'merkit ho ker-tremen';
-
-  @override
-  String get checkLogin => 'gwiriañ ha reizh eo an anaouderioù';
 
   @override
   String get saveCredentials => 'enrollañ an anaouderioù ent lec\'hel ?';
@@ -54,9 +60,6 @@ class AppLocalizationsBr extends AppLocalizations {
   String get masterPasswordException => 'Fall eo ar ger-tremen pennañ';
 
   @override
-  String get credentialInputException => 'Direizh eo an anaouderioù merket';
-
-  @override
   String get clientPassword => 'ger-tremen an arval';
 
   @override
@@ -68,9 +71,6 @@ class AppLocalizationsBr extends AppLocalizations {
   @override
   String get ignoreMissingCredentials =>
       'Paouez da ziskouez ar gemmennadenn-mañ ?';
-
-  @override
-  String get enterCredentials => 'Merkit hoc\'h anaouderioù';
 
   @override
   String get nameColumn => 'Anv';
@@ -386,4 +386,7 @@ class AppLocalizationsBr extends AppLocalizations {
 
   @override
   String get passwordShareExpiration => 'Set expiration date';
+
+  @override
+  String get loginFlowTimeout => 'The login took too long and is expired';
 }

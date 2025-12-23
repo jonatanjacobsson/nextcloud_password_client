@@ -7,16 +7,12 @@
   "@serverReached": {
     "description": "status message when the given URL could be reached."
   },
-  "enterUserName": "Inserisci il tuo nome utente",
-  "@enterUserName": {
-    "description": "prompt to enter the username"
-  },
   "password": "parola chiave",
   "@password": {
     "description": "password"
   },
-  "createLocalCopy": "salvare le password in locale?",
-  "@createLocalCopy": {
+  "saveLocalCopy": "salvare le password in locale?",
+  "@saveLocalCopy": {
     "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
   },
   "enterURL": "Inserisci l'indirizzo del server!",
@@ -31,14 +27,6 @@
   "@checkURLReachability": {
     "description": "check wether the server can be reached or not."
   },
-  "enterPassword": "Inserisci la tua password",
-  "@enterPassword": {
-    "description": "prompt to enter the password"
-  },
-  "checkLogin": "verificare se le credenziali sono valide",
-  "@checkLogin": {
-    "description": "check wether the given credentials are valid or not"
-  },
   "clientPassword": "password client",
   "@clientPassword": {
     "description": "password to secure the client itself"
@@ -46,10 +34,6 @@
   "enterClientPassword": "Inserisci la tua password client",
   "@enterClientPassword": {
     "description": "title for popup to enter the client password"
-  },
-  "credentialInputException": "Le credenziali inserite sono sbagliate",
-  "@credentialInputException": {
-    "description": "the entered credentials are not valid"
   },
   "clientPasswordException": "La password del client è sbagliata",
   "@clientPasswordException": {

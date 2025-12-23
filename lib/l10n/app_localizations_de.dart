@@ -9,7 +9,28 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
-  String get createLocalCopy => 'Passwörter lokal abspeichern?';
+  String get saveLocalCopy => 'Passwörter lokal abspeichern?';
+
+  @override
+  String get saveViewState => 'Oberflächenstatus abspeichern?';
+
+  @override
+  String get ignore => 'Ignorieren';
+
+  @override
+  String get relogin => 'Erneut anmelden';
+
+  @override
+  String get saveConfig => 'Konfiguration abspeichern?';
+
+  @override
+  String get userName => 'username';
+
+  @override
+  String get enterCredentials => 'Bitte Anmeldedaten eingeben';
+
+  @override
+  String get password => 'password';
 
   @override
   String get serverReached => 'Der Server konnte erreicht werden.';
@@ -23,21 +44,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get enterURL => 'Gebe die Serveradresse ein!';
-
-  @override
-  String get userName => 'Benutzername';
-
-  @override
-  String get enterUserName => 'Benutzernamen eingeben';
-
-  @override
-  String get password => 'Passwort';
-
-  @override
-  String get enterPassword => 'Passwort eingeben';
-
-  @override
-  String get checkLogin => 'Prüfe, ob die Anmeldedaten korrekt sind';
 
   @override
   String get saveCredentials => 'Anmeldedaten lokal abspeichern?';
@@ -55,10 +61,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get masterPasswordException => 'Das Masterpasswort ist ungültig';
 
   @override
-  String get credentialInputException =>
-      'Die eingegebenen Anmeldedaten sind nicht korrekt';
-
-  @override
   String get clientPassword => 'Client-Passwort (optional)';
 
   @override
@@ -69,9 +71,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get ignoreMissingCredentials => 'Diese Meldung nicht mehr anzeigen?';
-
-  @override
-  String get enterCredentials => 'Bitte Anmeldedaten eingeben';
 
   @override
   String get nameColumn => 'Name';
@@ -387,4 +386,8 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get passwordShareExpiration => 'Ablaufdatm setzen';
+
+  @override
+  String get loginFlowTimeout =>
+      'Der Login hat zu lange gedauert und ist abgelaufen';
 }
