@@ -59,7 +59,16 @@ class NextcloudProvider {
       Map<String,List<FolderViewModel>> folderViewModels = context.read<FolderListViewModel>().folderViewModels;
       Map<String, List<PasswordViewModel>> passwordViewModels = context.read<PasswordListViewModel>().passwordViewModels;
       
-      if (((userName.isNotEmpty && password.isNotEmpty) &&
+    ConfigViewModel configViewModel = context.read<ConfigViewModel>();
+    CredentialsViewModel credentialsViewModel =
+        context.read<CredentialsViewModel>();
+
+    url = apiProtocol + configViewModel.serverURL;
+    userName = credentialsViewModel.userName;
+    password = credentialsViewModel.password;
+    session = configViewModel.session;
+
+      if (((userName.isNotEmpty && password.isNotEmpty) ||
            (folderViewModels.isEmpty && passwordViewModels.isEmpty)) &&
           !context.read<ViewState>().inEditMode) {
 
@@ -185,11 +194,11 @@ class NextcloudProvider {
     password = credentialsViewModel.password;
     session = configViewModel.session;
     viewState.isLoggedInInNextcloud = false;
-    viewState.isLoggedInInApp = false;
+    //viewState.isLoggedInInApp = false;
     bool ignoreMessage = viewState.ignoreMissingCredentials;
     
-    while ( !viewState.isLoggedInInApp || ignoreMessage == false ) {
-
+    //while ( !viewState.isLoggedInInApp || ignoreMessage == false ) {
+while(false){
       await CredentialDialogue.showCredentialsDialogue(context);
 
       ignoreMessage = viewState.ignoreMissingCredentials;
@@ -333,6 +342,7 @@ class NextcloudProvider {
     NextcloudProvider.password = context.read<CredentialsViewModel>().password;
     NextcloudProvider.session = context.read<ConfigViewModel>().session;
     context.read<ViewState>().isLoggedInInNextcloud = true;
+    context.read<ViewState>().relogin = false;
   }
   
 }
