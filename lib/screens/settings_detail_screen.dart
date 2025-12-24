@@ -23,12 +23,12 @@ Widget settingsDetailScreen(
     
     case SettingsItems.login:
     
-      return TextButton(
+      return Expanded(child: TextButton(
         onPressed: () {
           context.read<ViewState>().handleLogout(context);
         },
         child: Text(AppLocalizations.of(context)!.logout),
-      );
+      ));
 
     case SettingsItems.system:
       
@@ -85,7 +85,8 @@ Widget settingsDetailScreen(
     case SettingsItems.about:
   
       return Text(AppLocalizations.of(context)!.about);
-  
+    default:
+    return Text(AppLocalizations.of(context)!.about);
   }
 
 }
