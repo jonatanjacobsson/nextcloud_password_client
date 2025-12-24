@@ -1,5 +1,7 @@
 // Flutter imports:
 import 'package:flutter/material.dart';
+import 'package:locale_switcher/locale_switcher.dart';
+import 'package:nextcloud_password_client/l10n/app_localizations.dart';
 
 // Package imports:
 import 'package:provider/provider.dart';
@@ -39,6 +41,8 @@ class LoginScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
           children: [
+            LocaleSwitcher.menu(
+                  title: AppLocalizations.of(context)!.languageSelection),
             SizedBox(width: 360, child: serverConnection(context)),
             if (context.watch<ViewState>().isURLReachable) ...[
               SizedBox(

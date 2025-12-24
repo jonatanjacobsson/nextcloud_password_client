@@ -12,42 +12,63 @@ import 'package:nextcloud_password_client/screens/settings_topic_list.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 
 Widget getSettings(BuildContext context) {
-  SettingsItems selectedSetting =
-      context.watch<ViewState>().selectedSettingsItem;
+  SettingsItems selectedSetting = context
+      .watch<ViewState>()
+      .selectedSettingsItem;
 
-  MultiSplitViewController settingsSplitController =
-      MultiSplitViewController(areas: [Area(size: 0.3), Area(size: 0.3)]);
+  MultiSplitViewController settingsSplitController = MultiSplitViewController(
+    areas: [
+      Area(
+        min: 100.0,
+        id: 1,
+        builder: (context, area) => settingsTopicList(context),
+      ),
+      Area(
+        min: 200.0,
+        id: 2,
+        builder: (context, area) =>
+            settingsDetailScreen(context, selectedSetting),
+      ),
+    ],
+  );
 
   MultiSplitView settingsSplitView = MultiSplitView(
-    initialAreas: [Area(min: 0.1, 
-                        data: [
-                              settingsTopicList(context),
-                              settingsDetailScreen(context, selectedSetting)
-                              ])],
+    resizable: true,
+    initialAreas: [
+      Area(
+        min: 100.0,
+        id: 1,
+        builder: (context, area) => settingsTopicList(context),
+      ),
+      Area(
+        min: 200.0,
+        id: 2,
+        builder: (context, area) =>
+            settingsDetailScreen(context, selectedSetting),
+      ),
+    ],
     axis: Axis.horizontal,
     controller: settingsSplitController,
   );
 
   MultiSplitViewTheme settingsSplitTheme = MultiSplitViewTheme(
-      data: MultiSplitViewThemeData(
-          dividerThickness: 1,
-          dividerPainter: DividerPainters.background(color: Colors.white)),
-      child: settingsSplitView);
+    data: MultiSplitViewThemeData(
+      dividerThickness: 1,
+      dividerPainter: DividerPainters.background(animationEnabled:false, color: Colors.black, highlightedColor: Colors.white),
+    ),
+    child: settingsSplitView,
+  );
 
   return Column(
     children: [
       Container(
         height: 50,
         decoration: const BoxDecoration(
-          border: Border(
-            bottom: BorderSide(width: 1.0, color: Colors.white),
-          ),
+          border: Border(bottom: BorderSide(width: 1.0, color: Colors.black)),
         ),
         child: Row(
           children: [
-            const Expanded(
-              child: Text("Title"),
-            ),
+            const Expanded(child: Text("Title")),
             FloatingActionButton(
               backgroundColor: Colors.transparent,
               foregroundColor: Colors.white,
@@ -59,9 +80,7 @@ Widget getSettings(BuildContext context) {
           ],
         ),
       ),
-      Expanded(
-        child: settingsSplitTheme,
-      ),
+      Expanded(child: settingsSplitTheme),
     ],
   );
 }

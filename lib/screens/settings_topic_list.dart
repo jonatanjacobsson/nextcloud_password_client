@@ -17,7 +17,7 @@ Widget settingsTopicList(BuildContext context) {
     AppLocalizations.of(context)!.about
   ];
 
-  return ListView.builder(
+  return Expanded(child: ListView.builder(
     itemCount: settingsItemsList.length,
     itemBuilder: (BuildContext context, int index) {
       return ListTile(
@@ -28,5 +28,6 @@ Widget settingsTopicList(BuildContext context) {
         ),
       );
     },
+  ),
   );
 }
