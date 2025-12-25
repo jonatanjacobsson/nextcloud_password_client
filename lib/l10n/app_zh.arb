@@ -1,462 +1,482 @@
 {
-  "clientPasswordException": "客户端密码错误",
-  "@clientPasswordException": {
-    "description": "the entered client password is not valid"
-  },
-  "enterMasterPassword": "请输入您的主密码",
-  "@enterMasterPassword": {
-    "description": "title for popup to enter the masterpassword"
-  },
-  "confirmRevisionText": "是否要还原此版本？",
-  "@confirmRevisionText": {
-    "description": "Main text for dialogue to confirm restoring password to chosen revision"
-  },
-  "saveLocalCopy": "在本地保存密码？",
-  "@saveLocalCopy": {
-    "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
-  },
-  "continueText": "继续",
-  "@continueText": {},
-  "serverReached": "可以访问服务器。",
-  "@serverReached": {
-    "description": "status message when the given URL could be reached."
-  },
-  "serverNotReached": "无法访问服务器。",
-  "@serverNotReached": {
-    "description": "status message when the given URL could not be reached."
-  },
-  "checkURLReachability": "检查服务器是否可以访问。",
-  "@checkURLReachability": {
-    "description": "check wether the server can be reached or not."
-  },
-  "enterURL": "请输入服务器地址！",
-  "@enterURL": {
-    "description": "prompt that the user hast to enter the server URL."
-  },
-  "password": "密码",
-  "@password": {
-    "description": "password"
-  },
-  "saveCredentials": "在本地保存凭据？",
-  "@saveCredentials": {
-    "description": "checkbox if the user wants to save the credentials on local hard drive"
-  },
-  "saveMasterPassword": "保存主密码？",
-  "@saveMasterPassword": {
-    "description": "label for the checkbox if the master password shall be saved"
-  },
-  "masterPasswordException": "主密码错误",
-  "@masterPasswordException": {
-    "description": "the entered masterpassword is not valid"
-  },
-  "clientPassword": "客户端密码",
-  "@clientPassword": {
-    "description": "password to secure the client itself"
-  },
-  "enterClientPassword": "请输入您的客户端密码",
-  "@enterClientPassword": {
-    "description": "title for popup to enter the client password"
-  },
-  "ignoreMissingCredentials": "不再显示此消息？",
-  "@ignoreMissingCredentials": {
-    "description": "ignore missing credentials and work with local data if available"
-  },
-  "enterCredentials": "请输入您的凭据",
-  "@enterCredentials": {
-    "description": "title for popup to enter the credentials"
-  },
-  "nameColumn": "名称",
-  "@nameColumn": {},
-  "usernameColumn": "用户",
-  "@usernameColumn": {
-    "description": "User for the password"
-  },
-  "passwordColumn": "密码",
-  "@passwordColumn": {
-    "description": "the password itself"
-  },
-  "detailsColumn": "详情",
-  "@detailsColumn": {
-    "description": "Details to the password"
-  },
-  "notesColumn": "备注",
-  "@notesColumn": {
-    "description": "Notes to the password"
-  },
-  "revisionColumn": "修改",
-  "@revisionColumn": {
-    "description": "Revisions to the password"
-  },
-  "sharedColumn": "共享",
-  "@sharedColumn": {
-    "description": "Is the password shared with other users"
-  },
-  "statusColumn": "状态",
-  "@statusColumn": {
-    "description": "The passwords security status (secure, unsecure...)"
-  },
-  "systemMenu": "系统",
-  "@systemMenu": {
-    "description": "String for the menu bar to display system"
-  },
-  "systemMenuTooltip": "系统相关主题菜单",
-  "@systemMenuTooltip": {
-    "description": "Tooltip for menuButton for system related topics"
-  },
-  "settingsMenuItem": "设置",
-  "@settingsMenuItem": {
-    "description": "String for the menu item to display settings"
-  },
-  "helpMenu": "帮助",
-  "@helpMenu": {},
-  "helpMenuTooltip": "获取帮助和更多信息",
-  "@helpMenuTooltip": {
-    "description": "Tooltip for menuButton for help and further information"
-  },
-  "onlineHelpMenuItem": "在线帮助",
-  "@onlineHelpMenuItem": {
-    "description": "String for the menu item to display Online-Help"
-  },
-  "donationMenuItem": "捐赠",
-  "@donationMenuItem": {
-    "description": "String for the menu item to display Donate"
-  },
-  "aboutMenuItem": "关于",
-  "@aboutMenuItem": {
-    "description": "String for the menu item to display About"
-  },
-  "accept": "接受",
-  "@accept": {
-    "description": "accept"
-  },
-  "logout": "登出",
-  "@logout": {
-    "description": "logout from server"
-  },
-  "syncRate": "同步间隔",
-  "@syncRate": {
-    "description": "time between object retrieval from server"
-  },
-  "save": "保存",
-  "@save": {
-    "description": "save"
-  },
-  "about": "关于",
-  "@about": {
-    "description": "about the app"
-  },
-  "recent": "最近用过",
-  "@recent": {
-    "description": "recently used passwords"
-  },
-  "all": "全部",
-  "@all": {
-    "description": "all passwords"
-  },
-  "favorites": "收藏",
-  "@favorites": {
-    "description": "favorites passwords"
-  },
-  "shared": "共享",
-  "@shared": {
-    "description": "shared passwords"
-  },
-  "tags": "标签",
-  "@tags": {
-    "description": "tags of passwords"
-  },
-  "security": "安全",
-  "@security": {
-    "description": "security level of passwords"
-  },
-  "secure": "安全",
-  "@secure": {
-    "description": "security level 'secure' of passwords"
-  },
-  "weak": "较弱",
-  "@weak": {
-    "description": "security level 'weak' of passwords"
-  },
-  "breached": "泄露",
-  "@breached": {
-    "description": "security level 'breached' of passwords"
-  },
-  "sharedWithYou": "与您共享",
-  "@sharedWithYou": {
-    "description": "passwords someone shared with you"
-  },
-  "sharedByYou": "由您共享",
-  "@sharedByYou": {
-    "description": "passwords you shared with someone"
-  },
-  "passwords": "密码",
-  "@passwords": {
-    "description": "passwords"
-  },
-  "subfolder": "子文件夹",
-  "@subfolder": {
-    "description": "subfolder"
-  },
-  "dark": "深色",
-  "@dark": {
-    "description": "dark theme"
-  },
-  "light": "浅色",
-  "@light": {
-    "description": "light theme"
-  },
-  "custom": "自定义",
-  "@custom": {
-    "description": "custom theme"
-  },
-  "expired": "不安全（已过期）",
-  "@expired": {
-    "description": "the password is unsecure because it has not been changed in a long time"
-  },
-  "duplicate": "不安全（重复）",
-  "@duplicate": {
-    "description": "the password is unsecure because it already use elsewhere"
-  },
-  "noEncryption": "没有加密",
-  "@noEncryption": {},
-  "serverEncryption": "服务器加密",
-  "@serverEncryption": {
-    "description": "server encryption"
-  },
-  "clientEncryption": "客户端加密",
-  "@clientEncryption": {
-    "description": "client encryption"
-  },
-  "id": "ID",
-  "@id": {
-    "description": "ID"
-  },
-  "lastEdited": "最后编辑",
-  "@lastEdited": {
-    "description": "last edited"
-  },
-  "ssev1r2": "SSEv1r2 简单加密（第 2 代）",
-  "@ssev1r2": {
-    "description": "SSEv1r2 Simple encryption (Gen. 2)"
-  },
-  "ssev2": "SSEv2 高级加密（SSE V2）",
-  "@ssev2": {
-    "description": "SSEv2 Advanced encryption (SSE V2)"
-  },
-  "themes": "主题",
-  "@themes": {
-    "description": "themes"
-  },
-  "login": "登录",
-  "@login": {
-    "description": "login"
-  },
-  "general": "常规",
-  "@general": {
-    "description": "general password details"
-  },
-  "share": "共享（仅在线）",
-  "@share": {
-    "description": "manage password shares"
-  },
-  "tagMenu": "标签选项",
-  "@tagMenu": {
-    "description": "menu for tag options"
-  },
-  "folderRemoteUpdateError": "无法远程更新文件夹。",
-  "@folderRemoteUpdateError": {
-    "description": "the folder could not be updated by the api."
-  },
-  "passwordMenu": "密码选项",
-  "@passwordMenu": {
-    "description": "menu for password options"
-  },
-  "folderMenu": "文件夹选项",
-  "@folderMenu": {
-    "description": "menu for folder options"
-  },
-  "createPassword": "创建密码",
-  "@createPassword": {
-    "description": "menu entry for creating a password"
-  },
-  "editPassword": "编辑密码",
-  "@editPassword": {
-    "description": "menu entry for editing a password"
-  },
-  "deletePassword": "删除密码",
-  "@deletePassword": {
-    "description": "menu entry for deleting a password"
-  },
-  "createFolder": "创建文件夹",
-  "@createFolder": {
-    "description": "menu entry for creating a folder"
-  },
-  "editFolder": "编辑文件夹",
-  "@editFolder": {
-    "description": "menu entry for editing a folder"
-  },
-  "deleteFolder": "删除文件夹",
-  "@deleteFolder": {
-    "description": "menu entry for deleting a folder"
-  },
-  "tag": "标签",
-  "@tag": {
-    "description": "tag"
-  },
-  "editTag": "编辑标签",
-  "@editTag": {
-    "description": "menu entry for editing a tag"
-  },
-  "createTag": "创建标签",
-  "@createTag": {
-    "description": "menu entry for creating a tag"
-  },
-  "initError": "初始化应用时出错！",
-  "@initError": {
-    "description": "There was an error initializing the app. Mostly because of missing dependencies."
-  },
-  "installationInstructionGeneral": "请按照安装说明操作！",
-  "@installationInstructionGeneral": {
-    "description": "Follow installation instruction to get the app running"
-  },
-  "installationInstructionLinux": "请安装 libsodium、libsecret、libjsoncpp 和 asecret-service！",
-  "@installationInstructionLinux": {
-    "description": "Install libsodium, libsecret, libjsoncpp and a secret-service"
-  },
-  "installationInstructionMacOS": "请安装 libsodium！",
-  "@installationInstructionMacOS": {
-    "description": "Install libsodium"
-  },
-  "confirmRevisionTitle": "还原版本？",
-  "@confirmRevisionTitle": {
-    "description": "Title for dialogue to confirm restoring password to chosen revision"
-  },
-  "restore": "还原",
-  "@restore": {
-    "description": "button for dialouge to restore password to revision"
-  },
-  "cancel": "取消",
-  "@cancel": {
-    "description": "cancel"
-  },
-  "create": "创建",
-  "@create": {
-    "description": "create"
-  },
-  "folderName": "文件夹名称",
-  "@folderName": {
-    "description": "name of the folder"
-  },
-  "languageSelection": "选择语言",
-  "@languageSelection": {
-    "description": "Title for language selection"
-  },
-  "searchPassword": "搜索密码",
-  "@searchPassword": {
-    "description": "Label for password search input field"
-  },
-  "searchUser": "搜索用户",
-  "@searchUser": {
-    "description": "Label for the user search field"
-  },
-  "passwordSharedWithYou": "与您共享此密码",
-  "@passwordSharedWithYou": {
-    "description": "text for the password share information"
-  },
-  "parentFolder": "上级文件夹",
-  "@parentFolder": {
-    "description": "text for the selection of the parent folder"
-  },
-  "folderNotEditable": "无法编辑根文件夹。",
-  "@folderNotEditable": {
-    "description": "Notification if the user wants to edit the root folde"
-  },
-  "folderNotDeletable": "无法删除根文件夹。",
-  "@folderNotDeletable": {
-    "description": "Notification if the user wants to edit the root folde"
-  },
-  "notYetImplemented": "尚未实现。",
-  "@notYetImplemented": {
-    "description": "Notification if some logic is not yet implemented."
-  },
-  "folderRemoteDeletionError": "无法远程删除此文件夹。 ",
-  "@folderRemoteDeletionError": {
-    "description": "The folder could not be deleted by the API."
-  },
-  "rootFolderDeletionError": "无法删除根文件夹。",
-  "@rootFolderDeletionError": {
-    "description": "The root folder can and may not be deleted!"
-  },
-  "passwordShareAllowSharing": "允许接收用户共享密码（当前拒绝）。",
-  "@passwordShareAllowSharing": {
-    "description": "The password is currenly not shareable and will be, after the button is pressed"
-  },
-  "passwordShareDenySharing": "拒绝接收用户共享密码（当前允许）。",
-  "@passwordShareDenySharing": {
-    "description": "The password is currenly shareable and won't be, after the button is pressed"
-  },
-  "deletePasswordShare": "删除共享",
-  "@deletePasswordShare": {
-    "description": "Stop sharing the password"
-  },
-  "passwordShareExpiration": "设置到期日期",
-  "@passwordShareExpiration": {
-    "description": "Set expiration date of a share"
-  },
-  "userName": "用户名",
-  "@userName": {
-    "description": "name of the login user"
-  },
-  "urlColumn": "URL",
-  "@urlColumn": {
-    "description": "Url to the website of the password"
-  },
-  "folder": "文件夹",
-  "@folder": {
-    "description": "folder"
-  },
-  "localChangesOverwriteHint": "更改保存在本地，可能会在某个时候再次从服务器覆盖！",
-  "@localChangesOverwriteHint": {
-    "description": "the change could not be processed by the api. Eventually the local changes will be overwritten when data is received from server in background process"
-  },
-  "reportIssueMenuItem": "报告问题",
-  "@reportIssueMenuItem": {
-    "description": "String for the menu item to display Report an issue"
-  },
-  "passwordRemoteUpdateError": "无法远程更新密码。",
-  "@passwordRemoteUpdateError": {
-    "description": "the password could not be updated by the api."
-  },
-  "passwordShareAllowEditing": "允许接收用户编辑密码（当前拒绝）。",
-  "@passwordShareAllowEditing": {
-    "description": "The password is currenly not editable and will be, after the button is pressed"
-  },
-  "addTag": "添加标签",
-  "@addTag": {
-    "description": "add tag to password"
-  },
-  "deleteTag": "删除标签",
-  "@deleteTag": {
-    "description": "menu entry for deleting a tag"
-  },
-  "created": "已创建",
-  "@created": {
-    "description": "created"
-  },
-  "statistics": "统计信息",
-  "@statistics": {
-    "description": "statistical password details"
-  },
-  "passwordShareDenyEditing": "拒绝接收用户编辑密码（当前允许）。",
-  "@passwordShareDenyEditing": {
-    "description": "The password is currenly editable and won't be, after the button is pressed"
-  },
-  "sse1r1": "SSEv1r1 简单加密（第 1 代）",
-  "@sse1r1": {
-    "description": "SSEv1r1 Simple encryption (Gen. 1)"
-  },
-  "installationInstructionWindows": "在 C:\\Windows\\System32 安装 libsodium",
-  "@installationInstructionWindows": {
-    "description": "Install libsodium in C:\\Windows\\System32"
-  }
+    "clientPasswordException": "客户端密码错误",
+    "@clientPasswordException": {
+        "description": "the entered client password is not valid"
+    },
+    "enterMasterPassword": "请输入您的主密码",
+    "@enterMasterPassword": {
+        "description": "title for popup to enter the masterpassword"
+    },
+    "confirmRevisionText": "是否要还原此版本？",
+    "@confirmRevisionText": {
+        "description": "Main text for dialogue to confirm restoring password to chosen revision"
+    },
+    "saveLocalCopy": "在本地保存密码？",
+    "@saveLocalCopy": {
+        "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
+    },
+    "continueText": "继续",
+    "@continueText": {},
+    "serverReached": "可以访问服务器。",
+    "@serverReached": {
+        "description": "status message when the given URL could be reached."
+    },
+    "serverNotReached": "无法访问服务器。",
+    "@serverNotReached": {
+        "description": "status message when the given URL could not be reached."
+    },
+    "checkURLReachability": "检查服务器是否可以访问。",
+    "@checkURLReachability": {
+        "description": "check wether the server can be reached or not."
+    },
+    "enterURL": "请输入服务器地址！",
+    "@enterURL": {
+        "description": "prompt that the user hast to enter the server URL."
+    },
+    "password": "密码",
+    "@password": {
+        "description": "password"
+    },
+    "saveCredentials": "在本地保存凭据？",
+    "@saveCredentials": {
+        "description": "checkbox if the user wants to save the credentials on local hard drive"
+    },
+    "saveMasterPassword": "保存主密码？",
+    "@saveMasterPassword": {
+        "description": "label for the checkbox if the master password shall be saved"
+    },
+    "masterPasswordException": "主密码错误",
+    "@masterPasswordException": {
+        "description": "the entered masterpassword is not valid"
+    },
+    "clientPassword": "客户端密码",
+    "@clientPassword": {
+        "description": "password to secure the client itself"
+    },
+    "enterClientPassword": "请输入您的客户端密码",
+    "@enterClientPassword": {
+        "description": "title for popup to enter the client password"
+    },
+    "ignoreMissingCredentials": "不再显示此消息？",
+    "@ignoreMissingCredentials": {
+        "description": "ignore missing credentials and work with local data if available"
+    },
+    "enterCredentials": "请输入您的凭据",
+    "@enterCredentials": {
+        "description": "title for popup to enter the credentials"
+    },
+    "nameColumn": "名称",
+    "@nameColumn": {},
+    "usernameColumn": "用户",
+    "@usernameColumn": {
+        "description": "User for the password"
+    },
+    "passwordColumn": "密码",
+    "@passwordColumn": {
+        "description": "the password itself"
+    },
+    "detailsColumn": "详情",
+    "@detailsColumn": {
+        "description": "Details to the password"
+    },
+    "notesColumn": "备注",
+    "@notesColumn": {
+        "description": "Notes to the password"
+    },
+    "revisionColumn": "修改",
+    "@revisionColumn": {
+        "description": "Revisions to the password"
+    },
+    "sharedColumn": "共享",
+    "@sharedColumn": {
+        "description": "Is the password shared with other users"
+    },
+    "statusColumn": "状态",
+    "@statusColumn": {
+        "description": "The passwords security status (secure, unsecure...)"
+    },
+    "systemMenu": "系统",
+    "@systemMenu": {
+        "description": "String for the menu bar to display system"
+    },
+    "systemMenuTooltip": "系统相关主题菜单",
+    "@systemMenuTooltip": {
+        "description": "Tooltip for menuButton for system related topics"
+    },
+    "settingsMenuItem": "设置",
+    "@settingsMenuItem": {
+        "description": "String for the menu item to display settings"
+    },
+    "helpMenu": "帮助",
+    "@helpMenu": {},
+    "helpMenuTooltip": "获取帮助和更多信息",
+    "@helpMenuTooltip": {
+        "description": "Tooltip for menuButton for help and further information"
+    },
+    "onlineHelpMenuItem": "在线帮助",
+    "@onlineHelpMenuItem": {
+        "description": "String for the menu item to display Online-Help"
+    },
+    "donationMenuItem": "捐赠",
+    "@donationMenuItem": {
+        "description": "String for the menu item to display Donate"
+    },
+    "aboutMenuItem": "关于",
+    "@aboutMenuItem": {
+        "description": "String for the menu item to display About"
+    },
+    "accept": "接受",
+    "@accept": {
+        "description": "accept"
+    },
+    "logout": "登出",
+    "@logout": {
+        "description": "logout from server"
+    },
+    "syncRate": "同步间隔",
+    "@syncRate": {
+        "description": "time between object retrieval from server"
+    },
+    "save": "保存",
+    "@save": {
+        "description": "save"
+    },
+    "about": "关于",
+    "@about": {
+        "description": "about the app"
+    },
+    "recent": "最近用过",
+    "@recent": {
+        "description": "recently used passwords"
+    },
+    "all": "全部",
+    "@all": {
+        "description": "all passwords"
+    },
+    "favorites": "收藏",
+    "@favorites": {
+        "description": "favorites passwords"
+    },
+    "shared": "共享",
+    "@shared": {
+        "description": "shared passwords"
+    },
+    "tags": "标签",
+    "@tags": {
+        "description": "tags of passwords"
+    },
+    "security": "安全",
+    "@security": {
+        "description": "security level of passwords"
+    },
+    "secure": "安全",
+    "@secure": {
+        "description": "security level 'secure' of passwords"
+    },
+    "weak": "较弱",
+    "@weak": {
+        "description": "security level 'weak' of passwords"
+    },
+    "breached": "泄露",
+    "@breached": {
+        "description": "security level 'breached' of passwords"
+    },
+    "sharedWithYou": "与您共享",
+    "@sharedWithYou": {
+        "description": "passwords someone shared with you"
+    },
+    "sharedByYou": "由您共享",
+    "@sharedByYou": {
+        "description": "passwords you shared with someone"
+    },
+    "passwords": "密码",
+    "@passwords": {
+        "description": "passwords"
+    },
+    "subfolder": "子文件夹",
+    "@subfolder": {
+        "description": "subfolder"
+    },
+    "dark": "深色",
+    "@dark": {
+        "description": "dark theme"
+    },
+    "light": "浅色",
+    "@light": {
+        "description": "light theme"
+    },
+    "custom": "自定义",
+    "@custom": {
+        "description": "custom theme"
+    },
+    "expired": "不安全（已过期）",
+    "@expired": {
+        "description": "the password is unsecure because it has not been changed in a long time"
+    },
+    "duplicate": "不安全（重复）",
+    "@duplicate": {
+        "description": "the password is unsecure because it already use elsewhere"
+    },
+    "noEncryption": "没有加密",
+    "@noEncryption": {},
+    "serverEncryption": "服务器加密",
+    "@serverEncryption": {
+        "description": "server encryption"
+    },
+    "clientEncryption": "客户端加密",
+    "@clientEncryption": {
+        "description": "client encryption"
+    },
+    "id": "ID",
+    "@id": {
+        "description": "ID"
+    },
+    "lastEdited": "最后编辑",
+    "@lastEdited": {
+        "description": "last edited"
+    },
+    "ssev1r2": "SSEv1r2 简单加密（第 2 代）",
+    "@ssev1r2": {
+        "description": "SSEv1r2 Simple encryption (Gen. 2)"
+    },
+    "ssev2": "SSEv2 高级加密（SSE V2）",
+    "@ssev2": {
+        "description": "SSEv2 Advanced encryption (SSE V2)"
+    },
+    "themes": "主题",
+    "@themes": {
+        "description": "themes"
+    },
+    "login": "登录",
+    "@login": {
+        "description": "login"
+    },
+    "general": "常规",
+    "@general": {
+        "description": "general password details"
+    },
+    "share": "共享（仅在线）",
+    "@share": {
+        "description": "manage password shares"
+    },
+    "tagMenu": "标签选项",
+    "@tagMenu": {
+        "description": "menu for tag options"
+    },
+    "folderRemoteUpdateError": "无法远程更新文件夹。",
+    "@folderRemoteUpdateError": {
+        "description": "the folder could not be updated by the api."
+    },
+    "passwordMenu": "密码选项",
+    "@passwordMenu": {
+        "description": "menu for password options"
+    },
+    "folderMenu": "文件夹选项",
+    "@folderMenu": {
+        "description": "menu for folder options"
+    },
+    "createPassword": "创建密码",
+    "@createPassword": {
+        "description": "menu entry for creating a password"
+    },
+    "editPassword": "编辑密码",
+    "@editPassword": {
+        "description": "menu entry for editing a password"
+    },
+    "deletePassword": "删除密码",
+    "@deletePassword": {
+        "description": "menu entry for deleting a password"
+    },
+    "createFolder": "创建文件夹",
+    "@createFolder": {
+        "description": "menu entry for creating a folder"
+    },
+    "editFolder": "编辑文件夹",
+    "@editFolder": {
+        "description": "menu entry for editing a folder"
+    },
+    "deleteFolder": "删除文件夹",
+    "@deleteFolder": {
+        "description": "menu entry for deleting a folder"
+    },
+    "tag": "标签",
+    "@tag": {
+        "description": "tag"
+    },
+    "editTag": "编辑标签",
+    "@editTag": {
+        "description": "menu entry for editing a tag"
+    },
+    "createTag": "创建标签",
+    "@createTag": {
+        "description": "menu entry for creating a tag"
+    },
+    "initError": "初始化应用时出错！",
+    "@initError": {
+        "description": "There was an error initializing the app. Mostly because of missing dependencies."
+    },
+    "installationInstructionGeneral": "请按照安装说明操作！",
+    "@installationInstructionGeneral": {
+        "description": "Follow installation instruction to get the app running"
+    },
+    "installationInstructionLinux": "请安装 libsodium、libsecret、libjsoncpp 和 asecret-service！",
+    "@installationInstructionLinux": {
+        "description": "Install libsodium, libsecret, libjsoncpp and a secret-service"
+    },
+    "installationInstructionMacOS": "请安装 libsodium！",
+    "@installationInstructionMacOS": {
+        "description": "Install libsodium"
+    },
+    "confirmRevisionTitle": "还原版本？",
+    "@confirmRevisionTitle": {
+        "description": "Title for dialogue to confirm restoring password to chosen revision"
+    },
+    "restore": "还原",
+    "@restore": {
+        "description": "button for dialouge to restore password to revision"
+    },
+    "cancel": "取消",
+    "@cancel": {
+        "description": "cancel"
+    },
+    "create": "创建",
+    "@create": {
+        "description": "create"
+    },
+    "folderName": "文件夹名称",
+    "@folderName": {
+        "description": "name of the folder"
+    },
+    "languageSelection": "选择语言",
+    "@languageSelection": {
+        "description": "Title for language selection"
+    },
+    "searchPassword": "搜索密码",
+    "@searchPassword": {
+        "description": "Label for password search input field"
+    },
+    "searchUser": "搜索用户",
+    "@searchUser": {
+        "description": "Label for the user search field"
+    },
+    "passwordSharedWithYou": "与您共享此密码",
+    "@passwordSharedWithYou": {
+        "description": "text for the password share information"
+    },
+    "parentFolder": "上级文件夹",
+    "@parentFolder": {
+        "description": "text for the selection of the parent folder"
+    },
+    "folderNotEditable": "无法编辑根文件夹。",
+    "@folderNotEditable": {
+        "description": "Notification if the user wants to edit the root folde"
+    },
+    "folderNotDeletable": "无法删除根文件夹。",
+    "@folderNotDeletable": {
+        "description": "Notification if the user wants to edit the root folde"
+    },
+    "notYetImplemented": "尚未实现。",
+    "@notYetImplemented": {
+        "description": "Notification if some logic is not yet implemented."
+    },
+    "folderRemoteDeletionError": "无法远程删除此文件夹。 ",
+    "@folderRemoteDeletionError": {
+        "description": "The folder could not be deleted by the API."
+    },
+    "rootFolderDeletionError": "无法删除根文件夹。",
+    "@rootFolderDeletionError": {
+        "description": "The root folder can and may not be deleted!"
+    },
+    "passwordShareAllowSharing": "允许接收用户共享密码（当前拒绝）。",
+    "@passwordShareAllowSharing": {
+        "description": "The password is currenly not shareable and will be, after the button is pressed"
+    },
+    "passwordShareDenySharing": "拒绝接收用户共享密码（当前允许）。",
+    "@passwordShareDenySharing": {
+        "description": "The password is currenly shareable and won't be, after the button is pressed"
+    },
+    "deletePasswordShare": "删除共享",
+    "@deletePasswordShare": {
+        "description": "Stop sharing the password"
+    },
+    "passwordShareExpiration": "设置到期日期",
+    "@passwordShareExpiration": {
+        "description": "Set expiration date of a share"
+    },
+    "userName": "用户名",
+    "@userName": {
+        "description": "name of the login user"
+    },
+    "urlColumn": "URL",
+    "@urlColumn": {
+        "description": "Url to the website of the password"
+    },
+    "folder": "文件夹",
+    "@folder": {
+        "description": "folder"
+    },
+    "localChangesOverwriteHint": "更改保存在本地，可能会在某个时候再次从服务器覆盖！",
+    "@localChangesOverwriteHint": {
+        "description": "the change could not be processed by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+    },
+    "reportIssueMenuItem": "报告问题",
+    "@reportIssueMenuItem": {
+        "description": "String for the menu item to display Report an issue"
+    },
+    "passwordRemoteUpdateError": "无法远程更新密码。",
+    "@passwordRemoteUpdateError": {
+        "description": "the password could not be updated by the api."
+    },
+    "passwordShareAllowEditing": "允许接收用户编辑密码（当前拒绝）。",
+    "@passwordShareAllowEditing": {
+        "description": "The password is currenly not editable and will be, after the button is pressed"
+    },
+    "addTag": "添加标签",
+    "@addTag": {
+        "description": "add tag to password"
+    },
+    "deleteTag": "删除标签",
+    "@deleteTag": {
+        "description": "menu entry for deleting a tag"
+    },
+    "created": "已创建",
+    "@created": {
+        "description": "created"
+    },
+    "statistics": "统计信息",
+    "@statistics": {
+        "description": "statistical password details"
+    },
+    "passwordShareDenyEditing": "拒绝接收用户编辑密码（当前允许）。",
+    "@passwordShareDenyEditing": {
+        "description": "The password is currenly editable and won't be, after the button is pressed"
+    },
+    "sse1r1": "SSEv1r1 简单加密（第 1 代）",
+    "@sse1r1": {
+        "description": "SSEv1r1 Simple encryption (Gen. 1)"
+    },
+    "installationInstructionWindows": "在 C:\\Windows\\System32 安装 libsodium",
+    "@installationInstructionWindows": {
+        "description": "Install libsodium in C:\\Windows\\System32"
+    },
+    "saveViewState": "保存视图状态？",
+    "@saveViewState": {
+        "description": "Check if a the view state (selected node, box size) shall be saved."
+    },
+    "ignore": "忽略",
+    "@ignore": {
+        "description": "ignore"
+    },
+    "relogin": "重新登录",
+    "@relogin": {
+        "description": "Relogin"
+    },
+    "saveConfig": "保存配置？",
+    "@saveConfig": {
+        "description": "Check if a the configuration shall be saved."
+    },
+    "loginFlowTimeout": "登录时间过长，已过期",
+    "@loginFlowTimeout": {
+        "description": "If the login via nextcloud flow takes more than 20 minutes"
+    }
 }

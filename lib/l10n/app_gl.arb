@@ -458,5 +458,25 @@
     "deletePasswordShare": "Eliminar a compartición",
     "@deletePasswordShare": {
         "description": "Stop sharing the password"
+    },
+    "loginFlowTimeout": "O acceso tardou demasiado e xa caducou",
+    "@loginFlowTimeout": {
+        "description": "If the login via nextcloud flow takes more than 20 minutes"
+    },
+    "saveViewState": "Gardar o estado da vista?",
+    "@saveViewState": {
+        "description": "Check if a the view state (selected node, box size) shall be saved."
+    },
+    "ignore": "Ignorar",
+    "@ignore": {
+        "description": "ignore"
+    },
+    "relogin": "Volver a acceder",
+    "@relogin": {
+        "description": "Relogin"
+    },
+    "saveConfig": "Gardar a configuración?",
+    "@saveConfig": {
+        "description": "Check if a the configuration shall be saved."
     }
 }

@@ -1,478 +1,498 @@
 {
-  "saveLocalCopy": "parolalar yerel olarak kaydedilsin mi?",
-  "@saveLocalCopy": {
-    "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
-  },
-  "serverReached": "sunucuya ulaşılabiliyor.",
-  "@serverReached": {
-    "description": "status message when the given URL could be reached."
-  },
-  "serverNotReached": "sunucuya ulaşılamıyor.",
-  "@serverNotReached": {
-    "description": "status message when the given URL could not be reached."
-  },
-  "checkURLReachability": "Sunucuya ulaşılıp ulaşılamadığını denetle.",
-  "@checkURLReachability": {
-    "description": "check wether the server can be reached or not."
-  },
-  "enterURL": "Sunucu adresini girin!",
-  "@enterURL": {
-    "description": "prompt that the user hast to enter the server URL."
-  },
-  "filepath": "dosya yolu",
-  "@filepath": {
-    "description": "filepath of local copy"
-  },
-  "filePickerTitle": "dosya (yol) seç",
-  "@filePickerTitle": {
-    "description": "title for the file picker dialog"
-  },
-  "userName": "kullanıcı adı",
-  "@userName": {
-    "description": "name of the login user"
-  },
-  "password": "parola",
-  "@password": {
-    "description": "password"
-  },
-  "saveCredentials": "kimlik bilgileri yerel olarak kaydedilsin mi?",
-  "@saveCredentials": {
-    "description": "checkbox if the user wants to save the credentials on local hard drive"
-  },
-  "continueText": "Devam et",
-  "@continueText": {},
-  "enterMasterPassword": "Lütfen ana parolanızı girin",
-  "@enterMasterPassword": {
-    "description": "title for popup to enter the masterpassword"
-  },
-  "saveMasterPassword": "ana parola kaydedilsin mi?",
-  "@saveMasterPassword": {
-    "description": "label for the checkbox if the master password shall be saved"
-  },
-  "masterPasswordException": "Ana parola yanlış",
-  "@masterPasswordException": {
-    "description": "the entered masterpassword is not valid"
-  },
-  "clientPassword": "istemci parolası",
-  "@clientPassword": {
-    "description": "password to secure the client itseld"
-  },
-  "enterClientPassword": "Lütfen istemci parolanızı girin",
-  "@enterClientPassword": {
-    "description": "title for popup to enter the client password"
-  },
-  "clientPasswordException": "İstemci parolası yanlış",
-  "@clientPasswordException": {
-    "description": "the entered client password is not valid"
-  },
-  "ignoreMissingCredentials": "Bu mesaj bir daha gösterilmesin mi?",
-  "@ignoreMissingCredentials": {
-    "description": "ignore missing credentials and work with local data if available"
-  },
-  "enterCredentials": "Lütfen kimlik bilgilerinizi girin",
-  "@enterCredentials": {
-    "description": "title for popup to enter the credentials"
-  },
-  "nameColumn": "Ad",
-  "@nameColumn": {},
-  "usernameColumn": "Kullanıcı",
-  "@usernameColumn": {
-    "description": "User for the password"
-  },
-  "passwordColumn": "Parola",
-  "@passwordColumn": {
-    "description": "the password itself"
-  },
-  "urlColumn": "URL",
-  "@urlColumn": {
-    "description": "Url to the website of the password"
-  },
-  "detailsColumn": "Ayrıntılar",
-  "@detailsColumn": {
-    "description": "Details to the password"
-  },
-  "notesColumn": "Notlar",
-  "@notesColumn": {
-    "description": "Notes to the password"
-  },
-  "revisionColumn": "Değişiklikler",
-  "@revisionColumn": {
-    "description": "Revisions to the password"
-  },
-  "sharedColumn": "Paylaşılan",
-  "@sharedColumn": {
-    "description": "Is the password shared with other users"
-  },
-  "statusColumn": "Durum",
-  "@statusColumn": {
-    "description": "The passwords security status (secure, unsecure...)"
-  },
-  "systemMenu": "Sistem",
-  "@systemMenu": {
-    "description": "String for the menu bar to display system"
-  },
-  "systemMenuTooltip": "Sistemle ilgili konular için menü",
-  "@systemMenuTooltip": {
-    "description": "Tooltip for menuButton for system related topics"
-  },
-  "settingsMenuItem": "Ayarlar",
-  "@settingsMenuItem": {
-    "description": "String for the menu item to display settings"
-  },
-  "helpMenu": "Yardım",
-  "@helpMenu": {},
-  "helpMenuTooltip": "Yardım ve daha fazla bilgi edinin",
-  "@helpMenuTooltip": {
-    "description": "Tooltip for menuButton for help and further information"
-  },
-  "onlineHelpMenuItem": "Çevrim İçi Yardım",
-  "@onlineHelpMenuItem": {
-    "description": "String for the menu item to display Online-Help"
-  },
-  "donationMenuItem": "Bağış Yap",
-  "@donationMenuItem": {
-    "description": "String for the menu item to display Donate"
-  },
-  "reportIssueMenuItem": "Sorun bildir",
-  "@reportIssueMenuItem": {
-    "description": "String for the menu item to display Report an issue"
-  },
-  "aboutMenuItem": "Hakkında",
-  "@aboutMenuItem": {
-    "description": "String for the menu item to display About"
-  },
-  "accept": "kabul et",
-  "@accept": {
-    "description": "accept"
-  },
-  "logout": "oturumu kapat",
-  "@logout": {
-    "description": "logout from server"
-  },
-  "syncRate": "eşzamanlama aralığı",
-  "@syncRate": {
-    "description": "time between object retrieval from server"
-  },
-  "about": "hakkında",
-  "@about": {
-    "description": "about the app"
-  },
-  "recent": "son kullanılan",
-  "@recent": {
-    "description": "recently used passwords"
-  },
-  "all": "hepsi",
-  "@all": {
-    "description": "all passwords"
-  },
-  "tags": "etiketler",
-  "@tags": {
-    "description": "tags of passwords"
-  },
-  "security": "güvenlik",
-  "@security": {
-    "description": "security level of passwords"
-  },
-  "secure": "güvenli",
-  "@secure": {
-    "description": "security level 'secure' of passwords"
-  },
-  "weak": "zayıf",
-  "@weak": {
-    "description": "security level 'weak' of passwords"
-  },
-  "sharedWithYou": "sizinle paylaşıldı",
-  "@sharedWithYou": {
-    "description": "passwords someone shared with you"
-  },
-  "sharedByYou": "siz paylaştınız",
-  "@sharedByYou": {
-    "description": "passwords you shared with someone"
-  },
-  "passwords": "parolalar",
-  "@passwords": {
-    "description": "passwords"
-  },
-  "folder": "klasör",
-  "@folder": {
-    "description": "folder"
-  },
-  "dark": "Koyu",
-  "@dark": {
-    "description": "dark theme"
-  },
-  "light": "Açık",
-  "@light": {
-    "description": "light theme"
-  },
-  "custom": "Özel",
-  "@custom": {
-    "description": "custom theme"
-  },
-  "addTag": "etiket ekle",
-  "@addTag": {
-    "description": "add tag to password"
-  },
-  "expired": "güvenli değil (süresi doldu)",
-  "@expired": {
-    "description": "the password is unsecure because it has not been changed in a long time"
-  },
-  "duplicate": "güvenli değil (yinelenen)",
-  "@duplicate": {
-    "description": "the password is unsecure because it already use elsewhere"
-  },
-  "sse1r1": "SSEv1r1 basit şifreleme (1. nesil)",
-  "@sse1r1": {
-    "description": "SSEv1r1 Simple encryption (Gen. 1)"
-  },
-  "ssev1r2": "SSEv1r2 basit şifreleme (2. nesil)",
-  "@ssev1r2": {
-    "description": "SSEv1r2 Simple encryption (Gen. 2)"
-  },
-  "ssev2": "SSEv2 gelişmiş şifreleme (SSE V2)",
-  "@ssev2": {
-    "description": "SSEv2 Advanced encryption (SSE V2)"
-  },
-  "noEncryption": "Şifreleme yok",
-  "@noEncryption": {},
-  "serverEncryption": "sunucu şifrelemesi",
-  "@serverEncryption": {
-    "description": "server encryption"
-  },
-  "clientEncryption": "istemci şifrelemesi",
-  "@clientEncryption": {
-    "description": "client encryption"
-  },
-  "id": "kimlik",
-  "@id": {
-    "description": "ID"
-  },
-  "lastEdited": "son düzenlendi",
-  "@lastEdited": {
-    "description": "last edited"
-  },
-  "created": "oluşturuldu",
-  "@created": {
-    "description": "created"
-  },
-  "statistics": "istatistikler",
-  "@statistics": {
-    "description": "statistical password details"
-  },
-  "themes": "Temalar",
-  "@themes": {
-    "description": "themes"
-  },
-  "login": "Oturum aç",
-  "@login": {
-    "description": "login"
-  },
-  "general": "Genel",
-  "@general": {
-    "description": "general password details"
-  },
-  "share": "Paylaş (sadece çevrimiçi)",
-  "@share": {
-    "description": "manage password shares"
-  },
-  "passwordRemoteUpdateError": "Parola uzaktan güncellenemedi.",
-  "@passwordRemoteUpdateError": {
-    "description": "the password could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
-  },
-  "shared": "paylaşılan",
-  "@shared": {
-    "description": "shared passwords"
-  },
-  "breached": "sızdırıldı",
-  "@breached": {
-    "description": "security level 'breached' of passwords"
-  },
-  "save": "kaydet",
-  "@save": {
-    "description": "save"
-  },
-  "favorites": "sık kullanılanlar",
-  "@favorites": {
-    "description": "favorites passwords"
-  },
-  "passwordMenu": "Parola seçenekleri",
-  "@passwordMenu": {
-    "description": "menu for passwor doptions"
-  },
-  "folderMenu": "Klasör seçenekleri",
-  "@folderMenu": {
-    "description": "menu for folder options"
-  },
-  "addPassword": "parola ekle",
-  "@addPassword": {
-    "description": "menu entry for adding a password"
-  },
-  "editPassword": "parolayı düzenle",
-  "@editPassword": {
-    "description": "menu entry for editing a password"
-  },
-  "deletePassword": "parolayı sil",
-  "@deletePassword": {
-    "description": "menu entry for deleting a password"
-  },
-  "addFolder": "klasör ekle",
-  "@addFolder": {
-    "description": "menu entry for adding a folder"
-  },
-  "editFolder": "klasörü düzenle",
-  "@editFolder": {
-    "description": "menu entry for editing a folder"
-  },
-  "deleteFolder": "klasörü sil",
-  "@deleteFolder": {
-    "description": "menu entry for deleting a folder"
-  },
-  "initError": "Uygulama başlatılırken bir hata oluştu!",
-  "@initError": {
-    "description": "There was an error initializing the app. Mostly because of missing dependencies."
-  },
-  "installationInstructionGeneral": "Lütfen kurulum talimatlarını takip edin!",
-  "@installationInstructionGeneral": {
-    "description": "Follow installation instruction to get the app running"
-  },
-  "installationInstructionLinux": "libsodium, libsecret, libjsoncpp ve asecret-service'i kurun!",
-  "@installationInstructionLinux": {
-    "description": "Install libsodium, libsecret, libjsoncpp and a secret-service"
-  },
-  "installationInstructionMacOS": "libsodium'u kurun!",
-  "@installationInstructionMacOS": {
-    "description": "Install libsodium"
-  },
-  "installationInstructionWindows": "libsodium'u C:\\Windows\\System32 konumuna kurun",
-  "@installationInstructionWindows": {
-    "description": "Install libsodium in C:\\Windows\\System32"
-  },
-  "confirmRevisionTitle": "Sürüm geri yüklensin mi?",
-  "@confirmRevisionTitle": {
-    "description": "Title for dialogue to confirm restoring password to chosen revision"
-  },
-  "restore": "Geri yükle",
-  "@restore": {
-    "description": "button for dialouge to restore password to revision"
-  },
-  "confirmRevisionText": "Bu sürümü geri yüklemek istiyor musunuz?",
-  "@confirmRevisionText": {
-    "description": "Main text for dialogue to confirm restoring password to chosen revision"
-  },
-  "cancel": "İptal",
-  "@cancel": {
-    "description": "cancel"
-  },
-  "createTag": "etiket oluştur",
-  "@createTag": {
-    "description": "menu entry for creating a tag"
-  },
-  "parentFolder": "üst klasör",
-  "@parentFolder": {
-    "description": "text for the selection of the parent folder"
-  },
-  "searchPassword": "parola ara",
-  "@searchPassword": {
-    "description": "Label for password search input field"
-  },
-  "create": "oluştur",
-  "@create": {
-    "description": "create"
-  },
-  "folderName": "klasör adı",
-  "@folderName": {
-    "description": "name of the folder"
-  },
-  "editTag": "etiketi düzenle",
-  "@editTag": {
-    "description": "menu entry for editing a tag"
-  },
-  "deleteTag": "etiketi sil",
-  "@deleteTag": {
-    "description": "menu entry for deleting a tag"
-  },
-  "notYetImplemented": "henüz uygulanmadı.",
-  "@notYetImplemented": {
-    "description": "Notification if some logic is not yet implemented."
-  },
-  "folderNotDeletable": "Kök klasör silinemez.",
-  "@folderNotDeletable": {
-    "description": "Notification if the user wants to edit the root folde"
-  },
-  "subfolder": "alt klasör",
-  "@subfolder": {
-    "description": "subfolder"
-  },
-  "tag": "etiket",
-  "@tag": {
-    "description": "tag"
-  },
-  "createPassword": "parola oluştur",
-  "@createPassword": {
-    "description": "menu entry for creating a password"
-  },
-  "tagMenu": "Etiket seçenekleri",
-  "@tagMenu": {
-    "description": "menu for tag options"
-  },
-  "searchUser": "kullanıcı ara",
-  "@searchUser": {
-    "description": "Label for the user search field"
-  },
-  "passwordSharedWithYou": "bu parola sizinle paylaşıldı",
-  "@passwordSharedWithYou": {
-    "description": "text for the password share information"
-  },
-  "languageSelection": "Dil seç",
-  "@languageSelection": {
-    "description": "Title for language selection"
-  },
-  "folderRemoteUpdateError": "Klasör uzaktan güncellenemedi.",
-  "@folderRemoteUpdateError": {
-    "description": "the folder could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
-  },
-  "createFolder": "klasör oluştur",
-  "@createFolder": {
-    "description": "menu entry for creating a folder"
-  },
-  "folderNotEditable": "Kök klasör düzenlenemez.",
-  "@folderNotEditable": {
-    "description": "Notification if the user wants to edit the root folde"
-  },
-  "localChangesOverwriteHint": "Değişiklikler yerel olarak kaydedildi ve bir süre sonra sunucudan tekrar üzerine yazılabilir!",
-  "@localChangesOverwriteHint": {
-    "description": "the change could not be processed by the api. Eventually the local changes will be overwritten when data is received from server in background process"
-  },
-  "rootFolderDeletionError": "Kök klasör silinemez.",
-  "@rootFolderDeletionError": {
-    "description": "The root folder can and may not be deleted!"
-  },
-  "folderRemoteDeletionError": "Klasör uzaktan silinemedi. ",
-  "@folderRemoteDeletionError": {
-    "description": "The folder could not be deleted by the API."
-  },
-  "passwordShareDenyEditing": "Alıcı kullanıcının parolayı düzenlemesini engelleyin (şu anda izin verilmektedir).",
-  "@passwordShareDenyEditing": {
-    "description": "The password is currenly editable and won't be, after the button is pressed"
-  },
-  "passwordShareDenySharing": "Alıcı kullanıcının parolayı paylaşmasını reddetme (şu anda izin verilmektedir).",
-  "@passwordShareDenySharing": {
-    "description": "The password is currenly shareable and won't be, after the button is pressed"
-  },
-  "deletePasswordShare": "Paylaşımı sil",
-  "@deletePasswordShare": {
-    "description": "Stop sharing the password"
-  },
-  "passwordShareExpiration": "Son kullanma tarihini ayarlayın",
-  "@passwordShareExpiration": {
-    "description": "Set expiration date of a share"
-  },
-  "passwordShareAllowEditing": "Alıcı kullanıcının parolayı düzenlemesine izin verin (şu anda reddedildi).",
-  "@passwordShareAllowEditing": {
-    "description": "The password is currenly not editable and will be, after the button is pressed"
-  },
-  "passwordShareAllowSharing": "Alıcı kullanıcının parolayı paylaşmasına izin verin (şu anda reddedildi).",
-  "@passwordShareAllowSharing": {
-    "description": "The password is currenly not shareable and will be, after the button is pressed"
-  }
+    "saveLocalCopy": "parolalar yerel olarak kaydedilsin mi?",
+    "@saveLocalCopy": {
+        "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
+    },
+    "serverReached": "sunucuya ulaşılabiliyor.",
+    "@serverReached": {
+        "description": "status message when the given URL could be reached."
+    },
+    "serverNotReached": "sunucuya ulaşılamıyor.",
+    "@serverNotReached": {
+        "description": "status message when the given URL could not be reached."
+    },
+    "checkURLReachability": "Sunucuya ulaşılıp ulaşılamadığını denetle.",
+    "@checkURLReachability": {
+        "description": "check wether the server can be reached or not."
+    },
+    "enterURL": "Sunucu adresini girin!",
+    "@enterURL": {
+        "description": "prompt that the user hast to enter the server URL."
+    },
+    "filepath": "dosya yolu",
+    "@filepath": {
+        "description": "filepath of local copy"
+    },
+    "filePickerTitle": "dosya (yol) seç",
+    "@filePickerTitle": {
+        "description": "title for the file picker dialog"
+    },
+    "userName": "kullanıcı adı",
+    "@userName": {
+        "description": "name of the login user"
+    },
+    "password": "parola",
+    "@password": {
+        "description": "password"
+    },
+    "saveCredentials": "kimlik bilgileri yerel olarak kaydedilsin mi?",
+    "@saveCredentials": {
+        "description": "checkbox if the user wants to save the credentials on local hard drive"
+    },
+    "continueText": "Devam et",
+    "@continueText": {},
+    "enterMasterPassword": "Lütfen ana parolanızı girin",
+    "@enterMasterPassword": {
+        "description": "title for popup to enter the masterpassword"
+    },
+    "saveMasterPassword": "ana parola kaydedilsin mi?",
+    "@saveMasterPassword": {
+        "description": "label for the checkbox if the master password shall be saved"
+    },
+    "masterPasswordException": "Ana parola yanlış",
+    "@masterPasswordException": {
+        "description": "the entered masterpassword is not valid"
+    },
+    "clientPassword": "istemci parolası",
+    "@clientPassword": {
+        "description": "password to secure the client itseld"
+    },
+    "enterClientPassword": "Lütfen istemci parolanızı girin",
+    "@enterClientPassword": {
+        "description": "title for popup to enter the client password"
+    },
+    "clientPasswordException": "İstemci parolası yanlış",
+    "@clientPasswordException": {
+        "description": "the entered client password is not valid"
+    },
+    "ignoreMissingCredentials": "Bu mesaj bir daha gösterilmesin mi?",
+    "@ignoreMissingCredentials": {
+        "description": "ignore missing credentials and work with local data if available"
+    },
+    "enterCredentials": "Lütfen kimlik bilgilerinizi girin",
+    "@enterCredentials": {
+        "description": "title for popup to enter the credentials"
+    },
+    "nameColumn": "Ad",
+    "@nameColumn": {},
+    "usernameColumn": "Kullanıcı",
+    "@usernameColumn": {
+        "description": "User for the password"
+    },
+    "passwordColumn": "Parola",
+    "@passwordColumn": {
+        "description": "the password itself"
+    },
+    "urlColumn": "URL",
+    "@urlColumn": {
+        "description": "Url to the website of the password"
+    },
+    "detailsColumn": "Ayrıntılar",
+    "@detailsColumn": {
+        "description": "Details to the password"
+    },
+    "notesColumn": "Notlar",
+    "@notesColumn": {
+        "description": "Notes to the password"
+    },
+    "revisionColumn": "Değişiklikler",
+    "@revisionColumn": {
+        "description": "Revisions to the password"
+    },
+    "sharedColumn": "Paylaşılan",
+    "@sharedColumn": {
+        "description": "Is the password shared with other users"
+    },
+    "statusColumn": "Durum",
+    "@statusColumn": {
+        "description": "The passwords security status (secure, unsecure...)"
+    },
+    "systemMenu": "Sistem",
+    "@systemMenu": {
+        "description": "String for the menu bar to display system"
+    },
+    "systemMenuTooltip": "Sistemle ilgili konular için menü",
+    "@systemMenuTooltip": {
+        "description": "Tooltip for menuButton for system related topics"
+    },
+    "settingsMenuItem": "Ayarlar",
+    "@settingsMenuItem": {
+        "description": "String for the menu item to display settings"
+    },
+    "helpMenu": "Yardım",
+    "@helpMenu": {},
+    "helpMenuTooltip": "Yardım ve daha fazla bilgi edinin",
+    "@helpMenuTooltip": {
+        "description": "Tooltip for menuButton for help and further information"
+    },
+    "onlineHelpMenuItem": "Çevrim İçi Yardım",
+    "@onlineHelpMenuItem": {
+        "description": "String for the menu item to display Online-Help"
+    },
+    "donationMenuItem": "Bağış Yap",
+    "@donationMenuItem": {
+        "description": "String for the menu item to display Donate"
+    },
+    "reportIssueMenuItem": "Sorun bildir",
+    "@reportIssueMenuItem": {
+        "description": "String for the menu item to display Report an issue"
+    },
+    "aboutMenuItem": "Hakkında",
+    "@aboutMenuItem": {
+        "description": "String for the menu item to display About"
+    },
+    "accept": "kabul et",
+    "@accept": {
+        "description": "accept"
+    },
+    "logout": "oturumu kapat",
+    "@logout": {
+        "description": "logout from server"
+    },
+    "syncRate": "eşzamanlama aralığı",
+    "@syncRate": {
+        "description": "time between object retrieval from server"
+    },
+    "about": "hakkında",
+    "@about": {
+        "description": "about the app"
+    },
+    "recent": "son kullanılan",
+    "@recent": {
+        "description": "recently used passwords"
+    },
+    "all": "hepsi",
+    "@all": {
+        "description": "all passwords"
+    },
+    "tags": "etiketler",
+    "@tags": {
+        "description": "tags of passwords"
+    },
+    "security": "güvenlik",
+    "@security": {
+        "description": "security level of passwords"
+    },
+    "secure": "güvenli",
+    "@secure": {
+        "description": "security level 'secure' of passwords"
+    },
+    "weak": "zayıf",
+    "@weak": {
+        "description": "security level 'weak' of passwords"
+    },
+    "sharedWithYou": "sizinle paylaşıldı",
+    "@sharedWithYou": {
+        "description": "passwords someone shared with you"
+    },
+    "sharedByYou": "siz paylaştınız",
+    "@sharedByYou": {
+        "description": "passwords you shared with someone"
+    },
+    "passwords": "parolalar",
+    "@passwords": {
+        "description": "passwords"
+    },
+    "folder": "klasör",
+    "@folder": {
+        "description": "folder"
+    },
+    "dark": "Koyu",
+    "@dark": {
+        "description": "dark theme"
+    },
+    "light": "Açık",
+    "@light": {
+        "description": "light theme"
+    },
+    "custom": "Özel",
+    "@custom": {
+        "description": "custom theme"
+    },
+    "addTag": "etiket ekle",
+    "@addTag": {
+        "description": "add tag to password"
+    },
+    "expired": "güvenli değil (süresi doldu)",
+    "@expired": {
+        "description": "the password is unsecure because it has not been changed in a long time"
+    },
+    "duplicate": "güvenli değil (yinelenen)",
+    "@duplicate": {
+        "description": "the password is unsecure because it already use elsewhere"
+    },
+    "sse1r1": "SSEv1r1 basit şifreleme (1. nesil)",
+    "@sse1r1": {
+        "description": "SSEv1r1 Simple encryption (Gen. 1)"
+    },
+    "ssev1r2": "SSEv1r2 basit şifreleme (2. nesil)",
+    "@ssev1r2": {
+        "description": "SSEv1r2 Simple encryption (Gen. 2)"
+    },
+    "ssev2": "SSEv2 gelişmiş şifreleme (SSE V2)",
+    "@ssev2": {
+        "description": "SSEv2 Advanced encryption (SSE V2)"
+    },
+    "noEncryption": "Şifreleme yok",
+    "@noEncryption": {},
+    "serverEncryption": "sunucu şifrelemesi",
+    "@serverEncryption": {
+        "description": "server encryption"
+    },
+    "clientEncryption": "istemci şifrelemesi",
+    "@clientEncryption": {
+        "description": "client encryption"
+    },
+    "id": "kimlik",
+    "@id": {
+        "description": "ID"
+    },
+    "lastEdited": "son düzenlendi",
+    "@lastEdited": {
+        "description": "last edited"
+    },
+    "created": "oluşturuldu",
+    "@created": {
+        "description": "created"
+    },
+    "statistics": "istatistikler",
+    "@statistics": {
+        "description": "statistical password details"
+    },
+    "themes": "Temalar",
+    "@themes": {
+        "description": "themes"
+    },
+    "login": "Oturum aç",
+    "@login": {
+        "description": "login"
+    },
+    "general": "Genel",
+    "@general": {
+        "description": "general password details"
+    },
+    "share": "Paylaş (sadece çevrimiçi)",
+    "@share": {
+        "description": "manage password shares"
+    },
+    "passwordRemoteUpdateError": "Parola uzaktan güncellenemedi.",
+    "@passwordRemoteUpdateError": {
+        "description": "the password could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+    },
+    "shared": "paylaşılan",
+    "@shared": {
+        "description": "shared passwords"
+    },
+    "breached": "sızdırıldı",
+    "@breached": {
+        "description": "security level 'breached' of passwords"
+    },
+    "save": "kaydet",
+    "@save": {
+        "description": "save"
+    },
+    "favorites": "sık kullanılanlar",
+    "@favorites": {
+        "description": "favorites passwords"
+    },
+    "passwordMenu": "Parola seçenekleri",
+    "@passwordMenu": {
+        "description": "menu for passwor doptions"
+    },
+    "folderMenu": "Klasör seçenekleri",
+    "@folderMenu": {
+        "description": "menu for folder options"
+    },
+    "addPassword": "parola ekle",
+    "@addPassword": {
+        "description": "menu entry for adding a password"
+    },
+    "editPassword": "parolayı düzenle",
+    "@editPassword": {
+        "description": "menu entry for editing a password"
+    },
+    "deletePassword": "parolayı sil",
+    "@deletePassword": {
+        "description": "menu entry for deleting a password"
+    },
+    "addFolder": "klasör ekle",
+    "@addFolder": {
+        "description": "menu entry for adding a folder"
+    },
+    "editFolder": "klasörü düzenle",
+    "@editFolder": {
+        "description": "menu entry for editing a folder"
+    },
+    "deleteFolder": "klasörü sil",
+    "@deleteFolder": {
+        "description": "menu entry for deleting a folder"
+    },
+    "initError": "Uygulama başlatılırken bir hata oluştu!",
+    "@initError": {
+        "description": "There was an error initializing the app. Mostly because of missing dependencies."
+    },
+    "installationInstructionGeneral": "Lütfen kurulum talimatlarını takip edin!",
+    "@installationInstructionGeneral": {
+        "description": "Follow installation instruction to get the app running"
+    },
+    "installationInstructionLinux": "libsodium, libsecret, libjsoncpp ve asecret-service'i kurun!",
+    "@installationInstructionLinux": {
+        "description": "Install libsodium, libsecret, libjsoncpp and a secret-service"
+    },
+    "installationInstructionMacOS": "libsodium'u kurun!",
+    "@installationInstructionMacOS": {
+        "description": "Install libsodium"
+    },
+    "installationInstructionWindows": "libsodium'u C:\\Windows\\System32 konumuna kurun",
+    "@installationInstructionWindows": {
+        "description": "Install libsodium in C:\\Windows\\System32"
+    },
+    "confirmRevisionTitle": "Sürüm geri yüklensin mi?",
+    "@confirmRevisionTitle": {
+        "description": "Title for dialogue to confirm restoring password to chosen revision"
+    },
+    "restore": "Geri yükle",
+    "@restore": {
+        "description": "button for dialouge to restore password to revision"
+    },
+    "confirmRevisionText": "Bu sürümü geri yüklemek istiyor musunuz?",
+    "@confirmRevisionText": {
+        "description": "Main text for dialogue to confirm restoring password to chosen revision"
+    },
+    "cancel": "İptal",
+    "@cancel": {
+        "description": "cancel"
+    },
+    "createTag": "etiket oluştur",
+    "@createTag": {
+        "description": "menu entry for creating a tag"
+    },
+    "parentFolder": "üst klasör",
+    "@parentFolder": {
+        "description": "text for the selection of the parent folder"
+    },
+    "searchPassword": "parola ara",
+    "@searchPassword": {
+        "description": "Label for password search input field"
+    },
+    "create": "oluştur",
+    "@create": {
+        "description": "create"
+    },
+    "folderName": "klasör adı",
+    "@folderName": {
+        "description": "name of the folder"
+    },
+    "editTag": "etiketi düzenle",
+    "@editTag": {
+        "description": "menu entry for editing a tag"
+    },
+    "deleteTag": "etiketi sil",
+    "@deleteTag": {
+        "description": "menu entry for deleting a tag"
+    },
+    "notYetImplemented": "henüz uygulanmadı.",
+    "@notYetImplemented": {
+        "description": "Notification if some logic is not yet implemented."
+    },
+    "folderNotDeletable": "Kök klasör silinemez.",
+    "@folderNotDeletable": {
+        "description": "Notification if the user wants to edit the root folde"
+    },
+    "subfolder": "alt klasör",
+    "@subfolder": {
+        "description": "subfolder"
+    },
+    "tag": "etiket",
+    "@tag": {
+        "description": "tag"
+    },
+    "createPassword": "parola oluştur",
+    "@createPassword": {
+        "description": "menu entry for creating a password"
+    },
+    "tagMenu": "Etiket seçenekleri",
+    "@tagMenu": {
+        "description": "menu for tag options"
+    },
+    "searchUser": "kullanıcı ara",
+    "@searchUser": {
+        "description": "Label for the user search field"
+    },
+    "passwordSharedWithYou": "bu parola sizinle paylaşıldı",
+    "@passwordSharedWithYou": {
+        "description": "text for the password share information"
+    },
+    "languageSelection": "Dil seç",
+    "@languageSelection": {
+        "description": "Title for language selection"
+    },
+    "folderRemoteUpdateError": "Klasör uzaktan güncellenemedi.",
+    "@folderRemoteUpdateError": {
+        "description": "the folder could not be updated by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+    },
+    "createFolder": "klasör oluştur",
+    "@createFolder": {
+        "description": "menu entry for creating a folder"
+    },
+    "folderNotEditable": "Kök klasör düzenlenemez.",
+    "@folderNotEditable": {
+        "description": "Notification if the user wants to edit the root folde"
+    },
+    "localChangesOverwriteHint": "Değişiklikler yerel olarak kaydedildi ve bir süre sonra sunucudan tekrar üzerine yazılabilir!",
+    "@localChangesOverwriteHint": {
+        "description": "the change could not be processed by the api. Eventually the local changes will be overwritten when data is received from server in background process"
+    },
+    "rootFolderDeletionError": "Kök klasör silinemez.",
+    "@rootFolderDeletionError": {
+        "description": "The root folder can and may not be deleted!"
+    },
+    "folderRemoteDeletionError": "Klasör uzaktan silinemedi. ",
+    "@folderRemoteDeletionError": {
+        "description": "The folder could not be deleted by the API."
+    },
+    "passwordShareDenyEditing": "Alıcı kullanıcının parolayı düzenlemesini engelleyin (şu anda izin verilmektedir).",
+    "@passwordShareDenyEditing": {
+        "description": "The password is currenly editable and won't be, after the button is pressed"
+    },
+    "passwordShareDenySharing": "Alıcı kullanıcının parolayı paylaşmasını reddetme (şu anda izin verilmektedir).",
+    "@passwordShareDenySharing": {
+        "description": "The password is currenly shareable and won't be, after the button is pressed"
+    },
+    "deletePasswordShare": "Paylaşımı sil",
+    "@deletePasswordShare": {
+        "description": "Stop sharing the password"
+    },
+    "passwordShareExpiration": "Son kullanma tarihini ayarlayın",
+    "@passwordShareExpiration": {
+        "description": "Set expiration date of a share"
+    },
+    "passwordShareAllowEditing": "Alıcı kullanıcının parolayı düzenlemesine izin verin (şu anda reddedildi).",
+    "@passwordShareAllowEditing": {
+        "description": "The password is currenly not editable and will be, after the button is pressed"
+    },
+    "passwordShareAllowSharing": "Alıcı kullanıcının parolayı paylaşmasına izin verin (şu anda reddedildi).",
+    "@passwordShareAllowSharing": {
+        "description": "The password is currenly not shareable and will be, after the button is pressed"
+    },
+    "saveViewState": "Görünüm durumu kaydedilsin mi?",
+    "@saveViewState": {
+        "description": "Check if a the view state (selected node, box size) shall be saved."
+    },
+    "ignore": "Yok say",
+    "@ignore": {
+        "description": "ignore"
+    },
+    "relogin": "Yeniden oturum aç",
+    "@relogin": {
+        "description": "Relogin"
+    },
+    "saveConfig": "Yapılandırma kaydedilsin mi?",
+    "@saveConfig": {
+        "description": "Check if a the configuration shall be saved."
+    },
+    "loginFlowTimeout": "Oturum açma çok uzun sürdü ve süresi doldu",
+    "@loginFlowTimeout": {
+        "description": "If the login via nextcloud flow takes more than 20 minutes"
+    }
 }
