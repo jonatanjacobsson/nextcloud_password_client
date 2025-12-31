@@ -1,4 +1,6 @@
 // Flutter imports:
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 
 import 'package:nextcloud_password_client/l10n/app_localizations.dart';
@@ -93,6 +95,7 @@ Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
         
         ListView.builder(
           itemCount: password.shareViewModels.length,
+          shrinkWrap: true,
           itemBuilder: (BuildContext context, int index) {
 
             PasswordShareViewModel passwordShareViewModel =
@@ -133,15 +136,15 @@ Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
                         IconButton(
                             onPressed: () async {
                               bool expirationDateNotSet = passwordShareViewModel.expires == 000000000000000;
-                              DateTime expirationDate = DateTime.fromMillisecondsSinceEpoch(passwordShareViewModel.expires * 1000);
-                              DateTime? pickedDate = await showDatePicker(context: context, firstDate: expirationDateNotSet ? DateTime.now() : expirationDate,
+                              DateTime expirationDate = expirationDateNotSet ? DateTime.now() : DateTime.fromMillisecondsSinceEpoch(passwordShareViewModel.expires * 1000);
+                              DateTime? pickedDate = await showDatePicker(context: context, firstDate: expirationDate,
                               lastDate: DateTime(9999,12,31),
-                              initialDate: expirationDateNotSet ? DateTime.now() : expirationDate);
+                              initialDate: expirationDate);
                               
-                              passwordShareViewModel.expires = pickedDate!.millisecondsSinceEpoch * 1000;
+                              passwordShareViewModel.expires = (pickedDate!.millisecondsSinceEpoch / 1000).toInt();
                               passwordShareViewModel.updateExpiration();
                                                           },
-                            icon: const Icon(Icons.calendar_today),
+                            icon: Icon(Icons.calendar_today, color: passwordShareViewModel.expires == 000000000000000 ? Colors.red: Colors.green ),
                             tooltip: AppLocalizations.of(context)!.passwordShareExpiration),
                         
                         IconButton(

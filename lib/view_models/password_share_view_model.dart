@@ -48,21 +48,21 @@ class PasswordShareViewModel extends PasswordShareModel {
     notifyListeners();
   }
 
-  updateEditable() async {
+  Future<void> updateEditable() async {
     NextcloudShareProvider.updateShare(
         jsonEncode({'id': id, 'editable': !editable}));
   }
 
-  updateShareable() async {
+  Future<void> updateShareable() async {
     NextcloudShareProvider.updateShare(
-        jsonEncode({'id': id, 'editable': !shareable}));
+        jsonEncode({'id': id, 'shareable': !shareable}));
   }
 
-  updateExpiration({int? timestamp}) async {
+  Future<void> updateExpiration({int? timestamp}) async {
     NextcloudShareProvider.updateShare(jsonEncode({'id': id, 'expires': expires}));
   }
 
-  deleteShare() async {
+  Future<void> deleteShare() async {
     NextcloudShareProvider.deleteShare(jsonEncode({'id': id}));
   }
 }
