@@ -52,7 +52,7 @@ Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
         child: 
 
         TypeAheadField<UserViewModel>(
-          suggestionsCallback: (search) => context.read<UserListViewModel>().userViewModels,
+          suggestionsCallback: (search) => context.read<UserListViewModel>().searchUser(search),
           builder: (context, controller, focusNode) {
             
             return TextField(

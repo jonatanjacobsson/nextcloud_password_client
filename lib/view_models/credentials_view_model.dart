@@ -61,14 +61,14 @@ class CredentialsViewModel extends CredentialsModel
 
     refreshDataModels();
     
-    if (!firstBool) {
+    if (firstBool) {
     
       _credentialsModel.userName = '';
       _credentialsModel.password = '';
     
     }
     
-    if (!secondBool) {
+    if (secondBool) {
     
       _credentialsModel.masterPassword = '';
     

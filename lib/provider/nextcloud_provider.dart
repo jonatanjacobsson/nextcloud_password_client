@@ -106,6 +106,7 @@ class NextcloudProvider {
             folderListViewModel.persistModel();
             passwordListViewModel.persistModel();
             tagListViewModel.persistModel();
+            userListViewModel.persistModel();
 
           }
 

@@ -200,4 +200,8 @@ class DataAccessLayer {
   List<UserModel> loadUser() {
     return _userBox.isEmpty ? [] : _userBox.values.toList();
   }
+
+  void deleteUser() {
+    _userBox.clear();
+  }
 }

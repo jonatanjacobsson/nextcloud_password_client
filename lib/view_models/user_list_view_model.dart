@@ -123,5 +123,21 @@ class UserListViewModel extends ChangeNotifier implements ViewModelInterface {
     }
   
   }
+
+  List<UserViewModel> searchUser(String searchString){
+    List<UserViewModel> foundUsers = [];
+    if(searchString.isEmpty){
+      return userViewModels;
+    }else{
+       for (UserViewModel userViewModel in _userViewModels) {
+        if(userViewModel.displayName.toLowerCase().contains(searchString.toLowerCase()) ||
+        userViewModel.id.toLowerCase().contains(searchString.toLowerCase()) ){
+         foundUsers.add(userViewModel); 
+        }
+
+    }
+    return foundUsers;
+    }
+  }
   
 }
