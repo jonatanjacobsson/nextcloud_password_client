@@ -46,7 +46,7 @@ class TagListViewModel extends ChangeNotifier implements ViewModelInterface {
 
   @override
   Future<void> persistModel(
-      [bool firstBool = false, bool secondBool = false]) async {
+      [bool saveCredentials = false, bool saveMasterPassword = false]) async {
     List<TagModel> models = [];
 
     for (TagViewModel tag in tagViewModels) {

@@ -7,12 +7,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_styled_toast/flutter_styled_toast.dart';
 import 'package:nextcloud_password_client/constants/api_constants.dart';
 import 'package:nextcloud_password_client/view_models/tag_list_view_model.dart';
-import 'package:nextcloud_password_client/widgets/dialogues/folder_creation_dialogue.dart';
-import 'package:nextcloud_password_client/widgets/dialogues/folder_editing_dialogue.dart';
-import 'package:nextcloud_password_client/widgets/dialogues/password_creation_dialogue.dart';
-import 'package:nextcloud_password_client/widgets/dialogues/password_editing_dialogue.dart';
-import 'package:nextcloud_password_client/widgets/dialogues/tag_creation_dialogue.dart';
-import 'package:nextcloud_password_client/widgets/dialogues/tag_editing_dialogue.dart';
+import 'package:nextcloud_password_client/widgets/dialogs/folder_creation_dialog.dart';
+import 'package:nextcloud_password_client/widgets/dialogs/folder_editing_dialog.dart';
+import 'package:nextcloud_password_client/widgets/dialogs/password_creation_dialog.dart';
+import 'package:nextcloud_password_client/widgets/dialogs/password_editing_dialog.dart';
+import 'package:nextcloud_password_client/widgets/dialogs/tag_creation_dialog.dart';
+import 'package:nextcloud_password_client/widgets/dialogs/tag_editing_dialog.dart';
 import 'package:provider/provider.dart';
 import 'package:nextcloud_password_client/l10n/app_localizations.dart';
 
@@ -44,7 +44,7 @@ Future<void> handleMenuItemSelection(BuildContext context, String value) async {
       break;
 
     case editPassword:
-      await PasswordEditingDialogue.showPasswordEditDialogue(context);
+      await PasswordEditingDialog.showPasswordEditDialog(context);
       break;
 
     case deletePassword:
@@ -55,7 +55,7 @@ Future<void> handleMenuItemSelection(BuildContext context, String value) async {
       break;
 
     case createFolder:
-      await FolderCreationDialogue.showFolderCreationDialogue(context);
+      await FolderCreationDialog.showFolderCreationDialog(context);
       break;
 
     case editFolder:
@@ -93,16 +93,16 @@ Future<void> handleMenuItemSelection(BuildContext context, String value) async {
       break;
 
     case editTag:
-      TagEditingDialogue.showTagEditingDialogue(
+      TagEditingDialog.showTagEditingDialog(
           context, context.read<ViewState>().selectedTag);
       break;
 
     case createTag:
-      TagCreationDialogue.showTagCreationDialogue(context);
+      TagCreationDialog.showTagCreationDialog(context);
       break;
 
     case createPassword:
-      PasswordCreationDialogue.showPasswordCreationDialogue(context);
+      PasswordCreationDialog.showPasswordCreationDialog(context);
       break;
 
     default:

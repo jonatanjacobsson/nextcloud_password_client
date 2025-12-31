@@ -12,16 +12,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get saveLocalCopy => 'parolalar yerel olarak kaydedilsin mi?';
 
   @override
-  String get saveViewState => 'Save view state?';
+  String get saveViewState => 'Görünüm durumu kaydedilsin mi?';
 
   @override
-  String get ignore => 'Ignore';
+  String get ignore => 'Yok say';
 
   @override
-  String get relogin => 'Relogin';
+  String get relogin => 'Yeniden oturum aç';
 
   @override
-  String get saveConfig => 'Save configuration?';
+  String get saveConfig => 'Yapılandırma kaydedilsin mi?';
 
   @override
   String get userName => 'kullanıcı adı';
@@ -381,5 +381,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get passwordShareExpiration => 'Son kullanma tarihini ayarlayın';
 
   @override
-  String get loginFlowTimeout => 'The login took too long and is expired';
+  String get loginFlowTimeout => 'Oturum açma çok uzun sürdü ve süresi doldu';
+
+  @override
+  String get sharePasswordWithUserTitle => 'Share password with user';
+
+  @override
+  String get sharePasswordWithUserDescription =>
+      'Are you sure, you want to share this password with the selected user';
 }

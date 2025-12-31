@@ -12,16 +12,16 @@ class AppLocalizationsPl extends AppLocalizations {
   String get saveLocalCopy => 'zapisywać hasła lokalnie?';
 
   @override
-  String get saveViewState => 'Save view state?';
+  String get saveViewState => 'Zapisać stan widoku?';
 
   @override
-  String get ignore => 'Ignore';
+  String get ignore => 'Ignoruj';
 
   @override
-  String get relogin => 'Relogin';
+  String get relogin => 'Zaloguj się ponownie';
 
   @override
-  String get saveConfig => 'Save configuration?';
+  String get saveConfig => 'Zapisać konfigurację?';
 
   @override
   String get userName => 'nazwa użytkownika';
@@ -383,5 +383,12 @@ class AppLocalizationsPl extends AppLocalizations {
   String get passwordShareExpiration => 'Ustaw datę ważności';
 
   @override
-  String get loginFlowTimeout => 'The login took too long and is expired';
+  String get loginFlowTimeout => 'Logowanie trwało zbyt długo i wygasło';
+
+  @override
+  String get sharePasswordWithUserTitle => 'Share password with user';
+
+  @override
+  String get sharePasswordWithUserDescription =>
+      'Are you sure, you want to share this password with the selected user';
 }

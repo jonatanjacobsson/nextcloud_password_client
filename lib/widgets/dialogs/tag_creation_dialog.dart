@@ -16,8 +16,8 @@ import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 
-class TagCreationDialogue {
-  static Future<void> showTagCreationDialogue(BuildContext context) async {
+class TagCreationDialog {
+  static Future<void> showTagCreationDialog(BuildContext context) async {
     context.read<ViewState>().inEditMode = false;
 
     return showDialog<void>(

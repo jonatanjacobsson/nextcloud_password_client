@@ -35,8 +35,8 @@ import 'package:nextcloud_password_client/view_models/folder_list_view_model.dar
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/server_config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/tag_list_view_model.dart';
-import 'package:nextcloud_password_client/widgets/dialogues/credential_dialogue.dart';
-import 'package:nextcloud_password_client/widgets/dialogues/master_password_dialogue.dart';
+import 'package:nextcloud_password_client/widgets/dialogs/credential_dialog.dart';
+import 'package:nextcloud_password_client/widgets/dialogs/master_password_dialog.dart';
 import 'package:nextcloud_password_client/widgets/loading_overlay.dart';
 
 class NextcloudProvider {
@@ -200,7 +200,7 @@ class NextcloudProvider {
     
     //while ( !viewState.isLoggedInInApp || ignoreMessage == false ) {
 while(false){
-      await CredentialDialogue.showCredentialsDialogue(context);
+      await CredentialDialog.showCredentialsDialog(context);
 
       ignoreMessage = viewState.ignoreMissingCredentials;
       userName = credentialsViewModel.userName;
@@ -278,7 +278,7 @@ while(false){
 
             }
 
-            await MasterPasswordDialogue.showMasterPasswordDialogue(context);
+            await MasterPasswordDialog.showMasterPasswordDialog(context);
             
             if (displayLoadingOverlay) {
             
@@ -339,9 +339,16 @@ while(false){
   }
   
   static void handleSuccessfulNextcloudLogin(BuildContext context) {
-    NextcloudProvider.userName = context.read<CredentialsViewModel>().userName;
-    NextcloudProvider.password = context.read<CredentialsViewModel>().password;
-    NextcloudProvider.session = context.read<ConfigViewModel>().session;
+    ConfigViewModel configViewModel = context.read<ConfigViewModel>();
+    configViewModel.persistModel();
+    CredentialsViewModel credentialsViewModel = context.read<CredentialsViewModel>();
+    credentialsViewModel.persistModel(
+        configViewModel.saveCredentials, 
+        configViewModel.saveMasterPassword
+      );
+    NextcloudProvider.userName = credentialsViewModel.userName;
+    NextcloudProvider.password = credentialsViewModel.password;
+    NextcloudProvider.session = configViewModel.session;
     context.read<ViewState>().isLoggedInInNextcloud = true;
     context.read<ViewState>().relogin = false;
   }

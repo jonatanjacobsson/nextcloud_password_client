@@ -13,6 +13,8 @@ class UserViewModel extends UserModel {
 
   UserViewModel.fromModel(UserModel model) {
     _userModel = UserModel();
+    refreshModel(fromModel: model, toModel: this);
+    refreshModel(fromModel: this, toModel: _userModel);
   }
 
   UserViewModel.fromMap(String userId, String userName) {

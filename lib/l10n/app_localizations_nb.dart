@@ -383,4 +383,11 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get loginFlowTimeout => 'The login took too long and is expired';
+
+  @override
+  String get sharePasswordWithUserTitle => 'Share password with user';
+
+  @override
+  String get sharePasswordWithUserDescription =>
+      'Are you sure, you want to share this password with the selected user';
 }

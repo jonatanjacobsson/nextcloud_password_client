@@ -480,5 +480,13 @@
   "loginFlowTimeout": "Der Login hat zu lange gedauert und ist abgelaufen",
   "@loginFlowTimeout": {
     "description": "Wenn der Login mit dem Nextcloud Flow mehr als 20 Minuten dauert"
+  },
+  "sharePasswordWithUserTitle": "Passwort mit Benutzer teilen",
+  "@sharePasswordWithUserTitle": {
+    "description": "Titel für den Dialog beim Teilen des Passowrtes mit einem anderen Benutzer"
+  },
+  "sharePasswordWithUserDescription": "Bist Du sicher,dass Du das Passwort mit dem ausgewählten Benutzer teilen möchtest?",
+  "@sharePasswordWithUserDescription": {
+    "description": "Beschreibung für den Dialog beim Teilen des Passowrtes mit einem anderen Benutzer"
   }
 }

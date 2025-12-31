@@ -1,13 +1,8 @@
 // Flutter imports:
-import 'dart:convert';
-
-import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 
 // Package imports:
 import 'package:nextcloud_password_client/l10n/app_localizations.dart';
-import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:nextcloud_password_client/widgets/dropdowns/folder_selection_dropdown.dart';
 import 'package:provider/provider.dart';
 
@@ -16,14 +11,40 @@ import 'package:nextcloud_password_client/controller/textfield_controller.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
+import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/general_text_input.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/password_input.dart';
+import 'package:simple_markdown_editor/widgets/markdown_form_field.dart';
 
-class PasswordCreationDialogue {
-  static Future<void> showPasswordCreationDialogue(BuildContext context) async {
+class PasswordEditingDialog {
+  static Future<void> showPasswordEditDialog(BuildContext context) async {
     context.read<ViewState>().inEditMode = true;
+
+    KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
+
+    PasswordViewModel passwordViewModel = context
+        .read<PasswordListViewModel>()
+        .getPasswordById(context.read<ViewState>().selectedPassword);
+
+    String originalFolderID = passwordViewModel.folder;
+
+    TextFieldController.passwordEditingFieldController.text =
+        keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.password);
+
+    TextFieldController.userNameEditingFieldController.text =
+        keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.username);
+
+    TextFieldController.urlEditingTextFieldController.text =
+        keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.url);
+
+    TextFieldController.passwordNameEditingFieldController.text =
+        keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.label);
+
+    TextFieldController.notesEditingFieldController.text =
+        keyChain.decrypt(passwordViewModel.cseKey, passwordViewModel.notes);
+
     FolderSelectionDropDown folderSelectionDropDown = FolderSelectionDropDown();
 
     return showDialog<void>(
@@ -100,9 +121,12 @@ class PasswordCreationDialogue {
                                 border: Border.all(color: Colors.black),
                                 borderRadius: BorderRadius.circular(20),
                               ),
-                              child: MarkdownBody(
-                                onTapLink: (text, href, title) => HttpUtils().openUrl(href!),
-                                data:TextFieldController.notesEditingFieldController.text)
+                              child: MarkdownFormField(
+                                controller: TextFieldController
+                                    .notesEditingFieldController,
+                                emojiConvert: true,
+                                autoCloseAfterSelectEmoji: false,
+                              ),
                             ),
                           ),
                         ),
@@ -123,7 +147,8 @@ class PasswordCreationDialogue {
             TextButton(
               child: Text(AppLocalizations.of(context)!.save),
               onPressed: () {
-                _createPassword(context, folderSelectionDropDown.folder.id);
+                passwordViewModel.folder = folderSelectionDropDown.folder.id;
+                _save(context, passwordViewModel, originalFolderID);
               },
             )
           ],
@@ -134,54 +159,52 @@ class PasswordCreationDialogue {
 }
 
 void _closePopUp(BuildContext context) {
-  context.read<ViewState>().inEditMode = false;
-
-  TextFieldController.passwordNameEditingFieldController.clear();
   TextFieldController.passwordEditingFieldController.clear();
   TextFieldController.userNameEditingFieldController.clear();
   TextFieldController.urlEditingTextFieldController.clear();
+  TextFieldController.passwordNameEditingFieldController.clear();
   TextFieldController.notesEditingFieldController.clear();
-
+  context.read<ViewState>().inEditMode = false;
   Navigator.of(context).pop();
 }
 
-void _createPassword(BuildContext context, String folder) {
+void _save(BuildContext context, PasswordViewModel passwordViewModel,
+    String originalFolderID) {
+  PasswordViewModel passwordRevision =
+      PasswordViewModel.fromModel(passwordViewModel);
+
+  passwordRevision.folder = originalFolderID;
+
   KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
-  PasswordViewModel passwordViewModel = PasswordViewModel();
-  passwordViewModel.folder = folder;
+
   passwordViewModel.label = keyChain.encrypt(
       TextFieldController.passwordNameEditingFieldController.text,
-      keyChain.type,
-      keyChain.current);
+      passwordViewModel.cseType,
+      passwordViewModel.cseKey);
 
   passwordViewModel.password = keyChain.encrypt(
       TextFieldController.passwordEditingFieldController.text,
-      keyChain.type,
-      keyChain.current);
+      passwordViewModel.cseType,
+      passwordViewModel.cseKey);
 
   passwordViewModel.username = keyChain.encrypt(
       TextFieldController.userNameEditingFieldController.text,
-      keyChain.type,
-      keyChain.current);
+      passwordViewModel.cseType,
+      passwordViewModel.cseKey);
 
   passwordViewModel.url = keyChain.encrypt(
       TextFieldController.urlEditingTextFieldController.text,
-      keyChain.type,
-      keyChain.current);
+      passwordViewModel.cseType,
+      passwordViewModel.cseKey);
 
   passwordViewModel.notes = keyChain.encrypt(
       TextFieldController.notesEditingFieldController.text,
-      keyChain.type,
-      keyChain.current);
+      passwordViewModel.cseType,
+      passwordViewModel.cseKey);
 
-  passwordViewModel.cseKey = keyChain.current;
-  passwordViewModel.cseType = keyChain.type;
-
-  final bytes = utf8.encode(passwordViewModel.password);
-  final digest = sha1.convert(bytes);
-  passwordViewModel.hash = digest.toString();
-
+  passwordViewModel.revisionViewModels.add(passwordRevision);
   passwordViewModel.refreshDataModel(passwordViewModel);
-  passwordViewModel.createPassword(context);
+  passwordViewModel.updatePassword(context);
+
   _closePopUp(context);
 }

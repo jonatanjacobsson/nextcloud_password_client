@@ -13,8 +13,8 @@ import 'package:nextcloud_password_client/provider/nextcloud_provider.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 
-class CredentialDialogue {
-  static Future<void> showCredentialsDialogue(BuildContext context) async {
+class CredentialDialog {
+  static Future<void> showCredentialsDialog(BuildContext context) async {
     context.read<ViewState>().hideData = true;
 
     return showDialog<void>(
