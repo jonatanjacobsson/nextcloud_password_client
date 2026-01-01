@@ -65,7 +65,7 @@ class _UserSearchTextField extends State<UserSearchTextField> {
             decoration: InputDecoration(
               border: const OutlineInputBorder(),
               labelText: AppLocalizations.of(context)!.searchUser,
-              errorText: userNotFoundError ? 'fehler' : null,
+              errorText: userNotFoundError ? AppLocalizations.of(context)!.searchUserInShareNotUnique : null,
             ),
           );
         },
