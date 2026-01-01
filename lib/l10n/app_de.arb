@@ -488,5 +488,13 @@
   "sharePasswordWithUserDescription": "Bist Du sicher,dass Du das Passwort mit dem ausgewählten Benutzer teilen möchtest?",
   "@sharePasswordWithUserDescription": {
     "description": "Beschreibung für den Dialog beim Teilen des Passowrtes mit einem anderen Benutzer"
+  },
+  "deleteShareWithUserTitle": "Freigabe zu Benutzer zurücknehmen",
+  "@deleteShareWithUserTitle": {
+    "description": "Titel für den Dialob, die Freigabe zu einem Benutzer zurückzunehmen"
+  },
+  "deleteShareWithUserDescription": "Bist Du sicher, dass Du die Freigabe zu dem gewählten Benutzer zurücknehmen möchtest?",
+  "@deleteShareWithUserDescription": {
+    "description": "Beschreibung für den Dialob, die Freigabe zu einem Benutzer zurückzunehmen"
   }
 }

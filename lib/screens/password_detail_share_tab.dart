@@ -14,6 +14,7 @@ import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/view_models/user_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/user_view_model.dart';
 import 'package:nextcloud_password_client/widgets/dialogs/confirm_share_with_user_dialog.dart';
+import 'package:nextcloud_password_client/widgets/dialogs/delete_share_with_user_dialog.dart';
 import 'package:provider/provider.dart';
 
 class UserSearchTextField extends StatefulWidget {
@@ -25,7 +26,8 @@ class UserSearchTextField extends StatefulWidget {
 
 class _UserSearchTextField extends State<UserSearchTextField> {
   bool userNotFoundError = false;
-  final TextEditingController _userSearchController = TextFieldController.searchUserTextController;
+  final TextEditingController _userSearchController =
+      TextFieldController.searchUserTextController;
   final FocusNode _focusNode = FocusNode();
   @override
   Widget build(BuildContext context) {
@@ -43,9 +45,7 @@ class _UserSearchTextField extends State<UserSearchTextField> {
           } else {
             userNotFoundError = true;
           }
-          setState(() {
-            
-          });
+          setState(() {});
         }
       },
       child: TypeAheadField<UserViewModel>(
@@ -58,9 +58,10 @@ class _UserSearchTextField extends State<UserSearchTextField> {
             controller: controller,
             focusNode: focusNode,
             autofocus: true,
-            onChanged: (text){userNotFoundError = false; setState(() {
-              
-            });},
+            onChanged: (text) {
+              userNotFoundError = false;
+              setState(() {});
+            },
             decoration: InputDecoration(
               border: const OutlineInputBorder(),
               labelText: AppLocalizations.of(context)!.searchUser,
@@ -86,6 +87,7 @@ class _UserSearchTextField extends State<UserSearchTextField> {
 
 Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
   String owner = '';
+  
 
   if (password.passwordShareView.owner.toString().isNotEmpty) {
     owner = password.passwordShareView.owner['name'];
@@ -124,6 +126,10 @@ Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
                 .shareViewModels
                 .elementAt(index);
 
+            String date = passwordShareViewModel.expires ==
+                                000000000000000 ? "not set" : DateTime.fromMillisecondsSinceEpoch(
+                                    passwordShareViewModel.expires * 1000,
+                                  ).toLocal().toString() ;
             return ListTile(
               hoverColor: Colors.black12,
               onTap: () {},
@@ -185,7 +191,7 @@ Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
                                 ? DateTime.now().toLocal()
                                 : DateTime.fromMillisecondsSinceEpoch(
                                     passwordShareViewModel.expires * 1000,
-                                  ).toLocal();
+                                  );
                             DateTime? pickedDate = await showDatePicker(
                               context: context,
                               firstDate: expirationDate,
@@ -194,7 +200,7 @@ Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
                             );
 
                             passwordShareViewModel.expires =
-                                (pickedDate!.toLocal().millisecondsSinceEpoch /
+                                (pickedDate!.millisecondsSinceEpoch /
                                         1000)
                                     .toInt();
                             passwordShareViewModel.updateExpiration();
@@ -209,12 +215,15 @@ Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
                           ),
                           tooltip: AppLocalizations.of(
                             context,
-                          )!.passwordShareExpiration,
+                          )!.passwordShareExpiration + "("+ date  + ")",
                         ),
 
                         IconButton(
                           onPressed: () {
-                            passwordShareViewModel.deleteShare();
+                            DeleteShareWithUserDialog.showDeleteShareWithUserDialog(
+                              context,
+                              passwordShareViewModel,
+                            );
                           },
                           icon: const Icon(Icons.delete),
                           tooltip: AppLocalizations.of(

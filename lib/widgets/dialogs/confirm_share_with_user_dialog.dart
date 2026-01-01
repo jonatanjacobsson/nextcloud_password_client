@@ -13,7 +13,7 @@ import 'package:provider/provider.dart';
 class ConfirmShareWithUserDialog {
   static Future<void> showConfirmShareWithUserDialog(
     BuildContext context,
-    passwordID,
+    String passwordID,
     String userID,
   ) async {
     return showDialog<void>(
@@ -42,7 +42,8 @@ class ConfirmShareWithUserDialog {
             TextButton(
               child: Text(AppLocalizations.of(context)!.accept),
               onPressed: () {
-                _shareWithUser(context, passwordID, userID);
+                _shareWithUser(passwordID, userID);
+                _cancel(context);
               },
             ),
           ],
@@ -52,9 +53,8 @@ class ConfirmShareWithUserDialog {
   }
 }
 
-void _shareWithUser(BuildContext context, String passwordID, String userID) {
+void _shareWithUser(String passwordID, String userID) {
   NextcloudUserProvider.shareWithuser(passwordID, userID);
-  Navigator.of(context).pop();
 }
 
 void _cancel(BuildContext context) {

@@ -486,5 +486,13 @@
   "sharePasswordWithUserDescription": "Are you sure, you want to share this password with the selected user",
   "@sharePasswordWithUserDescription": {
     "description": "description for the dialog to share the password with another user"
+  },
+  "deleteShareWithUserTitle": "Delete share with user",
+  "@deleteShareWithUserTitle": {
+    "description": "Title for the dialog to delete the share with the selected user"
+  },
+  "deleteShareWithUserDescription": "Are you sure, you want to delete the share with the selected user",
+  "@deleteShareWithUserDescription": {
+    "description": "description for the dialog to delete the share with the selected user"
   }
 }
