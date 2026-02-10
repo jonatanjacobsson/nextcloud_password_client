@@ -5,8 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:nextcloud_password_client/l10n/app_localizations.dart';
 import 'package:flutter_simple_treeview/flutter_simple_treeview.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
-import 'package:nextcloud_password_client/widgets/dialogues/folder_editing_dialogue.dart';
-import 'package:nextcloud_password_client/widgets/dialogues/tag_editing_dialogue.dart';
+import 'package:nextcloud_password_client/widgets/dialogs/folder_editing_dialog.dart';
+import 'package:nextcloud_password_client/widgets/dialogs/tag_editing_dialog.dart';
 import 'package:provider/provider.dart';
 
 // Project imports:
@@ -193,7 +193,7 @@ _nodeMenubutton(BuildContext context, String id, String type) {
               context.read<PasswordListViewModel>().removeTag(tagViewModel)
             }
           else if (value == 'editTag')
-            {TagEditingDialogue.showTagEditingDialogue(context, id)}
+            {TagEditingDialog.showTagEditingDialog(context, id)}
         },
         itemBuilder: (context) => <PopupMenuEntry<String>>[
           PopupMenuItem<String>(

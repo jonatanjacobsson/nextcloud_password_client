@@ -478,5 +478,25 @@
   "loginFlowTimeout": "The login took too long and is expired",
   "@loginFlowTimeout": {
     "description": "If the login via nextcloud flow takes more than 20 minutes"
+  },
+  "sharePasswordWithUserTitle": "Share password with user",
+  "@sharePasswordWithUserTitle": {
+    "description": "Title for the dialog to share the password with another user"
+  },
+  "sharePasswordWithUserDescription": "Are you sure, you want to share this password with the selected user",
+  "@sharePasswordWithUserDescription": {
+    "description": "description for the dialog to share the password with another user"
+  },
+  "deleteShareWithUserTitle": "Delete share with user",
+  "@deleteShareWithUserTitle": {
+    "description": "Title for the dialog to delete the share with the selected user"
+  },
+  "deleteShareWithUserDescription": "Are you sure, you want to delete the share with the selected user",
+  "@deleteShareWithUserDescription": {
+    "description": "description for the dialog to delete the share with the selected user"
+  },
+  "searchUserInShareNotUnique": "There is no (unique) user.",
+  "@searchUserInShareNotUnique": {
+    "description": "When searching for a user in the share tab and pressign enter, if there is no user or no unique one"
   }
 }

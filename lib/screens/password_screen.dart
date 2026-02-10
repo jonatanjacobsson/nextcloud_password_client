@@ -25,7 +25,7 @@ import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/credentials_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
-import 'package:nextcloud_password_client/widgets/dialogues/client_password_dialogue.dart';
+import 'package:nextcloud_password_client/widgets/dialogs/client_password_dialog.dart';
 
 class PasswordScreen extends StatefulWidget {
   const PasswordScreen({super.key});
@@ -221,7 +221,7 @@ class _PasswordScreenState extends State<PasswordScreen> {
 
   Future<void> showClientPasswordDialog(BuildContext context) async {
 
-    await ClientPasswordDialogue.showClientPasswordDialogue(context);
+    await ClientPasswordDialog.showClientPasswordDialog(context);
   
   }
 

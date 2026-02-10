@@ -56,19 +56,19 @@ class CredentialsViewModel extends CredentialsModel
 
   @override
   void persistModel([
-    bool firstBool = false, 
-    bool secondBool = false]) {
+    bool saveCredentials = false, 
+    bool saveMasterPassword = false]) {
 
     refreshDataModels();
     
-    if (!firstBool) {
+    if (!saveCredentials) {
     
       _credentialsModel.userName = '';
       _credentialsModel.password = '';
     
     }
     
-    if (!secondBool) {
+    if (!saveMasterPassword) {
     
       _credentialsModel.masterPassword = '';
     
@@ -95,10 +95,7 @@ class CredentialsViewModel extends CredentialsModel
 
   void handleAppClose(bool saveCredentials, bool saveMasterPassword) {
     if(saveCredentials){
-      if(!saveMasterPassword){
-        _credentialsModel.masterPassword = '';
-      }
-      persistModel();
+      persistModel(saveCredentials, saveMasterPassword);
     }else{
       dataAccessLayer.deleteCredentials();
     }

@@ -11,8 +11,8 @@ import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 import 'package:provider/provider.dart';
 
-class ConfirmPasswordrevisionDialouge {
-  static Future<void> showConfirmPasswordrevisionDialouge(
+class ConfirmPasswordrevisionDialog {
+  static Future<void> showConfirmPasswordrevisionDialog(
       BuildContext context, String revisionId) async {
     return showDialog<void>(
       context: context,

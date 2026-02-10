@@ -390,4 +390,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get loginFlowTimeout =>
       'Der Login hat zu lange gedauert und ist abgelaufen';
+
+  @override
+  String get sharePasswordWithUserTitle => 'Passwort mit Benutzer teilen';
+
+  @override
+  String get sharePasswordWithUserDescription =>
+      'Bist Du sicher,dass Du das Passwort mit dem ausgewählten Benutzer teilen möchtest?';
 }

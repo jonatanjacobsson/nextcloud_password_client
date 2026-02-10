@@ -8,8 +8,8 @@ import 'package:provider/provider.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
-import 'package:nextcloud_password_client/widgets/dialogues/confirm_password_revision_dialouge.dart';
-import 'package:nextcloud_password_client/widgets/dialogues/password_revision_dialogue.dart';
+import 'package:nextcloud_password_client/widgets/dialogs/confirm_password_revision_dialog.dart';
+import 'package:nextcloud_password_client/widgets/dialogs/password_revision_dialog.dart';
 import 'package:nextcloud_password_client/widgets/formatted_date.dart';
 
 Widget getPasswordRevisionTab(
@@ -34,7 +34,7 @@ Widget getPasswordRevisionTab(
 
         onTap: () async {
         
-          await PasswordRevisionDialouge.showPasswordRevisionDialogue(
+          await PasswordRevisionDialog.showPasswordRevisionDialog(
               context, passwordRevisionMViewModel);
         
         },
@@ -52,8 +52,8 @@ Widget getPasswordRevisionTab(
         trailing: 
         IconButton(
           icon: const Icon(Icons.restore),
-          onPressed: () => ConfirmPasswordrevisionDialouge
-              .showConfirmPasswordrevisionDialouge(
+          onPressed: () => ConfirmPasswordrevisionDialog
+              .showConfirmPasswordrevisionDialog(
                 context, 
                 passwordRevisionMViewModel.id
               ),

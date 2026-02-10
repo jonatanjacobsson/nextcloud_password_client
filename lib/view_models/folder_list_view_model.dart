@@ -69,8 +69,8 @@ class FolderListViewModel extends ChangeNotifier implements ViewModelInterface {
 
   @override
   Future<void> persistModel(
-      [bool firstBool = false, 
-      bool secondBool = false]) async {
+      [bool saveCredentials = false, 
+      bool saveMasterPassword = false]) async {
     
     List<FolderModel> models = [];
     

@@ -865,6 +865,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The login took too long and is expired'**
   String get loginFlowTimeout;
+
+  /// Title for the dialog to share the password with another user
+  ///
+  /// In en, this message translates to:
+  /// **'Share password with user'**
+  String get sharePasswordWithUserTitle;
+
+  /// description for the dialog to share the password with another user
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure, you want to share this password with the selected user'**
+  String get sharePasswordWithUserDescription;
 }
 
 class _AppLocalizationsDelegate

@@ -1,0 +1,62 @@
+// Flutter imports:
+import 'package:flutter/material.dart';
+
+// Package imports:
+import 'package:nextcloud_password_client/l10n/app_localizations.dart';
+import 'package:nextcloud_password_client/provider/nextcloud_user_provider.dart';
+import 'package:nextcloud_password_client/view_models/user_list_view_model.dart';
+
+// Project imports:
+import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
+import 'package:provider/provider.dart';
+
+class ConfirmShareWithUserDialog {
+  static Future<void> showConfirmShareWithUserDialog(
+    BuildContext context,
+    String passwordID,
+    String userID,
+  ) async {
+    return showDialog<void>(
+      context: context,
+      barrierDismissible: false, // user must tap button!
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Label(
+            AppLocalizations.of(context)!.sharePasswordWithUserTitle,
+            style: const TextStyle(fontWeight: FontWeight.w700),
+          ),
+          content: SingleChildScrollView(
+            child: ListBody(
+              children: <Widget>[
+                Label(AppLocalizations.of(context)!.sharePasswordWithUserDescription + "(" + context.read<UserListViewModel>().getuserById(userID).displayName + ")"),
+              ],
+            ),
+          ),
+          actions: <Widget>[
+            TextButton(
+              child: Text(AppLocalizations.of(context)!.cancel),
+              onPressed: () {
+                _cancel(context);
+              },
+            ),
+            TextButton(
+              child: Text(AppLocalizations.of(context)!.accept),
+              onPressed: () {
+                _shareWithUser(passwordID, userID);
+                _cancel(context);
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+void _shareWithUser(String passwordID, String userID) {
+  NextcloudUserProvider.shareWithuser(passwordID, userID);
+}
+
+void _cancel(BuildContext context) {
+  Navigator.of(context).pop();
+}

@@ -35,7 +35,6 @@ void main() {
     viewState.masterPasswordInputError = true;
     viewState.selectedSettingsItem = SettingsItems.about;
     viewState.clientPasswordInputError = true;
-    viewState.credentialInputError = true;
     viewState.selectedFolder = 'testFolder';
     viewState.ignoreMissingCredentials = false;
     viewState.relogin = false;

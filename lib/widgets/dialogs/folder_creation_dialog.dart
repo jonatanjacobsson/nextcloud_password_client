@@ -18,8 +18,8 @@ import 'package:nextcloud_password_client/widgets/single_elements/general_text_i
 import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 import 'package:provider/provider.dart';
 
-class FolderCreationDialogue {
-  static Future<void> showFolderCreationDialogue(BuildContext context) async {
+class FolderCreationDialog {
+  static Future<void> showFolderCreationDialog(BuildContext context) async {
     var folderSelectionDropdown = FolderSelectionDropDown();
 
     return showDialog<void>(

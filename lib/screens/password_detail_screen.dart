@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 // Package imports:
 import 'package:nextcloud_password_client/l10n/app_localizations.dart';
+import 'package:nextcloud_password_client/view_models/server_config_view_model.dart';
 import 'package:provider/provider.dart';
 
 // Project imports:
@@ -20,12 +21,13 @@ Widget passwordDetailScreen(BuildContext context) {
   PasswordViewModel password = context
       .watch<PasswordListViewModel>()
       .getPasswordById(context.watch<ViewState>().selectedPassword);
+      bool serverSharingEnabled = context.read<ServerConfigViewModel>().serverSharingEnabled;
 
   return context.watch<PasswordListViewModel>().passwordViewModels.isEmpty ||
           context.watch<ViewState>().hideData
       ? const CircularProgressIndicator()
       : DefaultTabController(
-          length: 4, // length of tabs
+          length: serverSharingEnabled ? 4 : 3, // length of tabs
           initialIndex: 0,
           child: 
           
@@ -50,8 +52,9 @@ Widget passwordDetailScreen(BuildContext context) {
                    
                     Tab(text: AppLocalizations.of(context)!.notesColumn),
                    
-                    Tab(text: AppLocalizations.of(context)!.share),
-                   
+                    if(serverSharingEnabled)
+                      Tab(text: AppLocalizations.of(context)!.share),
+                  
                     Tab(text: AppLocalizations.of(context)!.revisionColumn),
                   ],
 
@@ -78,13 +81,16 @@ Widget passwordDetailScreen(BuildContext context) {
                     
                     <Widget>[
                     
-                      Container(child: getPasswordDetailTab(context, password)),
+                      Container(
+                        child: getPasswordDetailTab(context, password)
+                        ),
                     
                       Container(
                         child: getPasswordNotesTab(context, password),
                       ),
                     
-                      Container(
+                      if(serverSharingEnabled)
+                       Container(
                         child: getPasswordShareTab(context, password),
                       ),
                     

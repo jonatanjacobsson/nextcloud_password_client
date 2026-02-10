@@ -12,8 +12,8 @@ import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/credentials_view_model.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/password_input.dart';
 
-class ClientPasswordDialogue {
-  static Future<void> showClientPasswordDialogue(BuildContext context) async {
+class ClientPasswordDialog {
+  static Future<void> showClientPasswordDialog(BuildContext context) async {
     return showDialog<void>(
       context: context,
       barrierDismissible: false, // user must tap button!

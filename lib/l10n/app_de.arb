@@ -480,5 +480,25 @@
   "loginFlowTimeout": "Der Login hat zu lange gedauert und ist abgelaufen",
   "@loginFlowTimeout": {
     "description": "Wenn der Login mit dem Nextcloud Flow mehr als 20 Minuten dauert"
+  },
+  "sharePasswordWithUserTitle": "Passwort mit Benutzer teilen",
+  "@sharePasswordWithUserTitle": {
+    "description": "Titel für den Dialog beim Teilen des Passowrtes mit einem anderen Benutzer"
+  },
+  "sharePasswordWithUserDescription": "Bist Du sicher,dass Du das Passwort mit dem ausgewählten Benutzer teilen möchtest?",
+  "@sharePasswordWithUserDescription": {
+    "description": "Beschreibung für den Dialog beim Teilen des Passowrtes mit einem anderen Benutzer"
+  },
+  "deleteShareWithUserTitle": "Freigabe zu Benutzer zurücknehmen",
+  "@deleteShareWithUserTitle": {
+    "description": "Titel für den Dialob, die Freigabe zu einem Benutzer zurückzunehmen"
+  },
+  "deleteShareWithUserDescription": "Bist Du sicher, dass Du die Freigabe zu dem gewählten Benutzer zurücknehmen möchtest?",
+  "@deleteShareWithUserDescription": {
+    "description": "Beschreibung für den Dialog, die Freigabe zu einem Benutzer zurückzunehmen"
+  },
+  "searchUserInShareNotUnique": "Es existiert kein (eindeutiger) Benutzer.",
+  "@searchUserInShareNotUnique": {
+    "description": "Wenn nach einem Benutzer in dem Teilentab gesucht wir dund kein oder mehrere Benutzer gefunden werden, mit denen das Passwort geteilt werden soll"
   }
 }

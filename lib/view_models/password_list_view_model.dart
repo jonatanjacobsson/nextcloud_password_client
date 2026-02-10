@@ -162,7 +162,7 @@ class PasswordListViewModel extends ChangeNotifier
 
   @override
   Future<void> persistModel(
-      [bool firstBool = false, bool secondBool = false]) async {
+      [bool saveCredentials = false, bool saveMasterPassword = false]) async {
     List<PasswordModel> models = [];
 
     for (List<PasswordViewModel> viewModels in _passwordViewModels.values) {

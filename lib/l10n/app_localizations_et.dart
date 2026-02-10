@@ -13,16 +13,16 @@ class AppLocalizationsEt extends AppLocalizations {
       'Kas salvestame salasõnad ka kohalikku arvutisse/seadmesse?';
 
   @override
-  String get saveViewState => 'Save view state?';
+  String get saveViewState => 'Kas salvestame vaate oleku?';
 
   @override
-  String get ignore => 'Ignore';
+  String get ignore => 'Eira';
 
   @override
-  String get relogin => 'Relogin';
+  String get relogin => 'Logi uuesti sisse';
 
   @override
-  String get saveConfig => 'Save configuration?';
+  String get saveConfig => 'Kas salvestame seadistuse?';
 
   @override
   String get userName => 'Kasutajanimi';
@@ -31,7 +31,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get enterCredentials => 'Palun sisesta oma kasutajanimi ja salasõna';
 
   @override
-  String get password => 'Salasõna';
+  String get password => 'salasõna';
 
   @override
   String get serverReached => 'Ühenduse loomine serveriga õnnestus.';
@@ -388,5 +388,13 @@ class AppLocalizationsEt extends AppLocalizations {
   String get passwordShareExpiration => 'Määra aegumiskuupäev';
 
   @override
-  String get loginFlowTimeout => 'The login took too long and is expired';
+  String get loginFlowTimeout =>
+      'Sisselogimine kestis liiga kaua ja on nüüd aegunud';
+
+  @override
+  String get sharePasswordWithUserTitle => 'Share password with user';
+
+  @override
+  String get sharePasswordWithUserDescription =>
+      'Are you sure, you want to share this password with the selected user';
 }

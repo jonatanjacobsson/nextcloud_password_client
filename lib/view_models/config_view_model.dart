@@ -139,7 +139,7 @@ class ConfigViewModel extends ConfigModel implements ViewModelInterface {
   }
 
   @override
-  void persistModel([bool firstBool = false, bool secondBool = false]) async {
+  void persistModel([bool saveCredentials = false, bool saveMasterPassword = false]) async {
 
     refreshDataModels();
     dataAccessLayer.persistConfig(_configModel);

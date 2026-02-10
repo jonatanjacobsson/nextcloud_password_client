@@ -13,8 +13,8 @@ import 'package:nextcloud_password_client/view_models/credentials_view_model.dar
 import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/password_input.dart';
 
-class MasterPasswordDialogue {
-  static Future<void> showMasterPasswordDialogue(BuildContext context) async {
+class MasterPasswordDialog {
+  static Future<void> showMasterPasswordDialog(BuildContext context) async {
     return showDialog<void>(
       context: context,
       barrierDismissible: false, // user must tap button!

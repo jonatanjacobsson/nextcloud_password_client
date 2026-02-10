@@ -12,16 +12,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get saveLocalCopy => '在本地保存密码？';
 
   @override
-  String get saveViewState => 'Save view state?';
+  String get saveViewState => '保存视图状态？';
 
   @override
-  String get ignore => 'Ignore';
+  String get ignore => '忽略';
 
   @override
-  String get relogin => 'Relogin';
+  String get relogin => '重新登录';
 
   @override
-  String get saveConfig => 'Save configuration?';
+  String get saveConfig => '保存配置？';
 
   @override
   String get userName => '用户名';
@@ -374,5 +374,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get passwordShareExpiration => '设置到期日期';
 
   @override
-  String get loginFlowTimeout => 'The login took too long and is expired';
+  String get loginFlowTimeout => '登录时间过长，已过期';
+
+  @override
+  String get sharePasswordWithUserTitle => 'Share password with user';
+
+  @override
+  String get sharePasswordWithUserDescription =>
+      'Are you sure, you want to share this password with the selected user';
 }
