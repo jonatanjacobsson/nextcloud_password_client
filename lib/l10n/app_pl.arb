@@ -92,7 +92,6 @@
         "description": "menu entry for adding a folder"
     },
     "continueText": "Dalej",
-    "@continueText": {},
     "enterMasterPassword": "Wpisz swoje hasło główne",
     "@enterMasterPassword": {
         "description": "title for popup to enter the masterpassword"
@@ -126,7 +125,6 @@
         "description": "title for popup to enter the credentials"
     },
     "nameColumn": "Nazwisko",
-    "@nameColumn": {},
     "usernameColumn": "Użytkownik",
     "@usernameColumn": {
         "description": "User for the password"
@@ -168,7 +166,6 @@
         "description": "String for the menu item to display settings"
     },
     "helpMenu": "Pomoc",
-    "@helpMenu": {},
     "onlineHelpMenuItem": "Pomoc online",
     "@onlineHelpMenuItem": {
         "description": "String for the menu item to display Online-Help"
@@ -218,7 +215,6 @@
         "description": "SSEv2 Advanced encryption (SSE V2)"
     },
     "noEncryption": "Brak szyfrowania",
-    "@noEncryption": {},
     "serverEncryption": "szyfrowanie serwera",
     "@serverEncryption": {
         "description": "server encryption"
@@ -384,7 +380,6 @@
         "description": "Label for password search input field"
     },
     "deleteTag": "usuń tag",
-    "@deleteTag": {},
     "searchUser": "wyszukaj użytkownika",
     "@searchUser": {
         "description": "Label for the user search field"
@@ -484,5 +479,25 @@
     "loginFlowTimeout": "Logowanie trwało zbyt długo i wygasło",
     "@loginFlowTimeout": {
         "description": "If the login via nextcloud flow takes more than 20 minutes"
+    },
+    "sharePasswordWithUserTitle": "Udostępnij hasło użytkownikowi",
+    "@sharePasswordWithUserTitle": {
+        "description": "Title for the dialog to share the password with another user"
+    },
+    "sharePasswordWithUserDescription": "Czy na pewno chcesz udostępnić to hasło wybranemu użytkownikowi?",
+    "@sharePasswordWithUserDescription": {
+        "description": "description for the dialog to share the password with another user"
+    },
+    "deleteShareWithUserTitle": "Usuń udostępnienie użytkownikowi",
+    "@deleteShareWithUserTitle": {
+        "description": "Title for the dialog to delete the share with the selected user"
+    },
+    "deleteShareWithUserDescription": "Czy na pewno chcesz usunąć udostępnienie wybranemu użytkownikowi?",
+    "@deleteShareWithUserDescription": {
+        "description": "description for the dialog to delete the share with the selected user"
+    },
+    "searchUserInShareNotUnique": "Nie ma (unikalnego) użytkownika.",
+    "@searchUserInShareNotUnique": {
+        "description": "When searching for a user in the share tab and pressign enter, if there is no user or no unique one"
     }
 }
