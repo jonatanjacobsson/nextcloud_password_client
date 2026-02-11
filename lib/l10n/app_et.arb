@@ -44,7 +44,6 @@
         "description": "prompt that the user hast to enter the server URL."
     },
     "nameColumn": "Nimi",
-    "@nameColumn": {},
     "passwordColumn": "Salasõna",
     "@passwordColumn": {
         "description": "the password itself"
@@ -82,7 +81,6 @@
         "description": "String for the menu item to display settings"
     },
     "helpMenu": "Abiteave",
-    "@helpMenu": {},
     "helpMenuTooltip": "Abiteave ja lisainfo",
     "@helpMenuTooltip": {
         "description": "Tooltip for menuButton for help and further information"
@@ -204,7 +202,6 @@
         "description": "folder"
     },
     "continueText": "Jätka",
-    "@continueText": {},
     "all": "Kõik",
     "@all": {
         "description": "all passwords"
@@ -270,7 +267,6 @@
         "description": "SSEv2 Advanced encryption (SSE V2)"
     },
     "noEncryption": "Krüptimata",
-    "@noEncryption": {},
     "serverEncryption": "Serveripoolne krüptimine",
     "@serverEncryption": {
         "description": "server encryption"
@@ -478,5 +474,25 @@
     "loginFlowTimeout": "Sisselogimine kestis liiga kaua ja on nüüd aegunud",
     "@loginFlowTimeout": {
         "description": "If the login via nextcloud flow takes more than 20 minutes"
+    },
+    "sharePasswordWithUserTitle": "Salasõna jagamine muu kasutajaga",
+    "@sharePasswordWithUserTitle": {
+        "description": "Title for the dialog to share the password with another user"
+    },
+    "sharePasswordWithUserDescription": "Kas oled kindel, et soovid seda salasõna jagada valitud kasutajaga",
+    "@sharePasswordWithUserDescription": {
+        "description": "description for the dialog to share the password with another user"
+    },
+    "deleteShareWithUserTitle": "Kasutajale jagamise kustutamine",
+    "@deleteShareWithUserTitle": {
+        "description": "Title for the dialog to delete the share with the selected user"
+    },
+    "deleteShareWithUserDescription": "Kas oled kindel, et soovid selle salasõna jagamise valitud kasutajale lõpetada",
+    "@deleteShareWithUserDescription": {
+        "description": "description for the dialog to delete the share with the selected user"
+    },
+    "searchUserInShareNotUnique": "Pole (unikaalset) kasutajat.",
+    "@searchUserInShareNotUnique": {
+        "description": "When searching for a user in the share tab and pressign enter, if there is no user or no unique one"
     }
 }
