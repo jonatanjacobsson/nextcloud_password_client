@@ -397,4 +397,15 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get sharePasswordWithUserDescription =>
       'Bist Du sicher,dass Du das Passwort mit dem ausgewählten Benutzer teilen möchtest?';
+
+  @override
+  String get deleteShareWithUserTitle => 'Freigabe zu Benutzer zurücknehmen';
+
+  @override
+  String get deleteShareWithUserDescription =>
+      'Bist Du sicher, dass Du die Freigabe zu dem gewählten Benutzer zurücknehmen möchtest?';
+
+  @override
+  String get searchUserInShareNotUnique =>
+      'Es existiert kein (eindeutiger) Benutzer.';
 }

@@ -1,8 +1,13 @@
 // Project imports:
 import 'dart:convert';
 
+import 'package:flutter/material.dart';
+import 'package:flutter_styled_toast/flutter_styled_toast.dart';
+import 'package:nextcloud_password_client/l10n/app_localizations.dart';
 import 'package:nextcloud_password_client/models/password_share_model.dart';
 import 'package:nextcloud_password_client/provider/nextcloud_share_provider.dart';
+import 'package:nextcloud_password_client/provider/nextcloud_user_provider.dart';
+import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 
 class PasswordShareViewModel extends PasswordShareModel {
   PasswordShareModel _passwordShareModel = PasswordShareModel();
@@ -48,21 +53,72 @@ class PasswordShareViewModel extends PasswordShareModel {
     notifyListeners();
   }
 
+  void refreshViewModel(PasswordShareModel passwordShare){
+    refreshModel(fromModel: passwordShareModel, toModel: this);
+  }
+
+  void refreshDataModel(){
+    refreshModel(fromModel: this, toModel: _passwordShareModel);
+  }
+
   Future<void> updateEditable() async {
-    NextcloudShareProvider.updateShare(
-        jsonEncode({'id': id, 'editable': !editable}));
+    Map<String,dynamic> body = getBodyForShareUpdate();
+    body['editable'] = !editable;
+    NextcloudShareProvider.updateShare(jsonEncode(body));
   }
 
   Future<void> updateShareable() async {
-    NextcloudShareProvider.updateShare(
-        jsonEncode({'id': id, 'shareable': !shareable}));
-  }
+    Map<String,dynamic> body = getBodyForShareUpdate();
+    body['shareable'] = !shareable;
+    NextcloudShareProvider.updateShare(jsonEncode(body));
+    }
 
-  Future<void> updateExpiration({int? timestamp}) async {
-    NextcloudShareProvider.updateShare(jsonEncode({'id': id, 'expires': expires}));
+  Future<void> updateExpiration() async {
+    Map<String,dynamic> body = getBodyForShareUpdate();
+    body['expires'] = expires;
+    NextcloudShareProvider.updateShare(jsonEncode(body));
   }
 
   Future<void> deleteShare() async {
     NextcloudShareProvider.deleteShare(jsonEncode({'id': id}));
+  }
+
+  void createShare(BuildContext context, PasswordViewModel password) async{
+    PasswordShareViewModel newShare =
+      await NextcloudUserProvider.shareWithuser(getBodyForShareCreation());
+
+      if (newShare.id.isNotEmpty) {
+        password.shareViewModels.removeWhere((oldShare) => oldShare.id == id);
+        password.shares.removeWhere((oldShare) => oldShare.id == id);
+        refreshModel(fromModel: newShare, toModel: this);
+        refreshDataModel();
+        password.shareViewModels.add(this);
+        password.shares.add(passwordShareModel);  notifyListeners();
+    } else {
+      showToast(
+          AppLocalizations.of(context)!.passwordRemoteUpdateError +
+              AppLocalizations.of(context)!.localChangesOverwriteHint,
+          duration: const Duration(seconds: 5),
+          context: context);
+    }
+         
+}
+
+String getBodyForShareCreation() {
+    return jsonEncode({
+      'password':password, 
+      'receiver':receiver
+      });
+  }
+
+Map<String,dynamic> getBodyForShareUpdate() {
+    return {
+      'id':id,
+      'password':password, 
+      'receiver':receiver,
+      'shareable':shareable,
+      'editable':editable,
+      'expires':expires
+      };
   }
 }

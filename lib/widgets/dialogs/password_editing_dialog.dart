@@ -203,7 +203,7 @@ void _save(BuildContext context, PasswordViewModel passwordViewModel,
       passwordViewModel.cseKey);
 
   passwordViewModel.revisionViewModels.add(passwordRevision);
-  passwordViewModel.refreshDataModel(passwordViewModel);
+  passwordViewModel.refreshDataModel();
   passwordViewModel.updatePassword(context);
 
   _closePopUp(context);

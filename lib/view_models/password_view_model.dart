@@ -45,7 +45,7 @@ class PasswordViewModel extends PasswordModel
     _passwordModel = PasswordModel();
 
     refreshViewModel(model);
-    refreshDataModel(this);
+    refreshDataModel();
   }
 
   PasswordViewModel.fromMap(Map<String, dynamic> password,
@@ -145,8 +145,8 @@ class PasswordViewModel extends PasswordModel
     notifyListeners();
   }
 
-  void refreshDataModel(PasswordViewModel passwordViewModel) {
-    refreshModel(fromModel: passwordViewModel, toModel: _passwordModel);
+  void refreshDataModel() {
+    refreshModel(fromModel: this, toModel: _passwordModel);
 
     _passwordModel.revisions = getRevisionModelFromViewModels();
     _passwordModel.shares = getShareModelsFromViewModels();
@@ -291,7 +291,7 @@ class PasswordViewModel extends PasswordModel
       tag.refreshModel(fromModel: tag, toModel: tag.tagModel);
       tagListViewModel.addTag(tag);
       tags.add(tag.id);
-      refreshDataModel(this);
+      refreshDataModel();
       passwordList.notifyListeners();
 
       notifyListeners();
@@ -422,7 +422,7 @@ class PasswordViewModel extends PasswordModel
     if (newPassword.id.isNotEmpty) {
       id = newPassword.id;
       revision = newPassword.revision;
-      refreshDataModel(this);
+      refreshDataModel();
 
       context
           .read<PasswordListViewModel>()

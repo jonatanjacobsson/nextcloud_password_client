@@ -395,4 +395,14 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get sharePasswordWithUserDescription =>
       'Are you sure, you want to share this password with the selected user';
+
+  @override
+  String get deleteShareWithUserTitle => 'Delete share with user';
+
+  @override
+  String get deleteShareWithUserDescription =>
+      'Are you sure, you want to delete the share with the selected user';
+
+  @override
+  String get searchUserInShareNotUnique => 'There is no (unique) user.';
 }

@@ -41,7 +41,7 @@ class _UserSearchTextField extends State<UserSearchTextField> {
               .searchUser(TextFieldController.searchUserTextController.text);
           if (userList.length == 1) {
             userNotFoundError == false;
-            shareWithUser(context, widget.password.id, userList.first.id);
+            shareWithUser(context, widget.password, userList.first.id);
           } else {
             userNotFoundError = true;
           }
@@ -78,7 +78,8 @@ class _UserSearchTextField extends State<UserSearchTextField> {
         },
 
         onSelected: (user) {
-          shareWithUser(context, widget.password.id, user.id);
+          shareWithUser(context, widget.password, user.id);
+          setState(() {});
         },
       ),
     );
@@ -243,10 +244,10 @@ Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
   );
 }
 
-void shareWithUser(BuildContext context, String passwordID, String userID) {
+void shareWithUser(BuildContext context, PasswordViewModel password, String userID) {
   ConfirmShareWithUserDialog.showConfirmShareWithUserDialog(
     context,
-    passwordID,
+    password,
     userID,
   );
 }

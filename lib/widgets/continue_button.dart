@@ -12,8 +12,7 @@ import 'package:nextcloud_password_client/utils/view_state.dart';
 Widget continueButton(BuildContext context) {
   ViewState viewState = context.watch<ViewState>();
 
-  bool enableContinueButton =
-      viewState.isURLReachable;
+  bool enableContinueButton = viewState.isURLReachable;
 
   return viewState.isLoading
       ? const CircularProgressIndicator()
@@ -32,5 +31,5 @@ Widget continueButton(BuildContext context) {
 }
 
 void _continue(BuildContext context) async {
-  await NextcloudProvider.logIn(context, true);
+  await NextcloudProvider().logIn(context, true);
 }

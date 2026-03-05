@@ -181,7 +181,7 @@ void _createPassword(BuildContext context, String folder) {
   final digest = sha1.convert(bytes);
   passwordViewModel.hash = digest.toString();
 
-  passwordViewModel.refreshDataModel(passwordViewModel);
+  passwordViewModel.refreshDataModel();
   passwordViewModel.createPassword(context);
   _closePopUp(context);
 }

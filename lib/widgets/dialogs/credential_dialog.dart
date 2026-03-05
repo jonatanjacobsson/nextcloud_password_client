@@ -1,5 +1,4 @@
 // Flutter imports:
-// ignore_for_file: use_build_context_synchronously
 
 // Flutter imports:
 import 'package:flutter/material.dart';
@@ -23,12 +22,10 @@ class CredentialDialog {
       builder: (BuildContext context) {
         return AlertDialog(
           title: Label(AppLocalizations.of(context)!.enterCredentials),
-          content: 
-            Row(
-              children: <Widget>[
-                Label(AppLocalizations.of(context)!
-                    .ignoreMissingCredentials),
-              ],
+          content: Row(
+            children: <Widget>[
+              Label(AppLocalizations.of(context)!.ignoreMissingCredentials),
+            ],
           ),
           actions: <Widget>[
             TextButton(
@@ -48,7 +45,7 @@ class CredentialDialog {
       },
     );
   }
-  
+
   static void _ignore(BuildContext context) {
     ViewState viewState = context.read<ViewState>();
     viewState.ignoreMissingCredentials = true;
@@ -58,11 +55,11 @@ class CredentialDialog {
 }
 
 void _relogin(BuildContext context) async {
-    await NextcloudProvider.logIn(context, true);
-    ViewState viewState = context.read<ViewState>();
-    if (viewState.masterPasswordInputError) {
-      return;
-    }
+  await NextcloudProvider().logIn(context, true);
+  ViewState viewState = context.read<ViewState>();
+  if (viewState.masterPasswordInputError) {
+    return;
+  }
   context.read<ViewState>().hideData = false;
   Navigator.of(context).pop();
 }

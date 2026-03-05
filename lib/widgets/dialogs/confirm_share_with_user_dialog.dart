@@ -3,7 +3,10 @@ import 'package:flutter/material.dart';
 
 // Package imports:
 import 'package:nextcloud_password_client/l10n/app_localizations.dart';
-import 'package:nextcloud_password_client/provider/nextcloud_user_provider.dart';
+import 'package:uuid/uuid.dart';
+import 'package:nextcloud_password_client/view_models/credentials_view_model.dart';
+import 'package:nextcloud_password_client/view_models/password_share_view_model.dart';
+import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/view_models/user_list_view_model.dart';
 
 // Project imports:
@@ -13,7 +16,7 @@ import 'package:provider/provider.dart';
 class ConfirmShareWithUserDialog {
   static Future<void> showConfirmShareWithUserDialog(
     BuildContext context,
-    String passwordID,
+    PasswordViewModel password,
     String userID,
   ) async {
     return showDialog<void>(
@@ -42,7 +45,7 @@ class ConfirmShareWithUserDialog {
             TextButton(
               child: Text(AppLocalizations.of(context)!.accept),
               onPressed: () {
-                _shareWithUser(passwordID, userID);
+                _shareWithUser(context, password, userID);
                 _cancel(context);
               },
             ),
@@ -53,8 +56,19 @@ class ConfirmShareWithUserDialog {
   }
 }
 
-void _shareWithUser(String passwordID, String userID) {
-  NextcloudUserProvider.shareWithuser(passwordID, userID);
+void _shareWithUser(BuildContext context, PasswordViewModel password, String userID) {
+  PasswordShareViewModel passwordShareViewModel = PasswordShareViewModel();
+  passwordShareViewModel.id = Uuid().v4();
+  passwordShareViewModel.receiver = userID;
+  passwordShareViewModel.owner = context.read<CredentialsViewModel>().userName;
+  passwordShareViewModel.password = password.id;
+  passwordShareViewModel.created = passwordShareViewModel.updated = (DateTime.now().microsecondsSinceEpoch / 1000).toInt();
+  passwordShareViewModel.refreshDataModel();
+  password.shared = true;
+  password.shares.add(passwordShareViewModel);
+  password.shareViewModels.add(passwordShareViewModel);
+  password.refreshDataModel();
+  passwordShareViewModel.createShare(context, password);
 }
 
 void _cancel(BuildContext context) {

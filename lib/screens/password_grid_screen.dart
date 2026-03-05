@@ -12,9 +12,8 @@ import 'package:nextcloud_password_client/widgets/password_grid/password_column.
 import 'package:nextcloud_password_client/widgets/password_grid/password_row.dart';
 
 Widget passwordGridScreen(BuildContext context) {
-
   bool obscurePassword = context.watch<ViewState>().obscurePassword;
-  
+
   return context.watch<PasswordListViewModel>().passwordViewModels.isEmpty ||
           context.watch<ViewState>().hideData
       ? const CircularProgressIndicator()
@@ -27,69 +26,56 @@ Widget passwordGridScreen(BuildContext context) {
           },
 
           onLoaded: (TrinaGridOnLoadedEvent event) {
-
             ViewState viewState = context.read<ViewState>();
             //Nodes lastSelectedNode = viewState.selectedNode;
             if (viewState.sortedColumn.isNotEmpty) {
-              
               TrinaColumn? sortColumn;
-              
+
               for (TrinaColumn column in event.stateManager.columns) {
-              
                 if (column.title == viewState.sortedColumn) {
-              
                   sortColumn = column;
-              
                 }
-              
               }
 
               if (sortColumn != null) {
-                
                 switch (viewState.columnSort) {
-                
                   case 'none':
-                
                   case '':
-                
                     break;
-                
+
                   case 'ascending':
-                
                     event.stateManager.sortAscending(sortColumn);
-                
+
                     break;
-                
+
                   case 'descending':
-                
                     event.stateManager.sortDescending(sortColumn);
-                
+
                     break;
                 }
-
               }
-
             }
 
             event.stateManager.setSelectingMode(TrinaGridSelectingMode.none);
 
-            PasswordListViewModel passwordListViewModel =
-                context.read<PasswordListViewModel>();
-                
-            passwordListViewModel.plutoStateManager = event.stateManager;
-            
+            PasswordListViewModel passwordListViewModel = context
+                .read<PasswordListViewModel>();
+
+            passwordListViewModel.trinaStateManager = event.stateManager;
+
             passwordListViewModel.setPasswordsInitially(context);
-            
-            TrinaRow? plutoRow = passwordListViewModel
-                .getRowByPassword(context.read<ViewState>().selectedPassword);
-            
-            if (plutoRow != null) {
-            
+
+            TrinaRow? trinaRow = passwordListViewModel.getRowByPassword(
+              context.read<ViewState>().selectedPassword,
+            );
+
+            if (trinaRow != null) {
               event.stateManager.setCurrentCell(
-                  plutoRow.cells.values.first, plutoRow.state.index);
-            
+                trinaRow.cells.values.first,
+                trinaRow.state.index,
+              );
             }
-            
+
             event.stateManager.addListener(() {
               /*
               TODO: change logic so passwords are returned and the grid is reseted here not in passwordlistviewmodel.
@@ -97,39 +83,28 @@ Widget passwordGridScreen(BuildContext context) {
                 event.stateManager.appendRows(passwordListViewModel.get);
               }*/
               if (event.stateManager.getSortedColumn != null) {
-
                 viewState.sortedColumn =
                     event.stateManager.getSortedColumn!.title;
-                
+
                 switch (event.stateManager.getSortedColumn?.sort) {
-                
                   case TrinaColumnSort.none:
-                
                   case null:
-                
                     viewState.columnSort = 'none';
-                
+
                     break;
-                
+
                   case TrinaColumnSort.ascending:
-                
                     viewState.columnSort = 'ascending';
-                
+
                     break;
-                
+
                   case TrinaColumnSort.descending:
-                
                     viewState.columnSort = 'descending';
-                
+
                     break;
                 }
-
               }
-
-            }
-            
-            );
-
+            });
           },
 
           columns: getPasswordHeader(context, obscurePassword),
@@ -139,5 +114,5 @@ Widget passwordGridScreen(BuildContext context) {
               context.read<ConfigViewModel>().selectedTheme == Themes.dark
                   ? const TrinaGridConfiguration.dark()
                   : const TrinaGridConfiguration.dark(),*/
-      );
+        );
 }

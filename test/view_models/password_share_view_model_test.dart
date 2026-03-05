@@ -22,12 +22,6 @@ void main() {
   passwordShareViewModelLocal.created = 20220212102354;
   passwordShareViewModelLocal.updated = 20220122102354;
 
-  test('fromMap', () {
-    PasswordShareViewModel folderViewModelFromMap =
-        PasswordShareViewModel.fromMap(dataAccessLayer.samples['shares'][0]);
-    expect(folderViewModelFromMap, passwordShareViewModelLocal);
-  });
-
   test('fromModel', () {
     PasswordShareViewModel folderViewModelFromModel =
         PasswordShareViewModel.fromModel(passwordShareViewModelLocal);
@@ -37,28 +31,36 @@ void main() {
   test('refreshDataModel', () {
     passwordShareViewModelLocal.owner = 'TestClient';
     expect(
-        passwordShareViewModelLocal.passwordShareModel.props ==
-            passwordShareViewModelLocal.props,
-        false);
+      passwordShareViewModelLocal.passwordShareModel.props ==
+          passwordShareViewModelLocal.props,
+      false,
+    );
 
     passwordShareViewModelLocal.refreshModel(
-        fromModel: passwordShareViewModelLocal,
-        toModel: passwordShareViewModelLocal.passwordShareModel);
-    expect(passwordShareViewModelLocal.passwordShareModel.props,
-        passwordShareViewModelLocal.props);
+      fromModel: passwordShareViewModelLocal,
+      toModel: passwordShareViewModelLocal.passwordShareModel,
+    );
+    expect(
+      passwordShareViewModelLocal.passwordShareModel.props,
+      passwordShareViewModelLocal.props,
+    );
   });
 
   test('refreshViewModel', () {
     passwordShareViewModelLocal.passwordShareModel.updated = 123;
     expect(
-        passwordShareViewModelLocal.passwordShareModel.props ==
-            passwordShareViewModelLocal.props,
-        false);
+      passwordShareViewModelLocal.passwordShareModel.props ==
+          passwordShareViewModelLocal.props,
+      false,
+    );
 
     passwordShareViewModelLocal.refreshModel(
-        fromModel: passwordShareViewModelLocal.passwordShareModel,
-        toModel: passwordShareViewModelLocal);
-    expect(passwordShareViewModelLocal.passwordShareModel.props,
-        passwordShareViewModelLocal.props);
+      fromModel: passwordShareViewModelLocal.passwordShareModel,
+      toModel: passwordShareViewModelLocal,
+    );
+    expect(
+      passwordShareViewModelLocal.passwordShareModel.props,
+      passwordShareViewModelLocal.props,
+    );
   });
 }

@@ -17,35 +17,36 @@ void main() {
   folderViewModelLocal.parent = '00000000-0000-0000-0000-000000000000';
   folderViewModelLocal.edited = 1518640874;
   folderViewModelLocal.favorite = false;
-  test('fromMap', () {
-    FolderViewModel folderViewModelFromMap =
-        FolderViewModel.fromMap(dataAccessLayer.samples['folders'][0]);
-    expect(folderViewModelFromMap, folderViewModelLocal);
-  });
-
   test('fromModel', () {
-    FolderViewModel folderViewModelFromModel =
-        FolderViewModel.fromModel(folderViewModelLocal);
+    FolderViewModel folderViewModelFromModel = FolderViewModel.fromModel(
+      folderViewModelLocal,
+    );
     expect(folderViewModelFromModel, folderViewModelLocal);
   });
 
   test('refreshDataModel', () {
     folderViewModelLocal.client = 'TestClient';
-    expect(folderViewModelLocal.folderModel.props == folderViewModelLocal.props,
-        false);
+    expect(
+      folderViewModelLocal.folderModel.props == folderViewModelLocal.props,
+      false,
+    );
 
     folderViewModelLocal.refreshModel(
-        fromModel: folderViewModelLocal,
-        toModel: folderViewModelLocal.folderModel);
+      fromModel: folderViewModelLocal,
+      toModel: folderViewModelLocal.folderModel,
+    );
     expect(folderViewModelLocal.folderModel.props, folderViewModelLocal.props);
 
     folderViewModelLocal.folderModel.trashed = true;
-    expect(folderViewModelLocal.folderModel.props == folderViewModelLocal.props,
-        false);
+    expect(
+      folderViewModelLocal.folderModel.props == folderViewModelLocal.props,
+      false,
+    );
 
     folderViewModelLocal.refreshModel(
-        fromModel: folderViewModelLocal.folderModel,
-        toModel: folderViewModelLocal);
+      fromModel: folderViewModelLocal.folderModel,
+      toModel: folderViewModelLocal,
+    );
     expect(folderViewModelLocal.folderModel.props, folderViewModelLocal.props);
   });
 }

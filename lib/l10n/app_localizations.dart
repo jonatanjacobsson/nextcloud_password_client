@@ -877,6 +877,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Are you sure, you want to share this password with the selected user'**
   String get sharePasswordWithUserDescription;
+
+  /// Title for the dialog to delete the share with the selected user
+  ///
+  /// In en, this message translates to:
+  /// **'Delete share with user'**
+  String get deleteShareWithUserTitle;
+
+  /// description for the dialog to delete the share with the selected user
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure, you want to delete the share with the selected user'**
+  String get deleteShareWithUserDescription;
+
+  /// When searching for a user in the share tab and pressign enter, if there is no user or no unique one
+  ///
+  /// In en, this message translates to:
+  /// **'There is no (unique) user.'**
+  String get searchUserInShareNotUnique;
 }
 
 class _AppLocalizationsDelegate

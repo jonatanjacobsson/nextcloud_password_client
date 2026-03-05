@@ -7,12 +7,15 @@ import 'package:trina_grid/trina_grid.dart';
 import 'package:provider/provider.dart';
 
 // Project imports:
+import 'package:nextcloud_password_client/constants/app_constants.dart';
 import 'package:nextcloud_password_client/constants/password_grid_header_constants.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 
 List<TrinaColumn> getPasswordHeader(
-    BuildContext context, bool obscurePassword) {
+  BuildContext context,
+  bool obscurePassword,
+) {
   return [
     TrinaColumn(
       title: AppLocalizations.of(context)!.nameColumn,
@@ -26,10 +29,7 @@ List<TrinaColumn> getPasswordHeader(
           children: [
             // Image.memory(const Base64Decoder().convert(values[0])),
             // const SizedBox(width: 10),
-            Text(
-              values[1],
-              overflow: TextOverflow.fade,
-            )
+            Text(values[1], overflow: TextOverflow.fade),
           ],
         );
       },
@@ -63,24 +63,25 @@ List<TrinaColumn> getPasswordHeader(
       },
     ),
     TrinaColumn(
-        title: AppLocalizations.of(context)!.statusColumn,
-        field: status,
-        type: TrinaColumnType.text(),
-        renderer: (rendererContext) {
-          switch (rendererContext.cell.value) {
-            case 0:
-              return Icon(MdiIcons.shieldHalfFull, color: Colors.green);
+      title: AppLocalizations.of(context)!.statusColumn,
+      field: status,
+      type: TrinaColumnType.text(),
+      renderer: (rendererContext) {
+        switch (rendererContext.cell.value) {
+          case securityStatusSecure:
+            return Icon(MdiIcons.shieldHalfFull, color: Colors.green);
 
-            case 1:
-              return Icon(MdiIcons.shieldHalfFull, color: Colors.amber);
+          case securityStatusWeak:
+            return Icon(MdiIcons.shieldHalfFull, color: Colors.amber);
 
-            case 2:
-              return Icon(MdiIcons.shieldHalfFull, color: Colors.red);
+          case securityStatusBreached:
+            return Icon(MdiIcons.shieldHalfFull, color: Colors.red);
 
-            default:
-              return Icon(MdiIcons.shieldHalfFull);
-          }
-        }),
+          default:
+            return Icon(MdiIcons.shieldHalfFull);
+        }
+      },
+    ),
     TrinaColumn(
       title: AppLocalizations.of(context)!.passwordMenu,
       field: options,
@@ -90,8 +91,10 @@ List<TrinaColumn> getPasswordHeader(
           onSelected: (value) {
             switch (value) {
               case 'delete':
-                context.read<PasswordListViewModel>().delete(context,
-                    passwordId: context.read<ViewState>().selectedPassword);
+                context.read<PasswordListViewModel>().delete(
+                  context,
+                  passwordId: context.read<ViewState>().selectedPassword,
+                );
                 break;
               default:
             }

@@ -13,6 +13,7 @@ import 'package:provider/provider.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/constants/api_constants.dart';
+import 'package:nextcloud_password_client/constants/app_constants.dart';
 import 'package:nextcloud_password_client/enums/nodes.dart';
 import 'package:nextcloud_password_client/enums/security.dart';
 import 'package:nextcloud_password_client/interfaces/view_model_interface.dart';
@@ -29,7 +30,7 @@ import 'config_view_model.dart';
 class PasswordListViewModel extends ChangeNotifier
     implements ViewModelInterface {
   DataAccessLayer dataAccessLayer;
-  late TrinaGridStateManager plutoStateManager;
+  late TrinaGridStateManager trinaStateManager;
   Map<String, List<PasswordViewModel>> _passwordViewModels = {};
   List<PasswordViewModel> _filteredPasswordViewModels = [];
   List<PasswordViewModel> _filteredPasswordsBeforeSearch = [];
@@ -45,7 +46,7 @@ class PasswordListViewModel extends ChangeNotifier
   Map<String, int> numberOfFolderPasswords = {};
 
   PasswordListViewModel({DataAccessLayer? dataAccessLayer})
-      : dataAccessLayer = dataAccessLayer ?? DataAccessLayer();
+    : dataAccessLayer = dataAccessLayer ?? DataAccessLayer();
 
   List<PasswordViewModel> get filteredPasswordViewModels =>
       _filteredPasswordViewModels;
@@ -53,15 +54,16 @@ class PasswordListViewModel extends ChangeNotifier
   Map<String, List<PasswordViewModel>> get passwordViewModels =>
       _passwordViewModels;
 
-  set passwordViewModels(
-      Map<String, List<PasswordViewModel>> passwordViewModels) {
-    _passwordViewModels = passwordViewModels;
+  void updatePasswordViewModels(
+    Map<String, List<PasswordViewModel>> newPasswordViewModels,
+  ) {
+    _passwordViewModels = Map.from(newPasswordViewModels);
     getPasswordsCount();
     notifyListeners();
   }
 
   void setFavoritePasswords(BuildContext context) {
-    plutoStateManager.removeRows(_passwordRows);
+    trinaStateManager.removeRows(_passwordRows);
     _passwordRows = [];
     _filteredPasswordViewModels = [];
 
@@ -78,20 +80,20 @@ class PasswordListViewModel extends ChangeNotifier
   }
 
   void setPasswordsByFolder(BuildContext context, String folderID) {
-    plutoStateManager.removeRows(_passwordRows);
+    trinaStateManager.removeRows(_passwordRows);
     _filteredPasswordViewModels = [];
     _passwordRows = [];
 
     if (folderID.isEmpty || folderID == apiRootFolder) {
-      for (var passwordViewModels in passwordViewModels.values) {
-        _filteredPasswordViewModels.addAll(passwordViewModels);
-        _passwordRows.addAll(getPasswordRows(context, passwordViewModels));
+      for (var passwords in passwordViewModels.values) {
+        _filteredPasswordViewModels.addAll(passwords);
+        _passwordRows.addAll(getPasswordRows(context, passwords));
       }
     } else {
-      if (_passwordViewModels.containsKey(folderID)) {
-        _filteredPasswordViewModels.addAll(_passwordViewModels[folderID]!);
-        _passwordRows
-            .addAll(getPasswordRows(context, _passwordViewModels[folderID]!));
+      final folderPasswords = _passwordViewModels[folderID];
+      if (folderPasswords != null) {
+        _filteredPasswordViewModels.addAll(folderPasswords);
+        _passwordRows.addAll(getPasswordRows(context, folderPasswords));
       }
     }
 
@@ -99,7 +101,7 @@ class PasswordListViewModel extends ChangeNotifier
   }
 
   void searchPasswords(BuildContext context, String searchString) {
-    plutoStateManager.removeRows(_passwordRows);
+    trinaStateManager.removeRows(_passwordRows);
 
     if (searchString.isEmpty) {
       _isSearching = false;
@@ -132,8 +134,9 @@ class PasswordListViewModel extends ChangeNotifier
         }
       }
 
-      _passwordRows
-          .addAll(getPasswordRows(context, _filteredPasswordViewModels));
+      _passwordRows.addAll(
+        getPasswordRows(context, _filteredPasswordViewModels),
+      );
     }
 
     resetTrinaGrid(context);
@@ -153,16 +156,19 @@ class PasswordListViewModel extends ChangeNotifier
         _passwordViewModels[password.folder] = [];
       }
 
-      _passwordViewModels[password.folder]!
-          .add(PasswordViewModel.fromModel(password));
+      _passwordViewModels[password.folder]!.add(
+        PasswordViewModel.fromModel(password),
+      );
     }
 
     notifyListeners();
   }
 
   @override
-  Future<void> persistModel(
-      [bool saveCredentials = false, bool saveMasterPassword = false]) async {
+  Future<void> persistModel([
+    bool saveCredentials = false,
+    bool saveMasterPassword = false,
+  ]) async {
     List<PasswordModel> models = [];
 
     for (List<PasswordViewModel> viewModels in _passwordViewModels.values) {
@@ -211,7 +217,7 @@ class PasswordListViewModel extends ChangeNotifier
   }
 
   void setPasswordsByTag(BuildContext context, String id) {
-    plutoStateManager.removeRows(_passwordRows);
+    trinaStateManager.removeRows(_passwordRows);
     _filteredPasswordViewModels = [];
     _passwordRows = [];
 
@@ -228,7 +234,7 @@ class PasswordListViewModel extends ChangeNotifier
   }
 
   void setPasswordsByShare(BuildContext context, bool sharedByYou) {
-    plutoStateManager.removeRows(_passwordRows);
+    trinaStateManager.removeRows(_passwordRows);
     _filteredPasswordViewModels = [];
     _passwordRows = [];
 
@@ -260,7 +266,7 @@ class PasswordListViewModel extends ChangeNotifier
   }
 
   void setSecurePasswords(BuildContext context, Security security) {
-    plutoStateManager.removeRows(_passwordRows);
+    trinaStateManager.removeRows(_passwordRows);
     _filteredPasswordViewModels = [];
     _passwordRows = [];
 
@@ -268,21 +274,21 @@ class PasswordListViewModel extends ChangeNotifier
       for (PasswordViewModel passwordViewModel in passwordViewModels) {
         switch (security) {
           case Security.secure:
-            if (passwordViewModel.status == 0) {
+            if (passwordViewModel.status == securityStatusSecure) {
               _filteredPasswordViewModels.add(passwordViewModel);
             }
 
             break;
 
           case Security.weak:
-            if (passwordViewModel.status == 1) {
+            if (passwordViewModel.status == securityStatusWeak) {
               _filteredPasswordViewModels.add(passwordViewModel);
             }
 
             break;
 
           case Security.breached:
-            if (passwordViewModel.status == 2) {
+            if (passwordViewModel.status == securityStatusBreached) {
               _filteredPasswordViewModels.add(passwordViewModel);
             }
 
@@ -296,30 +302,30 @@ class PasswordListViewModel extends ChangeNotifier
   }
 
   void resetTrinaGrid(BuildContext context) {
-    plutoStateManager.appendRows(_passwordRows);
+    trinaStateManager.appendRows(_passwordRows);
 
-    if (plutoStateManager.getSortedColumn != null) {
-      switch (plutoStateManager.getSortedColumn!.sort) {
+    if (trinaStateManager.getSortedColumn != null) {
+      switch (trinaStateManager.getSortedColumn!.sort) {
         case TrinaColumnSort.none:
           break;
 
         case TrinaColumnSort.ascending:
-          plutoStateManager.sortAscending(plutoStateManager.getSortedColumn!);
+          trinaStateManager.sortAscending(trinaStateManager.getSortedColumn!);
 
           break;
 
         case TrinaColumnSort.descending:
-          plutoStateManager.sortDescending(plutoStateManager.getSortedColumn!);
+          trinaStateManager.sortDescending(trinaStateManager.getSortedColumn!);
 
           break;
       }
     }
 
-    plutoStateManager.notifyListeners();
+    trinaStateManager.notifyListeners();
   }
 
   void setRecentPasswords(BuildContext context) {
-    plutoStateManager.removeRows(_passwordRows);
+    trinaStateManager.removeRows(_passwordRows);
     _filteredPasswordViewModels = [];
     _passwordRows = [];
 
@@ -331,7 +337,7 @@ class PasswordListViewModel extends ChangeNotifier
 
     sortedPasswordViewModels.sort();
 
-    for (int i = 1; i <= 15; i++) {
+    for (int i = 1; i <= maxRecentPasswords; i++) {
       _filteredPasswordViewModels.add(sortedPasswordViewModels[i]);
     }
 
@@ -389,22 +395,22 @@ class PasswordListViewModel extends ChangeNotifier
   }
 
   TrinaRow? getRowByPassword(String selectedPassword) {
-    TrinaRow? plutoRow;
+    TrinaRow? trinaRow;
 
     for (TrinaRow row in _passwordRows) {
       if (row.key.toString() == selectedPassword) {
-        plutoRow = row;
+        trinaRow = row;
       }
     }
 
-    return plutoRow;
+    return trinaRow;
   }
 
   @override
   void refreshDataModels() {
     for (var passwordViewModels in passwordViewModels.values) {
       for (PasswordViewModel passwordViewModel in passwordViewModels) {
-        passwordViewModel.refreshDataModel(passwordViewModel);
+        passwordViewModel.refreshDataModel();
       }
     }
   }
@@ -419,7 +425,9 @@ class PasswordListViewModel extends ChangeNotifier
   }
 
   void reassignPasswordToFolder(
-      BuildContext context, PasswordViewModel password) {
+    BuildContext context,
+    PasswordViewModel password,
+  ) {
     for (List<PasswordViewModel> passwords in _passwordViewModels.values) {
       passwords.removeWhere((element) => element.id == password.id);
     }
@@ -428,8 +436,11 @@ class PasswordListViewModel extends ChangeNotifier
     setPasswordsInitially(context);
   }
 
-  void delete(BuildContext context,
-      {String? passwordId, PasswordViewModel? password}) async {
+  void delete(
+    BuildContext context, {
+    String? passwordId,
+    PasswordViewModel? password,
+  }) async {
     late PasswordViewModel passwordViewModel;
 
     if (passwordId != null) {
@@ -441,14 +452,15 @@ class PasswordListViewModel extends ChangeNotifier
     }
 
     NextcloudPasswordProvider.deletePassword(
-        jsonEncode({'id': passwordViewModel.id}));
+      jsonEncode({'id': passwordViewModel.id}),
+    );
 
     for (List<PasswordViewModel> pws in passwordViewModels.values) {
       pws.remove(passwordViewModel);
     }
 
     _filteredPasswordViewModels.remove(passwordViewModel);
-    plutoStateManager.removeRows(_passwordRows);
+    trinaStateManager.removeRows(_passwordRows);
     _passwordRows.clear();
     _passwordRows.addAll(getPasswordRows(context, _filteredPasswordViewModels));
 
@@ -472,17 +484,17 @@ class PasswordListViewModel extends ChangeNotifier
         numberOfFolderPasswords.addAll({apiRootFolder: apiRootFolderCount});
 
         switch (passwordViewModel.status) {
-          case 0:
+          case securityStatusSecure:
             numberOfSecurePasswords += 1;
 
             break;
 
-          case 1:
+          case securityStatusWeak:
             numberOfWeakPasswords += 1;
 
             break;
 
-          case 2:
+          case securityStatusBreached:
             numberOfBreachedPasswords += 1;
 
             break;
@@ -510,7 +522,9 @@ class PasswordListViewModel extends ChangeNotifier
           int count = numberOfFolderPasswords[passwordViewModel.folder]!;
           count += 1;
           numberOfFolderPasswords.update(
-              passwordViewModel.folder, (value) => count);
+            passwordViewModel.folder,
+            (value) => count,
+          );
         } else {
           numberOfFolderPasswords.addAll({passwordViewModel.folder: 1});
         }
@@ -519,7 +533,7 @@ class PasswordListViewModel extends ChangeNotifier
   }
 
   void handleAppClose(bool useLocalCopy) {
-    if(!useLocalCopy){
+    if (!useLocalCopy) {
       dataAccessLayer.deletePasswords();
     }
   }

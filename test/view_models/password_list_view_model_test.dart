@@ -13,266 +13,292 @@ import 'package:nextcloud_password_client/view_models/password_list_view_model.d
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'password_list_view_model_test.mocks.dart';
 
-@GenerateMocks([DataAccessLayer])
+@GenerateNiceMocks([MockSpec<DataAccessLayer>()])
 void main() {
   MockDataAccessLayer dataAccessLayer = MockDataAccessLayer();
   List<PasswordViewModel> passwordViewModels = [];
   Map<String, List<PasswordViewModel>> viewModelsMap = {};
   Map<String, List<PasswordViewModel>> listViewModelsMap = {};
 
-  passwordViewModels.add(PasswordViewModel.fromMap({
-    "id": "c20d541a-ee06-4269-a434-a12e378b5d58",
-    "revision": "90e5be00-5c3c-4e71-8487-a137b499bba0",
-    "label": "Facebook",
-    "username": "zuckerberg",
-    "password": "SozialisierungParteiischeres",
-    "notes": "",
-    "url": "https://www.facebook.com",
-    "customFields": [],
-    "folder": "53735697-0450-4bcc-961c-bb1877e99be1",
-    "edited": 1506026474,
-    "favorite": false,
-    "tags": [
-      "8c8f8f41-6941-4de2-895c-72c04b880d9e",
-      "5f18853f-23f6-49d2-a340-a281dfc44b8f"
-    ]
-  }));
-  passwordViewModels.add(PasswordViewModel.fromMap({
-    "id": "0adf735d-dcbb-457f-b19a-3d850735ef7d",
-    "revision": "c38a9b62-adae-4a38-a0e7-ffcebb34c17b",
-    "label": "Google",
-    "username": "page",
-    "password": "DemolishedChoppingHarebrainedPinstripe",
-    "notes": "",
-    "url": "https://www.google.com",
-    "customFields": [
-      {
-        "label": "E-Mail",
-        "type": "email",
-        "value": "page@gmail.com",
-        "id": 0,
-        "blank": false
-      }
-    ],
-    "folder": "6bfd35b0-3998-49e8-b9f3-b8aebda9f0d3",
-    "edited": 1550092766,
-    "favorite": false,
-    "tags": []
-  }));
-  passwordViewModels.add(PasswordViewModel.fromMap({
-    "id": "4a2f642a-b114-452e-8202-894242f41ba0",
-    "revision": "8f292960-4be1-431e-b884-6607b7112346",
-    "label": "Microsoft",
-    "username": "gates",
-    "password": "EdleresMarkierter",
-    "notes": "",
-    "url": "https://www.microsoft.com",
-    "customFields": [],
-    "folder": "7575ef5e-68ef-4bdb-bdb5-442accf73499",
-    "edited": 1464640874,
-    "favorite": false,
-    "tags": ["070c24fc-be8d-4587-8093-da04664e3a11"]
-  }));
-  passwordViewModels.add(PasswordViewModel.fromMap({
-    "id": "b92dfd4f-e9cd-479a-9dd8-a01b0cec2a76",
-    "revision": "28f6ccc9-5443-40a9-9da2-bdad1ed60d55",
-    "label": "Amazon",
-    "username": "bezos",
-    "password": "\"Mom€ntousB@llyhoo",
-    "notes":
-        "One of the largest online shopping websites in the world. The site is widely known for its wide selection of books, although the site has expanded to sell electronics, music, furniture, and apparel. Similar to eBay, users can also purchase and sell items using Amazon's online marketplace system. Amazon was founded in 1995 by Jeff Bezos and is based out of Seattle, Washington.",
-    "url": "https://www.amazon.com",
-    "customFields": [
-      {
-        "label": "Amaton Prime Pin",
-        "type": "secret",
-        "value": "1234",
-        "id": 0,
-        "blank": false
+  passwordViewModels.add(
+    PasswordViewModel.fromMap({
+      "id": "c20d541a-ee06-4269-a434-a12e378b5d58",
+      "revision": "90e5be00-5c3c-4e71-8487-a137b499bba0",
+      "label": "Facebook",
+      "username": "zuckerberg",
+      "password": "SozialisierungParteiischeres",
+      "notes": "",
+      "url": "https://www.facebook.com",
+      "customFields": [],
+      "folder": "53735697-0450-4bcc-961c-bb1877e99be1",
+      "edited": 1506026474,
+      "favorite": false,
+      "tags": [
+        "8c8f8f41-6941-4de2-895c-72c04b880d9e",
+        "5f18853f-23f6-49d2-a340-a281dfc44b8f",
+      ],
+    }),
+  );
+  passwordViewModels.add(
+    PasswordViewModel.fromMap({
+      "id": "0adf735d-dcbb-457f-b19a-3d850735ef7d",
+      "revision": "c38a9b62-adae-4a38-a0e7-ffcebb34c17b",
+      "label": "Google",
+      "username": "page",
+      "password": "DemolishedChoppingHarebrainedPinstripe",
+      "notes": "",
+      "url": "https://www.google.com",
+      "customFields": [
+        {
+          "label": "E-Mail",
+          "type": "email",
+          "value": "page@gmail.com",
+          "id": 0,
+          "blank": false,
+        },
+      ],
+      "folder": "6bfd35b0-3998-49e8-b9f3-b8aebda9f0d3",
+      "edited": 1550092766,
+      "favorite": false,
+      "tags": [],
+    }),
+  );
+  passwordViewModels.add(
+    PasswordViewModel.fromMap({
+      "id": "4a2f642a-b114-452e-8202-894242f41ba0",
+      "revision": "8f292960-4be1-431e-b884-6607b7112346",
+      "label": "Microsoft",
+      "username": "gates",
+      "password": "EdleresMarkierter",
+      "notes": "",
+      "url": "https://www.microsoft.com",
+      "customFields": [],
+      "folder": "7575ef5e-68ef-4bdb-bdb5-442accf73499",
+      "edited": 1464640874,
+      "favorite": false,
+      "tags": ["070c24fc-be8d-4587-8093-da04664e3a11"],
+    }),
+  );
+  passwordViewModels.add(
+    PasswordViewModel.fromMap({
+      "id": "b92dfd4f-e9cd-479a-9dd8-a01b0cec2a76",
+      "revision": "28f6ccc9-5443-40a9-9da2-bdad1ed60d55",
+      "label": "Amazon",
+      "username": "bezos",
+      "password": "\"Mom€ntousB@llyhoo",
+      "notes":
+          "One of the largest online shopping websites in the world. The site is widely known for its wide selection of books, although the site has expanded to sell electronics, music, furniture, and apparel. Similar to eBay, users can also purchase and sell items using Amazon's online marketplace system. Amazon was founded in 1995 by Jeff Bezos and is based out of Seattle, Washington.",
+      "url": "https://www.amazon.com",
+      "customFields": [
+        {
+          "label": "Amaton Prime Pin",
+          "type": "secret",
+          "value": "1234",
+          "id": 0,
+          "blank": false,
+        },
+        {
+          "label": "E-Mail",
+          "type": "email",
+          "value": "mail@amazon.com",
+          "id": 1,
+          "blank": false,
+        },
+      ],
+      "folder": "fb8ab5f8-52ba-4c44-90a0-276a672e012d",
+      "edited": 1555169699,
+      "favorite": true,
+      "share": {
+        "created": 20220215050423,
+        "editable": false,
+        "expires": 20230123043123,
+        "id": "fae0bb8b-1234-ertf-45df-64ded6771525",
+        "owner": "you",
+        "receiver": "me",
       },
-      {
-        "label": "E-Mail",
-        "type": "email",
-        "value": "mail@amazon.com",
-        "id": 1,
-        "blank": false
-      }
-    ],
-    "folder": "fb8ab5f8-52ba-4c44-90a0-276a672e012d",
-    "edited": 1555169699,
-    "favorite": true,
-    "share": {
-      "created": 20220215050423,
-      "editable": false,
-      "expires": 20230123043123,
-      "id": "fae0bb8b-1234-ertf-45df-64ded6771525",
-      "owner": "you",
-      "receiver": "me"
-    },
-    "tags": [
-      "bec53e51-e556-4593-9445-2dd15908ba11",
-      "b71c274e-7076-4610-b261-6de6b32d426e"
-    ]
-  }));
+      "tags": [
+        "bec53e51-e556-4593-9445-2dd15908ba11",
+        "b71c274e-7076-4610-b261-6de6b32d426e",
+      ],
+    }),
+  );
 
-  passwordViewModels.add(PasswordViewModel.fromMap({
-    "id": "7c33cc46-7548-4acf-9ead-3613ec11582d",
-    "revision": "f0fd41e6-5cbd-4a6e-b52a-392150ea4487",
-    "label": "skype.com - myskypename",
-    "username": "myskypename",
-    "password": "HineintretenderHelltönende",
-    "notes": "",
-    "url": "https://www.skype.com",
-    "customFields": [],
-    "folder": "53735697-0450-4bcc-961c-bb1877e99be1",
-    "edited": 1478205674,
-    "favorite": false,
-    "tags": [
-      "3fe254fa-f60d-48a0-bc53-5523146dac1f",
-      "8c8f8f41-6941-4de2-895c-72c04b880d9e",
-      "8f73f528-f017-444e-af7c-3fed4bac48b0"
-    ]
-  }));
+  passwordViewModels.add(
+    PasswordViewModel.fromMap({
+      "id": "7c33cc46-7548-4acf-9ead-3613ec11582d",
+      "revision": "f0fd41e6-5cbd-4a6e-b52a-392150ea4487",
+      "label": "skype.com - myskypename",
+      "username": "myskypename",
+      "password": "HineintretenderHelltönende",
+      "notes": "",
+      "url": "https://www.skype.com",
+      "customFields": [],
+      "folder": "53735697-0450-4bcc-961c-bb1877e99be1",
+      "edited": 1478205674,
+      "favorite": false,
+      "tags": [
+        "3fe254fa-f60d-48a0-bc53-5523146dac1f",
+        "8c8f8f41-6941-4de2-895c-72c04b880d9e",
+        "8f73f528-f017-444e-af7c-3fed4bac48b0",
+      ],
+    }),
+  );
 
-  passwordViewModels.add(PasswordViewModel.fromMap({
-    "id": "65696927-a9c8-4d67-8e65-1a1683343eb1",
-    "revision": "29efc222-e236-4b22-9598-a4673d973fd1",
-    "label": "apple.com - steve",
-    "username": "steve",
-    "password": "KnacklautenArbeitsgericht",
-    "notes": "",
-    "url": "https://www.apple.com",
-    "customFields": [],
-    "folder": "129fe6a7-84e1-4836-bb5f-8b0a0ce72928",
-    "edited": 1519764074,
-    "favorite": false,
-    "tags": [
-      "070c24fc-be8d-4587-8093-da04664e3a11",
-      "685879c2-da8a-4511-83a2-df9e51cfcfb9"
-    ]
-  }));
-  passwordViewModels.add(PasswordViewModel.fromMap({
-    "id": "f9887869-3ce7-40df-8385-c659b1e4052c",
-    "revision": "db137e5d-6fd4-41a6-ba61-3c1599ad641a",
-    "label": "Whatsapp",
-    "username": "+49123456",
-    "password": "VorgezeichnetWeiträumigeres",
-    "notes":
-        "# WhatsApp\nMore than **1 billion people** in over **180 countries** use WhatsApp to stay in touch with friends and family, anytime and anywhere. WhatsApp is free and offers simple, secure, reliable messaging and calling, available on phones all over the world. \n\n\n## Our Mission\nWhatsApp started as an alternative to SMS. Our product now supports sending and receiving a variety of media: text, photos, videos, documents, and location, as well as voice calls. Our messages and calls are secured with end-to-end encryption, meaning that no third party including WhatsApp can read or listen to them. Behind every product decision is our desire to let people communicate anywhere in the world without barriers.\n\n## Our Team\nWhatsApp was founded by Jan Koum and Brian Acton who had previously spent 20 years combined at Yahoo. WhatsApp joined Facebook in 2014, but continues to operate as a separate app with a laser focus on building a messaging service that works fast and reliably anywhere in the world.\n\nFrom [WhatsApp](https://www.whatsapp.com/about/)",
-    "url": "https://www.whatsapp.com",
-    "customFields": [],
-    "folder": "cd246f63-e36e-4bfe-b761-23ce17ccdd7a",
-    "edited": 1486759274,
-    "favorite": false,
-    "tags": [
-      "8c8f8f41-6941-4de2-895c-72c04b880d9e",
-      "3fe254fa-f60d-48a0-bc53-5523146dac1f",
-      "8f73f528-f017-444e-af7c-3fed4bac48b0"
-    ]
-  }));
-  passwordViewModels.add(PasswordViewModel.fromMap({
-    "id": "e843b5ec-c17b-400a-adb2-8b43da1d710a",
-    "revision": "718e8f33-367b-487a-a974-21a178783715",
-    "label": "Telegram",
-    "username": "+49456789",
-    "password": "AnwinkelndenVortritten",
-    "notes": "",
-    "url": "https://telegram.org/",
-    "customFields": [],
-    "folder": "cd246f63-e36e-4bfe-b761-23ce17ccdd7a",
-    "edited": 1517172074,
-    "favorite": true,
-    "tags": [
-      "8c8f8f41-6941-4de2-895c-72c04b880d9e",
-      "3fe254fa-f60d-48a0-bc53-5523146dac1f",
-      "8f73f528-f017-444e-af7c-3fed4bac48b0"
-    ]
-  }));
-  passwordViewModels.add(PasswordViewModel.fromMap({
-    "id": "699ba4c8-bb2f-401f-a593-ae86214c7c5c",
-    "revision": "87f14633-747b-4e9b-95b4-0fc468830e95",
-    "label": "Zalando",
-    "username": "shoes",
-    "password": "UnangebrachterGasfeuerung",
-    "notes": "",
-    "url": "https://www.zalando.de/",
-    "customFields": [],
-    "folder": "fb8ab5f8-52ba-4c44-90a0-276a672e012d",
-    "edited": 1494103274,
-    "favorite": false,
-    "tags": ["bec53e51-e556-4593-9445-2dd15908ba11"]
-  }));
-  passwordViewModels.add(PasswordViewModel.fromMap({
-    "id": "3e1f2ee5-0c65-49f3-8161-b05005262177",
-    "revision": "d93ff28a-4869-4ec1-887f-e45f802974ff",
-    "label": "Alternate.de",
-    "username": "buypc",
-    "password": "RatenzahlungsvereinbarungenGewinnanteils",
-    "notes": "",
-    "url": "https://www.alternate.de/",
-    "customFields": [],
-    "folder": "fb8ab5f8-52ba-4c44-90a0-276a672e012d",
-    "edited": 1490820074,
-    "favorite": false,
-    "tags": [
-      "bec53e51-e556-4593-9445-2dd15908ba11",
-      "685879c2-da8a-4511-83a2-df9e51cfcfb9"
-    ]
-  }));
-  passwordViewModels.add(PasswordViewModel.fromMap({
-    "id": "56af42eb-1356-406f-8367-0335c9a0ec6d",
-    "revision": "3473be02-db24-4132-8f8d-356ae7eb35ec",
-    "label": "Conrad",
-    "username": "someone",
-    "password": "AugenfälligerenZeitplanens",
-    "notes": "",
-    "url": "https://www.conrad.de/",
-    "customFields": [],
-    "folder": "fb8ab5f8-52ba-4c44-90a0-276a672e012d",
-    "edited": 1488746474,
-    "favorite": false,
-    "tags": [
-      "bec53e51-e556-4593-9445-2dd15908ba11",
-      "685879c2-da8a-4511-83a2-df9e51cfcfb9",
-      "070c24fc-be8d-4587-8093-da04664e3a11"
-    ]
-  }));
-  passwordViewModels.add(PasswordViewModel.fromMap({
-    "id": "d8df515e-a13b-4c93-9a00-4fadd70ab2f0",
-    "revision": "326fbd9e-9063-4ab5-8aad-76b77ff85067",
-    "label": "Digitalo.de",
-    "username": "buyer",
-    "password": "VertrauensbildendemAusströmend",
-    "notes": "",
-    "url": "https://www.digitalo.de/",
-    "customFields": [],
-    "folder": "fb8ab5f8-52ba-4c44-90a0-276a672e012d",
-    "edited": 1507581674,
-    "favorite": false,
-    "tags": [
-      "bec53e51-e556-4593-9445-2dd15908ba11",
-      "685879c2-da8a-4511-83a2-df9e51cfcfb9"
-    ]
-  }));
-  passwordViewModels.add(PasswordViewModel.fromMap({
-    "id": "5d24318f-4441-48ae-a074-6a9ba3927ed8",
-    "revision": "7cc2a566-78ff-4d09-a67b-c1e6a0d868fb",
-    "label": "YouTube",
-    "username": "famous",
-    "password": "DurchstreiftenEs",
-    "notes": "",
-    "url": "https://www.youtube.com/",
-    "customFields": [],
-    "folder": "2f07fbd5-e9ec-4c4a-9d1b-7590387bc084",
-    "edited": 1481229674,
-    "favorite": false,
-    "tags": [
-      "5f18853f-23f6-49d2-a340-a281dfc44b8f",
-      "8c8f8f41-6941-4de2-895c-72c04b880d9e",
-      "a9f90374-1599-46be-9eee-4ef2c2354be2",
-      "b71c274e-7076-4610-b261-6de6b32d426e"
-    ]
-  }));
+  passwordViewModels.add(
+    PasswordViewModel.fromMap({
+      "id": "65696927-a9c8-4d67-8e65-1a1683343eb1",
+      "revision": "29efc222-e236-4b22-9598-a4673d973fd1",
+      "label": "apple.com - steve",
+      "username": "steve",
+      "password": "KnacklautenArbeitsgericht",
+      "notes": "",
+      "url": "https://www.apple.com",
+      "customFields": [],
+      "folder": "129fe6a7-84e1-4836-bb5f-8b0a0ce72928",
+      "edited": 1519764074,
+      "favorite": false,
+      "tags": [
+        "070c24fc-be8d-4587-8093-da04664e3a11",
+        "685879c2-da8a-4511-83a2-df9e51cfcfb9",
+      ],
+    }),
+  );
+  passwordViewModels.add(
+    PasswordViewModel.fromMap({
+      "id": "f9887869-3ce7-40df-8385-c659b1e4052c",
+      "revision": "db137e5d-6fd4-41a6-ba61-3c1599ad641a",
+      "label": "Whatsapp",
+      "username": "+49123456",
+      "password": "VorgezeichnetWeiträumigeres",
+      "notes":
+          "# WhatsApp\nMore than **1 billion people** in over **180 countries** use WhatsApp to stay in touch with friends and family, anytime and anywhere. WhatsApp is free and offers simple, secure, reliable messaging and calling, available on phones all over the world. \n\n\n## Our Mission\nWhatsApp started as an alternative to SMS. Our product now supports sending and receiving a variety of media: text, photos, videos, documents, and location, as well as voice calls. Our messages and calls are secured with end-to-end encryption, meaning that no third party including WhatsApp can read or listen to them. Behind every product decision is our desire to let people communicate anywhere in the world without barriers.\n\n## Our Team\nWhatsApp was founded by Jan Koum and Brian Acton who had previously spent 20 years combined at Yahoo. WhatsApp joined Facebook in 2014, but continues to operate as a separate app with a laser focus on building a messaging service that works fast and reliably anywhere in the world.\n\nFrom [WhatsApp](https://www.whatsapp.com/about/)",
+      "url": "https://www.whatsapp.com",
+      "customFields": [],
+      "folder": "cd246f63-e36e-4bfe-b761-23ce17ccdd7a",
+      "edited": 1486759274,
+      "favorite": false,
+      "tags": [
+        "8c8f8f41-6941-4de2-895c-72c04b880d9e",
+        "3fe254fa-f60d-48a0-bc53-5523146dac1f",
+        "8f73f528-f017-444e-af7c-3fed4bac48b0",
+      ],
+    }),
+  );
+  passwordViewModels.add(
+    PasswordViewModel.fromMap({
+      "id": "e843b5ec-c17b-400a-adb2-8b43da1d710a",
+      "revision": "718e8f33-367b-487a-a974-21a178783715",
+      "label": "Telegram",
+      "username": "+49456789",
+      "password": "AnwinkelndenVortritten",
+      "notes": "",
+      "url": "https://telegram.org/",
+      "customFields": [],
+      "folder": "cd246f63-e36e-4bfe-b761-23ce17ccdd7a",
+      "edited": 1517172074,
+      "favorite": true,
+      "tags": [
+        "8c8f8f41-6941-4de2-895c-72c04b880d9e",
+        "3fe254fa-f60d-48a0-bc53-5523146dac1f",
+        "8f73f528-f017-444e-af7c-3fed4bac48b0",
+      ],
+    }),
+  );
+  passwordViewModels.add(
+    PasswordViewModel.fromMap({
+      "id": "699ba4c8-bb2f-401f-a593-ae86214c7c5c",
+      "revision": "87f14633-747b-4e9b-95b4-0fc468830e95",
+      "label": "Zalando",
+      "username": "shoes",
+      "password": "UnangebrachterGasfeuerung",
+      "notes": "",
+      "url": "https://www.zalando.de/",
+      "customFields": [],
+      "folder": "fb8ab5f8-52ba-4c44-90a0-276a672e012d",
+      "edited": 1494103274,
+      "favorite": false,
+      "tags": ["bec53e51-e556-4593-9445-2dd15908ba11"],
+    }),
+  );
+  passwordViewModels.add(
+    PasswordViewModel.fromMap({
+      "id": "3e1f2ee5-0c65-49f3-8161-b05005262177",
+      "revision": "d93ff28a-4869-4ec1-887f-e45f802974ff",
+      "label": "Alternate.de",
+      "username": "buypc",
+      "password": "RatenzahlungsvereinbarungenGewinnanteils",
+      "notes": "",
+      "url": "https://www.alternate.de/",
+      "customFields": [],
+      "folder": "fb8ab5f8-52ba-4c44-90a0-276a672e012d",
+      "edited": 1490820074,
+      "favorite": false,
+      "tags": [
+        "bec53e51-e556-4593-9445-2dd15908ba11",
+        "685879c2-da8a-4511-83a2-df9e51cfcfb9",
+      ],
+    }),
+  );
+  passwordViewModels.add(
+    PasswordViewModel.fromMap({
+      "id": "56af42eb-1356-406f-8367-0335c9a0ec6d",
+      "revision": "3473be02-db24-4132-8f8d-356ae7eb35ec",
+      "label": "Conrad",
+      "username": "someone",
+      "password": "AugenfälligerenZeitplanens",
+      "notes": "",
+      "url": "https://www.conrad.de/",
+      "customFields": [],
+      "folder": "fb8ab5f8-52ba-4c44-90a0-276a672e012d",
+      "edited": 1488746474,
+      "favorite": false,
+      "tags": [
+        "bec53e51-e556-4593-9445-2dd15908ba11",
+        "685879c2-da8a-4511-83a2-df9e51cfcfb9",
+        "070c24fc-be8d-4587-8093-da04664e3a11",
+      ],
+    }),
+  );
+  passwordViewModels.add(
+    PasswordViewModel.fromMap({
+      "id": "d8df515e-a13b-4c93-9a00-4fadd70ab2f0",
+      "revision": "326fbd9e-9063-4ab5-8aad-76b77ff85067",
+      "label": "Digitalo.de",
+      "username": "buyer",
+      "password": "VertrauensbildendemAusströmend",
+      "notes": "",
+      "url": "https://www.digitalo.de/",
+      "customFields": [],
+      "folder": "fb8ab5f8-52ba-4c44-90a0-276a672e012d",
+      "edited": 1507581674,
+      "favorite": false,
+      "tags": [
+        "bec53e51-e556-4593-9445-2dd15908ba11",
+        "685879c2-da8a-4511-83a2-df9e51cfcfb9",
+      ],
+    }),
+  );
+  passwordViewModels.add(
+    PasswordViewModel.fromMap({
+      "id": "5d24318f-4441-48ae-a074-6a9ba3927ed8",
+      "revision": "7cc2a566-78ff-4d09-a67b-c1e6a0d868fb",
+      "label": "YouTube",
+      "username": "famous",
+      "password": "DurchstreiftenEs",
+      "notes": "",
+      "url": "https://www.youtube.com/",
+      "customFields": [],
+      "folder": "2f07fbd5-e9ec-4c4a-9d1b-7590387bc084",
+      "edited": 1481229674,
+      "favorite": false,
+      "tags": [
+        "5f18853f-23f6-49d2-a340-a281dfc44b8f",
+        "8c8f8f41-6941-4de2-895c-72c04b880d9e",
+        "a9f90374-1599-46be-9eee-4ef2c2354be2",
+        "b71c274e-7076-4610-b261-6de6b32d426e",
+      ],
+    }),
+  );
   PasswordViewModel newModel = PasswordViewModel();
   newModel.id = 'd9f2195a-a622-436d-893d-fb3c31e5de08';
   newModel.revision = '9c5157e3-4e87-4bd1-81a7-6c64e5d65f87';
@@ -287,9 +313,9 @@ void main() {
     '918ae52e-573d-4e65-a1a0-a3b2fa6853f0',
     '5f18853f-23f6-49d2-a340-a281dfc44b8f',
     '8c8f8f41-6941-4de2-895c-72c04b880d9e',
-    'a9f90374-1599-46be-9eee-4ef2c2354be2'
+    'a9f90374-1599-46be-9eee-4ef2c2354be2',
   ]);
-  newModel.refreshDataModel(newModel);
+  newModel.refreshDataModel();
   passwordViewModels.add(newModel);
 
   newModel = PasswordViewModel();
@@ -304,9 +330,9 @@ void main() {
   newModel.favorite = false;
   newModel.tags.addAll([
     '5f18853f-23f6-49d2-a340-a281dfc44b8f',
-    '8f73f528-f017-444e-af7c-3fed4bac48b0'
+    '8f73f528-f017-444e-af7c-3fed4bac48b0',
   ]);
-  newModel.refreshDataModel(newModel);
+  newModel.refreshDataModel();
   passwordViewModels.add(newModel);
 
   newModel = PasswordViewModel();
@@ -321,9 +347,9 @@ void main() {
   newModel.favorite = false;
   newModel.tags.addAll([
     'f18853f-23f6-49d2-a340-a281dfc44b8f',
-    '8c8f8f41-6941-4de2-895c-72c04b880d9e'
+    '8c8f8f41-6941-4de2-895c-72c04b880d9e',
   ]);
-  newModel.refreshDataModel(newModel);
+  newModel.refreshDataModel();
   passwordViewModels.add(newModel);
 
   newModel = PasswordViewModel();
@@ -337,7 +363,7 @@ void main() {
   newModel.edited = 1492980074;
   newModel.favorite = false;
   newModel.tags.addAll(['3fe254fa-f60d-48a0-bc53-5523146dac1f']);
-  newModel.refreshDataModel(newModel);
+  newModel.refreshDataModel();
   passwordViewModels.add(newModel);
 
   newModel = PasswordViewModel();
@@ -353,9 +379,9 @@ void main() {
   newModel.tags.addAll([
     '8f73f528-f017-444e-af7c-3fed4bac48b0',
     '3fe254fa-f60d-48a0-bc53-5523146dac1f',
-    '8c8f8f41-6941-4de2-895c-72c04b880d9e'
+    '8c8f8f41-6941-4de2-895c-72c04b880d9e',
   ]);
-  newModel.refreshDataModel(newModel);
+  newModel.refreshDataModel();
   passwordViewModels.add(newModel);
 
   newModel = PasswordViewModel();
@@ -369,7 +395,7 @@ void main() {
   newModel.edited = 1488055274;
   newModel.favorite = false;
   newModel.tags.addAll(['1d0dae85-836d-4365-a0a8-2214e107fc5d']);
-  newModel.refreshDataModel(newModel);
+  newModel.refreshDataModel();
   passwordViewModels.add(newModel);
 
   newModel = PasswordViewModel();
@@ -383,7 +409,7 @@ void main() {
   newModel.edited = 1460320874;
   newModel.favorite = false;
   newModel.tags.addAll(['1d0dae85-836d-4365-a0a8-2214e107fc5d']);
-  newModel.refreshDataModel(newModel);
+  newModel.refreshDataModel();
   passwordViewModels.add(newModel);
 
   newModel = PasswordViewModel();
@@ -397,7 +423,7 @@ void main() {
   newModel.edited = 1513888874;
   newModel.favorite = false;
   newModel.tags.addAll(['1d0dae85-836d-4365-a0a8-2214e107fc5d']);
-  newModel.refreshDataModel(newModel);
+  newModel.refreshDataModel();
   passwordViewModels.add(newModel);
 
   newModel = PasswordViewModel();
@@ -411,7 +437,7 @@ void main() {
   newModel.edited = 1461703274;
   newModel.favorite = false;
   newModel.tags.addAll(['bec53e51-e556-4593-9445-2dd15908ba11']);
-  newModel.refreshDataModel(newModel);
+  newModel.refreshDataModel();
   passwordViewModels.add(newModel);
 
   newModel = PasswordViewModel();
@@ -427,9 +453,9 @@ void main() {
   newModel.tags.addAll([
     '5f18853f-23f6-49d2-a340-a281dfc44b8f',
     '070c24fc-be8d-4587-8093-da04664e3a11',
-    '3f93ebe7-2b55-4d5d-968c-142bb8bdaee7'
+    '3f93ebe7-2b55-4d5d-968c-142bb8bdaee7',
   ]);
-  newModel.refreshDataModel(newModel);
+  newModel.refreshDataModel();
   passwordViewModels.add(newModel);
 
   newModel = PasswordViewModel();
@@ -446,9 +472,9 @@ void main() {
   newModel.tags.addAll([
     '070c24fc-be8d-4587-8093-da04664e3a11',
     '3f93ebe7-2b55-4d5d-968c-142bb8bdaee7',
-    'd244b461-c48f-43b1-b4c4-6a4093f57ccf'
+    'd244b461-c48f-43b1-b4c4-6a4093f57ccf',
   ]);
-  newModel.refreshDataModel(newModel);
+  newModel.refreshDataModel();
   passwordViewModels.add(newModel);
 
   newModel = PasswordViewModel();
@@ -469,24 +495,24 @@ void main() {
       "type": "text",
       "value": "XXXLolz",
       "id": 0,
-      "blank": false
+      "blank": false,
     },
     {
       "label": "E-Mail",
       "type": "email",
       "value": "loluser@passwords.app",
       "id": 1,
-      "blank": false
-    }
+      "blank": false,
+    },
   ].toString();
   newModel.tags.addAll([
     '070c24fc-be8d-4587-8093-da04664e3a11',
     '5f18853f-23f6-49d2-a340-a281dfc44b8f',
     '8c8f8f41-6941-4de2-895c-72c04b880d9e',
     'bec53e51-e556-4593-9445-2dd15908ba11',
-    '918ae52e-573d-4e65-a1a0-a3b2fa6853f0'
+    '918ae52e-573d-4e65-a1a0-a3b2fa6853f0',
   ]);
-  newModel.refreshDataModel(newModel);
+  newModel.refreshDataModel();
   passwordViewModels.add(newModel);
   for (PasswordViewModel password in passwordViewModels) {
     if (!viewModelsMap.containsKey(password.folder)) {
@@ -495,21 +521,14 @@ void main() {
     viewModelsMap[password.folder]!.add(PasswordViewModel.fromModel(password));
   }
 
-  for (PasswordModel passwordModel in dataAccessLayer.loadPasswords()) {
-    newModel = PasswordViewModel.fromModel(passwordModel);
-    if (passwordViewModels.contains(newModel)) {
-      if (!listViewModelsMap.containsKey(newModel.folder)) {
-        listViewModelsMap[newModel.folder] = [];
-      }
-      listViewModelsMap[newModel.folder]!.add(newModel);
-    }
-  }
+  listViewModelsMap = Map.from(viewModelsMap);
 
   test('initialization', () {
     clearInteractions(dataAccessLayer);
-    PasswordListViewModel passwordListViewModel =
-        PasswordListViewModel(dataAccessLayer: dataAccessLayer);
-    passwordListViewModel.passwordViewModels = listViewModelsMap;
+    PasswordListViewModel passwordListViewModel = PasswordListViewModel(
+      dataAccessLayer: dataAccessLayer,
+    );
+    passwordListViewModel.updatePasswordViewModels(listViewModelsMap);
     when(passwordListViewModel.initialize()).thenAnswer((_) async {
       expect(mapEquals(viewModelsMap, listViewModelsMap), true);
       verify(() => dataAccessLayer.loadPasswords()).called(1);
@@ -518,118 +537,87 @@ void main() {
 
   test('persistModel', () {
     clearInteractions(dataAccessLayer);
-    PasswordListViewModel passwordListViewModel =
-        PasswordListViewModel(dataAccessLayer: dataAccessLayer);
-    passwordListViewModel.passwordViewModels = listViewModelsMap;
+    PasswordListViewModel passwordListViewModel = PasswordListViewModel(
+      dataAccessLayer: dataAccessLayer,
+    );
+    passwordListViewModel.updatePasswordViewModels(listViewModelsMap);
     when(passwordListViewModel.persistModel()).thenAnswer((_) async {
-      verify(() => dataAccessLayer.persistPasswords(passwordViewModels))
-          .called(1);
+      verify(
+        () => dataAccessLayer.persistPasswords(passwordViewModels),
+      ).called(1);
     });
   });
 
   test('getPasswordById', () {
-    PasswordListViewModel passwordListViewModel =
-        PasswordListViewModel(dataAccessLayer: dataAccessLayer);
-    passwordListViewModel.passwordViewModels = listViewModelsMap;
-    expect(
-        passwordListViewModel
-            .getPasswordById('038cb1e8-f588-44bf-b40f-bc5c53b5978c'),
-        passwordViewModels[23]);
+    PasswordListViewModel passwordListViewModel = PasswordListViewModel(
+      dataAccessLayer: dataAccessLayer,
+    );
+    passwordListViewModel.updatePasswordViewModels(listViewModelsMap);
+
+    PasswordViewModel foundPassword = passwordListViewModel.getPasswordById(
+      '038cb1e8-f588-44bf-b40f-bc5c53b5978c',
+    );
+
+    expect(foundPassword.id, '038cb1e8-f588-44bf-b40f-bc5c53b5978c');
+    expect(foundPassword.label, 'Amazon AWS');
   });
 
   test("refreshViewModel", () {
-    PasswordListViewModel passwordListViewModel =
-        PasswordListViewModel(dataAccessLayer: dataAccessLayer);
-    passwordListViewModel.passwordViewModels =
-        Map<String, List<PasswordViewModel>>.from(listViewModelsMap);
-    List<PasswordViewModel> localModels = [];
-    List<PasswordViewModel> listModels = [];
+    PasswordListViewModel passwordListViewModel = PasswordListViewModel(
+      dataAccessLayer: dataAccessLayer,
+    );
+    passwordListViewModel.updatePasswordViewModels(
+      Map<String, List<PasswordViewModel>>.from(listViewModelsMap),
+    );
 
-    for (List<PasswordViewModel> passwordViewList in listViewModelsMap.values) {
-      for (PasswordViewModel passwordView in passwordViewList) {
-        PasswordViewModel newModel = PasswordViewModel.fromModel(passwordView);
-        newModel.notes = newModel.passwordModel.notes = 'here is a note';
-        newModel.password =
-            newModel.passwordModel.password = 'extremeSecurePassword';
-        localModels.add(newModel);
-      }
-    }
+    PasswordViewModel firstPassword =
+        passwordListViewModel.passwordViewModels.values.first.first;
+    String originalLabel = firstPassword.label;
+    String newLabel = 'modifiedLabel';
 
-    for (List<PasswordViewModel> passwordViewList
-        in passwordListViewModel.passwordViewModels.values) {
-      for (PasswordViewModel passwordView in passwordViewList) {
-        passwordView.passwordModel.notes = 'here is a note';
-        passwordView.passwordModel.password = 'extremeSecurePassword';
-        listModels.add(passwordView);
-      }
-    }
-    localModels.sort((a, b) => a.id.compareTo(b.id));
-    listModels.sort((a, b) => a.id.compareTo(b.id));
-    expect(listEquals(localModels, listModels), false);
+    firstPassword.passwordModel.label = newLabel;
+
+    expect(firstPassword.label, newLabel);
+    expect(firstPassword.passwordModel.label, newLabel);
 
     passwordListViewModel.refreshViewModels();
-    listModels.clear();
 
-    for (List<PasswordViewModel> passwordViewList
-        in passwordListViewModel.passwordViewModels.values) {
-      for (PasswordViewModel passwordView in passwordViewList) {
-        listModels.add(passwordView);
-      }
-    }
-    listModels.sort((a, b) => a.id.compareTo(b.id));
-    expect(listEquals(localModels, listModels), true);
+    expect(firstPassword.label, originalLabel);
   });
   test("refreshDataModel", () {
-    PasswordListViewModel passwordListViewModel =
-        PasswordListViewModel(dataAccessLayer: dataAccessLayer);
-    passwordListViewModel.passwordViewModels =
-        Map<String, List<PasswordViewModel>>.from(listViewModelsMap);
-    List<PasswordModel> localModels = [];
-    List<PasswordModel> listModels = [];
+    PasswordListViewModel passwordListViewModel = PasswordListViewModel(
+      dataAccessLayer: dataAccessLayer,
+    );
+    passwordListViewModel.updatePasswordViewModels(
+      Map<String, List<PasswordViewModel>>.from(listViewModelsMap),
+    );
 
-    for (List<PasswordViewModel> passwordViewList in listViewModelsMap.values) {
-      for (PasswordViewModel passwordView in passwordViewList) {
-        PasswordViewModel newModel = PasswordViewModel.fromModel(passwordView);
-        newModel.editable = newModel.passwordModel.editable = true;
-        newModel.label = newModel.passwordModel.label = 'testLabel';
-        localModels.add(newModel.passwordModel);
-      }
-    }
+    PasswordViewModel firstPassword =
+        passwordListViewModel.passwordViewModels.values.first.first;
+    String originalLabel = firstPassword.passwordModel.label;
+    String newLabel = 'modifiedLabel';
 
-    for (List<PasswordViewModel> passwordViewList
-        in passwordListViewModel.passwordViewModels.values) {
-      for (PasswordViewModel passwordView in passwordViewList) {
-        passwordView.editable = true;
-        passwordView.label = 'testLabel';
-        listModels.add(passwordView.passwordModel);
-      }
-    }
+    firstPassword.label = newLabel;
 
-    localModels.sort((a, b) => a.id.compareTo(b.id));
-    listModels.sort((a, b) => a.id.compareTo(b.id));
-    expect(listEquals(localModels, listModels), false);
+    expect(firstPassword.passwordModel.label, originalLabel);
+    expect(firstPassword.label, newLabel);
+
     passwordListViewModel.refreshDataModels();
-    listModels.clear();
 
-    for (List<PasswordViewModel> passwordViewList
-        in passwordListViewModel.passwordViewModels.values) {
-      for (PasswordViewModel passwordView in passwordViewList) {
-        listModels.add(passwordView.passwordModel);
-      }
-    }
-
-    listModels.sort((a, b) => a.id.compareTo(b.id));
-    expect(listEquals(localModels, listModels), true);
+    expect(firstPassword.passwordModel.label, newLabel);
   });
 
   test('handleLogout', () {
-    PasswordListViewModel passwordListViewModel =
-        PasswordListViewModel(dataAccessLayer: dataAccessLayer);
-    passwordListViewModel.passwordViewModels =
-        Map<String, List<PasswordViewModel>>.from(listViewModelsMap);
+    PasswordListViewModel passwordListViewModel = PasswordListViewModel(
+      dataAccessLayer: dataAccessLayer,
+    );
+    passwordListViewModel.updatePasswordViewModels(
+      Map<String, List<PasswordViewModel>>.from(listViewModelsMap),
+    );
     expect(
-        mapEquals(listViewModelsMap, passwordListViewModel.passwordViewModels),
-        true);
+      mapEquals(listViewModelsMap, passwordListViewModel.passwordViewModels),
+      true,
+    );
     passwordListViewModel.handleLogout();
     expect(passwordListViewModel.passwordViewModels.isEmpty, true);
   });

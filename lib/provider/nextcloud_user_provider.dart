@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 // Project imports:
 import 'package:nextcloud_password_client/constants/api_constants.dart';
 import 'package:nextcloud_password_client/utils/http_utils.dart';
+import 'package:nextcloud_password_client/view_models/password_share_view_model.dart';
 import 'package:nextcloud_password_client/view_models/user_view_model.dart';
 
 class NextcloudUserProvider {
@@ -30,19 +31,19 @@ class NextcloudUserProvider {
   
   }
  
-  static void shareWithuser(String password, String user) async{
+  static Future<PasswordShareViewModel> shareWithuser(String shareBody) async{
+    PasswordShareViewModel shareViewModel = PasswordShareViewModel();
   
-   http.Response shareWithUserResponse = await HttpUtils().httpPost(
-    apiShareWithUser,
-    body: jsonEncode({
-      'password':password, 
-      'receiver':user
-      })
-   );
+   http.Response shareWithUserResponse =
+    await HttpUtils().httpPost( apiShareWithUser, body: shareBody );
   
    if (shareWithUserResponse.statusCode == 200) {
-   
+      var body = json.decode(shareWithUserResponse.body);
+
+      shareViewModel = PasswordShareViewModel.fromModel(body);
    }
+
+   return shareViewModel;
   
   }
 

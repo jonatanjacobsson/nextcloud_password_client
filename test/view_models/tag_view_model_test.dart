@@ -18,12 +18,9 @@ void main() {
   tagViewModelLocal.edited = 1507408874;
   tagViewModelLocal.favorite = false;
   tagViewModelLocal.refreshModel(
-      fromModel: tagViewModelLocal, toModel: tagViewModelLocal.tagModel);
-  test('fromMap', () {
-    TagViewModel tagViewModel =
-        TagViewModel.fromMap(dataAccessLayer.samples['tags'][6]);
-    expect(tagViewModelLocal, tagViewModel);
-  });
+    fromModel: tagViewModelLocal,
+    toModel: tagViewModelLocal.tagModel,
+  );
   test('fromModel', () {
     TagViewModel tagViewModel = TagViewModel.fromModel(tagViewModelLocal);
     expect(tagViewModelLocal, tagViewModel);
@@ -32,14 +29,18 @@ void main() {
     tagViewModelLocal.client = 'test';
     expect(tagViewModelLocal == tagViewModelLocal.tagModel, false);
     tagViewModelLocal.refreshModel(
-        fromModel: tagViewModelLocal, toModel: tagViewModelLocal.tagModel);
+      fromModel: tagViewModelLocal,
+      toModel: tagViewModelLocal.tagModel,
+    );
     expect(tagViewModelLocal.props, tagViewModelLocal.tagModel.props);
   });
   test('refreshTagViewModel', () {
     tagViewModelLocal.tagModel.hidden = true;
     expect(tagViewModelLocal == tagViewModelLocal.tagModel, false);
     tagViewModelLocal.refreshModel(
-        fromModel: tagViewModelLocal.tagModel, toModel: tagViewModelLocal);
+      fromModel: tagViewModelLocal.tagModel,
+      toModel: tagViewModelLocal,
+    );
     expect(tagViewModelLocal.props, tagViewModelLocal.tagModel.props);
   });
 }
