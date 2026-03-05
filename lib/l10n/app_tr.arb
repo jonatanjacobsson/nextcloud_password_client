@@ -40,7 +40,6 @@
         "description": "checkbox if the user wants to save the credentials on local hard drive"
     },
     "continueText": "Devam et",
-    "@continueText": {},
     "enterMasterPassword": "Lütfen ana parolanızı girin",
     "@enterMasterPassword": {
         "description": "title for popup to enter the masterpassword"
@@ -74,7 +73,6 @@
         "description": "title for popup to enter the credentials"
     },
     "nameColumn": "Ad",
-    "@nameColumn": {},
     "usernameColumn": "Kullanıcı",
     "@usernameColumn": {
         "description": "User for the password"
@@ -120,7 +118,6 @@
         "description": "String for the menu item to display settings"
     },
     "helpMenu": "Yardım",
-    "@helpMenu": {},
     "helpMenuTooltip": "Yardım ve daha fazla bilgi edinin",
     "@helpMenuTooltip": {
         "description": "Tooltip for menuButton for help and further information"
@@ -234,7 +231,6 @@
         "description": "SSEv2 Advanced encryption (SSE V2)"
     },
     "noEncryption": "Şifreleme yok",
-    "@noEncryption": {},
     "serverEncryption": "sunucu şifrelemesi",
     "@serverEncryption": {
         "description": "server encryption"
@@ -494,5 +490,25 @@
     "loginFlowTimeout": "Oturum açma çok uzun sürdü ve süresi doldu",
     "@loginFlowTimeout": {
         "description": "If the login via nextcloud flow takes more than 20 minutes"
+    },
+    "sharePasswordWithUserTitle": "Parolayı kullanıcıyla paylaş",
+    "@sharePasswordWithUserTitle": {
+        "description": "Title for the dialog to share the password with another user"
+    },
+    "sharePasswordWithUserDescription": "Bu parolayı seçilen kullanıcıyla paylaşmak istediğinizden emin misiniz",
+    "@sharePasswordWithUserDescription": {
+        "description": "description for the dialog to share the password with another user"
+    },
+    "deleteShareWithUserTitle": "Kullanıcıyla paylaşımı sil",
+    "@deleteShareWithUserTitle": {
+        "description": "Title for the dialog to delete the share with the selected user"
+    },
+    "deleteShareWithUserDescription": "Seçilen kullanıcıyla paylaşımı silmek istediğinizden emin misiniz",
+    "@deleteShareWithUserDescription": {
+        "description": "description for the dialog to delete the share with the selected user"
+    },
+    "searchUserInShareNotUnique": "(Benzersiz) kullanıcı yok.",
+    "@searchUserInShareNotUnique": {
+        "description": "When searching for a user in the share tab and pressign enter, if there is no user or no unique one"
     }
 }
