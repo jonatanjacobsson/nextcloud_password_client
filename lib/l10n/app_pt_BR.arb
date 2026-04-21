@@ -1,0 +1,6 @@
+{
+    "saveLocalCopy": "salvar as senhas localmente?",
+    "@saveLocalCopy": {
+        "description": "Check if a local copy shall be created (as fallback in case the server is not reachable)."
+    }
+}

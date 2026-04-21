@@ -1,504 +1,510 @@
 {
-  "saveLocalCopy": "Passwörter lokal abspeichern?",
-  "@saveLocalCopy": {
-    "description": "Abfrage, ob eine lokale Kopie erstellt werden soll (als Fallback, falls der Server nicht erreichbar sein soltle)."
-  },
-  "saveViewState": "Oberflächenstatus abspeichern?",
-  "@saveViewState": {
-    "description": "Abfrage, ob die aktuelle Ansicht (selektierter Eintrag, Boxengröße...) gespeichert werden soll."
-  },
-
-   "ignore": "Ignorieren",
-  "@ignore": {
-    "description": "Ignorieren"
-  },
-   "relogin": "Erneut anmelden",
-  "@relogin": {
-    "description": "Erneut anmelden"
-  },
-
-  "saveConfig": "Konfiguration abspeichern?",
-  "@saveConfig": {
-    "description": "Abfrage, ob die Einstellungen lokale gespeichert werden sollen."
-  },
-  "serverReached": "Der Server konnte erreicht werden.",
-  "@serverReached": {
-    "description": "Statsumeldung, wenn der Server nicht erreichbar ist."
-  },
-  "serverNotReached": "Der Server konnte nicht erreicht werden.",
-  "@serverNotReached": {
-    "description": "Statusmeldung, wenn die eingegebene URL nicht erreichbar ist."
-  },
-  "checkURLReachability": "Prüfen Sie, ob der Server erreichbar ist.",
-  "@checkURLReachability": {
-    "description": "Tooltip für den Button zur Prüfung der Server erreichbarkeit."
-  },
-  "enterURL": "Gebe die Serveradresse ein!",
-  "@enterURL": {
-    "description": "Aufforderung an den Benutzer, die Server URL einzutragen."
-  },
-  "saveCredentials": "Anmeldedaten lokal abspeichern?",
-  "@saveCredentials": {
-    "description": "Abfrage, ob der Nutzer seine Anmeldedaten lokal speichern möchte"
-  },
-  "continueText": "Weiter",
-  "@continueText": {
-    "description": "Button-Text Weiter"
-  },
-  "enterMasterPassword": "Bitte das Masterpasswort eingeben",
-  "@enterMasterPassword": {
-    "description": "Titel für das PopUp Fenster, um das Masterpasswort einzugeben"
-  },
-  "saveMasterPassword": "Masterpassword speichern?",
-  "@saveMasterPassword": {
-    "description": "Abfrage, ob der Nutzer sein Masterpasswort speichern möchte."
-  },
-  "masterPasswordException": "Das Masterpasswort ist ungültig",
-  "@masterPasswordException": {
-    "description": "Meldung, dass das eingegebene Masterpassword falsch ist"
-  },
-  "clientPassword": "Client-Passwort (optional)",
-  "@clientPassword": {
-    "description": "Optionales Client-Passwort, das beim Start der Anwendung geprüft wird."
-  },
-  "enterClientPassword": "Bitte das Client-Passwort eingeben",
-  "@enterClientPassword": {
-    "description": "Titel für das PopUp für die Client-Passwort-Eingabe"
-  },
-  "clientPasswordException": "Das Client-Passwort ist ungültig",
-  "@clientPasswordException": {
-    "description": "Meldung für die Falscheingabe des Client-Passworts"
-  },
-  "ignoreMissingCredentials": "Diese Meldung nicht mehr anzeigen?",
-  "@ignoreMissingCredentials": {
-    "description": "Meldung, um die Eingabe der fehlenden Anmeldedaten zu umgehen und mit den lokalen Daten zu arbeiten."
-  },
-  "enterCredentials": "Bitte Anmeldedaten eingeben",
-  "@enterCredentials": {
-    "description": "Titel für das PopUp, um seine Anmeldedaten einzugeben"
-  },
-  "nameColumn": "Name",
-  "@nameColumn": {
-    "description": "Bezeichnung für die Spalte für den Namen des Dienstes"
-  },
-  "usernameColumn": "Benutzer",
-  "@usernameColumn": {
-    "description": "Bezeichnung für die Spalte für den Benutzernamen des Dienstes"
-  },
-  "passwordColumn": "Passwort",
-  "@passwordColumn": {
-    "description": "Bezeichnung für die Spalte für das Passwort des Dienstes"
-  },
-  "urlColumn": "URL",
-  "@urlColumn": {
-    "description": "Bezeichnung für die Spalte für die URL des Dienstes"
-  },
-  "detailsColumn": "Details",
-  "@detailsColumn": {
-    "description": "Bezeichnung für die Spalte für die Details des Passwortes"
-  },
-  "notesColumn": "Notizen",
-  "@notesColumn": {
-    "description": "Bezeichnung für die Spalte für die Notizen des Passwortes"
-  },
-  "revisionColumn": "Revisionen",
-  "@revisionColumn": {
-    "description": "Bezeichnung für die Spalte für die Revisionen des Passwortes"
-  },
-  "sharedColumn": "Freigegeben",
-  "@sharedColumn": {
-    "description": "Bezeichnung für die Spalte, ob das Passwort geteilt wurde"
-  },
-  "statusColumn": "Status",
-  "@statusColumn": {
-    "description": "Bezeichnung für die Spalte für die Passwortstärke (sicher, unsicher, ...)"
-  },
-  "systemMenu": "System",
-  "@systemMenu": {
-    "description": "Titel für den Menüpunkt System in der Menüleiste"
-  },
-  "systemMenuTooltip": "Menü für Systemrelevante Inhalte",
-  "@systemMenuTooltip": {
-    "description": "Tooltip für den Menüpunkt System in der Menüleiste"
-  },
-  "settingsMenuItem": "Einstellungen",
-  "@settingsMenuItem": {
-    "description": "Titel für den Menüpunkt Einstellungen in dem Menü System in der Menüleiste"
-  },
-  "helpMenu": "Hilfe",
-  "@helpMenu": {
-    "description": "Titel für den Menüpunkt Hilfe in der Menüleiste"
-  },
-  "helpMenuTooltip": "Hilfe und weitere Informationen",
-  "@helpMenuTooltip": {
-    "description": "Tooltip für den Menüpunkt Hilfe in der Menüleiste"
-  },
-  "onlineHelpMenuItem": "Online-Hilfe",
-  "@onlineHelpMenuItem": {
-    "description": "Titel für den Menüpunkt Online-Hilfe in dem Menü Hilfe in der Menüleiste"
-  },
-  "donationMenuItem": "Spenden",
-  "@donationMenuItem": {
-    "description": "Titel für den Menüpunkt Spenden in dem Menü Hilfe in der Menüleiste"
-  },
-  "reportIssueMenuItem": "Einen Fehler melden",
-  "@reportIssueMenuItem": {
-    "description": "Titel für den Menüpunkt Einen Fehler Melden in dem Menü Hilfe in der Menüleiste"
-  },
-  "aboutMenuItem": "Über",
-  "@aboutMenuItem": {
-    "description": "Titel für den Menüpunkt Über in dem Menü Hilfe in der Menüleiste"
-  },
-  "accept": "annehmen",
-  "@accept": {
-    "description": "Button-Text, um etwas zu bestätigen"
-  },
-  "logout": "Abmelden",
-  "@logout": {
-    "description": "Button-Text, ums ich abzumelden"
-  },
-  "syncRate": "Abrufintervall",
-  "@syncRate": {
-    "description": "Text für das Abrufintervall (Abstand in Sekunden für den Datenabruf) "
-  },
-  "save": "speichern",
-  "@save": {
-    "description": "Button-Text, um etwas zu speichern"
-  },
-  "about": "über",
-  "@about": {
-    "description": "about the app"
-  },
-  "recent": "kürzlich verwendet",
-  "@recent": {
-    "description": "Text für kürzlich verwendete Passwörter"
-  },
-  "all": "alle",
-  "@all": {
-    "description": "Text für 'alle Passwörter'"
-  },
-  "favorites": "Favoriten",
-  "@favorites": {
-    "description": "Text für favorisierte Passwörter"
-  },
-  "shared": "freigegeben",
-  "@shared": {
-    "description": "Text für geteilte Passwörter"
-  },
-  "tags": "Tags",
-  "@tags": {
-    "description": "Text für Tags"
-  },
-  "security": "Sicherheit",
-  "@security": {
-    "description": "Text für die Sicherheit der Passwörter"
-  },
-  "secure": "sicher",
-  "@secure": {
-    "description": "Text für das Sicherheitslevel 'sicher' bei Passwörtern"
-  },
-  "weak": "schwach",
-  "@weak": {
-    "description": "Text für das Sicherheitslevel 'schwach' bei Passwörtern"
-  },
-  "breached": "kompromittiert",
-  "@breached": {
-    "description": "Text für das Sicherheitslevel 'kompromittiert' bei Passwörtern"
-  },
-  "sharedWithYou": "Dir freigegeben",
-  "@sharedWithYou": {
-    "description": "Text für das Passwörter, die mit Dir geteilt wurden"
-  },
-  "sharedByYou": "von Dir freigegeben",
-  "@sharedByYou": {
-    "description": "Text für das Passwörter, die du geteilt hast"
-  },
-  "passwords": "Passwörter",
-  "@passwords": {
-    "description": "Passwörter"
-  },
-  "folder": "Ordner",
-  "@folder": {
-    "description": "Ordner"
-  },
-  "subfolder": "Unterordner",
-  "@subfolder": {
-    "description": "Unterordner"
-  },
-  "dark": "Dunkel",
-  "@dark": {
-    "description": "Dunkles Farbschema"
-  },
-  "light": "Hell",
-  "@light": {
-    "description": "Helles Farbschema"
-  },
-  "custom": "Individuell",
-  "@custom": {
-    "description": "Individuelles Farbschema"
-  },
-  "addTag": "Tag hinzufügen",
-  "@addTag": {
-    "description": "Tag zu Passwort hinzufügen"
-  },
-  "expired": "unsicher (abgelaufen)",
-  "@expired": {
-    "description": "Das Passwort ist unsicher, da es lange Zeit nicht geändert wurde"
-  },
-  "duplicate": "unsicher (Duplikat)",
-  "@duplicate": {
-    "description": "Das Passwort ist unsicher, da es bereits an anderer Stelle verwendet wird."
-  },
-  "sse1r1": "SSEv1r1 einfache Verschlüsselung (Gen. 1)",
-  "@sse1r1": {
-    "description": "SSEv1r1 einfache Verschlüsselung (Gen. 1)"
-  },
-  "ssev1r2": "SSEv1r2 einfache Verschlüsselung (Gen. 2)",
-  "@ssev1r2": {
-    "description": "SSEv1r2 einfache Verschlüsselung (Gen. 2)"
-  },
-  "ssev2": "SSEv2 erweiterte Verschlüsselung (SSE V2)",
-  "@ssev2": {
-    "description": "SSEv2 erweiterte Verschlüsselung (SSE V2)"
-  },
-  "noEncryption": "keine Verschlüsseung",
-  "@noEncryption": {
-    "description": "keine Verschlüsselung"
-  },
-  "serverEncryption": "Serververschlüsselung",
-  "@serverEncryption": {
-    "description": "Serververschlüsselung"
-  },
-  "clientEncryption": "Clientverschlüsselung",
-  "@clientEncryption": {
-    "description": "Clientverschlüsselung"
-  },
-  "id": "ID",
-  "@id": {
-    "description": "ID"
-  },
-  "lastEdited": "zuletzt bearbeitet",
-  "@lastEdited": {
-    "description": "last edited"
-  },
-  "created": "erstellt",
-  "@created": {
-    "description": "created"
-  },
-  "statistics": "Statistiken",
-  "@statistics": {
-    "description": "statistical password details"
-  },
-  "themes": "Farbschema",
-  "@themes": {
-    "description": "themes"
-  },
-  "login": "Anmeldung",
-  "@login": {
-    "description": "login"
-  },
-  "general": "Allgemein",
-  "@general": {
-    "description": "general password details"
-  },
-  "share": "Freigaben (nur Online)",
-  "@share": {
-    "description": "manage password shares"
-  },
-  "localChangesOverwriteHint": "Die Änderungen wurden lokal gespeichert und könnten später vom Server wieder überschrieben werden!",
-  "@localChangesOverwriteHint": {
-    "description": "Die Änderng konnte nicht von der API verarbeitet werden. Die lokalen Änderungen werden eventuell überschrieben, wenn der Hintergrundprozess die Daten vom Server abruft"
-  },
-  "passwordRemoteUpdateError": "Das Password konnte auf dem Server nicht aktualisiert werden.",
-  "@passwordRemoteUpdateError": {
-    "description": "Das Passwort konnte durch die API nicht geändert werden."
-  },
-  "folderRemoteUpdateError": "Der Ordner konnte auf dem Server nicht aktualisiert werden.",
-  "@folderRemoteUpdateError": {
-    "description": "the folder could not be updated by the api."
-  },
-  "passwordMenu": "Passwordoptionen",
-  "@passwordMenu": {
-    "description": "menu for password options"
-  },
-  "folderMenu": "Ordneroptionen",
-  "@folderMenu": {
-    "description": "menu for folder options"
-  },
-  "tagMenu": "Tagoptionen",
-  "@tagMenu": {
-    "description": "menu for tag options"
-  },
-  "createPassword": "Passwort erstellen",
-  "@createPassword": {
-    "description": "menu entry for creating a password"
-  },
-  "editPassword": "Passwort bearbeiten",
-  "@editPassword": {
-    "description": "menu entry for editing a password"
-  },
-  "deletePassword": "Passwort löschen",
-  "@deletePassword": {
-    "description": "menu entry for deleting a password"
-  },
-  "createFolder": "Ordner erstellen",
-  "@createFolder": {
-    "description": "menu entry for creating a folder"
-  },
-  "editFolder": "Ordner bearbeiten",
-  "@editFolder": {
-    "description": "menu entry for editing a folder"
-  },
-  "deleteFolder": "Ordner löschen",
-  "@deleteFolder": {
-    "description": "menu entry for deleting a folder"
-  },
-  "tag": "Tag",
-  "@tag": {
-    "description": "tag"
-  },
-  "deleteTag": "Tag löschen",
-  "@deleteTag": {
-    "description": "menu entry for deleting a tag"
-  },
-  "editTag": "Tag bearbeiten",
-  "@editTag": {
-    "description": "menu entry for editing a tag"
-  },
-  "createTag": "Tag erstellen",
-  "@createTag": {
-    "description": "menu entry for creating a tag"
-  },
-  "initError": "Bei der Initialisierung der Anwendung trat ein Fehler auf!",
-  "@initError": {
-    "description": "There was an error initializing the app. Mostly because of missing dependencies."
-  },
-  "installationInstructionGeneral": "Bitte folge der Installationsanweisung!",
-  "@installationInstructionGeneral": {
-    "description": "Follow installation instruction to get the app running"
-  },
-  "installationInstructionWindows": "Installiere libsodium in C:\\Windows\\System32",
-  "@installationInstructionWindows": {
-    "description": "Install libsodium in C:\\Windows\\System32"
-  },
-  "installationInstructionLinux": "Installiere libsodium, libsecret, libjsoncpp und einen secret-service!",
-  "@installationInstructionLinux": {
-    "description": "Install libsodium, libsecret, libjsoncpp and a secret-service"
-  },
-  "installationInstructionMacOS": "Installiere libsodium!",
-  "@installationInstructionMacOS": {
-    "description": "Install libsodium"
-  },
-  "confirmRevisionTitle": "Version wiederherstellen?",
-  "@confirmRevisionTitle": {
-    "description": "Titel für den Dialog, um das Password auf eine Revision zurückzusetzen"
-  },
-  "confirmRevisionText": "Möchtest Du die Version wiederherstellen?",
-  "@confirmRevisionText": {
-    "description": "Haupttext für den Dialog, um das Password auf eine Revision zurückzusetzen"
-  },
-  "restore": "wiederherstellen",
-  "@restore": {
-    "description": "Button zum Wiederherstellen des Passwortes auf die Revision"
-  },
-  "cancel": "abbrechen",
-  "@cancel": {
-    "description": "abbrechen"
-  },
-  "create": "erstellen",
-  "@create": {
-    "description": "erstellen"
-  },
-  "folderName": "Ordnername",
-  "@folderName": {
-    "description": "Name des Ordners"
-  },
-  "languageSelection": "Wähle eine Sprache",
-  "@languageSelection": {
-    "description": "Titel für die Sprachauswahl"
-  },
-  "searchPassword": "Passwort suchen",
-  "@searchPassword": {
-    "description": "Label für das Passwortsuchfeld"
-  },
-  "searchUser": "Benutzer suchen",
-  "@searchUser": {
-    "description": "Label für das Benutzersuchfeld"
-  },
-  "passwordSharedWithYou": "hat dieses Dir Password freigegeben",
-  "@passwordSharedWithYou": {
-    "description": "Text für die geteilten Password Informationen"
-  },
-  "parentFolder": "Überordner",
-  "@parentFolder": {
-    "description": "Text für die selektion des übergeordneten Ordners"
-  },
-  "folderNotEditable": "Der Stammverzeichnis kann nicht bearbeitet werden.",
-  "@folderNotEditable": {
-    "description": "Hinweis, falls der User den Wurzelordner bearbeiten möchte"
-  },
-  "folderNotDeletable": "Der Stammverzeichnis kann nicht gelöscht werden.",
-  "@folderNotDeletable": {
-    "description": "Hinweis, falls der User den Wurzelordner löschen möchte"
-  },
-  "notYetImplemented": "Derzeit nicht implementiert.",
-  "@notYetImplemented": {
-    "description": "Benachrichtigung, dass etwass derzeit nicht implementiertist."
-  },
-  "folderRemoteDeletionError": "Der Ordner konnte auf dem Server nicht gelöscht werden. ",
-  "@folderRemoteDeletionError": {
-    "description": "Der Ordner konnte von der API nicht gelöscht werden."
-  },
-  "rootFolderDeletionError": "Der Hauptordner kann nicht gelöscht werden.",
-  "@rootFolderDeletionError": {
-    "description": "Der Hauptordner kann und darf nicht gelöscht werden!"
-  },
-  "passwordShareAllowEditing": "Erlaube dem Empfänger das Password zu bearbeiten..",
-  "@passwordShareAllowEditing": {
-    "description": "Das password kann derzeit nicht bearbeitet werden, kann es aber, nachdem der Button gedrückt wurde."
-  },
-  "passwordShareDenyEditing": "Verbiete dem Empfänger das Password zu bearbeiten.",
-  "@passwordShareDenyEditing": {
-    "description": "Das password kann derzeit nicht bearbeitet werden, kann es aber, nachdem der Button gedrückt wurde."
-  },
-  "passwordShareAllowSharing": "Erlaube dem Empfänger das Password freizugeben.",
-  "@passwordShareAllowSharing": {
-    "description": "Das password kann derzeit nicht geteilt werden, kann es aber, nachdem der Button gedrückt wurde."
-  },
-  "passwordShareDenySharing": "Verbiete dem Empfänger das Password freizugeben.",
-  "@passwordShareDenySharing": {
-    "description": "Das password kann derzeit nicht geteilt werden, kann es aber, nachdem der Button gedrückt wurde."
-  },
-  "deletePasswordShare": "Freigabe löschen",
-  "@deletePasswordShare": {
-    "description": "Das Passwort nicht mehr freigeben"
-  },
-  "passwordShareExpiration": "Ablaufdatm setzen",
-  "@passwordShareExpiration": {
-    "description": "Das Ablaufdatum der Freigabe setzen"
-  },
-  "loginFlowTimeout": "Der Login hat zu lange gedauert und ist abgelaufen",
-  "@loginFlowTimeout": {
-    "description": "Wenn der Login mit dem Nextcloud Flow mehr als 20 Minuten dauert"
-  },
-  "sharePasswordWithUserTitle": "Passwort mit Benutzer teilen",
-  "@sharePasswordWithUserTitle": {
-    "description": "Titel für den Dialog beim Teilen des Passowrtes mit einem anderen Benutzer"
-  },
-  "sharePasswordWithUserDescription": "Bist Du sicher,dass Du das Passwort mit dem ausgewählten Benutzer teilen möchtest?",
-  "@sharePasswordWithUserDescription": {
-    "description": "Beschreibung für den Dialog beim Teilen des Passowrtes mit einem anderen Benutzer"
-  },
-  "deleteShareWithUserTitle": "Freigabe zu Benutzer zurücknehmen",
-  "@deleteShareWithUserTitle": {
-    "description": "Titel für den Dialob, die Freigabe zu einem Benutzer zurückzunehmen"
-  },
-  "deleteShareWithUserDescription": "Bist Du sicher, dass Du die Freigabe zu dem gewählten Benutzer zurücknehmen möchtest?",
-  "@deleteShareWithUserDescription": {
-    "description": "Beschreibung für den Dialog, die Freigabe zu einem Benutzer zurückzunehmen"
-  },
-  "searchUserInShareNotUnique": "Es existiert kein (eindeutiger) Benutzer.",
-  "@searchUserInShareNotUnique": {
-    "description": "Wenn nach einem Benutzer in dem Teilentab gesucht wir dund kein oder mehrere Benutzer gefunden werden, mit denen das Passwort geteilt werden soll"
-  }
+    "saveLocalCopy": "Passwörter lokal abspeichern?",
+    "@saveLocalCopy": {
+        "description": "Abfrage, ob eine lokale Kopie erstellt werden soll (als Fallback, falls der Server nicht erreichbar sein soltle)."
+    },
+    "saveViewState": "Oberflächenstatus abspeichern?",
+    "@saveViewState": {
+        "description": "Abfrage, ob die aktuelle Ansicht (selektierter Eintrag, Boxengröße...) gespeichert werden soll."
+    },
+    "ignore": "Ignorieren",
+    "@ignore": {
+        "description": "Ignorieren"
+    },
+    "relogin": "Erneut anmelden",
+    "@relogin": {
+        "description": "Erneut anmelden"
+    },
+    "saveConfig": "Konfiguration abspeichern?",
+    "@saveConfig": {
+        "description": "Abfrage, ob die Einstellungen lokale gespeichert werden sollen."
+    },
+    "serverReached": "Der Server konnte erreicht werden.",
+    "@serverReached": {
+        "description": "Statsumeldung, wenn der Server nicht erreichbar ist."
+    },
+    "serverNotReached": "Der Server konnte nicht erreicht werden.",
+    "@serverNotReached": {
+        "description": "Statusmeldung, wenn die eingegebene URL nicht erreichbar ist."
+    },
+    "checkURLReachability": "Prüfen Sie, ob der Server erreichbar ist.",
+    "@checkURLReachability": {
+        "description": "Tooltip für den Button zur Prüfung der Server erreichbarkeit."
+    },
+    "enterURL": "Gebe die Serveradresse ein!",
+    "@enterURL": {
+        "description": "Aufforderung an den Benutzer, die Server URL einzutragen."
+    },
+    "saveCredentials": "Anmeldedaten lokal abspeichern?",
+    "@saveCredentials": {
+        "description": "Abfrage, ob der Nutzer seine Anmeldedaten lokal speichern möchte"
+    },
+    "continueText": "Weiter",
+    "@continueText": {
+        "description": "Button-Text Weiter"
+    },
+    "enterMasterPassword": "Bitte das Masterpasswort eingeben",
+    "@enterMasterPassword": {
+        "description": "Titel für das PopUp Fenster, um das Masterpasswort einzugeben"
+    },
+    "saveMasterPassword": "Masterpassword speichern?",
+    "@saveMasterPassword": {
+        "description": "Abfrage, ob der Nutzer sein Masterpasswort speichern möchte."
+    },
+    "masterPasswordException": "Das Masterpasswort ist ungültig",
+    "@masterPasswordException": {
+        "description": "Meldung, dass das eingegebene Masterpassword falsch ist"
+    },
+    "clientPassword": "Client-Passwort (optional)",
+    "@clientPassword": {
+        "description": "Optionales Client-Passwort, das beim Start der Anwendung geprüft wird."
+    },
+    "enterClientPassword": "Bitte das Client-Passwort eingeben",
+    "@enterClientPassword": {
+        "description": "Titel für das PopUp für die Client-Passwort-Eingabe"
+    },
+    "clientPasswordException": "Das Client-Passwort ist ungültig",
+    "@clientPasswordException": {
+        "description": "Meldung für die Falscheingabe des Client-Passworts"
+    },
+    "ignoreMissingCredentials": "Diese Meldung nicht mehr anzeigen?",
+    "@ignoreMissingCredentials": {
+        "description": "Meldung, um die Eingabe der fehlenden Anmeldedaten zu umgehen und mit den lokalen Daten zu arbeiten."
+    },
+    "enterCredentials": "Bitte Anmeldedaten eingeben",
+    "@enterCredentials": {
+        "description": "Titel für das PopUp, um seine Anmeldedaten einzugeben"
+    },
+    "nameColumn": "Name",
+    "@nameColumn": {
+        "description": "Bezeichnung für die Spalte für den Namen des Dienstes"
+    },
+    "usernameColumn": "Benutzer",
+    "@usernameColumn": {
+        "description": "Bezeichnung für die Spalte für den Benutzernamen des Dienstes"
+    },
+    "passwordColumn": "Passwort",
+    "@passwordColumn": {
+        "description": "Bezeichnung für die Spalte für das Passwort des Dienstes"
+    },
+    "urlColumn": "URL",
+    "@urlColumn": {
+        "description": "Bezeichnung für die Spalte für die URL des Dienstes"
+    },
+    "detailsColumn": "Details",
+    "@detailsColumn": {
+        "description": "Bezeichnung für die Spalte für die Details des Passwortes"
+    },
+    "notesColumn": "Notizen",
+    "@notesColumn": {
+        "description": "Bezeichnung für die Spalte für die Notizen des Passwortes"
+    },
+    "revisionColumn": "Revisionen",
+    "@revisionColumn": {
+        "description": "Bezeichnung für die Spalte für die Revisionen des Passwortes"
+    },
+    "sharedColumn": "Freigegeben",
+    "@sharedColumn": {
+        "description": "Bezeichnung für die Spalte, ob das Passwort geteilt wurde"
+    },
+    "statusColumn": "Status",
+    "@statusColumn": {
+        "description": "Bezeichnung für die Spalte für die Passwortstärke (sicher, unsicher, ...)"
+    },
+    "systemMenu": "System",
+    "@systemMenu": {
+        "description": "Titel für den Menüpunkt System in der Menüleiste"
+    },
+    "systemMenuTooltip": "Menü für Systemrelevante Inhalte",
+    "@systemMenuTooltip": {
+        "description": "Tooltip für den Menüpunkt System in der Menüleiste"
+    },
+    "settingsMenuItem": "Einstellungen",
+    "@settingsMenuItem": {
+        "description": "Titel für den Menüpunkt Einstellungen in dem Menü System in der Menüleiste"
+    },
+    "helpMenu": "Hilfe",
+    "@helpMenu": {
+        "description": "Titel für den Menüpunkt Hilfe in der Menüleiste"
+    },
+    "helpMenuTooltip": "Hilfe und weitere Informationen",
+    "@helpMenuTooltip": {
+        "description": "Tooltip für den Menüpunkt Hilfe in der Menüleiste"
+    },
+    "onlineHelpMenuItem": "Online-Hilfe",
+    "@onlineHelpMenuItem": {
+        "description": "Titel für den Menüpunkt Online-Hilfe in dem Menü Hilfe in der Menüleiste"
+    },
+    "donationMenuItem": "Spenden",
+    "@donationMenuItem": {
+        "description": "Titel für den Menüpunkt Spenden in dem Menü Hilfe in der Menüleiste"
+    },
+    "reportIssueMenuItem": "Einen Fehler melden",
+    "@reportIssueMenuItem": {
+        "description": "Titel für den Menüpunkt Einen Fehler Melden in dem Menü Hilfe in der Menüleiste"
+    },
+    "aboutMenuItem": "Über",
+    "@aboutMenuItem": {
+        "description": "Titel für den Menüpunkt Über in dem Menü Hilfe in der Menüleiste"
+    },
+    "accept": "annehmen",
+    "@accept": {
+        "description": "Button-Text, um etwas zu bestätigen"
+    },
+    "logout": "Abmelden",
+    "@logout": {
+        "description": "Button-Text, ums ich abzumelden"
+    },
+    "syncRate": "Abrufintervall",
+    "@syncRate": {
+        "description": "Text für das Abrufintervall (Abstand in Sekunden für den Datenabruf) "
+    },
+    "save": "speichern",
+    "@save": {
+        "description": "Button-Text, um etwas zu speichern"
+    },
+    "about": "über",
+    "@about": {
+        "description": "about the app"
+    },
+    "recent": "kürzlich verwendet",
+    "@recent": {
+        "description": "Text für kürzlich verwendete Passwörter"
+    },
+    "all": "alle",
+    "@all": {
+        "description": "Text für 'alle Passwörter'"
+    },
+    "favorites": "Favoriten",
+    "@favorites": {
+        "description": "Text für favorisierte Passwörter"
+    },
+    "shared": "freigegeben",
+    "@shared": {
+        "description": "Text für geteilte Passwörter"
+    },
+    "tags": "Tags",
+    "@tags": {
+        "description": "Text für Tags"
+    },
+    "security": "Sicherheit",
+    "@security": {
+        "description": "Text für die Sicherheit der Passwörter"
+    },
+    "secure": "sicher",
+    "@secure": {
+        "description": "Text für das Sicherheitslevel 'sicher' bei Passwörtern"
+    },
+    "weak": "schwach",
+    "@weak": {
+        "description": "Text für das Sicherheitslevel 'schwach' bei Passwörtern"
+    },
+    "breached": "kompromittiert",
+    "@breached": {
+        "description": "Text für das Sicherheitslevel 'kompromittiert' bei Passwörtern"
+    },
+    "sharedWithYou": "Dir freigegeben",
+    "@sharedWithYou": {
+        "description": "Text für das Passwörter, die mit Dir geteilt wurden"
+    },
+    "sharedByYou": "von Dir freigegeben",
+    "@sharedByYou": {
+        "description": "Text für das Passwörter, die du geteilt hast"
+    },
+    "passwords": "Passwörter",
+    "@passwords": {
+        "description": "Passwörter"
+    },
+    "folder": "Ordner",
+    "@folder": {
+        "description": "Ordner"
+    },
+    "subfolder": "Unterordner",
+    "@subfolder": {
+        "description": "Unterordner"
+    },
+    "dark": "Dunkel",
+    "@dark": {
+        "description": "Dunkles Farbschema"
+    },
+    "light": "Hell",
+    "@light": {
+        "description": "Helles Farbschema"
+    },
+    "custom": "Individuell",
+    "@custom": {
+        "description": "Individuelles Farbschema"
+    },
+    "addTag": "Tag hinzufügen",
+    "@addTag": {
+        "description": "Tag zu Passwort hinzufügen"
+    },
+    "expired": "unsicher (abgelaufen)",
+    "@expired": {
+        "description": "Das Passwort ist unsicher, da es lange Zeit nicht geändert wurde"
+    },
+    "duplicate": "unsicher (Duplikat)",
+    "@duplicate": {
+        "description": "Das Passwort ist unsicher, da es bereits an anderer Stelle verwendet wird."
+    },
+    "sse1r1": "SSEv1r1 einfache Verschlüsselung (Gen. 1)",
+    "@sse1r1": {
+        "description": "SSEv1r1 einfache Verschlüsselung (Gen. 1)"
+    },
+    "ssev1r2": "SSEv1r2 einfache Verschlüsselung (Gen. 2)",
+    "@ssev1r2": {
+        "description": "SSEv1r2 einfache Verschlüsselung (Gen. 2)"
+    },
+    "ssev2": "SSEv2 erweiterte Verschlüsselung (SSE V2)",
+    "@ssev2": {
+        "description": "SSEv2 erweiterte Verschlüsselung (SSE V2)"
+    },
+    "noEncryption": "keine Verschlüsseung",
+    "@noEncryption": {
+        "description": "keine Verschlüsselung"
+    },
+    "serverEncryption": "Serververschlüsselung",
+    "@serverEncryption": {
+        "description": "Serververschlüsselung"
+    },
+    "clientEncryption": "Clientverschlüsselung",
+    "@clientEncryption": {
+        "description": "Clientverschlüsselung"
+    },
+    "id": "ID",
+    "@id": {
+        "description": "ID"
+    },
+    "lastEdited": "zuletzt bearbeitet",
+    "@lastEdited": {
+        "description": "last edited"
+    },
+    "created": "erstellt",
+    "@created": {
+        "description": "created"
+    },
+    "statistics": "Statistiken",
+    "@statistics": {
+        "description": "statistical password details"
+    },
+    "themes": "Farbschema",
+    "@themes": {
+        "description": "themes"
+    },
+    "login": "Anmeldung",
+    "@login": {
+        "description": "login"
+    },
+    "general": "Allgemein",
+    "@general": {
+        "description": "general password details"
+    },
+    "share": "Freigaben (nur Online)",
+    "@share": {
+        "description": "manage password shares"
+    },
+    "localChangesOverwriteHint": "Die Änderungen wurden lokal gespeichert und könnten später vom Server wieder überschrieben werden!",
+    "@localChangesOverwriteHint": {
+        "description": "Die Änderng konnte nicht von der API verarbeitet werden. Die lokalen Änderungen werden eventuell überschrieben, wenn der Hintergrundprozess die Daten vom Server abruft"
+    },
+    "passwordRemoteUpdateError": "Das Password konnte auf dem Server nicht aktualisiert werden.",
+    "@passwordRemoteUpdateError": {
+        "description": "Das Passwort konnte durch die API nicht geändert werden."
+    },
+    "folderRemoteUpdateError": "Der Ordner konnte auf dem Server nicht aktualisiert werden.",
+    "@folderRemoteUpdateError": {
+        "description": "the folder could not be updated by the api."
+    },
+    "passwordMenu": "Passwordoptionen",
+    "@passwordMenu": {
+        "description": "menu for password options"
+    },
+    "folderMenu": "Ordneroptionen",
+    "@folderMenu": {
+        "description": "menu for folder options"
+    },
+    "tagMenu": "Tagoptionen",
+    "@tagMenu": {
+        "description": "menu for tag options"
+    },
+    "createPassword": "Passwort erstellen",
+    "@createPassword": {
+        "description": "menu entry for creating a password"
+    },
+    "editPassword": "Passwort bearbeiten",
+    "@editPassword": {
+        "description": "menu entry for editing a password"
+    },
+    "deletePassword": "Passwort löschen",
+    "@deletePassword": {
+        "description": "menu entry for deleting a password"
+    },
+    "createFolder": "Ordner erstellen",
+    "@createFolder": {
+        "description": "menu entry for creating a folder"
+    },
+    "editFolder": "Ordner bearbeiten",
+    "@editFolder": {
+        "description": "menu entry for editing a folder"
+    },
+    "deleteFolder": "Ordner löschen",
+    "@deleteFolder": {
+        "description": "menu entry for deleting a folder"
+    },
+    "tag": "Tag",
+    "@tag": {
+        "description": "tag"
+    },
+    "deleteTag": "Tag löschen",
+    "@deleteTag": {
+        "description": "menu entry for deleting a tag"
+    },
+    "editTag": "Tag bearbeiten",
+    "@editTag": {
+        "description": "menu entry for editing a tag"
+    },
+    "createTag": "Tag erstellen",
+    "@createTag": {
+        "description": "menu entry for creating a tag"
+    },
+    "initError": "Bei der Initialisierung der Anwendung trat ein Fehler auf!",
+    "@initError": {
+        "description": "There was an error initializing the app. Mostly because of missing dependencies."
+    },
+    "installationInstructionGeneral": "Bitte folge der Installationsanweisung!",
+    "@installationInstructionGeneral": {
+        "description": "Follow installation instruction to get the app running"
+    },
+    "installationInstructionWindows": "Installiere libsodium in C:\\Windows\\System32",
+    "@installationInstructionWindows": {
+        "description": "Install libsodium in C:\\Windows\\System32"
+    },
+    "installationInstructionLinux": "Installiere libsodium, libsecret, libjsoncpp und einen secret-service!",
+    "@installationInstructionLinux": {
+        "description": "Install libsodium, libsecret, libjsoncpp and a secret-service"
+    },
+    "installationInstructionMacOS": "Installiere libsodium!",
+    "@installationInstructionMacOS": {
+        "description": "Install libsodium"
+    },
+    "confirmRevisionTitle": "Version wiederherstellen?",
+    "@confirmRevisionTitle": {
+        "description": "Titel für den Dialog, um das Password auf eine Revision zurückzusetzen"
+    },
+    "confirmRevisionText": "Möchtest Du die Version wiederherstellen?",
+    "@confirmRevisionText": {
+        "description": "Haupttext für den Dialog, um das Password auf eine Revision zurückzusetzen"
+    },
+    "restore": "wiederherstellen",
+    "@restore": {
+        "description": "Button zum Wiederherstellen des Passwortes auf die Revision"
+    },
+    "cancel": "abbrechen",
+    "@cancel": {
+        "description": "abbrechen"
+    },
+    "create": "erstellen",
+    "@create": {
+        "description": "erstellen"
+    },
+    "folderName": "Ordnername",
+    "@folderName": {
+        "description": "Name des Ordners"
+    },
+    "languageSelection": "Wähle eine Sprache",
+    "@languageSelection": {
+        "description": "Titel für die Sprachauswahl"
+    },
+    "searchPassword": "Passwort suchen",
+    "@searchPassword": {
+        "description": "Label für das Passwortsuchfeld"
+    },
+    "searchUser": "Benutzer suchen",
+    "@searchUser": {
+        "description": "Label für das Benutzersuchfeld"
+    },
+    "passwordSharedWithYou": "hat dieses Dir Password freigegeben",
+    "@passwordSharedWithYou": {
+        "description": "Text für die geteilten Password Informationen"
+    },
+    "parentFolder": "Überordner",
+    "@parentFolder": {
+        "description": "Text für die selektion des übergeordneten Ordners"
+    },
+    "folderNotEditable": "Der Stammverzeichnis kann nicht bearbeitet werden.",
+    "@folderNotEditable": {
+        "description": "Hinweis, falls der User den Wurzelordner bearbeiten möchte"
+    },
+    "folderNotDeletable": "Der Stammverzeichnis kann nicht gelöscht werden.",
+    "@folderNotDeletable": {
+        "description": "Hinweis, falls der User den Wurzelordner löschen möchte"
+    },
+    "notYetImplemented": "Derzeit nicht implementiert.",
+    "@notYetImplemented": {
+        "description": "Benachrichtigung, dass etwass derzeit nicht implementiertist."
+    },
+    "folderRemoteDeletionError": "Der Ordner konnte auf dem Server nicht gelöscht werden. ",
+    "@folderRemoteDeletionError": {
+        "description": "Der Ordner konnte von der API nicht gelöscht werden."
+    },
+    "rootFolderDeletionError": "Der Hauptordner kann nicht gelöscht werden.",
+    "@rootFolderDeletionError": {
+        "description": "Der Hauptordner kann und darf nicht gelöscht werden!"
+    },
+    "passwordShareAllowEditing": "Erlaube dem Empfänger das Password zu bearbeiten..",
+    "@passwordShareAllowEditing": {
+        "description": "Das password kann derzeit nicht bearbeitet werden, kann es aber, nachdem der Button gedrückt wurde."
+    },
+    "passwordShareDenyEditing": "Verbiete dem Empfänger das Password zu bearbeiten.",
+    "@passwordShareDenyEditing": {
+        "description": "Das password kann derzeit nicht bearbeitet werden, kann es aber, nachdem der Button gedrückt wurde."
+    },
+    "passwordShareAllowSharing": "Erlaube dem Empfänger das Password freizugeben.",
+    "@passwordShareAllowSharing": {
+        "description": "Das password kann derzeit nicht geteilt werden, kann es aber, nachdem der Button gedrückt wurde."
+    },
+    "passwordShareDenySharing": "Verbiete dem Empfänger das Password freizugeben.",
+    "@passwordShareDenySharing": {
+        "description": "Das password kann derzeit nicht geteilt werden, kann es aber, nachdem der Button gedrückt wurde."
+    },
+    "deletePasswordShare": "Freigabe löschen",
+    "@deletePasswordShare": {
+        "description": "Das Passwort nicht mehr freigeben"
+    },
+    "passwordShareExpiration": "Ablaufdatm setzen",
+    "@passwordShareExpiration": {
+        "description": "Das Ablaufdatum der Freigabe setzen"
+    },
+    "loginFlowTimeout": "Der Login hat zu lange gedauert und ist abgelaufen",
+    "@loginFlowTimeout": {
+        "description": "Wenn der Login mit dem Nextcloud Flow mehr als 20 Minuten dauert"
+    },
+    "sharePasswordWithUserTitle": "Passwort mit Benutzer teilen",
+    "@sharePasswordWithUserTitle": {
+        "description": "Titel für den Dialog beim Teilen des Passowrtes mit einem anderen Benutzer"
+    },
+    "sharePasswordWithUserDescription": "Bist Du sicher,dass Du das Passwort mit dem ausgewählten Benutzer teilen möchtest?",
+    "@sharePasswordWithUserDescription": {
+        "description": "Beschreibung für den Dialog beim Teilen des Passowrtes mit einem anderen Benutzer"
+    },
+    "deleteShareWithUserTitle": "Freigabe zu Benutzer zurücknehmen",
+    "@deleteShareWithUserTitle": {
+        "description": "Titel für den Dialob, die Freigabe zu einem Benutzer zurückzunehmen"
+    },
+    "deleteShareWithUserDescription": "Bist Du sicher, dass Du die Freigabe zu dem gewählten Benutzer zurücknehmen möchtest?",
+    "@deleteShareWithUserDescription": {
+        "description": "Beschreibung für den Dialog, die Freigabe zu einem Benutzer zurückzunehmen"
+    },
+    "searchUserInShareNotUnique": "Es existiert kein (eindeutiger) Benutzer.",
+    "@searchUserInShareNotUnique": {
+        "description": "Wenn nach einem Benutzer in dem Teilentab gesucht wir dund kein oder mehrere Benutzer gefunden werden, mit denen das Passwort geteilt werden soll"
+    },
+    "userName": "Benutzername",
+    "@userName": {
+        "description": "name of the login user"
+    },
+    "password": "Passwort",
+    "@password": {
+        "description": "password"
+    }
 }
