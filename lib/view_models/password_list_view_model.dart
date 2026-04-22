@@ -468,6 +468,10 @@ class PasswordListViewModel extends ChangeNotifier
     notifyListeners();
   }
 
+  void notify(){
+    notifyListeners();
+  }
+
   void getPasswordsCount() {
     numberOfSecurePasswords = 0;
     numberOfWeakPasswords = 0;

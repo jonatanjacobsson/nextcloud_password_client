@@ -31,7 +31,7 @@
     "@checkURLReachability": {
         "description": "Tooltip für den Button zur Prüfung der Server erreichbarkeit."
     },
-    "enterURL": "Gebe die Serveradresse ein!",
+    "enterURL": "Gib die Serveradresse ein!",
     "@enterURL": {
         "description": "Aufforderung an den Benutzer, die Server URL einzutragen."
     },
@@ -47,13 +47,13 @@
     "@enterMasterPassword": {
         "description": "Titel für das PopUp Fenster, um das Masterpasswort einzugeben"
     },
-    "saveMasterPassword": "Masterpassword speichern?",
+    "saveMasterPassword": "Masterpasswort speichern?",
     "@saveMasterPassword": {
         "description": "Abfrage, ob der Nutzer sein Masterpasswort speichern möchte."
     },
     "masterPasswordException": "Das Masterpasswort ist ungültig",
     "@masterPasswordException": {
-        "description": "Meldung, dass das eingegebene Masterpassword falsch ist"
+        "description": "Meldung, dass das eingegebene Masterpasswort falsch ist"
     },
     "clientPassword": "Client-Passwort (optional)",
     "@clientPassword": {
@@ -307,7 +307,7 @@
     "@localChangesOverwriteHint": {
         "description": "Die Änderng konnte nicht von der API verarbeitet werden. Die lokalen Änderungen werden eventuell überschrieben, wenn der Hintergrundprozess die Daten vom Server abruft"
     },
-    "passwordRemoteUpdateError": "Das Password konnte auf dem Server nicht aktualisiert werden.",
+    "passwordRemoteUpdateError": "Das Passwort konnte auf dem Server nicht aktualisiert werden.",
     "@passwordRemoteUpdateError": {
         "description": "Das Passwort konnte durch die API nicht geändert werden."
     },
@@ -315,7 +315,7 @@
     "@folderRemoteUpdateError": {
         "description": "the folder could not be updated by the api."
     },
-    "passwordMenu": "Passwordoptionen",
+    "passwordMenu": "Passwortoptionen",
     "@passwordMenu": {
         "description": "menu for password options"
     },
@@ -389,11 +389,11 @@
     },
     "confirmRevisionTitle": "Version wiederherstellen?",
     "@confirmRevisionTitle": {
-        "description": "Titel für den Dialog, um das Password auf eine Revision zurückzusetzen"
+        "description": "Titel für den Dialog, um das Passwort auf eine Revision zurückzusetzen"
     },
     "confirmRevisionText": "Möchtest Du die Version wiederherstellen?",
     "@confirmRevisionText": {
-        "description": "Haupttext für den Dialog, um das Password auf eine Revision zurückzusetzen"
+        "description": "Haupttext für den Dialog, um das Passwort auf eine Revision zurückzusetzen"
     },
     "restore": "wiederherstellen",
     "@restore": {
@@ -423,9 +423,9 @@
     "@searchUser": {
         "description": "Label für das Benutzersuchfeld"
     },
-    "passwordSharedWithYou": "hat dieses Dir Password freigegeben",
+    "passwordSharedWithYou": "hat dieses Dir Passwort freigegeben",
     "@passwordSharedWithYou": {
-        "description": "Text für die geteilten Password Informationen"
+        "description": "Text für die geteilten Passwort Informationen"
     },
     "parentFolder": "Überordner",
     "@parentFolder": {
@@ -451,21 +451,21 @@
     "@rootFolderDeletionError": {
         "description": "Der Hauptordner kann und darf nicht gelöscht werden!"
     },
-    "passwordShareAllowEditing": "Erlaube dem Empfänger das Password zu bearbeiten..",
+    "passwordShareAllowEditing": "Erlaube dem Empfänger das Passwort zu bearbeiten..",
     "@passwordShareAllowEditing": {
-        "description": "Das password kann derzeit nicht bearbeitet werden, kann es aber, nachdem der Button gedrückt wurde."
+        "description": "Das Passwort kann derzeit nicht bearbeitet werden, kann es aber, nachdem der Button gedrückt wurde."
     },
-    "passwordShareDenyEditing": "Verbiete dem Empfänger das Password zu bearbeiten.",
+    "passwordShareDenyEditing": "Verbiete dem Empfänger das Passwort zu bearbeiten.",
     "@passwordShareDenyEditing": {
-        "description": "Das password kann derzeit nicht bearbeitet werden, kann es aber, nachdem der Button gedrückt wurde."
+        "description": "Das Passwort kann derzeit nicht bearbeitet werden, kann es aber, nachdem der Button gedrückt wurde."
     },
-    "passwordShareAllowSharing": "Erlaube dem Empfänger das Password freizugeben.",
+    "passwordShareAllowSharing": "Erlaube dem Empfänger das Passwort freizugeben.",
     "@passwordShareAllowSharing": {
-        "description": "Das password kann derzeit nicht geteilt werden, kann es aber, nachdem der Button gedrückt wurde."
+        "description": "Das Passwort kann derzeit nicht geteilt werden, kann es aber, nachdem der Button gedrückt wurde."
     },
-    "passwordShareDenySharing": "Verbiete dem Empfänger das Password freizugeben.",
+    "passwordShareDenySharing": "Verbiete dem Empfänger das Passwort freizugeben.",
     "@passwordShareDenySharing": {
-        "description": "Das password kann derzeit nicht geteilt werden, kann es aber, nachdem der Button gedrückt wurde."
+        "description": "Das Passwort kann derzeit nicht geteilt werden, kann es aber, nachdem der Button gedrückt wurde."
     },
     "deletePasswordShare": "Freigabe löschen",
     "@deletePasswordShare": {

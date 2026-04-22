@@ -7,6 +7,7 @@ import 'package:nextcloud_password_client/l10n/app_localizations.dart';
 import 'package:nextcloud_password_client/models/password_share_model.dart';
 import 'package:nextcloud_password_client/provider/nextcloud_share_provider.dart';
 import 'package:nextcloud_password_client/provider/nextcloud_user_provider.dart';
+import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 
 class PasswordShareViewModel extends PasswordShareModel {
@@ -65,18 +66,21 @@ class PasswordShareViewModel extends PasswordShareModel {
     Map<String,dynamic> body = getBodyForShareUpdate();
     body['editable'] = !editable;
     NextcloudShareProvider.updateShare(jsonEncode(body));
+    refreshDataModel();
   }
 
   Future<void> updateShareable() async {
     Map<String,dynamic> body = getBodyForShareUpdate();
     body['shareable'] = !shareable;
     NextcloudShareProvider.updateShare(jsonEncode(body));
+    refreshDataModel();
     }
 
   Future<void> updateExpiration() async {
     Map<String,dynamic> body = getBodyForShareUpdate();
     body['expires'] = expires;
     NextcloudShareProvider.updateShare(jsonEncode(body));
+    refreshDataModel();
   }
 
   Future<void> deleteShare() async {
@@ -93,7 +97,8 @@ class PasswordShareViewModel extends PasswordShareModel {
         refreshModel(fromModel: newShare, toModel: this);
         refreshDataModel();
         password.shareViewModels.add(this);
-        password.shares.add(passwordShareModel);  notifyListeners();
+        password.shares.add(passwordShareModel);  
+        notifyListeners();
     } else {
       showToast(
           AppLocalizations.of(context)!.passwordRemoteUpdateError +

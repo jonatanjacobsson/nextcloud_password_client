@@ -88,7 +88,6 @@ class _UserSearchTextField extends State<UserSearchTextField> {
 
 Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
   String owner = '';
-  
 
   if (password.passwordShareView.owner.toString().isNotEmpty) {
     owner = password.passwordShareView.owner['name'];

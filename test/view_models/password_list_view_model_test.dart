@@ -573,12 +573,11 @@ void main() {
     PasswordViewModel firstPassword =
         passwordListViewModel.passwordViewModels.values.first.first;
     String originalLabel = firstPassword.label;
-    String newLabel = 'modifiedLabel';
 
-    firstPassword.passwordModel.label = newLabel;
+    firstPassword.label = 'modifiedLabel';
 
-    expect(firstPassword.label, newLabel);
-    expect(firstPassword.passwordModel.label, newLabel);
+    expect(firstPassword.label, 'modifiedLabel');
+    expect(firstPassword.passwordModel.label, originalLabel);
 
     passwordListViewModel.refreshViewModels();
 

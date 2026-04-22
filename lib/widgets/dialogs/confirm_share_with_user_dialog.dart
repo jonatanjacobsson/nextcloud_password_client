@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 // Package imports:
 import 'package:nextcloud_password_client/l10n/app_localizations.dart';
+import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:uuid/uuid.dart';
 import 'package:nextcloud_password_client/view_models/credentials_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_share_view_model.dart';
@@ -68,6 +69,8 @@ void _shareWithUser(BuildContext context, PasswordViewModel password, String use
   password.shares.add(passwordShareViewModel);
   password.shareViewModels.add(passwordShareViewModel);
   password.refreshDataModel();
+  PasswordListViewModel passwordListViewModel = context.read<PasswordListViewModel>();
+  passwordListViewModel.notify();
   passwordShareViewModel.createShare(context, password);
 }
 
