@@ -482,5 +482,25 @@
     "loginFlowTimeout": "Přihlašování zabralo příliš dlouho a jeho platnost skončila",
     "@loginFlowTimeout": {
         "description": "If the login via nextcloud flow takes more than 20 minutes"
+    },
+    "sharePasswordWithUserTitle": "Nasdílet heslo uživateli",
+    "@sharePasswordWithUserTitle": {
+        "description": "Title for the dialog to share the password with another user"
+    },
+    "sharePasswordWithUserDescription": "Opravdu chcete toto heslo nasdílet vybranému uživateli",
+    "@sharePasswordWithUserDescription": {
+        "description": "description for the dialog to share the password with another user"
+    },
+    "deleteShareWithUserTitle": "Smazat nasdílení uživateli",
+    "@deleteShareWithUserTitle": {
+        "description": "Title for the dialog to delete the share with the selected user"
+    },
+    "deleteShareWithUserDescription": "Opravdu chcete smazat nasdílení vybranému uživateli",
+    "@deleteShareWithUserDescription": {
+        "description": "description for the dialog to delete the share with the selected user"
+    },
+    "searchUserInShareNotUnique": "Není zdá žádný takový (jednoznačný) uživatel.",
+    "@searchUserInShareNotUnique": {
+        "description": "When searching for a user in the share tab and pressign enter, if there is no user or no unique one"
     }
 }
