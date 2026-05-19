@@ -45,8 +45,8 @@ class NextcloudAuthProvider {
   late KeyChain _keyChain;
   late String _session;
   late BuildContext _context;
-  get keyChain => _keyChain;
-  void set context (BuildContext context) => _context = context;
+  KeyChain get keyChain => _keyChain;
+  set context (BuildContext context) => _context = context;
 
   Future<void> handleAppLogin(BuildContext context) async {
 

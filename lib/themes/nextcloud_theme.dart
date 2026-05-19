@@ -57,7 +57,7 @@ class CustomThemes {
             ),
 
       ).copyWith(
-          background: 
+          surface: 
           Color(int.parse(
             serverConfigModel
             .serverThemeColorBackground
@@ -80,7 +80,7 @@ class CustomThemes {
           primarySwatch: Colors.red,
         ),
       appBarTheme: const AppBarTheme(
-        color: Colors.red,
+        backgroundColor: Colors.red,
       ),
 
     );

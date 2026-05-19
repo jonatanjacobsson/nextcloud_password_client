@@ -43,7 +43,7 @@ class _PasswordTextFieldState extends GeneralTextInputState {
 }
 
 class PasswordInputDeco extends GeneralInputDeco {
-  const PasswordInputDeco(suffixIcon, isDense, errorText, labelText)
+  const PasswordInputDeco(dynamic suffixIcon, dynamic isDense, dynamic errorText, dynamic labelText)
       : super(
             isDense: isDense,
             suffixIcon: suffixIcon,

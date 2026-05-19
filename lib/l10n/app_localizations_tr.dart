@@ -384,19 +384,19 @@ class AppLocalizationsTr extends AppLocalizations {
   String get loginFlowTimeout => 'Oturum açma çok uzun sürdü ve süresi doldu';
 
   @override
-  String get sharePasswordWithUserTitle => 'Share password with user';
+  String get sharePasswordWithUserTitle => 'Parolayı kullanıcıyla paylaş';
 
   @override
   String get sharePasswordWithUserDescription =>
-      'Are you sure, you want to share this password with the selected user';
+      'Bu parolayı seçilen kullanıcıyla paylaşmak istediğinizden emin misiniz';
 
   @override
-  String get deleteShareWithUserTitle => 'Delete share with user';
+  String get deleteShareWithUserTitle => 'Kullanıcıyla paylaşımı sil';
 
   @override
   String get deleteShareWithUserDescription =>
-      'Are you sure, you want to delete the share with the selected user';
+      'Seçilen kullanıcıyla paylaşımı silmek istediğinizden emin misiniz';
 
   @override
-  String get searchUserInShareNotUnique => 'There is no (unique) user.';
+  String get searchUserInShareNotUnique => '(Benzersiz) kullanıcı yok.';
 }

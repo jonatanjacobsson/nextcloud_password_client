@@ -24,13 +24,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get saveConfig => 'Konfiguration abspeichern?';
 
   @override
-  String get userName => 'username';
+  String get userName => 'Benutzername';
 
   @override
   String get enterCredentials => 'Bitte Anmeldedaten eingeben';
 
   @override
-  String get password => 'password';
+  String get password => 'Passwort';
 
   @override
   String get serverReached => 'Der Server konnte erreicht werden.';
@@ -43,7 +43,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Prüfen Sie, ob der Server erreichbar ist.';
 
   @override
-  String get enterURL => 'Gebe die Serveradresse ein!';
+  String get enterURL => 'Gib die Serveradresse ein!';
 
   @override
   String get saveCredentials => 'Anmeldedaten lokal abspeichern?';
@@ -55,7 +55,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get enterMasterPassword => 'Bitte das Masterpasswort eingeben';
 
   @override
-  String get saveMasterPassword => 'Masterpassword speichern?';
+  String get saveMasterPassword => 'Masterpasswort speichern?';
 
   @override
   String get masterPasswordException => 'Das Masterpasswort ist ungültig';
@@ -249,14 +249,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get passwordRemoteUpdateError =>
-      'Das Password konnte auf dem Server nicht aktualisiert werden.';
+      'Das Passwort konnte auf dem Server nicht aktualisiert werden.';
 
   @override
   String get folderRemoteUpdateError =>
       'Der Ordner konnte auf dem Server nicht aktualisiert werden.';
 
   @override
-  String get passwordMenu => 'Passwordoptionen';
+  String get passwordMenu => 'Passwortoptionen';
 
   @override
   String get folderMenu => 'Ordneroptionen';
@@ -341,7 +341,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get searchUser => 'Benutzer suchen';
 
   @override
-  String get passwordSharedWithYou => 'hat dieses Dir Password freigegeben';
+  String get passwordSharedWithYou => 'hat dieses Dir Passwort freigegeben';
 
   @override
   String get parentFolder => 'Überordner';
@@ -367,19 +367,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get passwordShareAllowEditing =>
-      'Erlaube dem Empfänger das Password zu bearbeiten..';
+      'Erlaube dem Empfänger das Passwort zu bearbeiten..';
 
   @override
   String get passwordShareDenyEditing =>
-      'Verbiete dem Empfänger das Password zu bearbeiten.';
+      'Verbiete dem Empfänger das Passwort zu bearbeiten.';
 
   @override
   String get passwordShareAllowSharing =>
-      'Erlaube dem Empfänger das Password freizugeben.';
+      'Erlaube dem Empfänger das Passwort freizugeben.';
 
   @override
   String get passwordShareDenySharing =>
-      'Verbiete dem Empfänger das Password freizugeben.';
+      'Verbiete dem Empfänger das Passwort freizugeben.';
 
   @override
   String get deletePasswordShare => 'Freigabe löschen';

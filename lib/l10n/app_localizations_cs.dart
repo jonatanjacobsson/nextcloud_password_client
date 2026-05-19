@@ -12,16 +12,16 @@ class AppLocalizationsCs extends AppLocalizations {
   String get saveLocalCopy => 'ukládat hesla lokálně?';
 
   @override
-  String get saveViewState => 'Save view state?';
+  String get saveViewState => 'Uložit stav zobrazení?';
 
   @override
-  String get ignore => 'Ignore';
+  String get ignore => 'Ignorovat';
 
   @override
-  String get relogin => 'Relogin';
+  String get relogin => 'Znovu se přihlásit';
 
   @override
-  String get saveConfig => 'Save configuration?';
+  String get saveConfig => 'Uložit nastavení?';
 
   @override
   String get userName => 'uživatelské jméno';
@@ -384,22 +384,24 @@ class AppLocalizationsCs extends AppLocalizations {
   String get passwordShareExpiration => 'Nastavení data vypršení platnosti';
 
   @override
-  String get loginFlowTimeout => 'The login took too long and is expired';
+  String get loginFlowTimeout =>
+      'Přihlašování zabralo příliš dlouho a jeho platnost skončila';
 
   @override
-  String get sharePasswordWithUserTitle => 'Share password with user';
+  String get sharePasswordWithUserTitle => 'Nasdílet heslo uživateli';
 
   @override
   String get sharePasswordWithUserDescription =>
-      'Are you sure, you want to share this password with the selected user';
+      'Opravdu chcete toto heslo nasdílet vybranému uživateli';
 
   @override
-  String get deleteShareWithUserTitle => 'Delete share with user';
+  String get deleteShareWithUserTitle => 'Smazat nasdílení uživateli';
 
   @override
   String get deleteShareWithUserDescription =>
-      'Are you sure, you want to delete the share with the selected user';
+      'Opravdu chcete smazat nasdílení vybranému uživateli';
 
   @override
-  String get searchUserInShareNotUnique => 'There is no (unique) user.';
+  String get searchUserInShareNotUnique =>
+      'Není zdá žádný takový (jednoznačný) uživatel.';
 }

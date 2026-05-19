@@ -228,7 +228,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get created => '已创建';
 
   @override
-  String get statistics => '统计信息';
+  String get statistics => '统计数据';
 
   @override
   String get themes => '主题';
@@ -377,19 +377,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get loginFlowTimeout => '登录时间过长，已过期';
 
   @override
-  String get sharePasswordWithUserTitle => 'Share password with user';
+  String get sharePasswordWithUserTitle => '与用户共享密码';
 
   @override
-  String get sharePasswordWithUserDescription =>
-      'Are you sure, you want to share this password with the selected user';
+  String get sharePasswordWithUserDescription => '确定要与所选用户共享此密码吗？';
 
   @override
-  String get deleteShareWithUserTitle => 'Delete share with user';
+  String get deleteShareWithUserTitle => '删除与用户的共享';
 
   @override
-  String get deleteShareWithUserDescription =>
-      'Are you sure, you want to delete the share with the selected user';
+  String get deleteShareWithUserDescription => '确定要删除与所选用户的共享吗？';
 
   @override
-  String get searchUserInShareNotUnique => 'There is no (unique) user.';
+  String get searchUserInShareNotUnique => '没有（唯一）用户。';
 }

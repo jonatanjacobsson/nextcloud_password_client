@@ -168,16 +168,16 @@ class NextcloudProvider {
     session = configViewModel.session;
     viewState.isLoggedInInNextcloud = false;
     //viewState.isLoggedInInApp = false;
-    bool ignoreMessage = viewState.ignoreMissingCredentials;
+    //bool ignoreMessage = viewState.ignoreMissingCredentials;
 
     //while ( !viewState.isLoggedInInApp || ignoreMessage == false ) {
-    while (false) {
+    /*while (false) {
       await CredentialDialog.showCredentialsDialog(context);
 
       ignoreMessage = viewState.ignoreMissingCredentials;
       userName = credentialsViewModel.userName;
       password = credentialsViewModel.password;
-    }
+    }*/
   }
 
   Future<void> logIn(BuildContext context, bool displayLoadingOverlay) async {

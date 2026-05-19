@@ -257,14 +257,14 @@ class FolderListViewModel extends ChangeNotifier implements ViewModelInterface {
               if (!folderDeleted)
     
                 {
-    
-                  showToast(
-                      AppLocalizations.of(context)!.folderRemoteDeletionError +
-                          AppLocalizations.of(context)!
-                              .localChangesOverwriteHint,
-                      duration: const Duration(seconds: 5),
-                      context: context)
-    
+                  if(context.mounted){
+                    showToast(
+                        AppLocalizations.of(context)!.folderRemoteDeletionError +
+                            AppLocalizations.of(context)!
+                                .localChangesOverwriteHint,
+                        duration: const Duration(seconds: 5),
+                        context: context)
+                  }
                 }
     
             }
@@ -319,13 +319,13 @@ class FolderListViewModel extends ChangeNotifier implements ViewModelInterface {
             notifyListeners()
           
           }else{
-             
-            showToast(
-                AppLocalizations.of(context)!.passwordRemoteUpdateError +
-                    AppLocalizations.of(context)!.localChangesOverwriteHint,
-                duration: const Duration(seconds: 5),
-                context: context)
-          
+             if(context.mounted){
+              showToast(
+                  AppLocalizations.of(context)!.passwordRemoteUpdateError +
+                      AppLocalizations.of(context)!.localChangesOverwriteHint,
+                  duration: const Duration(seconds: 5),
+                  context: context)
+             }
           }
        
         }
@@ -335,17 +335,19 @@ class FolderListViewModel extends ChangeNotifier implements ViewModelInterface {
   }
 
   void updateFolder(BuildContext context, FolderViewModel folder) async {
-    notifyListeners();
     folder.updateFolder().then((folderUpdated) => {
           if (!folderUpdated)
             {
+                if(context.mounted){
               showToast(
                   AppLocalizations.of(context)!.passwordRemoteUpdateError +
                       AppLocalizations.of(context)!.localChangesOverwriteHint,
                   duration: const Duration(seconds: 5),
                   context: context)
-            }
+            }  
+          }
         });
+    notifyListeners();
   }
 
   void handleAppClose(bool useLocalCopy) {

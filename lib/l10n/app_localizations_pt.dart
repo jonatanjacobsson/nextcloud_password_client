@@ -402,3 +402,11 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get searchUserInShareNotUnique => 'There is no (unique) user.';
 }
+
+/// The translations for Portuguese, as used in Brazil (`pt_BR`).
+class AppLocalizationsPtBr extends AppLocalizationsPt {
+  AppLocalizationsPtBr() : super('pt_BR');
+
+  @override
+  String get saveLocalCopy => 'salvar as senhas localmente?';
+}

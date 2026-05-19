@@ -56,10 +56,12 @@ class CredentialDialog {
 
 void _relogin(BuildContext context) async {
   await NextcloudProvider().logIn(context, true);
-  ViewState viewState = context.read<ViewState>();
-  if (viewState.masterPasswordInputError) {
-    return;
+  if(context.mounted){
+    ViewState viewState = context.read<ViewState>();
+    if (viewState.masterPasswordInputError) {
+      return;
+    }
+    context.read<ViewState>().hideData = false;
+    Navigator.of(context).pop();
   }
-  context.read<ViewState>().hideData = false;
-  Navigator.of(context).pop();
 }

@@ -12,16 +12,16 @@ class AppLocalizationsBr extends AppLocalizations {
   String get saveLocalCopy => 'Enrollañ ar ger-termen ent lec\'hel ?';
 
   @override
-  String get saveViewState => 'Save view state?';
+  String get saveViewState => 'Enrollañ stad ar gwel ?';
 
   @override
-  String get ignore => 'Ignore';
+  String get ignore => 'Lezel a-gostez';
 
   @override
-  String get relogin => 'Relogin';
+  String get relogin => 'Adkevreañ';
 
   @override
-  String get saveConfig => 'Save configuration?';
+  String get saveConfig => 'Enrollañ ar c\'hefluniadur ?';
 
   @override
   String get userName => 'Anv implijer';
@@ -63,7 +63,7 @@ class AppLocalizationsBr extends AppLocalizations {
   String get clientPassword => 'ger-tremen an arval';
 
   @override
-  String get enterClientPassword => 'merkit ker-tremen hoc\'h arval';
+  String get enterClientPassword => 'Merkit ger-tremen an arval';
 
   @override
   String get clientPasswordException => 'Direizh eo ger-tremen an arval';
@@ -367,43 +367,45 @@ class AppLocalizationsBr extends AppLocalizations {
 
   @override
   String get passwordShareAllowEditing =>
-      'Allow the receiving user to edit the password (currently denied).';
+      'Aotren an implijer resever da cheñch ar ger-tremen (nac\'het evit poent).';
 
   @override
   String get passwordShareDenyEditing =>
-      'Deny the receiving user to edit the password (currently allowed).';
+      'Mirout ouzh an implijer resever a cheñch ar ger-tremen (aotreet evit poent).';
 
   @override
   String get passwordShareAllowSharing =>
-      'Allow the receiving user to share the password (currently denied).';
+      'Aotren an implijer resever da rannañ ar ger-tremen (nac\'het evit poent).';
 
   @override
   String get passwordShareDenySharing =>
-      'Deny the receiving user to share the password (currently allowed).';
+      'Mirout ouzh an implijer resever a rannañ ar ger-tremen (aotreet evit poent).';
 
   @override
-  String get deletePasswordShare => 'Delete the share';
+  String get deletePasswordShare => 'Paouez da rannañ';
 
   @override
-  String get passwordShareExpiration => 'Set expiration date';
+  String get passwordShareExpiration => 'Lakaat un deiziad termen';
 
   @override
-  String get loginFlowTimeout => 'The login took too long and is expired';
+  String get loginFlowTimeout =>
+      'Paouezet ez eus bet da glask kevreañ, re bell eo padet';
 
   @override
-  String get sharePasswordWithUserTitle => 'Share password with user';
+  String get sharePasswordWithUserTitle =>
+      'Rannañ ar ger-tremen gant an implijer';
 
   @override
   String get sharePasswordWithUserDescription =>
-      'Are you sure, you want to share this password with the selected user';
+      'Ha sur oc\'h e fell deoc\'h rannañ ar ger-tremen-mañ gant an implijer diuzet';
 
   @override
-  String get deleteShareWithUserTitle => 'Delete share with user';
+  String get deleteShareWithUserTitle => 'Paouez da rannañ gant an implijer';
 
   @override
   String get deleteShareWithUserDescription =>
-      'Are you sure, you want to delete the share with the selected user';
+      'Ha sur oc\'h e fell deoc\'h paouez ar rannañ gant an implijer diuzet';
 
   @override
-  String get searchUserInShareNotUnique => 'There is no (unique) user.';
+  String get searchUserInShareNotUnique => 'N\'eus implijer (unik) ebet.';
 }

@@ -32,7 +32,7 @@ class ConfirmShareWithUserDialog {
           content: SingleChildScrollView(
             child: ListBody(
               children: <Widget>[
-                Label(AppLocalizations.of(context)!.sharePasswordWithUserDescription + "(" + context.read<UserListViewModel>().getuserById(userID).displayName + ")"),
+                Label("${AppLocalizations.of(context)!.sharePasswordWithUserDescription}(${context.read<UserListViewModel>().getuserById(userID).displayName})"),
               ],
             ),
           ),

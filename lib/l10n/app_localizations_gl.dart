@@ -387,19 +387,19 @@ class AppLocalizationsGl extends AppLocalizations {
   String get loginFlowTimeout => 'O acceso tardou demasiado e xa caducou';
 
   @override
-  String get sharePasswordWithUserTitle => 'Share password with user';
+  String get sharePasswordWithUserTitle => 'Compartir o contrasinal co usuario';
 
   @override
   String get sharePasswordWithUserDescription =>
-      'Are you sure, you want to share this password with the selected user';
+      'Confirma que quere compartir este contrasinal co usuario seleccionado?';
 
   @override
-  String get deleteShareWithUserTitle => 'Delete share with user';
+  String get deleteShareWithUserTitle => 'Eliminar a compartición co usuario';
 
   @override
   String get deleteShareWithUserDescription =>
-      'Are you sure, you want to delete the share with the selected user';
+      'Confirma que quere eliminar a compartición co usuario seleccionado?';
 
   @override
-  String get searchUserInShareNotUnique => 'There is no (unique) user.';
+  String get searchUserInShareNotUnique => 'Non hai ningún usuario (único).';
 }

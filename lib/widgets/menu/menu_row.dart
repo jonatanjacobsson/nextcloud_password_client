@@ -39,6 +39,6 @@ Widget getMenuBar(BuildContext context) {
   );
 }
 
-openMenu(BuildContext context, String value) {
+void openMenu(BuildContext context, String value) {
   context.read<ViewState>().showSettings();
 }

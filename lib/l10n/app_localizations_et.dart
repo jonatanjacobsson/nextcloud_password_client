@@ -392,19 +392,19 @@ class AppLocalizationsEt extends AppLocalizations {
       'Sisselogimine kestis liiga kaua ja on nüüd aegunud';
 
   @override
-  String get sharePasswordWithUserTitle => 'Share password with user';
+  String get sharePasswordWithUserTitle => 'Salasõna jagamine muu kasutajaga';
 
   @override
   String get sharePasswordWithUserDescription =>
-      'Are you sure, you want to share this password with the selected user';
+      'Kas oled kindel, et soovid seda salasõna jagada valitud kasutajaga';
 
   @override
-  String get deleteShareWithUserTitle => 'Delete share with user';
+  String get deleteShareWithUserTitle => 'Kasutajale jagamise kustutamine';
 
   @override
   String get deleteShareWithUserDescription =>
-      'Are you sure, you want to delete the share with the selected user';
+      'Kas oled kindel, et soovid selle salasõna jagamise valitud kasutajale lõpetada';
 
   @override
-  String get searchUserInShareNotUnique => 'There is no (unique) user.';
+  String get searchUserInShareNotUnique => 'Pole (unikaalset) kasutajat.';
 }

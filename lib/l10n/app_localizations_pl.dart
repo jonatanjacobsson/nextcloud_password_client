@@ -386,19 +386,19 @@ class AppLocalizationsPl extends AppLocalizations {
   String get loginFlowTimeout => 'Logowanie trwało zbyt długo i wygasło';
 
   @override
-  String get sharePasswordWithUserTitle => 'Share password with user';
+  String get sharePasswordWithUserTitle => 'Udostępnij hasło użytkownikowi';
 
   @override
   String get sharePasswordWithUserDescription =>
-      'Are you sure, you want to share this password with the selected user';
+      'Czy na pewno chcesz udostępnić to hasło wybranemu użytkownikowi?';
 
   @override
-  String get deleteShareWithUserTitle => 'Delete share with user';
+  String get deleteShareWithUserTitle => 'Usuń udostępnienie użytkownikowi';
 
   @override
   String get deleteShareWithUserDescription =>
-      'Are you sure, you want to delete the share with the selected user';
+      'Czy na pewno chcesz usunąć udostępnienie wybranemu użytkownikowi?';
 
   @override
-  String get searchUserInShareNotUnique => 'There is no (unique) user.';
+  String get searchUserInShareNotUnique => 'Nie ma (unikalnego) użytkownika.';
 }

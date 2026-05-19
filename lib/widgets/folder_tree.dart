@@ -145,7 +145,7 @@ Widget _nodeRow(
       ]));
 }
 
-_nodeMenubutton(BuildContext context, String id, String type) {
+Widget _nodeMenubutton(BuildContext context, String id, String type) {
   Widget widget;
   switch (type) {
     case folder:
@@ -326,7 +326,7 @@ List<TreeNode> _createAllNodes(
   return allNodes;
 }
 
-_getSecurityNodes(BuildContext context) {
+List<TreeNode> _getSecurityNodes(BuildContext context) {
   List<TreeNode> treeNodes = [];
   treeNodes.add(
     TreeNode(
@@ -412,7 +412,7 @@ _getSecurityNodes(BuildContext context) {
   return treeNodes;
 }
 
-_getTagNodes(
+List<TreeNode> _getTagNodes(
     BuildContext context, List<TagViewModel> tagsModels, bool favorite) {
   KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
   List<TreeNode> treeNodes = [];

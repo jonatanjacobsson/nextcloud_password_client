@@ -53,14 +53,16 @@ class _PasswordScreenState extends State<PasswordScreen> {
         }
       }
 
-      if (await NextcloudAuthProvider().checkConnectivity()) {
-        await relogin(context);
-      }
+      if(context.mounted){
+        if (await NextcloudAuthProvider().checkConnectivity()) {
+          await relogin(context);
+        }
 
-      NextcloudProvider().retrieveObjects(
-        context,
-        context.read<ConfigViewModel>().$refreshRateInSeconds,
-      );
+        NextcloudProvider().retrieveObjects(
+          context,
+          context.read<ConfigViewModel>().$refreshRateInSeconds,
+        );
+      }
     });
   }
 
