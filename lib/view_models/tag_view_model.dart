@@ -131,14 +131,15 @@ class TagViewModel extends TagModel {
 
       notifyListeners();
     } else {
-      showToast(
-          AppLocalizations.of(context)!.passwordRemoteUpdateError +
-              AppLocalizations.of(context)!.localChangesOverwriteHint,
-          duration: const Duration(seconds: 5),
-          context: context);
+      if(context.mounted){
+        showToast(
+            AppLocalizations.of(context)!.passwordRemoteUpdateError +
+                AppLocalizations.of(context)!.localChangesOverwriteHint,
+            duration: const Duration(seconds: 5),
+            context: context);
+      context.read<ViewState>().inEditMode = false;
+      }
     }
-
-    context.read<ViewState>().inEditMode = false;
     dataAccessLayer.saveTag(_tagModel);
 
     return this;
@@ -149,14 +150,16 @@ class TagViewModel extends TagModel {
         {'label': label, 'cseType': cseType, 'cseKey': cseKey, 'color': color});
   }
 
-  delete() async {
+  Future<void> delete() async {
     NextcloudTagProvider.deleteTag(jsonEncode({'id': id}));
   }
 
-  update(BuildContext context) async {
+  Future<void> update(BuildContext context) async {
     TagViewModel updatedTag =
         await NextcloudTagProvider.updateTag(getBodyForTagUpdate());
-    handleNewRevision(context, updatedTag.id, id);
+    if(context.mounted){
+      handleNewRevision(context, updatedTag.id, id);
+    }
   }
 
   String getBodyForTagUpdate() {

@@ -7,7 +7,6 @@ import 'package:nextcloud_password_client/l10n/app_localizations.dart';
 import 'package:nextcloud_password_client/models/password_share_model.dart';
 import 'package:nextcloud_password_client/provider/nextcloud_share_provider.dart';
 import 'package:nextcloud_password_client/provider/nextcloud_user_provider.dart';
-import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 
 class PasswordShareViewModel extends PasswordShareModel {
@@ -100,13 +99,14 @@ class PasswordShareViewModel extends PasswordShareModel {
         password.shares.add(passwordShareModel);  
         notifyListeners();
     } else {
-      showToast(
-          AppLocalizations.of(context)!.passwordRemoteUpdateError +
-              AppLocalizations.of(context)!.localChangesOverwriteHint,
-          duration: const Duration(seconds: 5),
-          context: context);
+      if(context.mounted){
+        showToast(
+            AppLocalizations.of(context)!.passwordRemoteUpdateError +
+                AppLocalizations.of(context)!.localChangesOverwriteHint,
+            duration: const Duration(seconds: 5),
+            context: context);
+      }
     }
-         
 }
 
 String getBodyForShareCreation() {

@@ -76,7 +76,5 @@ Widget settingsDetailScreen(
 
     case SettingsItems.about:
       return Text(AppLocalizations.of(context)!.about);
-    default:
-      return Text(AppLocalizations.of(context)!.about);
   }
 }

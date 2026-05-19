@@ -5,11 +5,9 @@ import 'package:mockito/annotations.dart';
 // Project imports:
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/view_models/folder_view_model.dart';
-import 'folder_view_model_test.mocks.dart';
 
 @GenerateMocks([DataAccessLayer])
 void main() {
-  MockDataAccessLayer dataAccessLayer = MockDataAccessLayer();
   FolderViewModel folderViewModelLocal = FolderViewModel();
   folderViewModelLocal.id = '7575ef5e-68ef-4bdb-bdb5-442accf73499';
   folderViewModelLocal.revision = '30e852bb-516f-497a-abfd-6971ab57a540';

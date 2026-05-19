@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 
 // Package imports:
 import 'package:nextcloud_password_client/l10n/app_localizations.dart';
-import 'package:nextcloud_password_client/provider/nextcloud_user_provider.dart';
 import 'package:nextcloud_password_client/view_models/password_share_view_model.dart';
 import 'package:nextcloud_password_client/view_models/user_list_view_model.dart';
 
@@ -28,7 +27,7 @@ class DeleteShareWithUserDialog {
           content: SingleChildScrollView(
             child: ListBody(
               children: <Widget>[
-                Label(AppLocalizations.of(context)!.deleteShareWithUserDescription + "(" + context.read<UserListViewModel>().getuserById(passwordShareViewModel.receiver).displayName + ")"),
+                Label("${AppLocalizations.of(context)!.deleteShareWithUserDescription}(${context.read<UserListViewModel>().getuserById(passwordShareViewModel.receiver).displayName})"),
               ],
             ),
           ),

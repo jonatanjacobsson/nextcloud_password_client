@@ -9,11 +9,9 @@ import 'package:mockito/annotations.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/view_models/password_share_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
-import 'password_view_model_test.mocks.dart';
 
 @GenerateMocks([DataAccessLayer, BuildContext])
 void main() {
-  MockDataAccessLayer dataAccessLayer = MockDataAccessLayer();
 
   PasswordShareViewModel passwordShareView = PasswordShareViewModel();
   passwordShareView.created = 20220215050423;

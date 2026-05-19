@@ -125,14 +125,16 @@ class FolderViewModel extends FolderModel {
       return "";
     
     } else {
-    
-      return AppLocalizations.of(context)!.folderRemoteUpdateError + AppLocalizations.of(context)!.localChangesOverwriteHint;
-    
+      if(context.mounted){
+        return AppLocalizations.of(context)!.folderRemoteUpdateError + AppLocalizations.of(context)!.localChangesOverwriteHint;
+      }else{
+        return "";
+      }
     }
   
   }
 
-  getBodyForFavoriteUpdate() {
+  String getBodyForFavoriteUpdate() {
     
     return jsonEncode({
       'id': id,

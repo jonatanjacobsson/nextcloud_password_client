@@ -5,11 +5,9 @@ import 'package:mockito/annotations.dart';
 // Project imports:
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/view_models/tag_view_model.dart';
-import 'tag_view_model_test.mocks.dart';
 
 @GenerateMocks([DataAccessLayer])
 void main() {
-  MockDataAccessLayer dataAccessLayer = MockDataAccessLayer();
   TagViewModel tagViewModelLocal = TagViewModel();
   tagViewModelLocal.id = '3fe254fa-f60d-48a0-bc53-5523146dac1f';
   tagViewModelLocal.revision = 'df06ed08-d110-4157-96f1-856a65c50885';

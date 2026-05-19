@@ -197,7 +197,7 @@ class PasswordViewModel extends PasswordModel
     return models;
   }
 
-  List<String> getTagIdsFromAPI(tags) {
+  List<String> getTagIdsFromAPI(dynamic tags) {
     List<String> tagList = [];
 
     for (String tag in tags) {
@@ -207,7 +207,7 @@ class PasswordViewModel extends PasswordModel
     return tagList;
   }
 
-  List<PasswordShareViewModel> getSharesFromAPI(shares) {
+  List<PasswordShareViewModel> getSharesFromAPI(dynamic shares) {
     List<PasswordShareViewModel> models = [];
 
     for (Map<String, dynamic> share in shares) {

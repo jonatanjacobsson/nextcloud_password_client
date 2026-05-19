@@ -32,7 +32,6 @@ import 'package:nextcloud_password_client/view_models/folder_list_view_model.dar
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/server_config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/tag_list_view_model.dart';
-import 'package:nextcloud_password_client/widgets/dialogs/credential_dialog.dart';
 import 'package:nextcloud_password_client/widgets/dialogs/master_password_dialog.dart';
 import 'package:nextcloud_password_client/widgets/loading_overlay.dart';
 
@@ -85,39 +84,40 @@ class NextcloudProvider {
 
         UserListViewModel userListViewModel = context.read<UserListViewModel>();
 
-        try {
-          await Future.wait([
-            receiveServerConfig(serverConfigViewModel),
-            retrieveFolders(folderListViewModel),
-            retrieveTags(tagListViewModel),
-            retrievePasswords(passwordListViewModel, context),
-            retrieveUsers(userListViewModel),
-          ]);
+        if(context.mounted){
+          try {
+            await Future.wait([
+              receiveServerConfig(serverConfigViewModel),
+              retrieveFolders(folderListViewModel),
+              retrieveTags(tagListViewModel),
+              retrievePasswords(passwordListViewModel, context),
+              retrieveUsers(userListViewModel),
+            ]);
+              passwordListViewModel.setPasswordsInitially(context);
 
-          passwordListViewModel.setPasswordsInitially(context);
+            if (context.read<ConfigViewModel>().useLocalCopy) {
+              serverConfigViewModel.persistConfig();
+              folderListViewModel.persistModel();
+              passwordListViewModel.persistModel();
+              tagListViewModel.persistModel();
+              userListViewModel.persistModel();
+            }
+          } catch (error) {
+            ConfigViewModel configViewModel = context.read<ConfigViewModel>();
 
-          if (context.read<ConfigViewModel>().useLocalCopy) {
-            serverConfigViewModel.persistConfig();
-            folderListViewModel.persistModel();
-            passwordListViewModel.persistModel();
-            tagListViewModel.persistModel();
-            userListViewModel.persistModel();
-          }
-        } catch (error) {
-          ConfigViewModel configViewModel = context.read<ConfigViewModel>();
+            if (configViewModel.loginSucceeded) {
+              configViewModel.loginSucceeded = false;
 
-          if (configViewModel.loginSucceeded) {
-            configViewModel.loginSucceeded = false;
+              await handleRelogin(context);
 
-            await handleRelogin(context);
+              ViewState viewState = context.read<ViewState>();
 
-            ViewState viewState = context.read<ViewState>();
+              if (!viewState.ignoreMissingCredentials) {
+                await logIn(context, false);
 
-            if (!viewState.ignoreMissingCredentials) {
-              await logIn(context, false);
-
-              if (viewState.masterPasswordInputError) {
-                return;
+                if (viewState.masterPasswordInputError) {
+                  return;
+                }
               }
             }
           }

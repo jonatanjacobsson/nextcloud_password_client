@@ -41,7 +41,7 @@ class _PasswordScreenState extends State<PasswordScreen> {
 
   @override
   void initState() {
-    RawKeyboard.instance.addListener(_handleKeyDown);
+    HardwareKeyboard().addHandler(_handleKeyDown);
     ViewState viewState = context.read<ViewState>();
 
     super.initState();
@@ -159,13 +159,13 @@ class _PasswordScreenState extends State<PasswordScreen> {
           );
   }
 
-  void _handleKeyDown(RawKeyEvent value) {
-    if (value is RawKeyDownEvent) {
+  bool _handleKeyDown(KeyEvent value) {
+    if (value is KeyDownEvent) {
       final k = value.logicalKey;
       shortcut.add(k);
     }
 
-    if (value is RawKeyUpEvent) {
+    if (value is KeyUpEvent) {
       final k = value.logicalKey;
       shortcut.remove(k);
     }
@@ -203,6 +203,7 @@ class _PasswordScreenState extends State<PasswordScreen> {
         ),
       );
     }
+    return true;
   }
 
   Future<void> relogin(BuildContext context) async {

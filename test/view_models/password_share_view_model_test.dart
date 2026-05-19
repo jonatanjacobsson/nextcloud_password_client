@@ -5,11 +5,9 @@ import 'package:mockito/annotations.dart';
 // Project imports:
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/view_models/password_share_view_model.dart';
-import 'password_share_view_model_test.mocks.dart';
 
 @GenerateMocks([DataAccessLayer])
 void main() {
-  MockDataAccessLayer dataAccessLayer = MockDataAccessLayer();
   PasswordShareViewModel passwordShareViewModelLocal = PasswordShareViewModel();
   passwordShareViewModelLocal.id = 'fb8ab5f8-52ba-2321-90a0-276a672e012d';
   passwordShareViewModelLocal.expires = 20220222102354;

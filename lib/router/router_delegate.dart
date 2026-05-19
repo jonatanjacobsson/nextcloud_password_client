@@ -208,10 +208,6 @@ class PasswordRouterDelegate extends RouterDelegate<PageConfiguration>
       
           break;
 
-        default:
-
-          break;
-
       }
 
     }
@@ -318,10 +314,6 @@ class PasswordRouterDelegate extends RouterDelegate<PageConfiguration>
     
         break;
 
-      default:
-    
-        break;
-    
     }
  
   }

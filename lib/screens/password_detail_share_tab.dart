@@ -1,5 +1,4 @@
 // Flutter imports:
-import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -21,7 +20,7 @@ class UserSearchTextField extends StatefulWidget {
   final PasswordViewModel password;
   const UserSearchTextField({super.key, required this.password});
   @override
-  _UserSearchTextField createState() => _UserSearchTextField();
+    State<UserSearchTextField> createState() => _UserSearchTextField();
 }
 
 class _UserSearchTextField extends State<UserSearchTextField> {
@@ -106,9 +105,7 @@ Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
                   width: 400,
                   height: 30,
                   child: Text(
-                    password.passwordShareView.owner['name'] +
-                        ' ' +
-                        AppLocalizations.of(context)!.passwordSharedWithYou,
+                    '${password.passwordShareView.owner['name']} ${AppLocalizations.of(context)!.passwordSharedWithYou}'
                   ),
                 )
               : const SizedBox.shrink(),
@@ -213,9 +210,9 @@ Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
                                 ? Colors.red
                                 : Colors.green,
                           ),
-                          tooltip: AppLocalizations.of(
+                          tooltip: "${AppLocalizations.of(
                             context,
-                          )!.passwordShareExpiration + "("+ date  + ")",
+                          )!.passwordShareExpiration}($date)",
                         ),
 
                         IconButton(
