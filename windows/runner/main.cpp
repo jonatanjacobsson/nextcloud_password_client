@@ -1,5 +1,8 @@
+// BDW_HIDE_ON_STARTUP must not be used here: recent Flutter engines do not
+// rasterize frames for a hidden window, so doWhenWindowReady never fires
+// and appWindow.show() is never reached - the app would stay invisible.
 #include <bitsdojo_window_windows/bitsdojo_window_plugin.h>
-auto bdw = bitsdojo_window_configure(BDW_CUSTOM_FRAME | BDW_HIDE_ON_STARTUP);
+auto bdw = bitsdojo_window_configure(BDW_CUSTOM_FRAME);
 #include <flutter/dart_project.h>
 #include <flutter/flutter_view_controller.h>
 #include <windows.h>
