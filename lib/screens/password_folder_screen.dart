@@ -13,7 +13,7 @@ import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:nextcloud_password_client/widgets/folder_tree.dart';
 import 'package:nextcloud_password_client/widgets/menu/selection_handler.dart';
-import 'package:nextcloud_password_client/widgets/single_elements/loading_indicator.dart';
+import 'package:nextcloud_password_client/widgets/single_elements/skeleton_loader.dart';
 
 /// The Nextcloud style app navigation pane: a "new password" button on top,
 /// the navigation tree in the middle and the app settings pinned below.
@@ -96,7 +96,7 @@ Widget passwordFolderScreen(BuildContext context) {
         ),
       ),
       Expanded(
-        child: loading ? const LoadingIndicator() : createTree(context),
+        child: loading ? const NavigationSkeleton() : createTree(context),
       ),
       Divider(height: 1, color: nc.border),
       Material(

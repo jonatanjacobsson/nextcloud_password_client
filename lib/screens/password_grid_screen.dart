@@ -11,7 +11,7 @@ import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:nextcloud_password_client/widgets/password_grid/password_column.dart';
 import 'package:nextcloud_password_client/widgets/password_grid/password_row.dart';
-import 'package:nextcloud_password_client/widgets/single_elements/loading_indicator.dart';
+import 'package:nextcloud_password_client/widgets/single_elements/skeleton_loader.dart';
 
 /// Nextcloud content-list styling for the TrinaGrid: borderless rows,
 /// main-background surface, hover + primary-light selection tints.
@@ -64,7 +64,7 @@ Widget passwordGridScreen(BuildContext context) {
 
   return context.watch<PasswordListViewModel>().passwordViewModels.isEmpty ||
           context.watch<ViewState>().hideData
-      ? const LoadingIndicator()
+      ? const PasswordListSkeleton()
       : TrinaGrid(
           onRowChecked: (event) => context.read<ViewState>().selectedPassword =
               event.row!.key.toString(),

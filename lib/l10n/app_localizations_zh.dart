@@ -427,4 +427,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get customThemeDarkMode => 'use dark colors';
+
+  @override
+  String get fetchingPasswords => 'fetching passwords...';
 }

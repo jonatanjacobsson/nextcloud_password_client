@@ -546,5 +546,9 @@
   "customThemeDarkMode": "use dark colors",
   "@customThemeDarkMode": {
     "description": "Checkbox that switches the custom theme to the dark palette"
+  },
+  "fetchingPasswords": "fetching passwords...",
+  "@fetchingPasswords": {
+    "description": "Shown over the skeleton list while the passwords are being loaded"
   }
 }

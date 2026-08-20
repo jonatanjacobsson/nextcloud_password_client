@@ -968,6 +968,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'use dark colors'**
   String get customThemeDarkMode;
+
+  /// Shown over the skeleton list while the passwords are being loaded
+  ///
+  /// In en, this message translates to:
+  /// **'fetching passwords...'**
+  String get fetchingPasswords;
 }
 
 class _AppLocalizationsDelegate

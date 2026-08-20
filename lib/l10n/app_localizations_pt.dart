@@ -438,6 +438,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get customThemeDarkMode => 'use dark colors';
+
+  @override
+  String get fetchingPasswords => 'fetching passwords...';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
