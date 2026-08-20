@@ -1,5 +1,11 @@
+// Dart imports:
+import 'dart:convert';
+
 // Flutter imports:
 import 'package:flutter/material.dart';
+
+// Package imports:
+import 'package:crypto/crypto.dart';
 
 // Package imports:
 import 'package:nextcloud_password_client/l10n/app_localizations.dart';
@@ -13,6 +19,7 @@ import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
+import 'package:nextcloud_password_client/widgets/dialogs/password_generator_dialog.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/general_text_input.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/password_input.dart';
@@ -70,8 +77,24 @@ class PasswordEditingDialog {
                         SizedBox(
                           width: 400,
                           height: 70,
-                          child: PasswordText(TextFieldController
-                              .passwordEditingFieldController),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: PasswordText(TextFieldController
+                                    .passwordEditingFieldController),
+                              ),
+                              IconButton(
+                                tooltip: AppLocalizations.of(context)!
+                                    .generatePassword,
+                                icon: const Icon(Icons.casino),
+                                onPressed: () => PasswordGeneratorDialog
+                                    .showPasswordGeneratorDialog(
+                                        context,
+                                        TextFieldController
+                                            .passwordEditingFieldController),
+                              ),
+                            ],
+                          ),
                         ),
                         const SizedBox(
                           width: 40,
@@ -176,6 +199,12 @@ void _save(BuildContext context, PasswordViewModel passwordViewModel,
   passwordRevision.folder = originalFolderID;
 
   KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
+
+  // the hash has to be built from the plain text password, not the encrypted one
+  passwordViewModel.hash = sha1
+      .convert(
+          utf8.encode(TextFieldController.passwordEditingFieldController.text))
+      .toString();
 
   passwordViewModel.label = keyChain.encrypt(
       TextFieldController.passwordNameEditingFieldController.text,

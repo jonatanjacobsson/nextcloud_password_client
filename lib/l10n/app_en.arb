@@ -498,5 +498,45 @@
   "searchUserInShareNotUnique": "There is no (unique) user.",
   "@searchUserInShareNotUnique": {
     "description": "When searching for a user in the share tab and pressign enter, if there is no user or no unique one"
+  },
+  "passwordGenerator": "Password generator",
+  "@passwordGenerator": {
+    "description": "Title of the password generator dialog"
+  },
+  "generatePassword": "generate password",
+  "@generatePassword": {
+    "description": "Tooltip of the button that opens the password generator"
+  },
+  "regeneratePassword": "generate new password",
+  "@regeneratePassword": {
+    "description": "Tooltip of the button that generates another random password"
+  },
+  "passwordLength": "length",
+  "@passwordLength": {
+    "description": "Label for the desired length of the generated password"
+  },
+  "includeLowerCaseLetters": "lowercase letters (a-z)",
+  "@includeLowerCaseLetters": {
+    "description": "Option to include lowercase letters in the generated password"
+  },
+  "includeUpperCaseLetters": "uppercase letters (A-Z)",
+  "@includeUpperCaseLetters": {
+    "description": "Option to include uppercase letters in the generated password"
+  },
+  "includeNumbers": "numbers (0-9)",
+  "@includeNumbers": {
+    "description": "Option to include numbers in the generated password"
+  },
+  "includeSpecialCharacters": "special characters (!?&%...)",
+  "@includeSpecialCharacters": {
+    "description": "Option to include special characters in the generated password"
+  },
+  "avoidAmbiguousCharacters": "avoid ambiguous characters (l, 1, O, 0)",
+  "@avoidAmbiguousCharacters": {
+    "description": "Option to exclude characters that are easily confused with each other from the generated password"
+  },
+  "usePassword": "use password",
+  "@usePassword": {
+    "description": "Button that applies the generated password to the password field"
   }
 }

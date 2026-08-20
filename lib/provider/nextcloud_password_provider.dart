@@ -58,7 +58,7 @@ class NextcloudPasswordProvider {
     if (passwordUpdateResponse.statusCode == 200) {
       var body = json.decode(passwordUpdateResponse.body);
 
-      passwordViewModel = PasswordViewModel.fromModel(body);
+      passwordViewModel = PasswordViewModel.fromMap(body);
     }
 
     return passwordViewModel;
@@ -67,19 +67,34 @@ class NextcloudPasswordProvider {
   static Future<PasswordViewModel> createPassword(String passwordBody) async {
     PasswordViewModel passwordViewModel = PasswordViewModel();
 
-    http.Response passwordUpdateResponse =
-        await HttpUtils().httpPost(apiPatchPasswordUpdate, body: passwordBody);
+    http.Response passwordCreateResponse =
+        await HttpUtils().httpPost(apiPostPasswordCreate, body: passwordBody);
 
-    if (passwordUpdateResponse.statusCode == 201) {
-      var body = json.decode(passwordUpdateResponse.body);
+    if (passwordCreateResponse.statusCode == 201) {
+      var body = json.decode(passwordCreateResponse.body);
 
-      passwordViewModel = PasswordViewModel.fromModel(body);
+      passwordViewModel = PasswordViewModel.fromMap(body);
+    }
+
+    return passwordViewModel;
+  }
+
+  static Future<PasswordViewModel> restorePassword(String passwordBody) async {
+    PasswordViewModel passwordViewModel = PasswordViewModel();
+
+    http.Response passwordRestoreResponse = await HttpUtils()
+        .httpUpdate(apiPatchPasswordRestore, body: passwordBody);
+
+    if (passwordRestoreResponse.statusCode == 200) {
+      var body = json.decode(passwordRestoreResponse.body);
+
+      passwordViewModel = PasswordViewModel.fromMap(body);
     }
 
     return passwordViewModel;
   }
 
   static Future<void> deletePassword(String passwordBody) async {
-    await HttpUtils().httpDelete(apiPatchPasswordUpdate, body: passwordBody);
+    await HttpUtils().httpDelete(apiPostPasswordDelete, body: passwordBody);
   }
 }

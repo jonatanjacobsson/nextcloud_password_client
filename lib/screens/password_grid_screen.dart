@@ -10,13 +10,14 @@ import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:nextcloud_password_client/widgets/password_grid/password_column.dart';
 import 'package:nextcloud_password_client/widgets/password_grid/password_row.dart';
+import 'package:nextcloud_password_client/widgets/single_elements/loading_indicator.dart';
 
 Widget passwordGridScreen(BuildContext context) {
   bool obscurePassword = context.watch<ViewState>().obscurePassword;
 
   return context.watch<PasswordListViewModel>().passwordViewModels.isEmpty ||
           context.watch<ViewState>().hideData
-      ? const CircularProgressIndicator()
+      ? const LoadingIndicator()
       : TrinaGrid(
           onRowChecked: (event) => context.read<ViewState>().selectedPassword =
               event.row!.key.toString(),

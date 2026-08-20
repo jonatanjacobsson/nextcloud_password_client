@@ -896,6 +896,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'There is no (unique) user.'**
   String get searchUserInShareNotUnique;
+
+  /// Title of the password generator dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Password generator'**
+  String get passwordGenerator;
+
+  /// Tooltip of the button that opens the password generator
+  ///
+  /// In en, this message translates to:
+  /// **'generate password'**
+  String get generatePassword;
+
+  /// Tooltip of the button that generates another random password
+  ///
+  /// In en, this message translates to:
+  /// **'generate new password'**
+  String get regeneratePassword;
+
+  /// Label for the desired length of the generated password
+  ///
+  /// In en, this message translates to:
+  /// **'length'**
+  String get passwordLength;
+
+  /// Option to include lowercase letters in the generated password
+  ///
+  /// In en, this message translates to:
+  /// **'lowercase letters (a-z)'**
+  String get includeLowerCaseLetters;
+
+  /// Option to include uppercase letters in the generated password
+  ///
+  /// In en, this message translates to:
+  /// **'uppercase letters (A-Z)'**
+  String get includeUpperCaseLetters;
+
+  /// Option to include numbers in the generated password
+  ///
+  /// In en, this message translates to:
+  /// **'numbers (0-9)'**
+  String get includeNumbers;
+
+  /// Option to include special characters in the generated password
+  ///
+  /// In en, this message translates to:
+  /// **'special characters (!?&%...)'**
+  String get includeSpecialCharacters;
+
+  /// Option to exclude characters that are easily confused with each other from the generated password
+  ///
+  /// In en, this message translates to:
+  /// **'avoid ambiguous characters (l, 1, O, 0)'**
+  String get avoidAmbiguousCharacters;
+
+  /// Button that applies the generated password to the password field
+  ///
+  /// In en, this message translates to:
+  /// **'use password'**
+  String get usePassword;
 }
 
 class _AppLocalizationsDelegate

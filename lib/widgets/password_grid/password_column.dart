@@ -29,7 +29,14 @@ List<TrinaColumn> getPasswordHeader(
           children: [
             // Image.memory(const Base64Decoder().convert(values[0])),
             // const SizedBox(width: 10),
-            Text(values[1], overflow: TextOverflow.fade),
+            Expanded(
+              child: Text(
+                values[1],
+                maxLines: 1,
+                softWrap: false,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
           ],
         );
       },

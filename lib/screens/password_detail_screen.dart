@@ -15,6 +15,7 @@ import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/widgets/password_details/general_password_information_row.dart';
+import 'package:nextcloud_password_client/widgets/single_elements/loading_indicator.dart';
 
 Widget passwordDetailScreen(BuildContext context) {
 
@@ -25,7 +26,7 @@ Widget passwordDetailScreen(BuildContext context) {
 
   return context.watch<PasswordListViewModel>().passwordViewModels.isEmpty ||
           context.watch<ViewState>().hideData
-      ? const CircularProgressIndicator()
+      ? const LoadingIndicator()
       : DefaultTabController(
           length: serverSharingEnabled ? 4 : 3, // length of tabs
           initialIndex: 0,

@@ -21,19 +21,6 @@ class LoginScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: getWindowBorder(context, false),
-      bottomNavigationBar: SizedBox(
-        height: 50,
-        width: 100,
-        child: Container(
-          margin: const EdgeInsets.symmetric(horizontal: 5, vertical: 5),
-          alignment: Alignment.bottomRight,
-          child: BottomAppBar(
-            color: Colors.transparent,
-            elevation: 0,
-            child: continueButton(context),
-          ),
-        ),
-      ),
       body: Container(
         alignment: Alignment.center,
         child: Column(
@@ -56,6 +43,11 @@ class LoginScreen extends StatelessWidget {
                 ),
               ),
             ],
+            Container(
+              width: 300,
+              margin: const EdgeInsets.symmetric(vertical: 15),
+              child: continueButton(context),
+            ),
           ],
         ),
       ),

@@ -14,6 +14,7 @@ import 'package:provider/provider.dart';
 // Project imports:
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
+import 'package:nextcloud_password_client/widgets/dialogs/password_generator_dialog.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
@@ -49,8 +50,24 @@ class PasswordCreationDialog {
                         SizedBox(
                           width: 400,
                           height: 70,
-                          child: PasswordText(TextFieldController
-                              .passwordEditingFieldController),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: PasswordText(TextFieldController
+                                    .passwordEditingFieldController),
+                              ),
+                              IconButton(
+                                tooltip: AppLocalizations.of(context)!
+                                    .generatePassword,
+                                icon: const Icon(Icons.casino),
+                                onPressed: () => PasswordGeneratorDialog
+                                    .showPasswordGeneratorDialog(
+                                        context,
+                                        TextFieldController
+                                            .passwordEditingFieldController),
+                              ),
+                            ],
+                          ),
                         ),
                         const SizedBox(
                           width: 40,
@@ -149,6 +166,12 @@ void _createPassword(BuildContext context, String folder) {
   KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
   PasswordViewModel passwordViewModel = PasswordViewModel();
   passwordViewModel.folder = folder;
+
+  // the hash has to be built from the plain text password, not the encrypted one
+  final bytes =
+      utf8.encode(TextFieldController.passwordEditingFieldController.text);
+  final digest = sha1.convert(bytes);
+  passwordViewModel.hash = digest.toString();
   passwordViewModel.label = keyChain.encrypt(
       TextFieldController.passwordNameEditingFieldController.text,
       keyChain.type,
@@ -176,10 +199,6 @@ void _createPassword(BuildContext context, String folder) {
 
   passwordViewModel.cseKey = keyChain.current;
   passwordViewModel.cseType = keyChain.type;
-
-  final bytes = utf8.encode(passwordViewModel.password);
-  final digest = sha1.convert(bytes);
-  passwordViewModel.hash = digest.toString();
 
   passwordViewModel.refreshDataModel();
   passwordViewModel.createPassword(context);

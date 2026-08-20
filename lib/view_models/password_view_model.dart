@@ -54,7 +54,8 @@ class PasswordViewModel extends PasswordModel
     _passwordModel.id = id = password['id'] ?? id;
     _passwordModel.label = label = password['label'] ?? label;
     _passwordModel.username = username = password['username'] ?? username;
-    _passwordModel.password = this.password = password['password'] ?? password;
+    _passwordModel.password =
+        this.password = password['password'] ?? this.password;
     _passwordModel.url = url = password['url'] ?? url;
     _passwordModel.notes = notes = password['notes'] ?? notes;
 
@@ -315,7 +316,8 @@ class PasswordViewModel extends PasswordModel
             getBodyForPasswordUpdate());
 
     if (newPassword.id.isNotEmpty) {
-      handleNewRevision(context, newPassword.revision, revision);
+      revision = newPassword.revision;
+      refreshDataModel();
 
       context
           .read<PasswordListViewModel>()
@@ -336,11 +338,11 @@ class PasswordViewModel extends PasswordModel
 
   Future<void> restorePassword(BuildContext context, String revisionID) async {
     PasswordViewModel newPassword =
-        await NextcloudPasswordProvider.updatePassword(
+        await NextcloudPasswordProvider.restorePassword(
             getBodyForPasswordRestore(revisionID));
 
     if (newPassword.id.isNotEmpty) {
-      handleNewRevision(context, newPassword.revision, revisionID);
+      handleRestoredRevision(newPassword.revision, revisionID);
 
       context
           .read<PasswordListViewModel>()
@@ -393,23 +395,24 @@ class PasswordViewModel extends PasswordModel
     });
   }
 
-  void handleNewRevision(
-      BuildContext context, String newRevisionID, oldRevisionID) {
-    PasswordViewModel oldPassword = PasswordViewModel.fromModel(this);
-    PasswordViewModel restoredPassword = PasswordViewModel();
+  void handleRestoredRevision(
+      String newRevisionID, String restoredRevisionID) {
+    PasswordViewModel previousState = PasswordViewModel.fromModel(this);
+    String passwordID = id;
 
-    for (List<PasswordViewModel> passwords
-        in context.read<PasswordListViewModel>().passwordViewModels.values) {
-      restoredPassword =
-          passwords.firstWhere((element) => element.revision = oldRevisionID);
-
-      restoredPassword._passwordModel.revision =
-          restoredPassword.revision = newRevisionID;
+    for (PasswordViewModel revisionViewModel in revisionViewModels) {
+      if (revisionViewModel.id == restoredRevisionID) {
+        refreshModel(
+            fromModel: revisionViewModel._passwordModel, toModel: this);
+        break;
+      }
     }
 
-    refreshViewModel(restoredPassword);
-    revisionViewModels.add(oldPassword);
-    _passwordModel.revisions.add(oldPassword._passwordModel);
+    id = passwordID;
+    revision = newRevisionID;
+
+    revisionViewModels.add(previousState);
+    refreshDataModel();
 
     notifyListeners();
   }

@@ -408,4 +408,35 @@ class AppLocalizationsBr extends AppLocalizations {
 
   @override
   String get searchUserInShareNotUnique => 'N\'eus implijer (unik) ebet.';
+
+  @override
+  String get passwordGenerator => 'Password generator';
+
+  @override
+  String get generatePassword => 'generate password';
+
+  @override
+  String get regeneratePassword => 'generate new password';
+
+  @override
+  String get passwordLength => 'length';
+
+  @override
+  String get includeLowerCaseLetters => 'lowercase letters (a-z)';
+
+  @override
+  String get includeUpperCaseLetters => 'uppercase letters (A-Z)';
+
+  @override
+  String get includeNumbers => 'numbers (0-9)';
+
+  @override
+  String get includeSpecialCharacters => 'special characters (!?&%...)';
+
+  @override
+  String get avoidAmbiguousCharacters =>
+      'avoid ambiguous characters (l, 1, O, 0)';
+
+  @override
+  String get usePassword => 'use password';
 }

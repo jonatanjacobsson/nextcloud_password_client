@@ -10,7 +10,6 @@ import 'package:nextcloud_password_client/l10n/app_localizations.dart';
 import 'package:flutter_styled_toast/flutter_styled_toast.dart';
 import 'package:nextcloud_password_client/utils/data_access_layer.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
-import 'package:nextcloud_password_client/view_models/tag_list_view_model.dart';
 import 'package:provider/provider.dart';
 
 class TagViewModel extends TagModel {
@@ -157,9 +156,24 @@ class TagViewModel extends TagModel {
   Future<void> update(BuildContext context) async {
     TagViewModel updatedTag =
         await NextcloudTagProvider.updateTag(getBodyForTagUpdate());
-    if(context.mounted){
-      handleNewRevision(context, updatedTag.id, id);
+
+    if (updatedTag.id.isNotEmpty) {
+      TagViewModel oldTag = TagViewModel.fromModel(_tagModel);
+
+      revision = updatedTag.revision;
+      revisionViewModels.add(oldTag);
+      refreshDataModel(this);
+
+      notifyListeners();
+    } else if (context.mounted) {
+      showToast(
+          AppLocalizations.of(context)!.passwordRemoteUpdateError +
+              AppLocalizations.of(context)!.localChangesOverwriteHint,
+          duration: const Duration(seconds: 5),
+          context: context);
     }
+
+    dataAccessLayer.saveTag(_tagModel);
   }
 
   String getBodyForTagUpdate() {
@@ -174,23 +188,4 @@ class TagViewModel extends TagModel {
     });
   }
 
-  void handleNewRevision(
-      BuildContext context, String newRevisionID, oldRevisionID) {
-    TagViewModel oldTag = TagViewModel.fromModel(this);
-    TagViewModel restoredTag = TagViewModel();
-
-    for (TagViewModel tag in context.read<TagListViewModel>().tagViewModels) {
-      if (tag.id = oldRevisionID) {
-        tag.revision = oldRevisionID;
-      }
-
-      restoredTag._tagModel.revision = restoredTag.revision = newRevisionID;
-    }
-
-    refreshViewModel(restoredTag);
-    revisionViewModels.add(oldTag);
-    _tagModel.revisions.add(oldTag._tagModel);
-
-    notifyListeners();
-  }
 }
