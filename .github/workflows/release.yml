@@ -1,0 +1,85 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows-installer:
+    name: Windows installer
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.35.7
+          cache: true
+
+      - name: Build Windows release
+        run: |
+          flutter pub get
+          flutter build windows --release
+
+      - name: Bundle libsodium and the VC++ runtime
+        shell: pwsh
+        run: |
+          $rel = "build\windows\x64\runner\Release"
+          Invoke-WebRequest -Uri "https://download.libsodium.org/libsodium/releases/libsodium-1.0.22-stable-msvc.zip" -OutFile libsodium.zip
+          Expand-Archive libsodium.zip -DestinationPath libsodium
+          Copy-Item "libsodium\libsodium\x64\Release\v143\dynamic\libsodium.dll" "$rel\libsodium.dll"
+          # app-local VC++ runtime so the app runs without the redistributable
+          Copy-Item "C:\Windows\System32\vcruntime140.dll", `
+                    "C:\Windows\System32\vcruntime140_1.dll", `
+                    "C:\Windows\System32\msvcp140.dll" $rel
+
+      - name: Determine version
+        id: version
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            $v = $env:GITHUB_REF_NAME -replace '^v', ''
+          } else {
+            $v = (Select-String -Path pubspec.yaml -Pattern '^version:\s*(.+)$').Matches[0].Groups[1].Value.Trim()
+          }
+          "version=$v" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      - name: Build installer
+        shell: pwsh
+        run: |
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" `
+            "/DMyAppVersion=${{ steps.version.outputs.version }}" `
+            "/DBuildDir=$PWD\build\windows\x64\runner\Release" `
+            installer\windows\installer.iss
+
+      - name: Portable zip
+        shell: pwsh
+        run: |
+          Compress-Archive -Path "build\windows\x64\runner\Release\*" `
+            -DestinationPath "nextcloud_password_client-${{ steps.version.outputs.version }}-windows-portable.zip"
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          path: |
+            installer/windows/Output/*.exe
+            nextcloud_password_client-*-windows-portable.zip
+
+      - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            installer/windows/Output/*.exe
+            nextcloud_password_client-*-windows-portable.zip
+          generate_release_notes: true
