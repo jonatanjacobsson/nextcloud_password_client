@@ -39,6 +39,7 @@ import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/credentials_view_model.dart';
 import 'package:nextcloud_password_client/view_models/folder_list_view_model.dart';
+import 'package:nextcloud_password_client/widgets/app_exit_handler.dart';
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/server_config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/tag_list_view_model.dart';
@@ -157,7 +158,8 @@ Future<StatelessWidget> myApp(bool initError) async {
           ),
         ],
         builder: (context, _) => LocaleManager(
-              child: MaterialApp.router(
+              child: AppExitHandler(
+                  child: MaterialApp.router(
                 theme: ThemeUtils.getTheme(
                     context.watch<ConfigViewModel>().selectedTheme,
                     serverConfigModel: context.watch<ServerConfigViewModel>(),
@@ -172,7 +174,7 @@ Future<StatelessWidget> myApp(bool initError) async {
                 supportedLocales: AppLocalizations.supportedLocales,
                 routerDelegate: delegate,
                 routeInformationParser: parser,
-              ),
+              )),
             ));
   } else {
     viewState.initError = initError;
