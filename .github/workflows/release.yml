@@ -11,7 +11,9 @@ permissions:
 jobs:
   windows-installer:
     name: Windows installer
-    runs-on: windows-latest
+    # pinned: the Flutter 3.35 tooling must find a Visual Studio version it
+    # knows (2022); windows-latest ships a newer VS that it cannot detect
+    runs-on: windows-2022
 
     steps:
       - uses: actions/checkout@v4
