@@ -13,7 +13,6 @@ import 'package:nextcloud_password_client/themes/nc_design.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/widgets/client_password.dart';
 import 'package:nextcloud_password_client/widgets/continue_button.dart';
-import 'package:nextcloud_password_client/widgets/nc/nc_header.dart';
 import 'package:nextcloud_password_client/widgets/saving_input.dart';
 import 'package:nextcloud_password_client/widgets/server_connection.dart';
 
@@ -25,7 +24,6 @@ class LoginScreen extends StatelessWidget {
     NcColors nc = context.ncColors;
 
     return Scaffold(
-      appBar: getNcHeader(context, false),
       body: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(

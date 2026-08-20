@@ -10,8 +10,10 @@ import 'package:nextcloud_password_client/widgets/dropdowns/theme_selection_drop
 import 'package:provider/provider.dart';
 
 // Project imports:
+import 'package:nextcloud_password_client/constants/menu_constants.dart';
 import 'package:nextcloud_password_client/constants/settings_list_items.dart';
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
+import 'package:nextcloud_password_client/widgets/menu/selection_handler.dart';
 import 'package:nextcloud_password_client/enums/themes.dart';
 import 'package:nextcloud_password_client/provider/nextcloud_provider.dart';
 import 'package:nextcloud_password_client/themes/nc_design.dart';
@@ -161,7 +163,26 @@ Widget settingsDetailScreen(
         child: _settingsSection(
           context,
           AppLocalizations.of(context)!.about,
-          const [],
+          [
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.help_outline, size: 20),
+              title: Text(AppLocalizations.of(context)!.onlineHelpMenuItem),
+              onTap: () => handleMenuItemSelection(context, onlineHelp),
+            ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.favorite_outline, size: 20),
+              title: Text(AppLocalizations.of(context)!.donationMenuItem),
+              onTap: () => handleMenuItemSelection(context, donate),
+            ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.bug_report_outlined, size: 20),
+              title: Text(AppLocalizations.of(context)!.reportIssueMenuItem),
+              onTap: () => handleMenuItemSelection(context, reportBug),
+            ),
+          ],
         ),
       );
   }

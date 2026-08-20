@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/constants/menu_constants.dart';
+import 'package:nextcloud_password_client/controller/textfield_controller.dart';
 import 'package:nextcloud_password_client/themes/nc_design.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
@@ -27,7 +28,33 @@ Widget passwordFolderScreen(BuildContext context) {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       Padding(
-        padding: const EdgeInsets.fromLTRB(10, 10, 10, 6),
+        padding: const EdgeInsets.fromLTRB(10, 10, 10, 2),
+        child: SizedBox(
+          height: NcDimens.elementHeight,
+          child: TextField(
+            controller: TextFieldController.searchController,
+            onChanged: (value) {
+              // the grid is not mounted while the initial data is loading
+              if (context
+                  .read<PasswordListViewModel>()
+                  .passwordViewModels
+                  .isEmpty) {
+                return;
+              }
+              context
+                  .read<PasswordListViewModel>()
+                  .searchPasswords(context, value);
+            },
+            decoration: InputDecoration(
+              hintText: AppLocalizations.of(context)!.searchPassword,
+              prefixIcon:
+                  Icon(Icons.search, size: 18, color: nc.textMaxcontrast),
+            ),
+          ),
+        ),
+      ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(10, 8, 10, 6),
         child: Row(
           children: [
             Expanded(

@@ -11,7 +11,6 @@ import 'package:locale_switcher/locale_switcher.dart';
 // Project imports:
 import 'package:nextcloud_password_client/themes/nc_design.dart';
 import 'package:nextcloud_password_client/utils/http_utils.dart';
-import 'package:nextcloud_password_client/widgets/nc/nc_header.dart';
 
 class MissingDependenciesScreen extends StatefulWidget {
   const MissingDependenciesScreen({super.key});
@@ -26,7 +25,6 @@ class _MissingDependenciesScreenState extends State<MissingDependenciesScreen> {
     NcColors nc = context.ncColors;
 
     return Scaffold(
-      appBar: getNcHeader(context, false),
       body: Container(
         color: nc.backgroundPlain,
         padding: const EdgeInsets.fromLTRB(

@@ -20,7 +20,6 @@ import 'package:nextcloud_password_client/view_models/credentials_view_model.dar
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/widgets/dialogs/client_password_dialog.dart';
-import 'package:nextcloud_password_client/widgets/nc/nc_header.dart';
 
 class PasswordScreen extends StatefulWidget {
   const PasswordScreen({super.key});
@@ -149,38 +148,21 @@ class _PasswordScreenState extends State<PasswordScreen> {
       axis: Axis.horizontal,
     );
 
-    // Nextcloud 25+ "floating sheet": the app body is a rounded container
-    // framed by the plain theming color that also fills the header.
     Widget content = Container(
-      color: nc.backgroundPlain,
-      padding: const EdgeInsets.fromLTRB(
-        NcDimens.bodyContainerMargin,
-        0,
-        NcDimens.bodyContainerMargin,
-        NcDimens.bodyContainerMargin,
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(NcDimens.radiusContainerLarge),
-        child: Container(
-          color: nc.mainBackground,
-          child: MultiSplitViewTheme(
-            data: MultiSplitViewThemeData(
-              dividerThickness: 1,
-              dividerPainter: DividerPainters.background(color: nc.border),
-            ),
-            child: folderSplitView,
-          ),
+      color: nc.mainBackground,
+      child: MultiSplitViewTheme(
+        data: MultiSplitViewThemeData(
+          dividerThickness: 1,
+          dividerPainter: DividerPainters.background(color: nc.border),
         ),
+        child: folderSplitView,
       ),
     );
 
     return context.watch<ViewState>().clientAuthenticated ||
             context.read<CredentialsViewModel>().clientPassword.isEmpty
-        ? Scaffold(appBar: getNcHeader(context, true), body: content)
-        : Scaffold(
-            appBar: getNcHeader(context, true),
-            body: Container(color: nc.backgroundPlain),
-          );
+        ? Scaffold(body: content)
+        : Scaffold(body: Container(color: nc.mainBackground));
   }
 
   bool _handleKeyDown(KeyEvent value) {
