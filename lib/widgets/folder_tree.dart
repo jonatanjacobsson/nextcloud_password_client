@@ -31,24 +31,19 @@ import 'package:nextcloud_password_client/widgets/favorite_button.dart';
 Widget createTree(BuildContext context) {
   final TreeController treeController = TreeController(allNodesExpanded: false);
   final ScrollController detailScrollController = ScrollController();
-  final ScrollController detailScrollController2 = ScrollController();
 
   SingleChildScrollView singleChildScrollView = SingleChildScrollView(
     controller: detailScrollController,
     scrollDirection: Axis.vertical,
     padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-    child: SingleChildScrollView(
-      controller: detailScrollController2,
-      scrollDirection: Axis.horizontal,
-      child: TreeView(
-        iconSize: 18,
-        indent: 16,
-        treeController: treeController,
-        nodes: _createAllNodes(
-          context.watch<FolderListViewModel>().folderViewModels,
-          apiRootFolder,
-          context,
-        ),
+    child: TreeView(
+      iconSize: 18,
+      indent: 16,
+      treeController: treeController,
+      nodes: _createAllNodes(
+        context.watch<FolderListViewModel>().folderViewModels,
+        apiRootFolder,
+        context,
       ),
     ),
   );
@@ -159,7 +154,6 @@ Widget _navItem(
       hoverColor: nc.backgroundHover,
       child: Container(
         height: NcDimens.elementHeight,
-        constraints: const BoxConstraints(minWidth: 160),
         padding: const EdgeInsets.only(left: 10, right: 4),
         decoration: BoxDecoration(
           color: dropHover
@@ -173,7 +167,6 @@ Widget _navItem(
           ),
         ),
         child: Row(
-          mainAxisSize: MainAxisSize.min,
           children: [
             // active indicator stripe, like NcAppNavigationItem
             Container(
@@ -191,12 +184,17 @@ Widget _navItem(
               child: icon,
             ),
             const SizedBox(width: 10),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 14,
-                color: nc.mainText,
-                fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+            Expanded(
+              child: Text(
+                label,
+                maxLines: 1,
+                softWrap: false,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 14,
+                  color: nc.mainText,
+                  fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+                ),
               ),
             ),
             const SizedBox(width: 10),
@@ -227,22 +225,28 @@ Widget _navItem(
   // folders (and the root "all" entry) accept passwords dragged
   // from the list
   if (type == folder || type == root) {
-    return DragTarget<String>(
-      onWillAcceptWithDetails: (details) {
-        PasswordViewModel password =
-            context.read<PasswordListViewModel>().getPasswordById(details.data);
-        String targetFolder = type == root ? apiRootFolder : id;
+    // Expanded is valid here: the tree places the content directly
+    // into a Row, and this makes the item fill the pane width so the
+    // trailing actions align at the right edge.
+    return Expanded(
+      child: DragTarget<String>(
+        onWillAcceptWithDetails: (details) {
+          PasswordViewModel password = context
+              .read<PasswordListViewModel>()
+              .getPasswordById(details.data);
+          String targetFolder = type == root ? apiRootFolder : id;
 
-        return password.id.isNotEmpty && password.folder != targetFolder;
-      },
-      onAcceptWithDetails: (details) => _movePasswordToFolder(
-          context, details.data, type == root ? apiRootFolder : id),
-      builder: (context, candidates, rejected) =>
-          item(dropHover: candidates.isNotEmpty),
+          return password.id.isNotEmpty && password.folder != targetFolder;
+        },
+        onAcceptWithDetails: (details) => _movePasswordToFolder(
+            context, details.data, type == root ? apiRootFolder : id),
+        builder: (context, candidates, rejected) =>
+            item(dropHover: candidates.isNotEmpty),
+      ),
     );
   }
 
-  return item();
+  return Expanded(child: item());
 }
 
 /// Moves a password into another folder: updates it on the server and
