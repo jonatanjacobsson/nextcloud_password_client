@@ -69,19 +69,86 @@ jobs:
           Compress-Archive -Path "build\windows\x64\runner\Release\*" `
             -DestinationPath "nextcloud_password_client-${{ steps.version.outputs.version }}-windows-portable.zip"
 
-      - name: Upload build artifacts
+      - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: windows-installer
+          name: windows-artifacts
           path: |
             installer/windows/Output/*.exe
             nextcloud_password_client-*-windows-portable.zip
 
-      - name: Publish GitHub release
-        if: startsWith(github.ref, 'refs/tags/')
+  linux-bundle:
+    name: Linux bundle
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.35.7
+          cache: true
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config \
+            libgtk-3-dev libblkid-dev liblzma-dev libjsoncpp-dev \
+            libwebkit2gtk-4.1-dev libsoup-3.0-dev libsecret-1-dev libsodium23
+
+      - name: Build Linux release
+        run: |
+          flutter pub get
+          flutter build linux --release
+
+      - name: Bundle libsodium and desktop files
+        run: |
+          BUNDLE=build/linux/x64/release/bundle
+          # the runner's RUNPATH includes $ORIGIN/lib, so a bundled
+          # libsodium.so is found without a system wide install
+          cp /usr/lib/x86_64-linux-gnu/libsodium.so.23 "$BUNDLE/lib/libsodium.so"
+          cp desktop_files/com.gitlab.j0chn.nextcloud_password_client.desktop "$BUNDLE/"
+          cp desktop_files/npc_logo.png "$BUNDLE/"
+
+      - name: Determine version
+        id: version
+        run: |
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            v="${GITHUB_REF_NAME#v}"
+          else
+            v=$(sed -n 's/^version:\s*//p' pubspec.yaml | tr -d ' ')
+          fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+
+      - name: Pack tarball
+        run: |
+          tar czf "nextcloud_password_client-${{ steps.version.outputs.version }}-linux-x64.tar.gz" \
+            -C build/linux/x64/release/bundle .
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-artifacts
+          path: nextcloud_password_client-*-linux-x64.tar.gz
+
+  publish:
+    name: Publish release
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [windows-installer, linux-bundle]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+
+      - name: Create GitHub release
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            installer/windows/Output/*.exe
-            nextcloud_password_client-*-windows-portable.zip
+            *.exe
+            *.zip
+            *.tar.gz
           generate_release_notes: true
