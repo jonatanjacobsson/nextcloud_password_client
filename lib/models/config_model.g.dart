@@ -25,13 +25,17 @@ class ConfigModelAdapter extends TypeAdapter<ConfigModel> {
       ..loginSucceeded = fields[5] as bool
       ..session = fields[6] as String
       ..keyChain = fields[7] as KeyChain
-      ..$selectedTheme = fields[8] as Themes
-      ..$refreshRateInSeconds = (fields[9] as num).toInt()
-      ..$temporaryID = (fields[10] as num).toInt()
-      ..$saveConfig = fields[11] as bool
-      ..$saveViewState = fields[12] as bool
-      ..$customThemeColor = fields[13] as String
-      ..$customThemeDark = fields[14] as bool;
+      ..$selectedTheme = fields[8] == null ? Themes.light : fields[8] as Themes
+      ..$refreshRateInSeconds = fields[9] == null
+          ? 10
+          : (fields[9] as num).toInt()
+      ..$temporaryID = fields[10] == null ? 0 : (fields[10] as num).toInt()
+      ..$saveConfig = fields[11] == null ? false : fields[11] as bool
+      ..$saveViewState = fields[12] == null ? false : fields[12] as bool
+      ..$customThemeColor = fields[13] == null
+          ? '#00679E'
+          : fields[13] as String
+      ..$customThemeDark = fields[14] == null ? false : fields[14] as bool;
   }
 
   @override
