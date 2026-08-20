@@ -49,26 +49,28 @@ List<TrinaColumn> getPasswordHeader(
             ? '?'
             : trimmedName.characters.first.toUpperCase();
 
-        return Row(
+        Widget avatar = Container(
+          width: 28,
+          height: 28,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: _avatarColor(trimmedName, ncColors.primaryElement),
+            shape: BoxShape.circle,
+          ),
+          child: Text(
+            initial,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: NcDimens.fontSizeSmall,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        );
+
+        Widget row = Row(
           mainAxisSize: MainAxisSize.max,
           children: [
-            Container(
-              width: 28,
-              height: 28,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: _avatarColor(trimmedName, ncColors.primaryElement),
-                shape: BoxShape.circle,
-              ),
-              child: Text(
-                initial,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: NcDimens.fontSizeSmall,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
+            avatar,
             const SizedBox(width: 8),
             Expanded(
               child: Text(
@@ -84,6 +86,50 @@ List<TrinaColumn> getPasswordHeader(
               ),
             ),
           ],
+        );
+
+        ValueKey<String> rowKey = rendererContext.row.key as ValueKey<String>;
+
+        // draggable onto a folder in the navigation tree
+        return Draggable<String>(
+          data: rowKey.value,
+          dragAnchorStrategy: pointerDragAnchorStrategy,
+          feedback: Material(
+            color: Colors.transparent,
+            child: Container(
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(
+                color: ncColors.mainBackground,
+                borderRadius: BorderRadius.circular(NcDimens.radiusPill),
+                border: Border.all(color: ncColors.border),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.2),
+                    blurRadius: 12,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  avatar,
+                  const SizedBox(width: 8),
+                  Text(
+                    name,
+                    style: TextStyle(
+                      fontSize: NcDimens.fontSize,
+                      fontWeight: FontWeight.w500,
+                      color: ncColors.mainText,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          childWhenDragging: Opacity(opacity: 0.4, child: row),
+          child: row,
         );
       },
     ),

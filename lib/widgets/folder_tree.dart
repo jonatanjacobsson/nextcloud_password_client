@@ -23,6 +23,7 @@ import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/folder_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/folder_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
+import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/view_models/tag_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/tag_view_model.dart';
 import 'package:nextcloud_password_client/widgets/favorite_button.dart';
@@ -150,7 +151,7 @@ Widget _navItem(
   bool selected = _isSelected(context, id);
   bool hasCount = count != null && count.isNotEmpty && count != 'null';
 
-  return Material(
+  Widget item({bool dropHover = false}) => Material(
     color: Colors.transparent,
     child: InkWell(
       onTap: onTap,
@@ -161,8 +162,15 @@ Widget _navItem(
         constraints: const BoxConstraints(minWidth: 160),
         padding: const EdgeInsets.only(left: 10, right: 4),
         decoration: BoxDecoration(
-          color: selected ? nc.primaryLight : Colors.transparent,
+          color: dropHover
+              ? nc.primaryLightHover
+              : selected
+                  ? nc.primaryLight
+                  : Colors.transparent,
           borderRadius: BorderRadius.circular(NcDimens.radiusElement),
+          border: Border.all(
+            color: dropHover ? nc.primaryElement : Colors.transparent,
+          ),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -215,6 +223,42 @@ Widget _navItem(
       ),
     ),
   );
+
+  // folders (and the root "all" entry) accept passwords dragged
+  // from the list
+  if (type == folder || type == root) {
+    return DragTarget<String>(
+      onWillAcceptWithDetails: (details) {
+        PasswordViewModel password =
+            context.read<PasswordListViewModel>().getPasswordById(details.data);
+        String targetFolder = type == root ? apiRootFolder : id;
+
+        return password.id.isNotEmpty && password.folder != targetFolder;
+      },
+      onAcceptWithDetails: (details) => _movePasswordToFolder(
+          context, details.data, type == root ? apiRootFolder : id),
+      builder: (context, candidates, rejected) =>
+          item(dropHover: candidates.isNotEmpty),
+    );
+  }
+
+  return item();
+}
+
+/// Moves a password into another folder: updates it on the server and
+/// reassigns it locally, exactly like changing the folder in the edit dialog.
+void _movePasswordToFolder(
+    BuildContext context, String passwordId, String folderId) {
+  PasswordViewModel password =
+      context.read<PasswordListViewModel>().getPasswordById(passwordId);
+
+  if (password.id.isEmpty || password.folder == folderId) {
+    return;
+  }
+
+  password.folder = folderId;
+  password.refreshDataModel();
+  password.updatePassword(context);
 }
 
 Widget _nodeMenubutton(BuildContext context, String id, String type) {
