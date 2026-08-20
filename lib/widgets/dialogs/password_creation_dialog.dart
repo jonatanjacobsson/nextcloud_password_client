@@ -3,11 +3,9 @@ import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 
 // Package imports:
 import 'package:nextcloud_password_client/l10n/app_localizations.dart';
-import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:nextcloud_password_client/widgets/dropdowns/folder_selection_dropdown.dart';
 import 'package:provider/provider.dart';
 
@@ -98,22 +96,11 @@ class PasswordCreationDialog {
                   const SizedBox(height: NcDimens.baseline * 3),
                   _formField(
                     AppLocalizations.of(context)!.notesColumn,
-                    Container(
-                      height: 200,
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(NcDimens.baseline * 2),
-                      decoration: BoxDecoration(
-                        border: Border.all(color: context.ncColors.border),
-                        borderRadius:
-                            BorderRadius.circular(NcDimens.radiusElement),
-                      ),
-                      child: SingleChildScrollView(
-                        child: MarkdownBody(
-                            onTapLink: (text, href, title) =>
-                                HttpUtils().openUrl(href!),
-                            data: TextFieldController
-                                .notesEditingFieldController.text),
-                      ),
+                    TextField(
+                      controller: TextFieldController.notesEditingFieldController,
+                      minLines: 6,
+                      maxLines: 10,
+                      keyboardType: TextInputType.multiline,
                     ),
                   ),
                 ],

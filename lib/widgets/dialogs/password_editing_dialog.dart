@@ -24,7 +24,6 @@ import 'package:nextcloud_password_client/widgets/dialogs/password_generator_dia
 import 'package:nextcloud_password_client/widgets/single_elements/general_text_input.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/password_input.dart';
-import 'package:simple_markdown_editor/widgets/markdown_form_field.dart';
 
 class PasswordEditingDialog {
   static Future<void> showPasswordEditDialog(BuildContext context) async {
@@ -125,21 +124,11 @@ class PasswordEditingDialog {
                   const SizedBox(height: NcDimens.baseline * 3),
                   _formField(
                     AppLocalizations.of(context)!.notesColumn,
-                    Container(
-                      height: 200,
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(NcDimens.baseline * 2),
-                      decoration: BoxDecoration(
-                        border: Border.all(color: context.ncColors.border),
-                        borderRadius:
-                            BorderRadius.circular(NcDimens.radiusElement),
-                      ),
-                      child: MarkdownFormField(
-                        controller:
-                            TextFieldController.notesEditingFieldController,
-                        emojiConvert: true,
-                        autoCloseAfterSelectEmoji: false,
-                      ),
+                    TextField(
+                      controller: TextFieldController.notesEditingFieldController,
+                      minLines: 6,
+                      maxLines: 10,
+                      keyboardType: TextInputType.multiline,
                     ),
                   ),
                 ],

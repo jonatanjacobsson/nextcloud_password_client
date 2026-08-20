@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:nextcloud_password_client/l10n/app_localizations.dart';
 import 'package:flutter_simple_treeview/flutter_simple_treeview.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:nextcloud_password_client/widgets/dialogs/folder_creation_dialog.dart';
 import 'package:nextcloud_password_client/widgets/dialogs/folder_editing_dialog.dart';
 import 'package:nextcloud_password_client/widgets/dialogs/tag_editing_dialog.dart';
 import 'package:provider/provider.dart';
@@ -236,8 +237,21 @@ Widget _nodeMenubutton(BuildContext context, String id, String type) {
               }
             else if (value == 'editFolder')
               {FolderEditingDialogue.showFolderEditingDialogue(context, id)}
+            else if (value == 'createFolder')
+              {
+                FolderCreationDialog.showFolderCreationDialog(context,
+                    parentFolderId: id)
+              }
           },
           itemBuilder: (context) => <PopupMenuEntry<String>>[
+            PopupMenuItem<String>(
+              value: 'createFolder',
+              child: ListTile(
+                leading:
+                    const Icon(Icons.create_new_folder_outlined, size: 20),
+                title: Text(AppLocalizations.of(context)!.createFolder),
+              ),
+            ),
             PopupMenuItem<String>(
               value: 'editFolder',
               child: ListTile(

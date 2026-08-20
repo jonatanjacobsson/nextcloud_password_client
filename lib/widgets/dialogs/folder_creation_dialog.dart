@@ -20,8 +20,19 @@ import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 import 'package:provider/provider.dart';
 
 class FolderCreationDialog {
-  static Future<void> showFolderCreationDialog(BuildContext context) async {
+  static Future<void> showFolderCreationDialog(BuildContext context,
+      {String parentFolderId = ''}) async {
     var folderSelectionDropdown = FolderSelectionDropDown();
+
+    // preselect the parent when creating a subfolder from a folder's menu
+    if (parentFolderId.isNotEmpty) {
+      FolderViewModel parentFolder =
+          context.read<FolderListViewModel>().getFolderById(parentFolderId);
+
+      if (parentFolder.id.isNotEmpty) {
+        folderSelectionDropdown.folder = parentFolder;
+      }
+    }
 
     return showDialog<void>(
       context: context,
