@@ -8,7 +8,7 @@ part of 'tag_model.dart';
 
 class TagModelAdapter extends TypeAdapter<TagModel> {
   @override
-  final int typeId = 9;
+  final typeId = 9;
 
   @override
   TagModel read(BinaryReader reader) {
@@ -17,7 +17,6 @@ class TagModelAdapter extends TypeAdapter<TagModel> {
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
     return TagModel()
-      ..color = fields[13] as String
       ..id = fields[0] as String
       ..label = fields[1] as String
       ..revision = fields[2] as String
@@ -28,17 +27,17 @@ class TagModelAdapter extends TypeAdapter<TagModel> {
       ..hidden = fields[7] as bool
       ..trashed = fields[8] as bool
       ..favorite = fields[9] as bool
-      ..created = fields[10] as int
-      ..updated = fields[11] as int
-      ..edited = fields[12] as int;
+      ..created = (fields[10] as num).toInt()
+      ..updated = (fields[11] as num).toInt()
+      ..edited = (fields[12] as num).toInt()
+      ..color = fields[13] as String
+      ..revisions = (fields[14] as List).cast<TagModel>();
   }
 
   @override
   void write(BinaryWriter writer, TagModel obj) {
     writer
-      ..writeByte(14)
-      ..writeByte(13)
-      ..write(obj.color)
+      ..writeByte(15)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -64,7 +63,11 @@ class TagModelAdapter extends TypeAdapter<TagModel> {
       ..writeByte(11)
       ..write(obj.updated)
       ..writeByte(12)
-      ..write(obj.edited);
+      ..write(obj.edited)
+      ..writeByte(13)
+      ..write(obj.color)
+      ..writeByte(14)
+      ..write(obj.revisions);
   }
 
   @override

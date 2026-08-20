@@ -8,7 +8,7 @@ part of 'user_model.dart';
 
 class UserModelAdapter extends TypeAdapter<UserModel> {
   @override
-  final int typeId = 14;
+  final typeId = 14;
 
   @override
   UserModel read(BinaryReader reader) {

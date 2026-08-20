@@ -8,7 +8,7 @@ part of 'base_model.dart';
 
 class BaseModelAdapter extends TypeAdapter<BaseModel> {
   @override
-  final int typeId = 13;
+  final typeId = 13;
 
   @override
   BaseModel read(BinaryReader reader) {
@@ -27,9 +27,9 @@ class BaseModelAdapter extends TypeAdapter<BaseModel> {
       ..hidden = fields[7] as bool
       ..trashed = fields[8] as bool
       ..favorite = fields[9] as bool
-      ..created = fields[10] as int
-      ..updated = fields[11] as int
-      ..edited = fields[12] as int;
+      ..created = (fields[10] as num).toInt()
+      ..updated = (fields[11] as num).toInt()
+      ..edited = (fields[12] as num).toInt();
   }
 
   @override

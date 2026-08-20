@@ -6,11 +6,58 @@ import 'package:trina_grid/trina_grid.dart';
 import 'package:provider/provider.dart';
 
 // Project imports:
+import 'package:nextcloud_password_client/themes/nc_design.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:nextcloud_password_client/widgets/password_grid/password_column.dart';
 import 'package:nextcloud_password_client/widgets/password_grid/password_row.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/loading_indicator.dart';
+
+/// Nextcloud content-list styling for the TrinaGrid: borderless rows,
+/// main-background surface, hover + primary-light selection tints.
+TrinaGridConfiguration _ncGridConfiguration(NcColors ncColors) {
+  return TrinaGridConfiguration(
+    style: TrinaGridStyleConfig(
+      enableGridBorderShadow: false,
+      enableColumnBorderVertical: false,
+      enableColumnBorderHorizontal: false,
+      enableCellBorderVertical: false,
+      enableCellBorderHorizontal: false,
+      enableRowHoverColor: true,
+      gridBackgroundColor: ncColors.mainBackground,
+      rowColor: ncColors.mainBackground,
+      rowHoveredColor: ncColors.backgroundHover,
+      // selected row: a clear primary tint plus a primary outline on the
+      // current cell so it is obvious what Ctrl+C / Ctrl+B will copy
+      activatedColor: ncColors.primaryLightHover,
+      activatedBorderColor: ncColors.primaryElement,
+      inactivatedBorderColor: Colors.transparent,
+      rowCheckedColor: ncColors.primaryLight,
+      cellColorInEditState: ncColors.mainBackground,
+      cellColorInReadOnlyState: ncColors.mainBackground,
+      gridBorderColor: ncColors.border,
+      gridBorderWidth: 1,
+      cellVerticalBorderWidth: 0,
+      cellHorizontalBorderWidth: 0,
+      borderColor: ncColors.border,
+      iconColor: ncColors.textMaxcontrast,
+      disabledIconColor: ncColors.textMaxcontrast.withValues(alpha: 0.5),
+      menuBackgroundColor: ncColors.mainBackground,
+      iconSize: 18,
+      rowHeight: 46,
+      columnHeight: 44,
+      columnTextStyle: TextStyle(
+        fontSize: NcDimens.fontSizeSmall,
+        fontWeight: FontWeight.w600,
+        color: ncColors.textMaxcontrast,
+      ),
+      cellTextStyle: TextStyle(
+        fontSize: NcDimens.fontSize,
+        color: ncColors.mainText,
+      ),
+    ),
+  );
+}
 
 Widget passwordGridScreen(BuildContext context) {
   bool obscurePassword = context.watch<ViewState>().obscurePassword;
@@ -111,9 +158,6 @@ Widget passwordGridScreen(BuildContext context) {
           columns: getPasswordHeader(context, obscurePassword),
           rows: getPasswordRows(context),
           mode: TrinaGridMode.select,
-          /*configuration:  
-              context.read<ConfigViewModel>().selectedTheme == Themes.dark
-                  ? const TrinaGridConfiguration.dark()
-                  : const TrinaGridConfiguration.dark(),*/
+          configuration: _ncGridConfiguration(context.ncColors),
         );
 }

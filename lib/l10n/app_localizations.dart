@@ -956,6 +956,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'use password'**
   String get usePassword;
+
+  /// Label for the color picker of the custom theme
+  ///
+  /// In en, this message translates to:
+  /// **'theme color'**
+  String get customThemeColor;
+
+  /// Checkbox that switches the custom theme to the dark palette
+  ///
+  /// In en, this message translates to:
+  /// **'use dark colors'**
+  String get customThemeDarkMode;
 }
 
 class _AppLocalizationsDelegate

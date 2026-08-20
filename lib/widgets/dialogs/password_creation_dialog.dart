@@ -13,6 +13,7 @@ import 'package:provider/provider.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
+import 'package:nextcloud_password_client/themes/nc_design.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/widgets/dialogs/password_generator_dialog.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
@@ -32,102 +33,91 @@ class PasswordCreationDialog {
       barrierDismissible: false, // user must tap button!
       builder: (BuildContext context) {
         return AlertDialog(
-          scrollable: true,
-          content: SingleChildScrollView(
-            child: ListBody(
-              children: <Widget>[
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Label(AppLocalizations.of(context)!.passwordColumn),
-                        SizedBox(
-                          width: 400,
-                          height: 70,
-                          child: Row(
-                            children: [
-                              Expanded(
-                                child: PasswordText(TextFieldController
-                                    .passwordEditingFieldController),
-                              ),
-                              IconButton(
-                                tooltip: AppLocalizations.of(context)!
-                                    .generatePassword,
-                                icon: const Icon(Icons.casino),
-                                onPressed: () => PasswordGeneratorDialog
-                                    .showPasswordGeneratorDialog(
-                                        context,
-                                        TextFieldController
-                                            .passwordEditingFieldController),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(
-                          width: 40,
-                          height: 70,
-                        ),
-                        Label(AppLocalizations.of(context)!.usernameColumn),
-                        SizedBox(
-                          width: 400,
-                          height: 70,
-                          child: GeneralTextInput(TextFieldController
-                              .userNameEditingFieldController),
-                        ),
-                      ],
-                    ),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Label(AppLocalizations.of(context)!.nameColumn),
-                        SizedBox(
-                          width: 400,
-                          height: 70,
-                          child: GeneralTextInput(TextFieldController
+          title: Text(AppLocalizations.of(context)!.createPassword),
+          content: SizedBox(
+            width: 600,
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: _formField(
+                          AppLocalizations.of(context)!.nameColumn,
+                          GeneralTextInput(TextFieldController
                               .passwordNameEditingFieldController),
                         ),
-                        Label(AppLocalizations.of(context)!.urlColumn),
-                        SizedBox(
-                          width: 400,
-                          height: 70,
-                          child: GeneralTextInput(TextFieldController
-                              .urlEditingTextFieldController),
+                      ),
+                      const SizedBox(width: NcDimens.baseline * 3),
+                      Expanded(
+                        child: _formField(
+                          AppLocalizations.of(context)!.usernameColumn,
+                          GeneralTextInput(TextFieldController
+                              .userNameEditingFieldController),
                         ),
-                        Label(AppLocalizations.of(context)!.folder),
-                        folderSelectionDropDown,
-                      ],
-                    ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: NcDimens.baseline * 3),
+                  _formField(
+                    AppLocalizations.of(context)!.passwordColumn,
                     Row(
                       children: [
-                        SafeArea(
-                          child: SizedBox(
-                            width: 800,
-                            height: 400,
-                            child: Container(
-                              height: 300,
-                              decoration: BoxDecoration(
-                                border: Border.all(color: Colors.black),
-                                borderRadius: BorderRadius.circular(20),
-                              ),
-                              child: MarkdownBody(
-                                onTapLink: (text, href, title) => HttpUtils().openUrl(href!),
-                                data:TextFieldController.notesEditingFieldController.text)
-                            ),
-                          ),
+                        Expanded(
+                          child: PasswordText(TextFieldController
+                              .passwordEditingFieldController),
+                        ),
+                        const SizedBox(width: NcDimens.baseline),
+                        IconButton(
+                          tooltip:
+                              AppLocalizations.of(context)!.generatePassword,
+                          icon: const Icon(Icons.casino),
+                          onPressed: () =>
+                              PasswordGeneratorDialog.showPasswordGeneratorDialog(
+                                  context,
+                                  TextFieldController
+                                      .passwordEditingFieldController),
                         ),
                       ],
                     ),
-                  ],
-                ),
-              ],
+                  ),
+                  const SizedBox(height: NcDimens.baseline * 3),
+                  _formField(
+                    AppLocalizations.of(context)!.urlColumn,
+                    GeneralTextInput(
+                        TextFieldController.urlEditingTextFieldController),
+                  ),
+                  const SizedBox(height: NcDimens.baseline * 3),
+                  _formField(
+                    AppLocalizations.of(context)!.folder,
+                    folderSelectionDropDown,
+                  ),
+                  const SizedBox(height: NcDimens.baseline * 3),
+                  _formField(
+                    AppLocalizations.of(context)!.notesColumn,
+                    Container(
+                      height: 200,
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(NcDimens.baseline * 2),
+                      decoration: BoxDecoration(
+                        border: Border.all(color: context.ncColors.border),
+                        borderRadius:
+                            BorderRadius.circular(NcDimens.radiusElement),
+                      ),
+                      child: SingleChildScrollView(
+                        child: MarkdownBody(
+                            onTapLink: (text, href, title) =>
+                                HttpUtils().openUrl(href!),
+                            data: TextFieldController
+                                .notesEditingFieldController.text),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
           actions: <Widget>[
@@ -137,7 +127,7 @@ class PasswordCreationDialog {
                 _closePopUp(context);
               },
             ),
-            TextButton(
+            ElevatedButton(
               child: Text(AppLocalizations.of(context)!.save),
               onPressed: () {
                 _createPassword(context, folderSelectionDropDown.folder.id);
@@ -148,6 +138,20 @@ class PasswordCreationDialog {
       },
     );
   }
+}
+
+Widget _formField(String label, Widget input) {
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Padding(
+        padding: const EdgeInsets.only(bottom: NcDimens.baseline),
+        child: Label(label),
+      ),
+      input,
+    ],
+  );
 }
 
 void _closePopUp(BuildContext context) {

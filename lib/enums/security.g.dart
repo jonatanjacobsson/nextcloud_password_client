@@ -8,7 +8,7 @@ part of 'security.dart';
 
 class SecurityAdapter extends TypeAdapter<Security> {
   @override
-  final int typeId = 11;
+  final typeId = 11;
 
   @override
   Security read(BinaryReader reader) {
@@ -29,13 +29,10 @@ class SecurityAdapter extends TypeAdapter<Security> {
     switch (obj) {
       case Security.secure:
         writer.writeByte(0);
-        break;
       case Security.weak:
         writer.writeByte(1);
-        break;
       case Security.breached:
         writer.writeByte(2);
-        break;
     }
   }
 

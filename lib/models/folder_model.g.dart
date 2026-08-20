@@ -8,7 +8,7 @@ part of 'folder_model.dart';
 
 class FolderModelAdapter extends TypeAdapter<FolderModel> {
   @override
-  final int typeId = 3;
+  final typeId = 3;
 
   @override
   FolderModel read(BinaryReader reader) {
@@ -17,8 +17,6 @@ class FolderModelAdapter extends TypeAdapter<FolderModel> {
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
     return FolderModel()
-      ..parent = fields[13] as String
-      ..revisions = (fields[14] as List).cast<FolderModel>()
       ..id = fields[0] as String
       ..label = fields[1] as String
       ..revision = fields[2] as String
@@ -29,19 +27,17 @@ class FolderModelAdapter extends TypeAdapter<FolderModel> {
       ..hidden = fields[7] as bool
       ..trashed = fields[8] as bool
       ..favorite = fields[9] as bool
-      ..created = fields[10] as int
-      ..updated = fields[11] as int
-      ..edited = fields[12] as int;
+      ..created = (fields[10] as num).toInt()
+      ..updated = (fields[11] as num).toInt()
+      ..edited = (fields[12] as num).toInt()
+      ..parent = fields[13] as String
+      ..revisions = (fields[14] as List).cast<FolderModel>();
   }
 
   @override
   void write(BinaryWriter writer, FolderModel obj) {
     writer
       ..writeByte(15)
-      ..writeByte(13)
-      ..write(obj.parent)
-      ..writeByte(14)
-      ..write(obj.revisions)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -67,7 +63,11 @@ class FolderModelAdapter extends TypeAdapter<FolderModel> {
       ..writeByte(11)
       ..write(obj.updated)
       ..writeByte(12)
-      ..write(obj.edited);
+      ..write(obj.edited)
+      ..writeByte(13)
+      ..write(obj.parent)
+      ..writeByte(14)
+      ..write(obj.revisions);
   }
 
   @override

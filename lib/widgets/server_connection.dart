@@ -10,6 +10,7 @@ import 'package:provider/provider.dart';
 // Project imports:
 import 'package:nextcloud_password_client/constants/api_constants.dart';
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
+import 'package:nextcloud_password_client/themes/nc_design.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/general_text_input.dart';
@@ -29,9 +30,7 @@ Widget serverConnection(BuildContext context) {
         }), label: AppLocalizations.of(context)!.enterURL, prefix: apiProtocol),
       ),
       Container(
-        height: 50,
-        width: 50,
-        margin: const EdgeInsets.only(left: 10),
+        margin: const EdgeInsets.only(left: NcDimens.baseline * 2),
         child: checkButton,
       ),
     ],
@@ -57,14 +56,34 @@ class _ConnectionCheckButtonState extends State<ConnectionCheckButton> {
   Widget build(BuildContext context) {
     _toolTip = AppLocalizations.of(context)!.checkURLReachability;
 
-    return ConnectionCheckButton._loading
-        ? const CircularProgressIndicator()
-        : FloatingActionButton(
-            heroTag: 'serverConnectionButton',
-            onPressed: () async => _checkConnection(),
-            tooltip: _toolTip,
-            child: _icon,
-          );
+    NcColors nc = context.ncColors;
+
+    // Nextcloud secondary (primary-light) icon button, standard 34px size.
+    return SizedBox(
+      width: NcDimens.elementHeight,
+      height: NcDimens.elementHeight,
+      child: ConnectionCheckButton._loading
+          ? OutlinedButton(
+              onPressed: null,
+              style: OutlinedButton.styleFrom(
+                padding: EdgeInsets.zero,
+                disabledBackgroundColor: nc.primaryLight,
+              ),
+              child: const SizedBox(
+                width: 20,
+                height: 20,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              ),
+            )
+          : Tooltip(
+              message: _toolTip,
+              child: OutlinedButton(
+                onPressed: () async => _checkConnection(),
+                style: OutlinedButton.styleFrom(padding: EdgeInsets.zero),
+                child: _icon,
+              ),
+            ),
+    );
   }
 
   void resetState() {
@@ -74,8 +93,6 @@ class _ConnectionCheckButtonState extends State<ConnectionCheckButton> {
   }
 
   Future<void> _checkConnection() async {
-
-
     ConnectionCheckButton._loading = true;
     ConfigViewModel configViewModel = context.read<ConfigViewModel>();
     ViewState viewState = context.read<ViewState>();
@@ -92,11 +109,10 @@ class _ConnectionCheckButtonState extends State<ConnectionCheckButton> {
 
     if (result) {
       _toolTip = AppLocalizations.of(context)!.serverReached;
-      _icon = const Icon(Icons.bolt, color: Colors.green);
-     
+      _icon = Icon(Icons.bolt, color: context.ncColors.success);
     } else {
       _toolTip = AppLocalizations.of(context)!.serverNotReached;
-      _icon = const Icon(Icons.bolt, color: Colors.red);
+      _icon = Icon(Icons.bolt, color: context.ncColors.error);
     }
 
     setState(() {});

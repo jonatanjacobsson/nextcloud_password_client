@@ -8,7 +8,7 @@ part of 'server_config_model.dart';
 
 class ServerConfigModelAdapter extends TypeAdapter<ServerConfigModel> {
   @override
-  final int typeId = 7;
+  final typeId = 7;
 
   @override
   ServerConfigModel read(BinaryReader reader) {
@@ -17,23 +17,23 @@ class ServerConfigModelAdapter extends TypeAdapter<ServerConfigModel> {
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
     return ServerConfigModel()
-      ..userPasswordGeneratorStrength = fields[0] as int
+      ..userPasswordGeneratorStrength = (fields[0] as num).toInt()
       ..userPasswordGeneratorNumbers = fields[1] as bool
       ..userPasswordGeneratorSpecial = fields[2] as bool
       ..usePasswordSecurityDuplicates = fields[3] as bool
-      ..usePasswordSecurityAge = fields[4] as int
-      ..userPasswordSecurityHash = fields[5] as int
+      ..usePasswordSecurityAge = (fields[4] as num).toInt()
+      ..userPasswordSecurityHash = (fields[5] as num).toInt()
       ..useMailSecurity = fields[6] as bool
       ..userMailShares = fields[7] as bool
       ..userNotificationSecurity = fields[8] as bool
       ..userNotificationShares = fields[9] as bool
       ..userNotificationErrors = fields[10] as bool
       ..userNotificationAdmin = fields[11] as bool
-      ..userEncryptionSse = fields[12] as int
-      ..userEncryptionCse = fields[13] as int
+      ..userEncryptionSse = (fields[12] as num).toInt()
+      ..userEncryptionCse = (fields[13] as num).toInt()
       ..userSharingEditable = fields[14] as bool
       ..userSharingResharing = fields[15] as bool
-      ..userSessionLifetime = fields[16] as int
+      ..userSessionLifetime = (fields[16] as num).toInt()
       ..serverVersion = fields[17] as String
       ..serverAppVersion = fields[18] as String
       ..serverBaseUrl = fields[19] as String
@@ -51,7 +51,7 @@ class ServerConfigModelAdapter extends TypeAdapter<ServerConfigModel> {
       ..serverThemeAppIcon = fields[31] as String
       ..serverThemeFolderIcon = fields[32] as String
       ..serverHandbookUrl = fields[33] as String
-      ..serverPerformance = fields[34] as int;
+      ..serverPerformance = (fields[34] as num).toInt();
   }
 
   @override

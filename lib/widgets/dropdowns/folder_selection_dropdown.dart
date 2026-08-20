@@ -11,6 +11,7 @@ import 'package:nextcloud_password_client/view_models/folder_view_model.dart';
 import 'package:provider/provider.dart';
 
 // Project imports:
+import 'package:nextcloud_password_client/themes/nc_design.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 
 // ignore: must_be_immutable
@@ -39,14 +40,37 @@ class _FolderSelectionDropDownState extends State<FolderSelectionDropDown> {
       widget.folder.label = AppLocalizations.of(context)!.all;
     }
 
-    return DropdownButton(
-        value: widget.folder,
-        items: createFolderItems(context),
-        onChanged: (value) {
-          setState(() {
-            widget.folder = value as FolderViewModel;
-          });
-        });
+    NcColors ncColors = context.ncColors;
+
+    return Container(
+      height: NcDimens.elementHeight,
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      alignment: Alignment.centerLeft,
+      decoration: BoxDecoration(
+        color: ncColors.mainBackground,
+        borderRadius: BorderRadius.circular(NcDimens.radiusElement),
+        border: Border.all(color: ncColors.borderMaxcontrast, width: 1),
+      ),
+      child: DropdownButton(
+          value: widget.folder,
+          isExpanded: true,
+          isDense: true,
+          underline: const SizedBox.shrink(),
+          focusColor: Colors.transparent,
+          dropdownColor: ncColors.mainBackground,
+          borderRadius: BorderRadius.circular(NcDimens.radiusContainer),
+          style: TextStyle(
+            fontSize: NcDimens.fontSize,
+            color: ncColors.mainText,
+          ),
+          icon: Icon(Icons.arrow_drop_down, color: ncColors.mainText),
+          items: createFolderItems(context),
+          onChanged: (value) {
+            setState(() {
+              widget.folder = value as FolderViewModel;
+            });
+          }),
+    );
   }
 }
 

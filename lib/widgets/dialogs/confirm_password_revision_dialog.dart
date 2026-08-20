@@ -8,7 +8,6 @@ import 'package:nextcloud_password_client/view_models/password_list_view_model.d
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 
 // Project imports:
-import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 import 'package:provider/provider.dart';
 
 class ConfirmPasswordrevisionDialog {
@@ -19,17 +18,11 @@ class ConfirmPasswordrevisionDialog {
       barrierDismissible: false, // user must tap button!
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Label(
-            AppLocalizations.of(context)!.confirmRevisionTitle,
-            style: const TextStyle(fontWeight: FontWeight.w700),
-          ),
-          content: SingleChildScrollView(
-            child: ListBody(
-              children: <Widget>[
-                Label(
-                  AppLocalizations.of(context)!.confirmRevisionText,
-                ),
-              ],
+          title: Text(AppLocalizations.of(context)!.confirmRevisionTitle),
+          content: SizedBox(
+            width: 400,
+            child: Text(
+              AppLocalizations.of(context)!.confirmRevisionText,
             ),
           ),
           actions: <Widget>[
@@ -39,7 +32,7 @@ class ConfirmPasswordrevisionDialog {
                 _cancel(context);
               },
             ),
-            TextButton(
+            ElevatedButton(
               child: Text(AppLocalizations.of(context)!.restore),
               onPressed: () {
                 _setPasswordRevision(context, revisionId);

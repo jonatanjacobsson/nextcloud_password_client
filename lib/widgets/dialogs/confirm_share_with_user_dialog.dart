@@ -11,7 +11,6 @@ import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/view_models/user_list_view_model.dart';
 
 // Project imports:
-import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 import 'package:provider/provider.dart';
 
 class ConfirmShareWithUserDialog {
@@ -25,16 +24,11 @@ class ConfirmShareWithUserDialog {
       barrierDismissible: false, // user must tap button!
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Label(
-            AppLocalizations.of(context)!.sharePasswordWithUserTitle,
-            style: const TextStyle(fontWeight: FontWeight.w700),
-          ),
-          content: SingleChildScrollView(
-            child: ListBody(
-              children: <Widget>[
-                Label("${AppLocalizations.of(context)!.sharePasswordWithUserDescription}(${context.read<UserListViewModel>().getuserById(userID).displayName})"),
-              ],
-            ),
+          title: Text(AppLocalizations.of(context)!.sharePasswordWithUserTitle),
+          content: SizedBox(
+            width: 400,
+            child: Text(
+                "${AppLocalizations.of(context)!.sharePasswordWithUserDescription}(${context.read<UserListViewModel>().getuserById(userID).displayName})"),
           ),
           actions: <Widget>[
             TextButton(
@@ -43,7 +37,7 @@ class ConfirmShareWithUserDialog {
                 _cancel(context);
               },
             ),
-            TextButton(
+            ElevatedButton(
               child: Text(AppLocalizations.of(context)!.accept),
               onPressed: () {
                 _shareWithUser(context, password, userID);

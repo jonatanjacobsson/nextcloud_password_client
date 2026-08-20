@@ -9,13 +9,32 @@ import 'package:provider/provider.dart';
 // Project imports:
 import 'package:nextcloud_password_client/constants/app_constants.dart';
 import 'package:nextcloud_password_client/constants/password_grid_header_constants.dart';
+import 'package:nextcloud_password_client/themes/nc_design.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
+import 'package:nextcloud_password_client/widgets/dialogs/password_editing_dialog.dart';
+
+/// Deterministic pastel avatar background: derived from the name hash and
+/// blended with the theme primary so avatars stay on brand. Text on it is
+/// always white.
+Color _avatarColor(String name, Color primary) {
+  int hash = 0;
+  for (int unit in name.codeUnits) {
+    hash = 0x1fffffff & (hash * 31 + unit);
+  }
+
+  Color base =
+      HSLColor.fromAHSL(1, (hash % 360).toDouble(), 0.45, 0.5).toColor();
+
+  return Color.lerp(base, primary, 0.3)!;
+}
 
 List<TrinaColumn> getPasswordHeader(
   BuildContext context,
   bool obscurePassword,
 ) {
+  NcColors ncColors = context.ncColors;
+
   return [
     TrinaColumn(
       title: AppLocalizations.of(context)!.nameColumn,
@@ -23,18 +42,45 @@ List<TrinaColumn> getPasswordHeader(
       type: TrinaColumnType.text(),
       renderer: (rendererContext) {
         List<String> values = rendererContext.cell.value.toString().split('~');
+        // Image.memory(const Base64Decoder().convert(values[0])),
+        String name = values[1];
+        String trimmedName = name.trim();
+        String initial = trimmedName.isEmpty
+            ? '?'
+            : trimmedName.characters.first.toUpperCase();
 
         return Row(
           mainAxisSize: MainAxisSize.max,
           children: [
-            // Image.memory(const Base64Decoder().convert(values[0])),
-            // const SizedBox(width: 10),
+            Container(
+              width: 28,
+              height: 28,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: _avatarColor(trimmedName, ncColors.primaryElement),
+                shape: BoxShape.circle,
+              ),
+              child: Text(
+                initial,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: NcDimens.fontSizeSmall,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
             Expanded(
               child: Text(
-                values[1],
+                name,
                 maxLines: 1,
                 softWrap: false,
                 overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: NcDimens.fontSize,
+                  fontWeight: FontWeight.w500,
+                  color: ncColors.mainText,
+                ),
               ),
             ),
           ],
@@ -65,8 +111,8 @@ List<TrinaColumn> getPasswordHeader(
       renderer: (rendererContext) {
         bool value = rendererContext.cell.value;
         return value
-            ? const Icon(Icons.check, color: Colors.green)
-            : const Icon(Icons.highlight_off, color: Colors.red);
+            ? Icon(Icons.check, color: ncColors.success, size: 18)
+            : Icon(Icons.highlight_off, color: ncColors.error, size: 18);
       },
     ),
     TrinaColumn(
@@ -76,16 +122,32 @@ List<TrinaColumn> getPasswordHeader(
       renderer: (rendererContext) {
         switch (rendererContext.cell.value) {
           case securityStatusSecure:
-            return Icon(MdiIcons.shieldHalfFull, color: Colors.green);
+            return Icon(
+              MdiIcons.shieldHalfFull,
+              color: ncColors.success,
+              size: 18,
+            );
 
           case securityStatusWeak:
-            return Icon(MdiIcons.shieldHalfFull, color: Colors.amber);
+            return Icon(
+              MdiIcons.shieldHalfFull,
+              color: ncColors.warning,
+              size: 18,
+            );
 
           case securityStatusBreached:
-            return Icon(MdiIcons.shieldHalfFull, color: Colors.red);
+            return Icon(
+              MdiIcons.shieldHalfFull,
+              color: ncColors.error,
+              size: 18,
+            );
 
           default:
-            return Icon(MdiIcons.shieldHalfFull);
+            return Icon(
+              MdiIcons.shieldHalfFull,
+              color: ncColors.textMaxcontrast,
+              size: 18,
+            );
         }
       },
     ),
@@ -93,23 +155,51 @@ List<TrinaColumn> getPasswordHeader(
       title: AppLocalizations.of(context)!.passwordMenu,
       field: options,
       type: TrinaColumnType.text(),
+      width: 96,
+      minWidth: 72,
+      frozen: TrinaColumnFrozen.end,
       renderer: (rendererContext) {
         return PopupMenuButton<String>(
+          tooltip: AppLocalizations.of(context)!.passwordMenu,
+          icon: Icon(
+            Icons.more_horiz,
+            size: 18,
+            color: ncColors.textMaxcontrast,
+          ),
+          padding: EdgeInsets.zero,
           onSelected: (value) {
+            ValueKey<String> rowKey =
+                rendererContext.row.key as ValueKey<String>;
+
             switch (value) {
+              case 'edit':
+                context.read<ViewState>().selectedPassword = rowKey.value;
+                PasswordEditingDialog.showPasswordEditDialog(context);
+                break;
+
               case 'delete':
+                context.read<ViewState>().selectedPassword = rowKey.value;
                 context.read<PasswordListViewModel>().delete(
                   context,
                   passwordId: context.read<ViewState>().selectedPassword,
                 );
                 break;
+
               default:
             }
           },
           itemBuilder: (context) => <PopupMenuEntry<String>>[
             PopupMenuItem<String>(
+              value: 'edit',
+              child: ListTile(
+                leading: const Icon(Icons.edit_outlined, size: 18),
+                title: Text(AppLocalizations.of(context)!.editPassword),
+              ),
+            ),
+            PopupMenuItem<String>(
               value: 'delete',
               child: ListTile(
+                leading: const Icon(Icons.delete_outline, size: 18),
                 title: Text(AppLocalizations.of(context)!.deletePassword),
               ),
             ),

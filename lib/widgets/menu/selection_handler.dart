@@ -18,6 +18,7 @@ import 'package:nextcloud_password_client/l10n/app_localizations.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/constants/menu_constants.dart';
+import 'package:nextcloud_password_client/constants/settings_list_items.dart';
 import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/folder_list_view_model.dart';
@@ -26,6 +27,11 @@ import 'package:nextcloud_password_client/view_models/password_list_view_model.d
 Future<void> handleMenuItemSelection(BuildContext context, String value) async {
   switch (value) {
     case settings:
+      context.read<ViewState>().showSettings();
+      break;
+
+    case about:
+      context.read<ViewState>().selectedSettingsItem = SettingsItems.about;
       context.read<ViewState>().showSettings();
       break;
 

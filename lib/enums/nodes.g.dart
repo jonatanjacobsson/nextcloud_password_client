@@ -8,7 +8,7 @@ part of 'nodes.dart';
 
 class NodesAdapter extends TypeAdapter<Nodes> {
   @override
-  final int typeId = 12;
+  final typeId = 12;
 
   @override
   Nodes read(BinaryReader reader) {
@@ -37,25 +37,18 @@ class NodesAdapter extends TypeAdapter<Nodes> {
     switch (obj) {
       case Nodes.all:
         writer.writeByte(0);
-        break;
       case Nodes.folder:
         writer.writeByte(1);
-        break;
       case Nodes.recent:
         writer.writeByte(2);
-        break;
       case Nodes.shared:
         writer.writeByte(3);
-        break;
       case Nodes.security:
         writer.writeByte(4);
-        break;
       case Nodes.tag:
         writer.writeByte(5);
-        break;
       case Nodes.favorite:
         writer.writeByte(6);
-        break;
     }
   }
 

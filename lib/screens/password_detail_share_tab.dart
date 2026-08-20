@@ -8,6 +8,7 @@ import 'package:nextcloud_password_client/l10n/app_localizations.dart';
 
 // Project imports:
 import 'package:flutter_typeahead/flutter_typeahead.dart';
+import 'package:nextcloud_password_client/themes/nc_design.dart';
 import 'package:nextcloud_password_client/view_models/password_share_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/view_models/user_list_view_model.dart';
@@ -20,7 +21,7 @@ class UserSearchTextField extends StatefulWidget {
   final PasswordViewModel password;
   const UserSearchTextField({super.key, required this.password});
   @override
-    State<UserSearchTextField> createState() => _UserSearchTextField();
+  State<UserSearchTextField> createState() => _UserSearchTextField();
 }
 
 class _UserSearchTextField extends State<UserSearchTextField> {
@@ -62,20 +63,19 @@ class _UserSearchTextField extends State<UserSearchTextField> {
               setState(() {});
             },
             decoration: InputDecoration(
-              border: const OutlineInputBorder(),
               labelText: AppLocalizations.of(context)!.searchUser,
-              errorText: userNotFoundError ? AppLocalizations.of(context)!.searchUserInShareNotUnique : null,
+              errorText: userNotFoundError
+                  ? AppLocalizations.of(context)!.searchUserInShareNotUnique
+                  : null,
             ),
           );
         },
-
         itemBuilder: (context, user) {
           return ListTile(
             title: Text(user.id),
             subtitle: Text(user.displayName),
           );
         },
-
         onSelected: (user) {
           shareWithUser(context, widget.password, user.id);
           setState(() {});
@@ -88,159 +88,175 @@ class _UserSearchTextField extends State<UserSearchTextField> {
 Widget getPasswordShareTab(BuildContext context, PasswordViewModel password) {
   String owner = '';
 
+  NcColors ncColors = context.ncColors;
+
   if (password.passwordShareView.owner.toString().isNotEmpty) {
     owner = password.passwordShareView.owner['name'];
   }
 
-  return Column(
-    mainAxisSize: MainAxisSize.min,
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Row(
-        mainAxisSize: MainAxisSize.max,
-        mainAxisAlignment: MainAxisAlignment.start,
-        children: [
-          owner.toString().isNotEmpty
-              ? SizedBox(
-                  width: 400,
-                  height: 30,
-                  child: Text(
-                    '${password.passwordShareView.owner['name']} ${AppLocalizations.of(context)!.passwordSharedWithYou}'
+  return Padding(
+    padding: const EdgeInsets.all(NcDimens.baseline * 3),
+    child: Column(
+      mainAxisSize: MainAxisSize.max,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        owner.toString().isNotEmpty
+            ? Padding(
+                padding: const EdgeInsets.only(bottom: NcDimens.baseline * 2),
+                child: Text(
+                  '${password.passwordShareView.owner['name']} ${AppLocalizations.of(context)!.passwordSharedWithYou}',
+                  softWrap: true,
+                  style: TextStyle(
+                    fontSize: NcDimens.fontSizeSmall,
+                    color: ncColors.textMaxcontrast,
                   ),
-                )
-              : const SizedBox.shrink(),
-        ],
-      ),
+                ),
+              )
+            : const SizedBox.shrink(),
+        UserSearchTextField(password: password),
+        const SizedBox(height: NcDimens.baseline * 2),
+        Expanded(
+          child: ListView.builder(
+            itemCount: password.shareViewModels.length,
+            shrinkWrap: true,
+            itemBuilder: (BuildContext context, int index) {
+              PasswordShareViewModel passwordShareViewModel =
+                  password.shareViewModels.elementAt(index);
 
-      SizedBox(width: 400, child: UserSearchTextField(password: password)),
-
-      Expanded(
-        child: ListView.builder(
-          itemCount: password.shareViewModels.length,
-          shrinkWrap: true,
-          itemBuilder: (BuildContext context, int index) {
-            PasswordShareViewModel passwordShareViewModel = password
-                .shareViewModels
-                .elementAt(index);
-
-            String date = passwordShareViewModel.expires ==
-                                000000000000000 ? "not set" : DateTime.fromMillisecondsSinceEpoch(
-                                    passwordShareViewModel.expires * 1000,
-                                  ).toLocal().toString() ;
-            return ListTile(
-              hoverColor: Colors.black12,
-              onTap: () {},
-              title: Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                mainAxisSize: MainAxisSize.max,
-                children: [
-                  Text(passwordShareViewModel.receiver['name']),
-
-                  Expanded(
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        IconButton(
-                          onPressed: () {
-                            passwordShareViewModel.updateEditable();
-                          },
-                          icon: Icon(
-                            Icons.create_rounded,
-                            color: passwordShareViewModel.editable
-                                ? Colors.green
-                                : Colors.red,
-                          ),
-                          tooltip: passwordShareViewModel.editable
-                              ? AppLocalizations.of(
-                                  context,
-                                )!.passwordShareDenyEditing
-                              : AppLocalizations.of(
-                                  context,
-                                )!.passwordShareAllowEditing,
+              String date = passwordShareViewModel.expires == 000000000000000
+                  ? "not set"
+                  : DateTime.fromMillisecondsSinceEpoch(
+                      passwordShareViewModel.expires * 1000,
+                    ).toLocal().toString();
+              return Padding(
+                padding:
+                    const EdgeInsets.symmetric(vertical: NcDimens.baseline),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.max,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        passwordShareViewModel.receiver['name'],
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: NcDimens.fontSize,
+                          color: ncColors.mainText,
                         ),
-
-                        IconButton(
-                          onPressed: () {
-                            passwordShareViewModel.updateShareable();
-                          },
-                          icon: Icon(
-                            Icons.share,
-                            color: passwordShareViewModel.shareable
-                                ? Colors.green
-                                : Colors.red,
-                          ),
-                          tooltip: passwordShareViewModel.editable
-                              ? AppLocalizations.of(
-                                  context,
-                                )!.passwordShareDenySharing
-                              : AppLocalizations.of(
-                                  context,
-                                )!.passwordShareAllowSharing,
-                        ),
-
-                        IconButton(
-                          onPressed: () async {
-                            bool expirationDateNotSet =
-                                passwordShareViewModel.expires ==
-                                000000000000000;
-                            DateTime expirationDate = expirationDateNotSet
-                                ? DateTime.now().toLocal()
-                                : DateTime.fromMillisecondsSinceEpoch(
-                                    passwordShareViewModel.expires * 1000,
-                                  );
-                            DateTime? pickedDate = await showDatePicker(
-                              context: context,
-                              firstDate: expirationDate,
-                              lastDate: DateTime(9999, 12, 31),
-                              initialDate: expirationDate,
-                            );
-
-                            passwordShareViewModel.expires =
-                                (pickedDate!.millisecondsSinceEpoch /
-                                        1000)
-                                    .toInt();
-                            passwordShareViewModel.updateExpiration();
-                          },
-                          icon: Icon(
-                            Icons.calendar_today,
-                            color:
-                                passwordShareViewModel.expires ==
-                                    000000000000000
-                                ? Colors.red
-                                : Colors.green,
-                          ),
-                          tooltip: "${AppLocalizations.of(
-                            context,
-                          )!.passwordShareExpiration}($date)",
-                        ),
-
-                        IconButton(
-                          onPressed: () {
-                            DeleteShareWithUserDialog.showDeleteShareWithUserDialog(
-                              context,
-                              passwordShareViewModel,
-                            );
-                          },
-                          icon: const Icon(Icons.delete),
-                          tooltip: AppLocalizations.of(
-                            context,
-                          )!.deletePasswordShare,
-                        ),
-                      ],
+                      ),
                     ),
-                  ),
-                ],
-              ),
-            );
-          },
+                    _shareActionButton(
+                      onPressed: () {
+                        passwordShareViewModel.updateEditable();
+                      },
+                      icon: Icon(
+                        Icons.create_rounded,
+                        color: passwordShareViewModel.editable
+                            ? ncColors.success
+                            : ncColors.error,
+                      ),
+                      tooltip: passwordShareViewModel.editable
+                          ? AppLocalizations.of(
+                              context,
+                            )!
+                              .passwordShareDenyEditing
+                          : AppLocalizations.of(
+                              context,
+                            )!
+                              .passwordShareAllowEditing,
+                    ),
+                    _shareActionButton(
+                      onPressed: () {
+                        passwordShareViewModel.updateShareable();
+                      },
+                      icon: Icon(
+                        Icons.share,
+                        color: passwordShareViewModel.shareable
+                            ? ncColors.success
+                            : ncColors.error,
+                      ),
+                      tooltip: passwordShareViewModel.editable
+                          ? AppLocalizations.of(
+                              context,
+                            )!
+                              .passwordShareDenySharing
+                          : AppLocalizations.of(
+                              context,
+                            )!
+                              .passwordShareAllowSharing,
+                    ),
+                    _shareActionButton(
+                      onPressed: () async {
+                        bool expirationDateNotSet =
+                            passwordShareViewModel.expires == 000000000000000;
+                        DateTime expirationDate = expirationDateNotSet
+                            ? DateTime.now().toLocal()
+                            : DateTime.fromMillisecondsSinceEpoch(
+                                passwordShareViewModel.expires * 1000,
+                              );
+                        DateTime? pickedDate = await showDatePicker(
+                          context: context,
+                          firstDate: expirationDate,
+                          lastDate: DateTime(9999, 12, 31),
+                          initialDate: expirationDate,
+                        );
+
+                        passwordShareViewModel.expires =
+                            (pickedDate!.millisecondsSinceEpoch / 1000).toInt();
+                        passwordShareViewModel.updateExpiration();
+                      },
+                      icon: Icon(
+                        Icons.calendar_today,
+                        color: passwordShareViewModel.expires == 000000000000000
+                            ? ncColors.error
+                            : ncColors.success,
+                      ),
+                      tooltip: "${AppLocalizations.of(
+                        context,
+                      )!.passwordShareExpiration}($date)",
+                    ),
+                    _shareActionButton(
+                      onPressed: () {
+                        DeleteShareWithUserDialog.showDeleteShareWithUserDialog(
+                          context,
+                          passwordShareViewModel,
+                        );
+                      },
+                      icon: const Icon(Icons.delete_outline),
+                      tooltip: AppLocalizations.of(
+                        context,
+                      )!
+                          .deletePasswordShare,
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
         ),
-      ),
-    ],
+      ],
+    ),
   );
 }
 
-void shareWithUser(BuildContext context, PasswordViewModel password, String userID) {
+Widget _shareActionButton({
+  required VoidCallback onPressed,
+  required Widget icon,
+  required String tooltip,
+}) {
+  return IconButton(
+    onPressed: onPressed,
+    icon: icon,
+    tooltip: tooltip,
+    iconSize: 18,
+    padding: EdgeInsets.zero,
+    constraints: const BoxConstraints.tightFor(width: 28, height: 28),
+  );
+}
+
+void shareWithUser(
+    BuildContext context, PasswordViewModel password, String userID) {
   ConfirmShareWithUserDialog.showConfirmShareWithUserDialog(
     context,
     password,

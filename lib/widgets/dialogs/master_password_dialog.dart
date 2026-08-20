@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
+import 'package:nextcloud_password_client/themes/nc_design.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/credentials_view_model.dart';
@@ -20,29 +21,36 @@ class MasterPasswordDialog {
       barrierDismissible: false, // user must tap button!
       builder: (BuildContext context) {
         return AlertDialog(
-          content: SingleChildScrollView(
-            child: ListBody(
-              children: <Widget>[
-                Column(
-                  children: <Widget>[
-                    PasswordText(
-                        TextFieldController.masterPasswordFieldController,
-                        labelText:
-                            AppLocalizations.of(context)!.enterMasterPassword,
-                        errorText:
-                            context.read<ViewState>().masterPasswordInputError
-                                ? AppLocalizations.of(context)!
-                                    .masterPasswordException
-                                : null),
-                    Row(
-                      children: <Widget>[
-                        Label(AppLocalizations.of(context)!.saveMasterPassword),
-                        _SaveCredentialCheckBox(),
-                      ],
-                    )
-                  ],
-                ),
-              ],
+          title: Text(AppLocalizations.of(context)!.enterMasterPassword),
+          content: SizedBox(
+            width: 400,
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  PasswordText(
+                      TextFieldController.masterPasswordFieldController,
+                      labelText:
+                          AppLocalizations.of(context)!.enterMasterPassword,
+                      errorText:
+                          context.read<ViewState>().masterPasswordInputError
+                              ? AppLocalizations.of(context)!
+                                  .masterPasswordException
+                              : null),
+                  const SizedBox(height: NcDimens.baseline * 2),
+                  Row(
+                    children: <Widget>[
+                      _SaveCredentialCheckBox(),
+                      const SizedBox(width: NcDimens.baseline),
+                      Expanded(
+                        child: Label(
+                            AppLocalizations.of(context)!.saveMasterPassword),
+                      ),
+                    ],
+                  )
+                ],
+              ),
             ),
           ),
           actions: <Widget>[
@@ -53,7 +61,7 @@ class MasterPasswordDialog {
                 _closePopUp(context, false);
               },
             ),
-            TextButton(
+            ElevatedButton(
               child: Text(AppLocalizations.of(context)!.accept),
               onPressed: () {
                 _accept(context);
@@ -90,7 +98,6 @@ class _SaveCredentialCheckBoxState extends State<_SaveCredentialCheckBox> {
         context.watch<ConfigViewModel>().saveMasterPassword;
 
     return Checkbox(
-      checkColor: Colors.white,
       value: saveMasterPassword,
       onChanged: (value) {
         context.read<ConfigViewModel>().saveMasterPassword =

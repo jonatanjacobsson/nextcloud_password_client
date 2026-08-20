@@ -107,19 +107,22 @@ class PasswordListViewModel extends ChangeNotifier
       _isSearching = false;
       _filteredPasswordViewModels = _filteredPasswordsBeforeSearch;
       _passwordRows = _passwordRowsBeforeSearch;
-      _filteredPasswordsBeforeSearch.clear();
-      _passwordRowsBeforeSearch.clear();
+      _filteredPasswordsBeforeSearch = [];
+      _passwordRowsBeforeSearch = [];
     } else {
-      _isSearching = true;
       KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
 
-      if (_filteredPasswordsBeforeSearch.isEmpty) {
-        _filteredPasswordsBeforeSearch = _filteredPasswordViewModels;
-        _passwordRowsBeforeSearch = _passwordRows;
+      if (!_isSearching) {
+        // snapshot the pre-search view once, as copies - assigning the list
+        // references here and clearing the working lists below would empty
+        // the backup as well and leave nothing to restore
+        _filteredPasswordsBeforeSearch = List.from(_filteredPasswordViewModels);
+        _passwordRowsBeforeSearch = List.from(_passwordRows);
       }
 
-      _passwordRows.clear();
-      _filteredPasswordViewModels.clear();
+      _isSearching = true;
+      _passwordRows = [];
+      _filteredPasswordViewModels = [];
 
       for (var passwordViewModels in passwordViewModels.values) {
         for (PasswordViewModel passwordViewModel in passwordViewModels) {

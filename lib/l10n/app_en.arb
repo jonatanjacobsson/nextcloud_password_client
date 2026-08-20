@@ -538,5 +538,13 @@
   "usePassword": "use password",
   "@usePassword": {
     "description": "Button that applies the generated password to the password field"
+  },
+  "customThemeColor": "theme color",
+  "@customThemeColor": {
+    "description": "Label for the color picker of the custom theme"
+  },
+  "customThemeDarkMode": "use dark colors",
+  "@customThemeDarkMode": {
+    "description": "Checkbox that switches the custom theme to the dark palette"
   }
 }

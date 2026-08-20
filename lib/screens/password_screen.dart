@@ -1,24 +1,18 @@
 // Flutter imports:
-
-// Flutter imports:
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 // Package imports:
 import 'package:multi_split_view/multi_split_view.dart';
-import 'package:nextcloud_password_client/controller/textfield_controller.dart';
-import 'package:nextcloud_password_client/provider/nextcloud_auth_provider.dart';
-import 'package:nextcloud_password_client/widgets/single_elements/general_text_input.dart';
 import 'package:provider/provider.dart';
-import 'package:nextcloud_password_client/l10n/app_localizations.dart';
 
 // Project imports:
-import 'package:nextcloud_password_client/constants/app_constants.dart';
+import 'package:nextcloud_password_client/provider/nextcloud_auth_provider.dart';
 import 'package:nextcloud_password_client/provider/nextcloud_provider.dart';
 import 'package:nextcloud_password_client/screens/password_detail_screen.dart';
 import 'package:nextcloud_password_client/screens/password_folder_screen.dart';
 import 'package:nextcloud_password_client/screens/password_grid_screen.dart';
-import 'package:nextcloud_password_client/screens/window_border.dart';
+import 'package:nextcloud_password_client/themes/nc_design.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
@@ -26,6 +20,7 @@ import 'package:nextcloud_password_client/view_models/credentials_view_model.dar
 import 'package:nextcloud_password_client/view_models/password_list_view_model.dart';
 import 'package:nextcloud_password_client/view_models/password_view_model.dart';
 import 'package:nextcloud_password_client/widgets/dialogs/client_password_dialog.dart';
+import 'package:nextcloud_password_client/widgets/nc/nc_header.dart';
 
 class PasswordScreen extends StatefulWidget {
   const PasswordScreen({super.key});
@@ -53,7 +48,7 @@ class _PasswordScreenState extends State<PasswordScreen> {
         }
       }
 
-      if(context.mounted){
+      if (context.mounted) {
         if (await NextcloudAuthProvider().checkConnectivity()) {
           await relogin(context);
         }
@@ -68,21 +63,46 @@ class _PasswordScreenState extends State<PasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
+    NcColors nc = context.ncColors;
+
     if (folderSplitController == null) {
+      // Nextcloud layout: pixel sized navigation and details sidebar with a
+      // flexible content area between them. Persisted values from older
+      // versions were flex factors - anything outside a plausible pixel
+      // range falls back to the Nextcloud defaults.
+      double navigationSize = _sanitizeSize(
+          context.read<ViewState>().folderSplitWeights[0],
+          NcDimens.navigationWidth);
+      double sidebarSize = _sanitizeSize(
+          context.read<ViewState>().passwordSplitWeights[1],
+          NcDimens.sidebarMinWidth + 80);
+
       passwordSplitController = MultiSplitViewController(
         areas: [
           Area(
-            flex: context.read<ViewState>().passwordSplitWeights[0],
-            min: splitViewPasswordMinSize,
+            flex: 1,
             builder: (context, area) {
-              return passwordGridScreen(context);
+              return Container(
+                color: context.ncColors.mainBackground,
+                child: passwordGridScreen(context),
+              );
             },
           ),
           Area(
-            flex: context.read<ViewState>().passwordSplitWeights[1],
-            min: splitViewPasswordMinSize,
+            size: sidebarSize,
+            min: NcDimens.sidebarMinWidth,
+            max: NcDimens.sidebarMaxWidth + 120,
             builder: (context, area) {
-              return passwordDetailScreen(context);
+              // details as a Nextcloud style right sidebar
+              return Container(
+                decoration: BoxDecoration(
+                  color: context.ncColors.mainBackground,
+                  border: Border(
+                    left: BorderSide(color: context.ncColors.border),
+                  ),
+                ),
+                child: passwordDetailScreen(context),
+              );
             },
           ),
         ],
@@ -90,22 +110,31 @@ class _PasswordScreenState extends State<PasswordScreen> {
 
       MultiSplitView passwordSplitView = MultiSplitView(
         onDividerDragEnd: (int i) => _savePasswordSplitWeights(context),
-        axis: Axis.vertical,
+        axis: Axis.horizontal,
         controller: passwordSplitController,
       );
 
       folderSplitController = MultiSplitViewController(
         areas: [
           Area(
-            flex: context.read<ViewState>().folderSplitWeights[0],
-            min: splitViewFolderMinSize,
+            size: navigationSize,
+            min: 220,
+            max: 440,
             builder: (context, area) {
-              return passwordFolderScreen(context);
+              // Nextcloud style app navigation
+              return Container(
+                decoration: BoxDecoration(
+                  color: context.ncColors.mainBackground,
+                  border: Border(
+                    right: BorderSide(color: context.ncColors.border),
+                  ),
+                ),
+                child: passwordFolderScreen(context),
+              );
             },
           ),
           Area(
-            flex: context.read<ViewState>().folderSplitWeights[1],
-            min: splitViewMetailMinSize,
+            flex: 1,
             builder: (context, area) {
               return passwordSplitView;
             },
@@ -120,42 +149,37 @@ class _PasswordScreenState extends State<PasswordScreen> {
       axis: Axis.horizontal,
     );
 
-    Column content = Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: <Widget>[
-        SizedBox(
-          height: searchBarHeight,
-          width: searchBarWidth,
-          child: getGeneralTextInput(
-            TextFieldController.searchController,
-            label: AppLocalizations.of(context)!.searchPassword,
-            onChanged: (value) {
-              context.read<PasswordListViewModel>().searchPasswords(
-                context,
-                value,
-              );
-            },
-          ),
-        ),
-        Expanded(
+    // Nextcloud 25+ "floating sheet": the app body is a rounded container
+    // framed by the plain theming color that also fills the header.
+    Widget content = Container(
+      color: nc.backgroundPlain,
+      padding: const EdgeInsets.fromLTRB(
+        NcDimens.bodyContainerMargin,
+        0,
+        NcDimens.bodyContainerMargin,
+        NcDimens.bodyContainerMargin,
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(NcDimens.radiusContainerLarge),
+        child: Container(
+          color: nc.mainBackground,
           child: MultiSplitViewTheme(
             data: MultiSplitViewThemeData(
               dividerThickness: 1,
-              dividerPainter: DividerPainters.background(color: Colors.white),
+              dividerPainter: DividerPainters.background(color: nc.border),
             ),
             child: folderSplitView,
           ),
         ),
-      ],
+      ),
     );
 
     return context.watch<ViewState>().clientAuthenticated ||
             context.read<CredentialsViewModel>().clientPassword.isEmpty
-        ? Scaffold(appBar: getWindowBorder(context, true), body: content)
+        ? Scaffold(appBar: getNcHeader(context, true), body: content)
         : Scaffold(
-            appBar: getWindowBorder(context, true),
-            body: const SizedBox.shrink(),
+            appBar: getNcHeader(context, true),
+            body: Container(color: nc.backgroundPlain),
           );
   }
 
@@ -214,17 +238,23 @@ class _PasswordScreenState extends State<PasswordScreen> {
     await ClientPasswordDialog.showClientPasswordDialog(context);
   }
 
+  /// Interprets a persisted pane value as pixels, falling back to
+  /// [fallback] for legacy flex factors or nonsense values.
+  static double _sanitizeSize(double persisted, double fallback) {
+    return (persisted >= 150 && persisted <= 1200) ? persisted : fallback;
+  }
+
   void _savePasswordSplitWeights(BuildContext context) {
     context.read<ViewState>().passwordSplitWeights = [
-      passwordSplitController!.areas[0].flex!.toDouble(),
-      passwordSplitController!.areas[1].flex!.toDouble(),
+      0,
+      passwordSplitController!.areas[1].size ?? NcDimens.sidebarMinWidth + 80,
     ];
   }
 
   void _saveFolderSplitWeights(BuildContext context) {
     context.read<ViewState>().folderSplitWeights = [
-      folderSplitController!.areas[0].flex!.toDouble(),
-      folderSplitController!.areas[1].flex!.toDouble(),
+      folderSplitController!.areas[0].size ?? NcDimens.navigationWidth,
+      0,
     ];
   }
 }

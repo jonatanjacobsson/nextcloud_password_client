@@ -8,7 +8,7 @@ part of 'view_state.dart';
 
 class ViewStateAdapter extends TypeAdapter<ViewState> {
   @override
-  final int typeId = 6;
+  final typeId = 6;
 
   @override
   ViewState read(BinaryReader reader) {

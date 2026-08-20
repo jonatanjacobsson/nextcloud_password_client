@@ -8,7 +8,7 @@ part of 'config_model.dart';
 
 class ConfigModelAdapter extends TypeAdapter<ConfigModel> {
   @override
-  final int typeId = 0;
+  final typeId = 0;
 
   @override
   ConfigModel read(BinaryReader reader) {
@@ -26,14 +26,18 @@ class ConfigModelAdapter extends TypeAdapter<ConfigModel> {
       ..session = fields[6] as String
       ..keyChain = fields[7] as KeyChain
       ..$selectedTheme = fields[8] as Themes
-      ..$refreshRateInSeconds = fields[9] as int
-      ..$temporaryID = fields[10] as int;
+      ..$refreshRateInSeconds = (fields[9] as num).toInt()
+      ..$temporaryID = (fields[10] as num).toInt()
+      ..$saveConfig = fields[11] as bool
+      ..$saveViewState = fields[12] as bool
+      ..$customThemeColor = fields[13] as String
+      ..$customThemeDark = fields[14] as bool;
   }
 
   @override
   void write(BinaryWriter writer, ConfigModel obj) {
     writer
-      ..writeByte(11)
+      ..writeByte(15)
       ..writeByte(0)
       ..write(obj.serverURL)
       ..writeByte(1)
@@ -55,7 +59,15 @@ class ConfigModelAdapter extends TypeAdapter<ConfigModel> {
       ..writeByte(9)
       ..write(obj.$refreshRateInSeconds)
       ..writeByte(10)
-      ..write(obj.$temporaryID);
+      ..write(obj.$temporaryID)
+      ..writeByte(11)
+      ..write(obj.$saveConfig)
+      ..writeByte(12)
+      ..write(obj.$saveViewState)
+      ..writeByte(13)
+      ..write(obj.$customThemeColor)
+      ..writeByte(14)
+      ..write(obj.$customThemeDark);
   }
 
   @override

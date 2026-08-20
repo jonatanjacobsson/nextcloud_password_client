@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/models/base_model.dart';
+import 'package:nextcloud_password_client/themes/nc_design.dart';
 
 class FavoriteIcon extends StatefulWidget {
   final BaseModel baseModel;
@@ -25,8 +26,8 @@ class _FavoriteIconState extends State<FavoriteIcon> {
         setState(() {});
       },
       icon: widget.baseModel.favorite
-          ? const Icon(Icons.star, color: Colors.yellow)
-          : const Icon(Icons.star_border, color: Colors.yellow),
+          ? Icon(Icons.star, color: context.ncColors.favorite)
+          : Icon(Icons.star_border, color: context.ncColors.textMaxcontrast),
     );
   }
 }

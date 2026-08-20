@@ -7,7 +7,7 @@ import 'package:nextcloud_password_client/view_models/password_share_view_model.
 import 'package:nextcloud_password_client/view_models/user_list_view_model.dart';
 
 // Project imports:
-import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
+import 'package:nextcloud_password_client/themes/nc_design.dart';
 import 'package:provider/provider.dart';
 
 class DeleteShareWithUserDialog {
@@ -20,16 +20,11 @@ class DeleteShareWithUserDialog {
       barrierDismissible: false, // user must tap button!
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Label(
-            AppLocalizations.of(context)!.deleteShareWithUserTitle,
-            style: const TextStyle(fontWeight: FontWeight.w700),
-          ),
-          content: SingleChildScrollView(
-            child: ListBody(
-              children: <Widget>[
-                Label("${AppLocalizations.of(context)!.deleteShareWithUserDescription}(${context.read<UserListViewModel>().getuserById(passwordShareViewModel.receiver).displayName})"),
-              ],
-            ),
+          title: Text(AppLocalizations.of(context)!.deleteShareWithUserTitle),
+          content: SizedBox(
+            width: 400,
+            child: Text(
+                "${AppLocalizations.of(context)!.deleteShareWithUserDescription}(${context.read<UserListViewModel>().getuserById(passwordShareViewModel.receiver).displayName})"),
           ),
           actions: <Widget>[
             TextButton(
@@ -38,7 +33,11 @@ class DeleteShareWithUserDialog {
                 _cancel(context);
               },
             ),
-            TextButton(
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: context.ncColors.error,
+                foregroundColor: Colors.white,
+              ),
               child: Text(AppLocalizations.of(context)!.accept),
               onPressed: () {
                 _deleteShareWithUser(passwordShareViewModel);

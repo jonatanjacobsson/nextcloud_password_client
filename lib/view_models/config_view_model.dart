@@ -57,6 +57,24 @@ class ConfigViewModel extends ConfigModel implements ViewModelInterface {
 
   }
 
+  String get customThemeColor => $customThemeColor;
+
+  bool get customThemeDark => $customThemeDark;
+
+  set customThemeColor(String customThemeColor) {
+
+    $customThemeColor = customThemeColor;
+    notifyListeners();
+
+  }
+
+  set customThemeDark(bool customThemeDark) {
+
+    $customThemeDark = customThemeDark;
+    notifyListeners();
+
+  }
+
   set refreshRateInSeconds(int refreshRate) {
 
     $refreshRateInSeconds = refreshRate;
@@ -133,6 +151,8 @@ class ConfigViewModel extends ConfigModel implements ViewModelInterface {
     toModel.keyChain = fromModel.keyChain;
     toModel.$selectedTheme = fromModel.$selectedTheme;
     toModel.$refreshRateInSeconds = fromModel.$refreshRateInSeconds;
+    toModel.$customThemeColor = fromModel.$customThemeColor;
+    toModel.$customThemeDark = fromModel.$customThemeDark;
   
     notifyListeners();
   

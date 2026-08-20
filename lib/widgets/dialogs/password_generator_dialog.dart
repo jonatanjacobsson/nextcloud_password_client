@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:nextcloud_password_client/l10n/app_localizations.dart';
 
 // Project imports:
+import 'package:nextcloud_password_client/themes/nc_design.dart';
 import 'package:nextcloud_password_client/utils/password_generator.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 
@@ -69,10 +70,10 @@ class _PasswordGeneratorDialogContentState
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Label(AppLocalizations.of(context)!.passwordGenerator),
-      content: SingleChildScrollView(
-        child: SizedBox(
-          width: 500,
+      title: Text(AppLocalizations.of(context)!.passwordGenerator),
+      content: SizedBox(
+        width: 400,
+        child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
@@ -84,10 +85,9 @@ class _PasswordGeneratorDialogContentState
                       controller: _generatedPasswordController,
                       readOnly: true,
                       style: const TextStyle(fontFamily: 'monospace'),
-                      decoration:
-                          const InputDecoration(border: UnderlineInputBorder()),
                     ),
                   ),
+                  const SizedBox(width: NcDimens.baseline),
                   IconButton(
                     tooltip: AppLocalizations.of(context)!.regeneratePassword,
                     icon: const Icon(Icons.refresh),
@@ -95,7 +95,7 @@ class _PasswordGeneratorDialogContentState
                   ),
                 ],
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: NcDimens.baseline * 3),
               Row(
                 children: <Widget>[
                   Label(AppLocalizations.of(context)!.passwordLength),
@@ -120,10 +120,14 @@ class _PasswordGeneratorDialogContentState
                   ),
                 ],
               ),
+              const SizedBox(height: NcDimens.baseline),
               CheckboxListTile(
                 title:
                     Text(AppLocalizations.of(context)!.includeLowerCaseLetters),
                 value: _useLowerCase,
+                dense: true,
+                contentPadding: EdgeInsets.zero,
+                controlAffinity: ListTileControlAffinity.leading,
                 onChanged: (bool? value) {
                   setState(() {
                     _useLowerCase = value ?? true;
@@ -135,6 +139,9 @@ class _PasswordGeneratorDialogContentState
                 title:
                     Text(AppLocalizations.of(context)!.includeUpperCaseLetters),
                 value: _useUpperCase,
+                dense: true,
+                contentPadding: EdgeInsets.zero,
+                controlAffinity: ListTileControlAffinity.leading,
                 onChanged: (bool? value) {
                   setState(() {
                     _useUpperCase = value ?? true;
@@ -145,6 +152,9 @@ class _PasswordGeneratorDialogContentState
               CheckboxListTile(
                 title: Text(AppLocalizations.of(context)!.includeNumbers),
                 value: _useNumbers,
+                dense: true,
+                contentPadding: EdgeInsets.zero,
+                controlAffinity: ListTileControlAffinity.leading,
                 onChanged: (bool? value) {
                   setState(() {
                     _useNumbers = value ?? true;
@@ -156,6 +166,9 @@ class _PasswordGeneratorDialogContentState
                 title: Text(
                     AppLocalizations.of(context)!.includeSpecialCharacters),
                 value: _useSpecialCharacters,
+                dense: true,
+                contentPadding: EdgeInsets.zero,
+                controlAffinity: ListTileControlAffinity.leading,
                 onChanged: (bool? value) {
                   setState(() {
                     _useSpecialCharacters = value ?? true;
@@ -167,6 +180,9 @@ class _PasswordGeneratorDialogContentState
                 title: Text(
                     AppLocalizations.of(context)!.avoidAmbiguousCharacters),
                 value: _avoidAmbiguousCharacters,
+                dense: true,
+                contentPadding: EdgeInsets.zero,
+                controlAffinity: ListTileControlAffinity.leading,
                 onChanged: (bool? value) {
                   setState(() {
                     _avoidAmbiguousCharacters = value ?? false;
@@ -185,7 +201,7 @@ class _PasswordGeneratorDialogContentState
             Navigator.of(context).pop();
           },
         ),
-        TextButton(
+        ElevatedButton(
           child: Text(AppLocalizations.of(context)!.usePassword),
           onPressed: () {
             widget.targetController.text = _generatedPasswordController.text;

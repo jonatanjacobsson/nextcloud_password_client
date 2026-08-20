@@ -8,7 +8,7 @@ part of 'credentials_model.dart';
 
 class CredentialsModelAdapter extends TypeAdapter<CredentialsModel> {
   @override
-  final int typeId = 5;
+  final typeId = 5;
 
   @override
   CredentialsModel read(BinaryReader reader) {

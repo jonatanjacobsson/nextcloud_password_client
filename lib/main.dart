@@ -160,7 +160,11 @@ Future<StatelessWidget> myApp(bool initError) async {
               child: MaterialApp.router(
                 theme: ThemeUtils.getTheme(
                     context.watch<ConfigViewModel>().selectedTheme,
-                    serverConfigModel: context.watch<ServerConfigViewModel>()),
+                    serverConfigModel: context.watch<ServerConfigViewModel>(),
+                    customThemeColor:
+                        context.watch<ConfigViewModel>().customThemeColor,
+                    customThemeDark:
+                        context.watch<ConfigViewModel>().customThemeDark),
                 title: appTitle,
                 debugShowCheckedModeBanner: false,
                 locale: LocaleSwitcher.localeBestMatch,

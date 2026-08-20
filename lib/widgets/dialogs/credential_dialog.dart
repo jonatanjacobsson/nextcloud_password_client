@@ -10,7 +10,6 @@ import 'package:provider/provider.dart';
 // Project imports:
 import 'package:nextcloud_password_client/provider/nextcloud_provider.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
-import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 
 class CredentialDialog {
   static Future<void> showCredentialsDialog(BuildContext context) async {
@@ -21,23 +20,24 @@ class CredentialDialog {
       barrierDismissible: false, // user must tap button!
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Label(AppLocalizations.of(context)!.enterCredentials),
-          content: Row(
-            children: <Widget>[
-              Label(AppLocalizations.of(context)!.ignoreMissingCredentials),
-            ],
+          title: Text(AppLocalizations.of(context)!.enterCredentials),
+          content: SizedBox(
+            width: 400,
+            child: Text(
+              AppLocalizations.of(context)!.ignoreMissingCredentials,
+            ),
           ),
           actions: <Widget>[
-            TextButton(
-              child: Text(AppLocalizations.of(context)!.relogin),
-              onPressed: () {
-                _relogin(context);
-              },
-            ),
             TextButton(
               child: Text(AppLocalizations.of(context)!.ignore),
               onPressed: () {
                 _ignore(context);
+              },
+            ),
+            ElevatedButton(
+              child: Text(AppLocalizations.of(context)!.relogin),
+              onPressed: () {
+                _relogin(context);
               },
             ),
           ],

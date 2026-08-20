@@ -15,6 +15,7 @@ import 'package:nextcloud_password_client/constants/folder_keys.dart';
 import 'package:nextcloud_password_client/constants/widget_constants.dart';
 import 'package:nextcloud_password_client/enums/nodes.dart';
 import 'package:nextcloud_password_client/enums/security.dart';
+import 'package:nextcloud_password_client/themes/nc_design.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
@@ -33,11 +34,13 @@ Widget createTree(BuildContext context) {
   SingleChildScrollView singleChildScrollView = SingleChildScrollView(
     controller: detailScrollController,
     scrollDirection: Axis.vertical,
+    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
     child: SingleChildScrollView(
       controller: detailScrollController2,
       scrollDirection: Axis.horizontal,
       child: TreeView(
-        iconSize: 20,
+        iconSize: 18,
+        indent: 16,
         treeController: treeController,
         nodes: _createAllNodes(
           context.watch<FolderListViewModel>().folderViewModels,
@@ -99,13 +102,10 @@ Widget createTree(BuildContext context) {
   return singleChildScrollView;
 }
 
-Widget _nodeRow(
-    BuildContext context, Icon icon, String id, String text, String type,
-    {FavoriteIcon? favIcon}) {
-  Color color = Colors.white;
+bool _isSelected(BuildContext context, String id) {
   ViewState viewState = context.read<ViewState>();
 
-  if (id == viewState.selectedFavorite ||
+  return id == viewState.selectedFavorite ||
       (id == favoritePasswords &&
           viewState.selectedNode == Nodes.favorite &&
           viewState.selectedTag.isEmpty) ||
@@ -130,29 +130,103 @@ Widget _nodeRow(
           viewState.selectedSecurity == Security.weak) ||
       (id == breached &&
           viewState.selectedNode == Nodes.security &&
-          viewState.selectedSecurity == Security.breached)) {
-    color = Colors.grey.shade300;
-  }
+          viewState.selectedSecurity == Security.breached);
+}
 
-  return Container(
-      color: color,
-      child: Row(mainAxisSize: MainAxisSize.min, children: [
-        favIcon ?? const SizedBox.shrink(),
-        icon,
-        const SizedBox(width: 5),
-        Text(text),
-        _nodeMenubutton(context, id, type),
-      ]));
+/// One Nextcloud style app-navigation entry: a pill shaped row with icon,
+/// label, counter badge and an optional actions menu.
+Widget _navItem(
+  BuildContext context, {
+  required Icon icon,
+  required String id,
+  required String label,
+  String? count,
+  required String type,
+  VoidCallback? onTap,
+  FavoriteIcon? favIcon,
+}) {
+  NcColors nc = context.ncColors;
+  bool selected = _isSelected(context, id);
+  bool hasCount = count != null && count.isNotEmpty && count != 'null';
+
+  return Material(
+    color: Colors.transparent,
+    child: InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(NcDimens.radiusElement),
+      hoverColor: nc.backgroundHover,
+      child: Container(
+        height: NcDimens.elementHeight,
+        constraints: const BoxConstraints(minWidth: 160),
+        padding: const EdgeInsets.only(left: 10, right: 4),
+        decoration: BoxDecoration(
+          color: selected ? nc.primaryLight : Colors.transparent,
+          borderRadius: BorderRadius.circular(NcDimens.radiusElement),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // active indicator stripe, like NcAppNavigationItem
+            Container(
+              width: 3,
+              height: NcDimens.elementHeight - 12,
+              margin: const EdgeInsets.only(right: 7),
+              decoration: BoxDecoration(
+                color:
+                    selected ? nc.primaryElement : Colors.transparent,
+                borderRadius: BorderRadius.circular(NcDimens.radiusPill),
+              ),
+            ),
+            IconTheme(
+              data: IconThemeData(size: 18, color: nc.mainText),
+              child: icon,
+            ),
+            const SizedBox(width: 10),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 14,
+                color: nc.mainText,
+                fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+              ),
+            ),
+            const SizedBox(width: 10),
+            if (hasCount)
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                decoration: BoxDecoration(
+                  color: selected
+                      ? nc.mainBackground.withValues(alpha: 0.7)
+                      : nc.backgroundDark,
+                  borderRadius: BorderRadius.circular(NcDimens.radiusPill),
+                ),
+                child: Text(
+                  count,
+                  style:
+                      TextStyle(fontSize: 12, color: nc.textMaxcontrast),
+                ),
+              ),
+            ?favIcon,
+            _nodeMenubutton(context, id, type),
+          ],
+        ),
+      ),
+    ),
+  );
 }
 
 Widget _nodeMenubutton(BuildContext context, String id, String type) {
-  Widget widget;
+  NcColors nc = context.ncColors;
+
+  PopupMenuButton<String>? menu;
+
   switch (type) {
     case folder:
-      if (id == apiRootFolder) {
-        widget = const SizedBox.shrink();
-      } else {
-        widget = PopupMenuButton<String>(
+      if (id != apiRootFolder) {
+        menu = PopupMenuButton<String>(
+          tooltip: AppLocalizations.of(context)!.folderMenu,
+          icon: Icon(Icons.more_horiz, size: 18, color: nc.textMaxcontrast),
           onSelected: (value) => {
             if (value == 'deleteFolder')
               {
@@ -165,31 +239,37 @@ Widget _nodeMenubutton(BuildContext context, String id, String type) {
           },
           itemBuilder: (context) => <PopupMenuEntry<String>>[
             PopupMenuItem<String>(
-              value: 'deleteFolder',
+              value: 'editFolder',
               child: ListTile(
-                title: Text(AppLocalizations.of(context)!.deleteFolder),
+                leading: const Icon(Icons.edit_outlined, size: 20),
+                title: Text(AppLocalizations.of(context)!.editFolder),
               ),
             ),
             PopupMenuItem<String>(
-              value: 'editFolder',
+              value: 'deleteFolder',
               child: ListTile(
-                title: Text(AppLocalizations.of(context)!.editFolder),
+                leading: const Icon(Icons.delete_outline, size: 20),
+                title: Text(AppLocalizations.of(context)!.deleteFolder),
               ),
             ),
           ],
         );
       }
       break;
+
     case tags:
       TagListViewModel tagListViewModel;
       TagViewModel tagViewModel;
-      widget = PopupMenuButton<String>(
+      menu = PopupMenuButton<String>(
+        tooltip: AppLocalizations.of(context)!.tagMenu,
+        icon: Icon(Icons.more_horiz, size: 18, color: nc.textMaxcontrast),
         onSelected: (value) => {
           if (value == 'deleteTag')
             {
               tagListViewModel = context.read<TagListViewModel>(),
               tagViewModel = tagListViewModel.getTagById(id),
-              context.read<TagListViewModel>().removeTag(tagViewModel),
+              // deleteTag also performs the server side deletion
+              tagListViewModel.deleteTag(tag: tagViewModel),
               context.read<PasswordListViewModel>().removeTag(tagViewModel)
             }
           else if (value == 'editTag')
@@ -197,25 +277,28 @@ Widget _nodeMenubutton(BuildContext context, String id, String type) {
         },
         itemBuilder: (context) => <PopupMenuEntry<String>>[
           PopupMenuItem<String>(
-            value: 'deleteTag',
+            value: 'editTag',
             child: ListTile(
-              title: Text(AppLocalizations.of(context)!.deleteTag),
+              leading: const Icon(Icons.edit_outlined, size: 20),
+              title: Text(AppLocalizations.of(context)!.editTag),
             ),
           ),
           PopupMenuItem<String>(
-            value: 'editTag',
+            value: 'deleteTag',
             child: ListTile(
-              title: Text(AppLocalizations.of(context)!.editTag),
+              leading: const Icon(Icons.delete_outline, size: 20),
+              title: Text(AppLocalizations.of(context)!.deleteTag),
             ),
-          )
+          ),
         ],
       );
       break;
+
     default:
-      widget = const SizedBox.shrink();
       break;
   }
-  return widget;
+
+  return menu ?? const SizedBox.shrink();
 }
 
 List<TreeNode> _createAllNodes(
@@ -225,8 +308,15 @@ List<TreeNode> _createAllNodes(
   List<TreeNode> allNodes = [];
   allNodes.add(
     TreeNode(
-      content: MaterialButton(
-        onPressed: () {
+      content: _navItem(
+        context,
+        icon: Icon(MdiIcons.earth),
+        id: apiRootFolder,
+        label: AppLocalizations.of(context)!.all,
+        count:
+            '${context.read<PasswordListViewModel>().numberOfFolderPasswords[apiRootFolder]}',
+        type: root,
+        onTap: () {
           ViewState viewState = context.read<ViewState>();
           viewState.selectedFolder = apiRootFolder;
           viewState.selectedPassword = '';
@@ -240,12 +330,6 @@ List<TreeNode> _createAllNodes(
               .read<PasswordListViewModel>()
               .setPasswordsByFolder(context, apiRootFolder);
         },
-        child: _nodeRow(
-            context,
-            Icon(MdiIcons.earth),
-            apiRootFolder,
-            '${AppLocalizations.of(context)!.all} (${context.read<PasswordListViewModel>().numberOfFolderPasswords[apiRootFolder]})',
-            root),
       ),
       key: const ValueKey(root),
     ),
@@ -254,8 +338,13 @@ List<TreeNode> _createAllNodes(
       .addAll(_createFolders(folderViewModels, apiRootFolder, context, false));
   allNodes.add(
     TreeNode(
-      content: MaterialButton(
-        onPressed: () {
+      content: _navItem(
+        context,
+        icon: const Icon(Icons.history),
+        id: recent,
+        label: AppLocalizations.of(context)!.recent,
+        type: recent,
+        onTap: () {
           ViewState viewState = context.read<ViewState>();
           viewState.selectedFolder = '';
           viewState.selectedPassword = '';
@@ -267,8 +356,6 @@ List<TreeNode> _createAllNodes(
           viewState.persistViewState();
           context.read<PasswordListViewModel>().setRecentPasswords(context);
         },
-        child: _nodeRow(context, const Icon(Icons.timelapse_rounded), recent,
-            AppLocalizations.of(context)!.recent, recent),
       ),
       key: const ValueKey(recent),
     ),
@@ -277,10 +364,12 @@ List<TreeNode> _createAllNodes(
   allNodes.add(
     TreeNode(
       children: _getFavoriteNodes(context),
-      content: MaterialButton(
-        onPressed: () {},
-        child: _nodeRow(context, const Icon(Icons.star), favorites,
-            AppLocalizations.of(context)!.favorites, favorites),
+      content: _navItem(
+        context,
+        icon: const Icon(Icons.star_outline),
+        id: favorites,
+        label: AppLocalizations.of(context)!.favorites,
+        type: favorites,
       ),
       key: const ValueKey(favorites),
     ),
@@ -289,10 +378,12 @@ List<TreeNode> _createAllNodes(
   allNodes.add(
     TreeNode(
       children: _getShareNodes(context),
-      content: MaterialButton(
-        onPressed: () {},
-        child: _nodeRow(context, const Icon(Icons.share), shares,
-            AppLocalizations.of(context)!.shared, shares),
+      content: _navItem(
+        context,
+        icon: const Icon(Icons.share_outlined),
+        id: shares,
+        label: AppLocalizations.of(context)!.shared,
+        type: shares,
       ),
       key: const ValueKey(shares),
     ),
@@ -302,10 +393,12 @@ List<TreeNode> _createAllNodes(
     TreeNode(
       children: _getTagNodes(
           context, context.read<TagListViewModel>().tagViewModels, false),
-      content: MaterialButton(
-        onPressed: () {},
-        child: _nodeRow(context, Icon(MdiIcons.tagMultiple), tags,
-            AppLocalizations.of(context)!.tags, tagsRoot),
+      content: _navItem(
+        context,
+        icon: Icon(MdiIcons.tagMultipleOutline),
+        id: tags,
+        label: AppLocalizations.of(context)!.tags,
+        type: tagsRoot,
       ),
       key: const ValueKey(tags),
     ),
@@ -314,10 +407,12 @@ List<TreeNode> _createAllNodes(
   allNodes.add(
     TreeNode(
       children: _getSecurityNodes(context),
-      content: MaterialButton(
-        onPressed: () {},
-        child: _nodeRow(context, Icon(MdiIcons.shieldHalfFull), security,
-            AppLocalizations.of(context)!.security, security),
+      content: _navItem(
+        context,
+        icon: Icon(MdiIcons.shieldHalfFull),
+        id: security,
+        label: AppLocalizations.of(context)!.security,
+        type: security,
       ),
       key: const ValueKey(security),
     ),
@@ -327,84 +422,64 @@ List<TreeNode> _createAllNodes(
 }
 
 List<TreeNode> _getSecurityNodes(BuildContext context) {
+  NcColors nc = context.ncColors;
   List<TreeNode> treeNodes = [];
+
+  void selectSecurity(Security security) {
+    ViewState viewState = context.read<ViewState>();
+    viewState.selectedFolder = '';
+    viewState.selectedPassword = '';
+    viewState.selectedFavorite = '';
+    viewState.sharedByYou = true;
+    viewState.selectedSecurity = security;
+    viewState.selectedTag = '';
+    viewState.selectedNode = Nodes.security;
+    viewState.persistViewState();
+    context
+        .read<PasswordListViewModel>()
+        .setSecurePasswords(context, security);
+  }
+
   treeNodes.add(
     TreeNode(
-      content: MaterialButton(
-        onPressed: () {
-          ViewState viewState = context.read<ViewState>();
-          viewState.selectedFolder = '';
-          viewState.selectedPassword = '';
-          viewState.selectedFavorite = '';
-          viewState.sharedByYou = true;
-          viewState.selectedSecurity = Security.secure;
-          viewState.selectedTag = '';
-          viewState.selectedNode = Nodes.security;
-          viewState.persistViewState();
-          context
-              .read<PasswordListViewModel>()
-              .setSecurePasswords(context, Security.secure);
-        },
-        child: _nodeRow(
-            context,
-            Icon(MdiIcons.shieldHalfFull, color: Colors.green),
-            secure,
-            '${AppLocalizations.of(context)!.secure} (${context.read<PasswordListViewModel>().numberOfSecurePasswords})',
-            secure),
+      content: _navItem(
+        context,
+        icon: Icon(MdiIcons.shieldHalfFull, color: nc.success),
+        id: secure,
+        label: AppLocalizations.of(context)!.secure,
+        count:
+            '${context.read<PasswordListViewModel>().numberOfSecurePasswords}',
+        type: secure,
+        onTap: () => selectSecurity(Security.secure),
       ),
       key: const ValueKey(secure),
     ),
   );
   treeNodes.add(
     TreeNode(
-      content: MaterialButton(
-        onPressed: () {
-          ViewState viewState = context.read<ViewState>();
-          viewState.selectedFolder = '';
-          viewState.selectedPassword = '';
-          viewState.selectedFavorite = '';
-          viewState.sharedByYou = true;
-          viewState.selectedSecurity = Security.weak;
-          viewState.selectedTag = '';
-          viewState.selectedNode = Nodes.security;
-          viewState.persistViewState();
-          context
-              .read<PasswordListViewModel>()
-              .setSecurePasswords(context, Security.weak);
-        },
-        child: _nodeRow(
-            context,
-            Icon(MdiIcons.shieldHalfFull, color: Colors.amber),
-            weak,
-            '${AppLocalizations.of(context)!.weak} (${context.read<PasswordListViewModel>().numberOfWeakPasswords})',
-            weak),
+      content: _navItem(
+        context,
+        icon: Icon(MdiIcons.shieldHalfFull, color: nc.warning),
+        id: weak,
+        label: AppLocalizations.of(context)!.weak,
+        count: '${context.read<PasswordListViewModel>().numberOfWeakPasswords}',
+        type: weak,
+        onTap: () => selectSecurity(Security.weak),
       ),
       key: const ValueKey(weak),
     ),
   );
   treeNodes.add(
     TreeNode(
-      content: MaterialButton(
-        onPressed: () {
-          ViewState viewState = context.read<ViewState>();
-          viewState.selectedFolder = '';
-          viewState.selectedPassword = '';
-          viewState.selectedFavorite = '';
-          viewState.sharedByYou = true;
-          viewState.selectedSecurity = Security.breached;
-          viewState.selectedTag = '';
-          viewState.selectedNode = Nodes.security;
-          viewState.persistViewState();
-          context
-              .read<PasswordListViewModel>()
-              .setSecurePasswords(context, Security.breached);
-        },
-        child: _nodeRow(
-            context,
-            Icon(MdiIcons.shieldHalfFull, color: Colors.red),
-            breached,
-            '${AppLocalizations.of(context)!.breached} (${context.read<PasswordListViewModel>().numberOfBreachedPasswords})',
-            breached),
+      content: _navItem(
+        context,
+        icon: Icon(MdiIcons.shieldHalfFull, color: nc.error),
+        id: breached,
+        label: AppLocalizations.of(context)!.breached,
+        count:
+            '${context.read<PasswordListViewModel>().numberOfBreachedPasswords}',
+        type: breached,
+        onTap: () => selectSecurity(Security.breached),
       ),
       key: const ValueKey(breached),
     ),
@@ -419,8 +494,24 @@ List<TreeNode> _getTagNodes(
   for (TagViewModel tagViewModel in tagsModels) {
     treeNodes.add(
       TreeNode(
-        content: MaterialButton(
-          onPressed: () {
+        content: _navItem(
+          context,
+          icon: Icon(
+            MdiIcons.tag,
+            color: Color(
+              int.parse(
+                keyChain
+                    .decrypt(tagViewModel.cseKey, tagViewModel.color)
+                    .replaceFirst(colorHashTag, colorPrefix),
+              ),
+            ),
+          ),
+          id: tagViewModel.id,
+          label: keyChain.decrypt(tagViewModel.cseKey, tagViewModel.label),
+          count:
+              '${context.read<PasswordListViewModel>().numberOfTaggedPasswords[tagViewModel.id]}',
+          type: tags,
+          onTap: () {
             ViewState viewState = context.read<ViewState>();
             viewState.selectedFolder = '';
             viewState.selectedPassword = '';
@@ -434,21 +525,6 @@ List<TreeNode> _getTagNodes(
                 .read<PasswordListViewModel>()
                 .setPasswordsByTag(context, tagViewModel.id);
           },
-          child: _nodeRow(
-              context,
-              Icon(
-                MdiIcons.tag,
-                color: Color(
-                  int.parse(
-                    keyChain
-                        .decrypt(tagViewModel.cseKey, tagViewModel.color)
-                        .replaceFirst(colorHashTag, colorPrefix),
-                  ),
-                ),
-              ),
-              tagViewModel.id,
-              '${keyChain.decrypt(tagViewModel.cseKey, tagViewModel.label)} (${context.read<PasswordListViewModel>().numberOfTaggedPasswords[tagViewModel.id]})',
-              tags),
         ),
         key: favorite
             ? ValueKey('${tagViewModel.id}favorite')
@@ -463,8 +539,15 @@ List<TreeNode> _getShareNodes(BuildContext context) {
   List<TreeNode> treeNodes = [];
   treeNodes.add(
     TreeNode(
-      content: MaterialButton(
-        onPressed: () {
+      content: _navItem(
+        context,
+        icon: const Icon(Icons.call_received),
+        id: sharedWithYou,
+        label: AppLocalizations.of(context)!.sharedWithYou,
+        count:
+            '${context.read<PasswordListViewModel>().numberOfSharedPasswordsWithYou}',
+        type: sharedWithYou,
+        onTap: () {
           context
               .read<PasswordListViewModel>()
               .setPasswordsByShare(context, false);
@@ -478,20 +561,21 @@ List<TreeNode> _getShareNodes(BuildContext context) {
           viewState.selectedNode = Nodes.shared;
           viewState.persistViewState();
         },
-        child: _nodeRow(
-            context,
-            const Icon(Icons.share),
-            sharedWithYou,
-            '${AppLocalizations.of(context)!.sharedWithYou} (${context.read<PasswordListViewModel>().numberOfSharedPasswordsWithYou})',
-            sharedWithYou),
       ),
       key: const ValueKey(sharedWithYou),
     ),
   );
   treeNodes.add(
     TreeNode(
-      content: MaterialButton(
-        onPressed: () {
+      content: _navItem(
+        context,
+        icon: const Icon(Icons.call_made),
+        id: sharedByYou,
+        label: AppLocalizations.of(context)!.sharedByYou,
+        count:
+            '${context.read<PasswordListViewModel>().numberOfSharedPasswordsByYou}',
+        type: sharedByYou,
+        onTap: () {
           context
               .read<PasswordListViewModel>()
               .setPasswordsByShare(context, true);
@@ -505,12 +589,6 @@ List<TreeNode> _getShareNodes(BuildContext context) {
           viewState.selectedNode = Nodes.shared;
           viewState.persistViewState();
         },
-        child: _nodeRow(
-            context,
-            const Icon(Icons.share),
-            sharedByYou,
-            '${AppLocalizations.of(context)!.sharedByYou} (${context.read<PasswordListViewModel>().numberOfSharedPasswordsByYou})',
-            sharedByYou),
       ),
       key: const ValueKey(sharedByYou),
     ),
@@ -527,8 +605,13 @@ List<TreeNode> _getFavoriteNodes(BuildContext context) {
 
   treeNodes.add(
     TreeNode(
-      content: MaterialButton(
-        onPressed: () {
+      content: _navItem(
+        context,
+        icon: const Icon(Icons.vpn_key_outlined),
+        id: favoritePasswords,
+        label: AppLocalizations.of(context)!.passwords,
+        type: favoritePasswords,
+        onTap: () {
           ViewState viewState = context.read<ViewState>();
           viewState.selectedFolder = '';
           viewState.selectedPassword = '';
@@ -540,8 +623,6 @@ List<TreeNode> _getFavoriteNodes(BuildContext context) {
           viewState.persistViewState();
           context.read<PasswordListViewModel>().setFavoritePasswords(context);
         },
-        child: _nodeRow(context, const Icon(Icons.vpn_key), favoritePasswords,
-            AppLocalizations.of(context)!.passwords, favoritePasswords),
       ),
       key: const ValueKey(favoritePasswords),
     ),
@@ -573,8 +654,21 @@ List<TreeNode> _createFolders(Map<String, List<FolderViewModel>> folderMap,
   return [
     TreeNode(
       children: currentLevelNodes,
-      content: MaterialButton(
-        onPressed: () {
+      content: _navItem(
+        context,
+        icon: const Icon(Icons.folder_outlined),
+        id: folderViewModel.id,
+        label: context
+            .read<ConfigViewModel>()
+            .keyChain
+            .decrypt(folderViewModel.cseKey, folderViewModel.label),
+        count:
+            '${context.read<PasswordListViewModel>().numberOfFolderPasswords[folderViewModel.id]}',
+        type: folder,
+        favIcon: folderViewModel.id != apiRootFolder
+            ? FavoriteIcon(folderViewModel)
+            : null,
+        onTap: () {
           ViewState viewState = context.read<ViewState>();
           viewState.selectedFolder = currentFolder;
           viewState.selectedPassword = '';
@@ -588,15 +682,6 @@ List<TreeNode> _createFolders(Map<String, List<FolderViewModel>> folderMap,
               .read<PasswordListViewModel>()
               .setPasswordsByFolder(context, currentFolder);
         },
-        child: _nodeRow(
-            context,
-            const Icon(Icons.folder),
-            folderViewModel.id,
-            '${context.read<ConfigViewModel>().keyChain.decrypt(folderViewModel.cseKey, folderViewModel.label)} (${context.read<PasswordListViewModel>().numberOfFolderPasswords[folderViewModel.id]})',
-            folder,
-            favIcon: folderViewModel.id != apiRootFolder
-                ? FavoriteIcon(folderViewModel)
-                : null),
       ),
       key: favorite
           ? ValueKey('${folderViewModel.id}favorite')

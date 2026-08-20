@@ -64,6 +64,14 @@ class ConfigModel extends ChangeNotifier with EquatableMixin {
     ///this is used to determine if the view settings (selected item, box sizes...) shall be saved
   @HiveField(12)
   bool $saveViewState = false;
+
+  ///primary color of the custom theme as '#RRGGBB'
+  @HiveField(13)
+  String $customThemeColor = '#00679E';
+
+  ///whether the custom theme uses the dark palette
+  @HiveField(14)
+  bool $customThemeDark = false;
   ConfigModel();
 
   bool get useLocalCopy => $useLocalCopy;
@@ -92,5 +100,7 @@ class ConfigModel extends ChangeNotifier with EquatableMixin {
         $temporaryID,
         saveConfig,
         saveViewState,
+        $customThemeColor,
+        $customThemeDark,
       ];
 }

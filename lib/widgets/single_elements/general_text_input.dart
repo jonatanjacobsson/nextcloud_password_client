@@ -22,11 +22,12 @@ InputDecoration getInputDecoration({
   Widget? suffixIcon,
   bool? isDense,
 }) {
+  // No explicit border: fields inherit the global Nextcloud outlined
+  // InputDecorationTheme.
   return InputDecoration(
     labelText: label,
     prefixText: prefix,
     errorText: error,
-    border: const UnderlineInputBorder(),
     isDense: isDense,
     suffixIcon: suffixIcon,
   );
@@ -64,15 +65,14 @@ class GeneralTextInputState extends State<GeneralTextInput> {
 }
 
 class GeneralInputDeco extends InputDecoration {
+  // No explicit border/isDense: everything not set here is inherited from the
+  // global Nextcloud outlined InputDecorationTheme.
   const GeneralInputDeco(
-      {super.isDense = false,
+      {super.isDense,
       super.suffixIcon,
-      super.labelText = '',
-      super.prefixText = '',
-      super.errorText})
-      : super(
-          border: const UnderlineInputBorder(),
-        );
+      super.labelText,
+      super.prefixText,
+      super.errorText});
 }
 
 class GeneralTextField extends TextField {

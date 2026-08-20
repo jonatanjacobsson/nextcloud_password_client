@@ -8,7 +8,7 @@ part of 'password_share_model.dart';
 
 class PasswordShareModelAdapter extends TypeAdapter<PasswordShareModel> {
   @override
-  final int typeId = 8;
+  final typeId = 8;
 
   @override
   PasswordShareModel read(BinaryReader reader) {
@@ -18,9 +18,9 @@ class PasswordShareModelAdapter extends TypeAdapter<PasswordShareModel> {
     };
     return PasswordShareModel()
       ..id = fields[0] as String
-      ..created = fields[1] as int
-      ..updated = fields[2] as int
-      ..expires = fields[3] as int
+      ..created = (fields[1] as num).toInt()
+      ..updated = (fields[2] as num).toInt()
+      ..expires = (fields[3] as num).toInt()
       ..editable = fields[4] as bool
       ..shareable = fields[5] as bool
       ..updatePending = fields[6] as bool

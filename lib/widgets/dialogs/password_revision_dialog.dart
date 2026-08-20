@@ -11,6 +11,7 @@ import 'package:provider/provider.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
+import 'package:nextcloud_password_client/themes/nc_design.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
@@ -28,98 +29,92 @@ class PasswordRevisionDialog {
       barrierDismissible: false, // user must tap button!
       builder: (BuildContext context) {
         return AlertDialog(
-          scrollable: true,
-          content: SingleChildScrollView(
-            child: ListBody(
-              children: <Widget>[
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Label(AppLocalizations.of(context)!.passwordColumn),
-                        SizedBox(
-                          width: 400,
-                          height: 70,
-                          child: Label(keyChain.decrypt(passwordRevision.cseKey,
-                              passwordRevision.password)),
-                        ),
-                        const SizedBox(
-                          width: 40,
-                          height: 70,
-                        ),
-                        Label(AppLocalizations.of(context)!.usernameColumn),
-                        SizedBox(
-                          width: 400,
-                          height: 70,
-                          child: Label(keyChain.decrypt(passwordRevision.cseKey,
-                              passwordRevision.username)),
-                        ),
-                      ],
-                    ),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Label(AppLocalizations.of(context)!.nameColumn),
-                        SizedBox(
-                          width: 400,
-                          height: 70,
-                          child: Label(keyChain.decrypt(
+          title: Text(AppLocalizations.of(context)!.revisionColumn),
+          content: SizedBox(
+            width: 600,
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: _valueField(
+                          AppLocalizations.of(context)!.nameColumn,
+                          Text(keyChain.decrypt(
                               passwordRevision.cseKey, passwordRevision.label)),
                         ),
-                        Label(AppLocalizations.of(context)!.urlColumn),
-                        SizedBox(
-                          width: 400,
-                          height: 70,
-                          child: Label(keyChain.decrypt(
+                      ),
+                      const SizedBox(width: NcDimens.baseline * 3),
+                      Expanded(
+                        child: _valueField(
+                          AppLocalizations.of(context)!.usernameColumn,
+                          Text(keyChain.decrypt(passwordRevision.cseKey,
+                              passwordRevision.username)),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: NcDimens.baseline * 3),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: _valueField(
+                          AppLocalizations.of(context)!.passwordColumn,
+                          Text(keyChain.decrypt(passwordRevision.cseKey,
+                              passwordRevision.password)),
+                        ),
+                      ),
+                      const SizedBox(width: NcDimens.baseline * 3),
+                      Expanded(
+                        child: _valueField(
+                          AppLocalizations.of(context)!.urlColumn,
+                          Text(keyChain.decrypt(
                               passwordRevision.cseKey, passwordRevision.url)),
                         ),
-                        Label(AppLocalizations.of(context)!.folder),
-                        SizedBox(
-                          width: 400,
-                          height: 70,
-                          child: TextButton(
-                            onPressed: () {},
-                            child: Label(
-                              keyChain.decrypt(passwordRevision.cseKey,
-                                  passwordRevision.label),
-                            ),
-                          ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: NcDimens.baseline * 3),
+                  _valueField(
+                    AppLocalizations.of(context)!.folder,
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton(
+                        onPressed: () {},
+                        child: Text(
+                          keyChain.decrypt(
+                              passwordRevision.cseKey, passwordRevision.label),
                         ),
-                      ],
+                      ),
                     ),
-                    Row(
-                      children: [
-                        SafeArea(
-                          child: SizedBox(
-                            width: 800,
-                            height: 400,
-                            child: Container(
-                              height: 300,
-                              decoration: BoxDecoration(
-                                border: Border.all(color: Colors.black),
-                                borderRadius: BorderRadius.circular(20),
-                              ),
-                              child: MarkdownBody(
-                                onTapLink: (text, href, title) => HttpUtils().openUrl(href!),
-                                data:
-                                    TextFieldController.notesFieldController.text,
-                                                            ),
-                            ),
-                          ),
+                  ),
+                  const SizedBox(height: NcDimens.baseline * 3),
+                  _valueField(
+                    AppLocalizations.of(context)!.notesColumn,
+                    Container(
+                      height: 200,
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(NcDimens.baseline * 2),
+                      decoration: BoxDecoration(
+                        border: Border.all(color: context.ncColors.border),
+                        borderRadius:
+                            BorderRadius.circular(NcDimens.radiusElement),
+                      ),
+                      child: SingleChildScrollView(
+                        child: MarkdownBody(
+                          onTapLink: (text, href, title) =>
+                              HttpUtils().openUrl(href!),
+                          data: TextFieldController.notesFieldController.text,
                         ),
-                      ],
+                      ),
                     ),
-                  ],
-                ),
-              ],
+                  ),
+                ],
+              ),
             ),
           ),
           actions: <Widget>[
@@ -129,7 +124,7 @@ class PasswordRevisionDialog {
                 _cancel(context);
               },
             ),
-            TextButton(
+            ElevatedButton(
               child: Text(AppLocalizations.of(context)!.restore),
               onPressed: () {
                 _setPasswordReveision(context, passwordRevision.id);
@@ -140,6 +135,20 @@ class PasswordRevisionDialog {
       },
     );
   }
+}
+
+Widget _valueField(String label, Widget value) {
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Padding(
+        padding: const EdgeInsets.only(bottom: NcDimens.baseline),
+        child: Label(label),
+      ),
+      value,
+    ],
+  );
 }
 
 void _setPasswordReveision(BuildContext context, String revisionID) {

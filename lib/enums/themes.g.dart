@@ -8,7 +8,7 @@ part of 'themes.dart';
 
 class ThemesAdapter extends TypeAdapter<Themes> {
   @override
-  final int typeId = 2;
+  final typeId = 2;
 
   @override
   Themes read(BinaryReader reader) {
@@ -33,19 +33,14 @@ class ThemesAdapter extends TypeAdapter<Themes> {
     switch (obj) {
       case Themes.dark:
         writer.writeByte(0);
-        break;
       case Themes.system:
         writer.writeByte(1);
-        break;
       case Themes.light:
         writer.writeByte(2);
-        break;
       case Themes.nextcloud:
         writer.writeByte(3);
-        break;
       case Themes.custom:
         writer.writeByte(4);
-        break;
     }
   }
 

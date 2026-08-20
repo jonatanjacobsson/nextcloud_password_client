@@ -11,6 +11,7 @@ import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
+import 'package:nextcloud_password_client/themes/nc_design.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
@@ -28,42 +29,23 @@ class TagCreationDialog {
         Color pickerColor = const Color.fromARGB(0, 236, 48, 48);
 
         return AlertDialog(
-          scrollable: true,
-          content: SingleChildScrollView(
-            child: ListBody(
-              children: <Widget>[
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Label(AppLocalizations.of(context)!.nameColumn),
-                        SizedBox(
-                          width: 400,
-                          height: 70,
-                          child: GeneralTextInput(
-                              TextFieldController.tagTextController),
-                        ),
-                      ],
-                    ),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        ColorPicker(
-                            pickerColor: pickerColor,
-                            onColorChanged: (value) => pickerColor = value)
-                      ],
-                    )
-                  ],
-                ),
-              ],
+          title: Text(AppLocalizations.of(context)!.createTag),
+          content: SizedBox(
+            width: 400,
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Label(AppLocalizations.of(context)!.nameColumn),
+                  const SizedBox(height: NcDimens.baseline),
+                  GeneralTextInput(TextFieldController.tagTextController),
+                  const SizedBox(height: NcDimens.baseline * 3),
+                  ColorPicker(
+                      pickerColor: pickerColor,
+                      onColorChanged: (value) => pickerColor = value),
+                ],
+              ),
             ),
           ),
           actions: <Widget>[
@@ -73,7 +55,7 @@ class TagCreationDialog {
                 _cancel(context);
               },
             ),
-            TextButton(
+            ElevatedButton(
               child: Text(AppLocalizations.of(context)!.create),
               onPressed: () {
                 _createTag(context, pickerColor);

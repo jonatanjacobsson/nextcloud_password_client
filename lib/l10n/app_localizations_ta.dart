@@ -436,4 +436,10 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get usePassword => 'use password';
+
+  @override
+  String get customThemeColor => 'theme color';
+
+  @override
+  String get customThemeDarkMode => 'use dark colors';
 }

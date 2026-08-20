@@ -2,85 +2,75 @@
 import 'package:flutter/material.dart';
 
 // Package imports:
-import 'package:multi_split_view/multi_split_view.dart';
+import 'package:nextcloud_password_client/l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/constants/settings_list_items.dart';
 import 'package:nextcloud_password_client/screens/settings_detail_screen.dart';
 import 'package:nextcloud_password_client/screens/settings_topic_list.dart';
+import 'package:nextcloud_password_client/themes/nc_design.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 
 Widget getSettings(BuildContext context) {
+  NcColors nc = context.ncColors;
+
   SettingsItems selectedSetting = context
       .watch<ViewState>()
       .selectedSettingsItem;
 
-  MultiSplitViewController settingsSplitController = MultiSplitViewController(
-    areas: [
-      Area(
-        min: 100.0,
-        id: 1,
-        builder: (context, area) => settingsTopicList(context),
-      ),
-      Area(
-        min: 200.0,
-        id: 2,
-        builder: (context, area) =>
-            settingsDetailScreen(context, selectedSetting),
-      ),
-    ],
-  );
-
-  MultiSplitView settingsSplitView = MultiSplitView(
-    resizable: true,
-    initialAreas: [
-      Area(
-        min: 100.0,
-        id: 1,
-        builder: (context, area) => settingsTopicList(context),
-      ),
-      Area(
-        min: 200.0,
-        id: 2,
-        builder: (context, area) =>
-            settingsDetailScreen(context, selectedSetting),
-      ),
-    ],
-    axis: Axis.horizontal,
-    controller: settingsSplitController,
-  );
-
-  MultiSplitViewTheme settingsSplitTheme = MultiSplitViewTheme(
-    data: MultiSplitViewThemeData(
-      dividerThickness: 1,
-      dividerPainter: DividerPainters.background(animationEnabled:false, color: Colors.black, highlightedColor: Colors.white),
-    ),
-    child: settingsSplitView,
-  );
-
   return Column(
     children: [
+      // Nextcloud dialog style title row with a tertiary close button.
       Container(
-        height: 50,
-        decoration: const BoxDecoration(
-          border: Border(bottom: BorderSide(width: 1.0, color: Colors.black)),
+        height: NcDimens.headerHeight,
+        padding: const EdgeInsets.only(
+          left: NcDimens.baseline * 4,
+          right: NcDimens.baseline * 2,
+        ),
+        decoration: BoxDecoration(
+          border: Border(bottom: BorderSide(color: nc.border)),
         ),
         child: Row(
           children: [
-            const Expanded(child: Text("Title")),
-            FloatingActionButton(
-              backgroundColor: Colors.transparent,
-              foregroundColor: Colors.white,
-              child: const Icon(Icons.cancel),
-              onPressed: () {
-                context.read<ViewState>().showPasswordScreen();
-              },
+            Expanded(
+              child: Text(
+                AppLocalizations.of(context)!.settingsMenuItem,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+            ),
+            SizedBox(
+              width: NcDimens.elementHeight,
+              height: NcDimens.elementHeight,
+              child: IconButton(
+                padding: EdgeInsets.zero,
+                tooltip: AppLocalizations.of(context)!.cancel,
+                icon: const Icon(Icons.close),
+                onPressed: () {
+                  context.read<ViewState>().showPasswordScreen();
+                },
+              ),
             ),
           ],
         ),
       ),
-      Expanded(child: settingsSplitTheme),
+
+      // Nextcloud settings layout: fixed app-navigation column + detail form.
+      Expanded(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(
+              width: 220,
+              decoration: BoxDecoration(
+                border: Border(right: BorderSide(color: nc.border)),
+              ),
+              child: Column(children: [settingsTopicList(context)]),
+            ),
+            settingsDetailScreen(context, selectedSetting),
+          ],
+        ),
+      ),
     ],
   );
 }

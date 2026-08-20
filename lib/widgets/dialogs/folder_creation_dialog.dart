@@ -15,6 +15,7 @@ import 'package:nextcloud_password_client/widgets/dropdowns/folder_selection_dro
 import 'package:nextcloud_password_client/widgets/single_elements/general_text_input.dart';
 
 // Project imports:
+import 'package:nextcloud_password_client/themes/nc_design.dart';
 import 'package:nextcloud_password_client/widgets/single_elements/label.dart';
 import 'package:provider/provider.dart';
 
@@ -27,30 +28,23 @@ class FolderCreationDialog {
       barrierDismissible: false, // user must tap button!
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Label(AppLocalizations.of(context)!.createFolder),
-          content: SingleChildScrollView(
-            child: ListBody(
-              children: <Widget>[
-                Column(children: <Widget>[
-                  Row(
-                    children: <Widget>[
-                      Label(AppLocalizations.of(context)!.folderName),
-                      SizedBox(
-                          width: 400,
-                          height: 70,
-                          child: GeneralTextInput(
-                              TextFieldController.folderNameController))
-                    ],
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: [
-                      Label(AppLocalizations.of(context)!.subfolder),
-                      folderSelectionDropdown,
-                    ],
-                  )
-                ]),
-              ],
+          title: Text(AppLocalizations.of(context)!.createFolder),
+          content: SizedBox(
+            width: 400,
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Label(AppLocalizations.of(context)!.folderName),
+                  const SizedBox(height: NcDimens.baseline),
+                  GeneralTextInput(TextFieldController.folderNameController),
+                  const SizedBox(height: NcDimens.baseline * 3),
+                  Label(AppLocalizations.of(context)!.subfolder),
+                  const SizedBox(height: NcDimens.baseline),
+                  folderSelectionDropdown,
+                ],
+              ),
             ),
           ),
           actions: <Widget>[
@@ -60,7 +54,7 @@ class FolderCreationDialog {
                 _closePopUp(context);
               },
             ),
-            TextButton(
+            ElevatedButton(
               child: Text(AppLocalizations.of(context)!.create),
               onPressed: () {
                 _createFolder(

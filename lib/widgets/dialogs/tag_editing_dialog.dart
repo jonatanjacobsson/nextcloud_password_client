@@ -12,6 +12,7 @@ import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 
 // Project imports:
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
+import 'package:nextcloud_password_client/themes/nc_design.dart';
 import 'package:nextcloud_password_client/utils/key_chain.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
@@ -33,52 +34,30 @@ class TagEditingDialog {
       context: context,
       barrierDismissible: false, // user must tap button!
       builder: (BuildContext context) {
-        // create some values
         return AlertDialog(
-          scrollable: true,
-          content: SingleChildScrollView(
-            child: ListBody(
-              children: <Widget>[
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Label(AppLocalizations.of(context)!.nameColumn),
-                        SizedBox(
-                          width: 400,
-                          height: 70,
-                          child: GeneralTextInput(
-                              TextFieldController.tagTextController),
-                        ),
-                      ],
-                    ),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        ColorPicker(
-                            pickerColor: Color(int.parse(keyChain
-                                .decrypt(tag.cseKey, tag.color)
-                                .replaceFirst(colorHashTag, colorPrefix))),
-                            onColorChanged: (value) => tag.color =
-                                keyChain.encrypt(
-                                    colorToHex(value,
-                                        enableAlpha: false,
-                                        includeHashSign: true),
-                                    keyChain.type,
-                                    keyChain.current))
-                      ],
-                    )
-                  ],
-                ),
-              ],
+          title: Text(AppLocalizations.of(context)!.editTag),
+          content: SizedBox(
+            width: 400,
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Label(AppLocalizations.of(context)!.nameColumn),
+                  const SizedBox(height: NcDimens.baseline),
+                  GeneralTextInput(TextFieldController.tagTextController),
+                  const SizedBox(height: NcDimens.baseline * 3),
+                  ColorPicker(
+                      pickerColor: Color(int.parse(keyChain
+                          .decrypt(tag.cseKey, tag.color)
+                          .replaceFirst(colorHashTag, colorPrefix))),
+                      onColorChanged: (value) => tag.color = keyChain.encrypt(
+                          colorToHex(value,
+                              enableAlpha: false, includeHashSign: true),
+                          keyChain.type,
+                          keyChain.current)),
+                ],
+              ),
             ),
           ),
           actions: <Widget>[
@@ -88,7 +67,7 @@ class TagEditingDialog {
                 _closePopUp(context);
               },
             ),
-            TextButton(
+            ElevatedButton(
               child: Text(AppLocalizations.of(context)!.save),
               onPressed: () {
                 _updateTag(context, tag);
