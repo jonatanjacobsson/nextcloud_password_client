@@ -157,8 +157,10 @@ Future<StatelessWidget> myApp(bool initError) async {
             value: userListViewModel,
           ),
         ],
-        builder: (context, _) => LocaleManager(
-              child: AppExitHandler(
+        // AppExitHandler must stay OUTSIDE LocaleManager: LocaleManager
+        // requires MaterialApp as its direct child and throws otherwise.
+        builder: (context, _) => AppExitHandler(
+              child: LocaleManager(
                   child: MaterialApp.router(
                 theme: ThemeUtils.getTheme(
                     context.watch<ConfigViewModel>().selectedTheme,
