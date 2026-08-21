@@ -62,6 +62,14 @@ dependencies:
   flutter_inappwebview: ^6.1.5
   flutter_markdown_plus: ^1.0.2
 
+dependency_overrides:
+  # vendored copy of the flutter_sodium fork with a fixed Windows loader:
+  # it tries libsodium.dll next to the executable before falling back to
+  # the hardcoded C:\Windows\System32 path of the upstream fork, so the
+  # bundled DLL from the installer is actually used
+  flutter_sodium:
+    path: third_party/flutter_sodium
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
