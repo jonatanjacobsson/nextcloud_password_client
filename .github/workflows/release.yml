@@ -147,8 +147,10 @@ jobs:
       - name: Create GitHub release
         uses: softprops/action-gh-release@v2
         with:
+          # recursive: the downloaded artifacts keep their original folder
+          # structure (the installer sits in installer/windows/Output/)
           files: |
-            *.exe
-            *.zip
-            *.tar.gz
+            **/*.exe
+            **/*.zip
+            **/*.tar.gz
           generate_release_notes: true
