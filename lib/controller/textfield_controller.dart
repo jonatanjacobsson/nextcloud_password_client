@@ -34,6 +34,8 @@ class TextFieldController {
 
   static TextEditingController searchController = TextEditingController();
 
+  static FocusNode searchFocusNode = FocusNode();
+
   static TextEditingController urlEditingTextFieldController =
       TextEditingController();
 

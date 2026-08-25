@@ -22,13 +22,52 @@ class HttpUtils {
 
   HttpUtils._internal();
 
+  /// Strip a trailing slash and a duplicated protocol so we never request
+  /// `https://host//index.php/...` (Nextcloud then 301s to `/index.php`,
+  /// which is a second full PHP bootstrap of the same vault dump).
+  static String normalizeServerUrl(String url) {
+    var normalized = url.trim();
+    if (normalized.startsWith('https://https://')) {
+      normalized = normalized.substring('https://'.length);
+    } else if (normalized.startsWith('https://http://')) {
+      normalized = normalized.substring('https://'.length);
+    }
+    while (normalized.endsWith('/')) {
+      normalized = normalized.substring(0, normalized.length - 1);
+    }
+    return normalized;
+  }
+
   void setLoginData(String url, String username, String password, String session) {
 
-    _url = url;
+    _url = normalizeServerUrl(url);
     _userName = username;
     _password = password;
     _session = session;
   
+  }
+
+  void setCredentials({
+    required String url,
+    required String username,
+    required String password,
+  }) {
+    _url = normalizeServerUrl(url);
+    _userName = username;
+    _password = password;
+  }
+
+  Uri _requestUri(String path) {
+    final suffix = path.startsWith('/') ? path : '/$path';
+    return Uri.parse('$_url$suffix');
+  }
+
+  http.Response _rememberSession(http.Response response) {
+    final session = response.headers['x-api-session'];
+    if (session != null && session.isNotEmpty) {
+      _session = session;
+    }
+    return response;
   }
 
   static bool _certificateCheck(
@@ -92,10 +131,10 @@ class HttpUtils {
 
   Future<http.Response> httpGet(String uri) async {
   
-    return _client.get(
-      Uri.parse(_url + uri), 
+    return _rememberSession(await _client.get(
+      _requestUri(uri),
       headers: _getHeaders()
-    );
+    ));
   
   }
 
@@ -110,31 +149,31 @@ class HttpUtils {
 
   Future<http.Response> httpPost(String uri, {String? body}) async {
   
-    return _client.post(
-      Uri.parse(_url + uri),
-      headers: _getHeaders(), 
+    return _rememberSession(await _client.post(
+      _requestUri(uri),
+      headers: _getHeaders(),
       body: body
-    );
+    ));
   
   }
 
   Future<http.Response> httpDelete(String uri, {String? body}) async {
   
-    return _client.delete(
-      Uri.parse(_url + uri),
-      headers: _getHeaders(), 
+    return _rememberSession(await _client.delete(
+      _requestUri(uri),
+      headers: _getHeaders(),
       body: body
-    );
+    ));
   
   }
 
   Future<http.Response> httpUpdate(String uri, {String? body}) async {
     
-    return _client.patch(
-      Uri.parse(_url + uri),
-      headers: _getHeaders(), 
+    return _rememberSession(await _client.patch(
+      _requestUri(uri),
+      headers: _getHeaders(),
       body: body
-    );
+    ));
   
   }
 
@@ -166,13 +205,13 @@ class HttpUtils {
 
   Future<http.Response> httpGetFavIcon( String uri) async {
     
-    String url = _url + uri;
+    String url = _requestUri(uri).toString();
     url = url.replaceFirst('https://', 'https://$_userName:$_password@');
     
-    return _client.get(
-      Uri.parse(url), 
+    return _rememberSession(await _client.get(
+      Uri.parse(url),
       headers: _getHeaders()
-    );
+    ));
   
   }
 

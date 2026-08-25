@@ -25,6 +25,7 @@ import 'package:nextcloud_password_client/provider/nextcloud_folder_provider.dar
 import 'package:nextcloud_password_client/provider/nextcloud_password_provider.dart';
 import 'package:nextcloud_password_client/provider/nextcloud_server_config_provider.dart';
 import 'package:nextcloud_password_client/provider/nextcloud_tag_provider.dart';
+import 'package:nextcloud_password_client/utils/http_utils.dart';
 import 'package:nextcloud_password_client/utils/view_state.dart';
 import 'package:nextcloud_password_client/view_models/config_view_model.dart';
 import 'package:nextcloud_password_client/view_models/credentials_view_model.dart';
@@ -45,13 +46,56 @@ class NextcloudProvider {
   String password = '';
   String session = '';
   Timer? timer;
+  bool _syncing = false;
+  DateTime? _lastVaultSync;
 
   Future<void> retrieveObjects(BuildContext context, int waitTime) async {
-    if (timer != null) {
-      timer!.cancel();
+    timer?.cancel();
+    timer = null;
+
+    final int interval = waitTime < minRefreshRateInSeconds
+        ? minRefreshRateInSeconds
+        : waitTime;
+
+    if (waitTime < minRefreshRateInSeconds && context.mounted) {
+      context.read<ConfigViewModel>().refreshRateInSeconds = interval;
     }
 
-    timer = Timer.periodic(Duration(seconds: waitTime), (_) async {
+    if (context.mounted) {
+      await refreshVault(context, force: true);
+    }
+
+    timer = Timer.periodic(Duration(seconds: interval), (_) async {
+      if (_syncing) {
+        return;
+      }
+      await NextcloudAuthProvider().keepSessionAlive();
+    });
+  }
+
+  Future<void> refreshVault(BuildContext context, {bool force = false}) async {
+    if (_syncing) {
+      return;
+    }
+    if (!force && _lastVaultSync != null) {
+      final elapsed = DateTime.now().difference(_lastVaultSync!);
+      if (elapsed < const Duration(seconds: minRefreshRateInSeconds)) {
+        return;
+      }
+    }
+    if (!context.mounted) {
+      return;
+    }
+    _syncing = true;
+    try {
+      await _syncVault(context);
+      _lastVaultSync = DateTime.now();
+    } finally {
+      _syncing = false;
+    }
+  }
+
+  Future<void> _syncVault(BuildContext context) async {
       Map<String, List<FolderViewModel>> folderViewModels = context
           .read<FolderListViewModel>()
           .folderViewModels;
@@ -63,10 +107,19 @@ class NextcloudProvider {
       CredentialsViewModel credentialsViewModel = context
           .read<CredentialsViewModel>();
 
-      url = apiProtocol + configViewModel.serverURL;
+      url = HttpUtils.normalizeServerUrl(
+        configViewModel.serverURL.startsWith('http')
+            ? configViewModel.serverURL
+            : apiProtocol + configViewModel.serverURL,
+      );
       userName = credentialsViewModel.userName;
       password = credentialsViewModel.password;
       session = configViewModel.session;
+      HttpUtils().setCredentials(
+        url: url,
+        username: userName,
+        password: password,
+      );
 
       if (((userName.isNotEmpty && password.isNotEmpty) ||
               (folderViewModels.isEmpty && passwordViewModels.isEmpty)) &&
@@ -86,13 +139,13 @@ class NextcloudProvider {
 
         if(context.mounted){
           try {
-            await Future.wait([
-              receiveServerConfig(serverConfigViewModel),
-              retrieveFolders(folderListViewModel),
-              retrieveTags(tagListViewModel),
-              retrievePasswords(passwordListViewModel, context),
-              retrieveUsers(userListViewModel),
-            ]);
+            // One PHP bootstrap at a time. Parallel list calls fight SQLite
+            // on the same owncloud.db and each decrypts SSEv1 passwords.
+            await receiveServerConfig(serverConfigViewModel);
+            await retrieveFolders(folderListViewModel);
+            await retrieveTags(tagListViewModel);
+            await retrievePasswords(passwordListViewModel, context);
+            await retrieveUsers(userListViewModel);
               passwordListViewModel.setPasswordsInitially(context);
 
             if (context.read<ConfigViewModel>().useLocalCopy) {
@@ -123,7 +176,6 @@ class NextcloudProvider {
           }
         }
       }
-    });
   }
 
   Future<void> retrievePasswords(
@@ -162,10 +214,19 @@ class NextcloudProvider {
 
     ViewState viewState = context.read<ViewState>();
 
-    url = apiProtocol + configViewModel.serverURL;
+    url = HttpUtils.normalizeServerUrl(
+      configViewModel.serverURL.startsWith('http')
+          ? configViewModel.serverURL
+          : apiProtocol + configViewModel.serverURL,
+    );
     userName = credentialsViewModel.userName;
     password = credentialsViewModel.password;
     session = configViewModel.session;
+    HttpUtils().setCredentials(
+      url: url,
+      username: userName,
+      password: password,
+    );
     viewState.isLoggedInInNextcloud = false;
     //viewState.isLoggedInInApp = false;
     //bool ignoreMessage = viewState.ignoreMissingCredentials;

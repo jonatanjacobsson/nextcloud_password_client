@@ -19,7 +19,7 @@ class NextcloudPasswordProvider {
     KeyChain keyChain = context.read<ConfigViewModel>().keyChain;*/
     http.Response passwordSessionResponse = await HttpUtils().httpPost(
         apiGetPasswordList,
-        body: jsonEncode({'details': apiGetPasswordDetail}));
+        body: jsonEncode({'details': apiGetPasswordListDetail}));
 
     var body = json.decode(passwordSessionResponse.body);
 
@@ -47,6 +47,25 @@ class NextcloudPasswordProvider {
     }
 
     return models;
+  }
+
+  static Future<PasswordViewModel> showPassword(String passwordId) async {
+    PasswordViewModel passwordViewModel = PasswordViewModel();
+
+    http.Response response = await HttpUtils().httpPost(
+      apiGetPasswordShow,
+      body: jsonEncode({
+        'id': passwordId,
+        'details': apiGetPasswordDetail,
+      }),
+    );
+
+    if (response.statusCode == 200) {
+      passwordViewModel =
+          PasswordViewModel.fromMap(json.decode(response.body));
+    }
+
+    return passwordViewModel;
   }
 
   static Future<PasswordViewModel> updatePassword(String passwordBody) async {

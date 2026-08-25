@@ -220,13 +220,17 @@ class NextcloudAuthProvider {
 
   }
 
+  Future<void> keepSessionAlive() async {
+    await HttpUtils().httpGet(apiSessionKeepAlive);
+  }
+
   void _keepSessionAlive() {
 
     Future.delayed(
       const Duration(seconds: 40),
       () async {
 
-        await HttpUtils().httpGet(apiSessionKeepAlive);
+        await keepSessionAlive();
         if (_session != '') _keepSessionAlive();
 
       },
@@ -241,9 +245,10 @@ class NextcloudAuthProvider {
   }
 
   Future<void> loginIntoNextcloud() async {
-     _serverUrl = _context.read<ConfigViewModel>().serverURL;
+     _serverUrl = HttpUtils.normalizeServerUrl(
+         _context.read<ConfigViewModel>().serverURL);
      http.Response loginFlowResponse = await HttpUtils().httpPostWithoutHeader(
-      _serverUrl + apiLoginFlowUrl,
+      '$_serverUrl$apiLoginFlowUrl',
     );
     String token = '';
     if (loginFlowResponse.statusCode == 200){
@@ -262,7 +267,7 @@ class NextcloudAuthProvider {
       'token': token,
     };
 
-    final url = Uri.parse(_serverUrl + apiLoginFlowPoll);
+    final url = Uri.parse('$_serverUrl$apiLoginFlowPoll');
 
     DateTime beforeQuery = DateTime.now();
     while (code != 200){
