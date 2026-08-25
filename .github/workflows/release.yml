@@ -2,7 +2,9 @@ name: Release
 
 on:
   push:
+    branches: [main]
     tags: ['v*']
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -11,6 +13,9 @@ permissions:
 jobs:
   windows-installer:
     name: Windows installer
+    # Installers are for releases and manual runs. Linux CI also runs on
+    # main/PRs so we know the desktop client still builds there.
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
     # pinned: the Flutter 3.35 tooling must find a Visual Studio version it
     # knows (2022); windows-latest ships a newer VS that it cannot detect
     runs-on: windows-2022
@@ -99,15 +104,18 @@ jobs:
 
       - name: Build Linux release
         run: |
+          flutter config --enable-linux-desktop
           flutter pub get
           flutter build linux --release
 
       - name: Bundle libsodium and desktop files
         run: |
           BUNDLE=build/linux/x64/release/bundle
-          # the runner's RUNPATH includes $ORIGIN/lib, so a bundled
-          # libsodium.so is found without a system wide install
-          cp /usr/lib/x86_64-linux-gnu/libsodium.so.23 "$BUNDLE/lib/libsodium.so"
+          # RUNPATH includes $ORIGIN/lib, so a bundled libsodium.so is found
+          # without a system-wide install. Copy whatever soname the runner
+          # provides (.so.23 on Ubuntu 24.04, .so.26 on newer distros).
+          sodium=$(ls /usr/lib/x86_64-linux-gnu/libsodium.so* | head -1)
+          cp -L "$sodium" "$BUNDLE/lib/libsodium.so"
           cp desktop_files/com.gitlab.j0chn.nextcloud_password_client.desktop "$BUNDLE/"
           cp desktop_files/npc_logo.png "$BUNDLE/"
 
