@@ -10,6 +10,7 @@ import 'package:nextcloud_password_client/widgets/dropdowns/theme_selection_drop
 import 'package:provider/provider.dart';
 
 // Project imports:
+import 'package:nextcloud_password_client/constants/api_constants.dart';
 import 'package:nextcloud_password_client/constants/menu_constants.dart';
 import 'package:nextcloud_password_client/constants/settings_list_items.dart';
 import 'package:nextcloud_password_client/controller/textfield_controller.dart';
@@ -81,12 +82,14 @@ Widget settingsDetailScreen(
 
             ElevatedButton(
               onPressed: () {
-                context.read<ConfigViewModel>().refreshRateInSeconds =
-                    int.parse(TextFieldController.refreshRateController.text);
-                NextcloudProvider().retrieveObjects(
-                  context,
-                  int.parse(TextFieldController.refreshRateController.text),
-                );
+                final parsed = int.parse(
+                    TextFieldController.refreshRateController.text);
+                final rate = parsed < minRefreshRateInSeconds
+                    ? minRefreshRateInSeconds
+                    : parsed;
+                TextFieldController.refreshRateController.text = '$rate';
+                context.read<ConfigViewModel>().refreshRateInSeconds = rate;
+                NextcloudProvider().retrieveObjects(context, rate);
               },
               child: Text(AppLocalizations.of(context)!.save),
             ),

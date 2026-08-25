@@ -29,7 +29,8 @@ class PasswordScreen extends StatefulWidget {
   State<StatefulWidget> createState() => _PasswordScreenState();
 }
 
-class _PasswordScreenState extends State<PasswordScreen> {
+class _PasswordScreenState extends State<PasswordScreen>
+    with WidgetsBindingObserver {
   MultiSplitViewController? folderSplitController;
   List<LogicalKeyboardKey> shortcut = [];
   MultiSplitViewController? passwordSplitController;
@@ -37,6 +38,7 @@ class _PasswordScreenState extends State<PasswordScreen> {
   @override
   void initState() {
     HardwareKeyboard().addHandler(_handleKeyDown);
+    WidgetsBinding.instance.addObserver(this);
     ViewState viewState = context.read<ViewState>();
 
     super.initState();
@@ -252,5 +254,19 @@ class _PasswordScreenState extends State<PasswordScreen> {
       folderSplitController!.areas[0].size ?? NcDimens.navigationWidth,
       0,
     ];
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && mounted) {
+      NextcloudProvider().refreshVault(context);
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    HardwareKeyboard().removeHandler(_handleKeyDown);
+    super.dispose();
   }
 }

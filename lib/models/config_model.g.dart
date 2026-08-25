@@ -27,7 +27,7 @@ class ConfigModelAdapter extends TypeAdapter<ConfigModel> {
       ..keyChain = fields[7] as KeyChain
       ..$selectedTheme = fields[8] == null ? Themes.light : fields[8] as Themes
       ..$refreshRateInSeconds = fields[9] == null
-          ? 10
+          ? 60
           : (fields[9] as num).toInt()
       ..$temporaryID = fields[10] == null ? 0 : (fields[10] as num).toInt()
       ..$saveConfig = fields[11] == null ? false : fields[11] as bool

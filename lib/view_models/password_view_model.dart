@@ -336,6 +336,26 @@ class PasswordViewModel extends PasswordModel
     dataAccessLayer.savePassword(_passwordModel);
   }
 
+  /// Revisions are omitted from the periodic list poll (that decrypts every
+  /// historical copy of every password). Load them once when the history tab
+  /// is opened.
+  Future<void> loadRevisions() async {
+    if (revisionViewModels.isNotEmpty || id.isEmpty) {
+      return;
+    }
+
+    final detailed = await NextcloudPasswordProvider.showPassword(id);
+    if (detailed.revisionViewModels.isEmpty) {
+      return;
+    }
+
+    revisionViewModels = detailed.revisionViewModels;
+    _passwordModel.revisions = detailed._passwordModel.revisions;
+    shareViewModels = detailed.shareViewModels;
+    _passwordModel.shares = detailed._passwordModel.shares;
+    notifyListeners();
+  }
+
   Future<void> restorePassword(BuildContext context, String revisionID) async {
     PasswordViewModel newPassword =
         await NextcloudPasswordProvider.restorePassword(

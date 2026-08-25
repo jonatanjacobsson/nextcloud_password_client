@@ -51,8 +51,8 @@ class ConfigModel extends ChangeNotifier with EquatableMixin {
   Themes $selectedTheme = Themes.light;
 
   ///interval to retrieve data from server
-  @HiveField(9, defaultValue: 10)
-  int $refreshRateInSeconds = 10;
+  @HiveField(9, defaultValue: 60)
+  int $refreshRateInSeconds = 60;
 
   ///this is used for new local objecs until they get replaced by the server
   @HiveField(10, defaultValue: 0)
