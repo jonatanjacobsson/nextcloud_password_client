@@ -33,6 +33,8 @@ Widget passwordFolderScreen(BuildContext context) {
           height: NcDimens.elementHeight,
           child: TextField(
             controller: TextFieldController.searchController,
+            focusNode: TextFieldController.searchFocusNode,
+            autofocus: true,
             onChanged: (value) {
               // the grid is not mounted while the initial data is loading
               if (context

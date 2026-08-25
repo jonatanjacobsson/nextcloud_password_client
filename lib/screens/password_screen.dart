@@ -7,6 +7,7 @@ import 'package:multi_split_view/multi_split_view.dart';
 import 'package:provider/provider.dart';
 
 // Project imports:
+import 'package:nextcloud_password_client/controller/textfield_controller.dart';
 import 'package:nextcloud_password_client/provider/nextcloud_auth_provider.dart';
 import 'package:nextcloud_password_client/provider/nextcloud_provider.dart';
 import 'package:nextcloud_password_client/screens/password_detail_screen.dart';
@@ -56,6 +57,12 @@ class _PasswordScreenState extends State<PasswordScreen> {
           context,
           context.read<ConfigViewModel>().$refreshRateInSeconds,
         );
+      }
+
+      if (context.mounted) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          TextFieldController.searchFocusNode.requestFocus();
+        });
       }
     });
   }
@@ -176,9 +183,16 @@ class _PasswordScreenState extends State<PasswordScreen> {
       shortcut.remove(k);
     }
 
-    if ((shortcut.contains(LogicalKeyboardKey.controlLeft) ||
-            shortcut.contains(LogicalKeyboardKey.controlRight)) &&
-        shortcut.contains(LogicalKeyboardKey.keyC)) {
+    final bool ctrl = shortcut.contains(LogicalKeyboardKey.controlLeft) ||
+        shortcut.contains(LogicalKeyboardKey.controlRight);
+
+    // Let the search field (and other editors) handle typing and their own
+    // copy shortcuts. Returning true here used to swallow every key event.
+    if (TextFieldController.searchFocusNode.hasFocus) {
+      return false;
+    }
+
+    if (ctrl && shortcut.contains(LogicalKeyboardKey.keyC)) {
       String passwordID = context.read<ViewState>().selectedPassword;
       KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
 
@@ -191,11 +205,10 @@ class _PasswordScreenState extends State<PasswordScreen> {
           text: keyChain.decrypt(password.cseKey, password.password),
         ),
       );
+      return true;
     }
 
-    if ((shortcut.contains(LogicalKeyboardKey.controlLeft) ||
-            shortcut.contains(LogicalKeyboardKey.controlRight)) &&
-        shortcut.contains(LogicalKeyboardKey.keyB)) {
+    if (ctrl && shortcut.contains(LogicalKeyboardKey.keyB)) {
       String passwordID = context.read<ViewState>().selectedPassword;
       KeyChain keyChain = context.read<ConfigViewModel>().keyChain;
 
@@ -208,8 +221,9 @@ class _PasswordScreenState extends State<PasswordScreen> {
           text: keyChain.decrypt(password.cseKey, password.username),
         ),
       );
+      return true;
     }
-    return true;
+    return false;
   }
 
   Future<void> relogin(BuildContext context) async {
