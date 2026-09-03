@@ -441,6 +441,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get fetchingPasswords => 'fetching passwords...';
+
+  @override
+  String get copiedToClipboard => 'Copied!';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).

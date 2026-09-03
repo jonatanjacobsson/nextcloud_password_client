@@ -430,4 +430,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get fetchingPasswords => 'fetching passwords...';
+
+  @override
+  String get copiedToClipboard => 'Copied!';
 }

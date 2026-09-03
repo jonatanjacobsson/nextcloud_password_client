@@ -550,5 +550,9 @@
   "fetchingPasswords": "fetching passwords...",
   "@fetchingPasswords": {
     "description": "Shown over the skeleton list while the passwords are being loaded"
+  },
+  "copiedToClipboard": "Copied!",
+  "@copiedToClipboard": {
+    "description": "Bubble shown above a password grid cell right after double clicking it copied its value"
   }
 }

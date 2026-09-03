@@ -974,6 +974,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'fetching passwords...'**
   String get fetchingPasswords;
+
+  /// Bubble shown above a password grid cell right after double clicking it copied its value
+  ///
+  /// In en, this message translates to:
+  /// **'Copied!'**
+  String get copiedToClipboard;
 }
 
 class _AppLocalizationsDelegate
